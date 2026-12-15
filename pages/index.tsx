@@ -42,7 +42,7 @@ const homepageSchema = [
         name: 'Akú výšku dotácie môžem získať pre svoj rodinný dom?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Z programu Zelená domácnostiam môžete na fotovoltiku získať štátny príspevok v sadzbe 575 € na 1 kW (podporovaný výkon do 2 kW, teda maximálne 1 150 €). Nízkopríjmové domácnosti v programe Zelená solidarita môžu získať podporu až do 90 % oprávnených nákladov. Spoločnosť Marvol s.r.o. ako registrovaný zhotoviteľ SIEA zabezpečí kompletnú online rezerváciu prostriedkov aj administráciu.',
+          text: 'Z programu Zelená domácnostiam II môžete na fotovoltiku získať štátny príspevok v základnej sadzbe 500 € na 1 kW (podporovaný výkon do 2 kW, teda do 1 000 €), so zvýhodnením +15 % (oblasť riadenia kvality ovzdušia alebo ukončenie kúrenia tuhým palivom) 575 €/kW, teda do 1 150 €, najviac 50 % oprávnených výdavkov. Nízkopríjmové domácnosti v programe Zelená solidarita môžu získať podporu až do 90 % oprávnených nákladov. Spoločnosť Marvol s.r.o. ako registrovaný zhotoviteľ SIEA zabezpečí kompletnú online rezerváciu prostriedkov aj administráciu.',
         },
       },
       {
@@ -85,7 +85,7 @@ export default function Home() {
   return (
     <Layout
       title="Fotovoltika na kľúč & Batériové úložiská BESS | Marvol s.r.o."
-      description="Fotovoltika na kľúč pre rodinné domy a firmy. Vybavíme štátne dotácie SIEA Zelená domácnostiam do 1 150 € a Zelená podnikom. Záruka 25 rokov a certifikovaný servis."
+      description="Fotovoltika na kľúč pre rodinné domy a firmy. Vybavíme štátne dotácie SIEA Zelená domácnostiam do 1 000 € (so zvýhodnením do 1 150 €) a Zelená podnikom. Záruka 25 rokov a certifikovaný servis."
       canonicalPath="/"
       schema={homepageSchema}
       isSubpage={false}

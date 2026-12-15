@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { COMPANY_DETAILS } from '@/constants/company';
 import { SunIcon, WrenchIcon, BoltIcon, MapPinIcon } from '@/components/icons';
+import { scrollToHashElement } from '@/lib/scroll';
 
 export interface NavDropdownItem {
   title: string;
@@ -16,7 +17,7 @@ export interface NavDropdownItem {
 export const FOTOVOLTIKA_ITEMS: NavDropdownItem[] = [
   {
     title: 'Pre domácnosti',
-    subtitle: 'Rodinné domy, úspora až 80% & dotácia SIEA do 1 150 € (TČ do 4 600 €)',
+    subtitle: 'Rodinné domy, úspora až 80 % a dotácia do 1 000 € (so zvýhodnením do 1 150 €)',
     href: '/fotovoltika-pre-domacnosti',
     badge: 'Dotácia SIEA',
     badgeColor: 'emerald',
@@ -24,7 +25,7 @@ export const FOTOVOLTIKA_ITEMS: NavDropdownItem[] = [
   },
   {
     title: 'Pre firmy & priemysel',
-    subtitle: 'Komerčné FVE, ochrana pred volatilitou & Zelená podnikom',
+    subtitle: 'Komerčné FVE, ochrana pred cenami energií a Zelená podnikom',
     href: '/fotovoltika-pre-firmy',
     badge: 'B2B riešenia',
     badgeColor: 'sky',
@@ -32,7 +33,7 @@ export const FOTOVOLTIKA_ITEMS: NavDropdownItem[] = [
   },
   {
     title: 'Batériové úložiská BESS & EV Wallboxy',
-    subtitle: 'LiFePO4 úložiská, UPS záloha & inteligentné solárne nabíjanie',
+    subtitle: 'LiFePO4 úložiská, záložný zdroj UPS a solárne nabíjanie EV',
     href: '/bateriove-uloziska-bess',
     badge: 'Sebestačnosť',
     badgeColor: 'purple',
@@ -43,7 +44,7 @@ export const FOTOVOLTIKA_ITEMS: NavDropdownItem[] = [
 export const SLUZBY_ITEMS: NavDropdownItem[] = [
   {
     title: 'Návrh projektu & Projektovanie',
-    subtitle: 'Autorizovaný projekt, prepočet návratnosti & možnosť 3D analýzy',
+    subtitle: 'Autorizovaný projekt, návratnosť a možnosť 3D analýzy',
     href: '/sluzby/navrh-projektu',
     badge: 'Inžiniering',
     badgeColor: 'sky',
@@ -51,7 +52,7 @@ export const SLUZBY_ITEMS: NavDropdownItem[] = [
   },
   {
     title: 'Montáž a inštalácia na kľúč',
-    subtitle: 'Certifikovaná inštalácia panelov, striedačov & zapojenie do rozvádzača',
+    subtitle: 'Certifikovaná montáž panelov, striedačov a zapojenie',
     href: '/sluzby/instalacia-montaz',
     badge: 'Na kľúč',
     badgeColor: 'amber',
@@ -59,7 +60,7 @@ export const SLUZBY_ITEMS: NavDropdownItem[] = [
   },
   {
     title: 'Konzultácie a energetické poradenstvo',
-    subtitle: 'Odborné posúdenie spotreby, optimalizácia taríf & nezávislý audit',
+    subtitle: 'Posúdenie spotreby, optimalizácia taríf a audit',
     href: '/sluzby/konzultacie-poradenstvo',
     badge: 'Bezplatne',
     badgeColor: 'emerald',
@@ -67,7 +68,7 @@ export const SLUZBY_ITEMS: NavDropdownItem[] = [
   },
   {
     title: 'Protipožiarna ochrana & Bezpečné napätie',
-    subtitle: 'Rapid Shutdown, AFDD ochrana pred oblúkom, safe DC <120V & STN normy',
+    subtitle: 'Rapid Shutdown, AFDD ochrana, bezpečné DC < 120 V a STN normy',
     href: '/sluzby/protipoziarna-ochrana-bezpecne-napatie',
     badge: 'Bezpečnosť STN',
     badgeColor: 'purple',
@@ -75,7 +76,7 @@ export const SLUZBY_ITEMS: NavDropdownItem[] = [
   },
   {
     title: 'Revízie & Dotácie SIEA',
-    subtitle: 'Úradné správy § 24, termovízia Fluke.',
+    subtitle: 'Úradné správy § 24, termovízia Fluke a dotácie',
     href: '/sluzby/revizie-dotacie',
     badge: 'Úradné revízie',
     badgeColor: 'emerald',
@@ -197,16 +198,17 @@ export const Header: React.FC = () => {
 
   // Smooth scroll handler for anchor links when on homepage
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, hash: string) => {
-    if (isHome && hash.startsWith('#')) {
-      e.preventDefault();
-      const element = document.querySelector(hash);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-        window.history.pushState(null, '', hash);
-      }
-    }
     setMobileMenuOpen(false);
     setActiveDropdown(null);
+    if (isHome && hash.startsWith('#')) {
+      e.preventDefault();
+      // Release body scroll lock before scrolling (critical when triggered from mobile drawer)
+      document.body.style.overflow = '';
+      requestAnimationFrame(() => {
+        scrollToHashElement(hash, 'smooth');
+        window.history.replaceState(null, '', hash);
+      });
+    }
   };
 
   // Helper for badge styles
@@ -283,8 +285,8 @@ export const Header: React.FC = () => {
   return (
     <header ref={headerRef} data-ui="header" className="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
       {/* Top Banner Bar */}
-      <div className="bg-slate-950 text-slate-300 text-xs py-2 px-4 border-b border-slate-800"> {/* taste-skill-ignore: header top bar */}
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
+      <div className="bg-slate-950 text-slate-300 text-[11px] sm:text-xs py-1.5 sm:py-2 px-3 sm:px-4 border-b border-slate-800"> {/* taste-skill-ignore: header top bar */}
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-1 md:gap-2">
           <div className="flex items-center space-x-6">
             <a
               href={`tel:${COMPANY_DETAILS.contact.phoneClean}`}
@@ -319,8 +321,8 @@ export const Header: React.FC = () => {
       <nav
         className={`transition-all duration-300 ${
           scrolled
-            ? 'bg-slate-900/95 backdrop-blur-md shadow-xl py-3 border-b border-slate-800' /* taste-skill-ignore: sticky nav overlay */
-            : 'bg-slate-900/80 backdrop-blur-sm py-4 border-b border-slate-800/50' /* taste-skill-ignore: fixed nav overlay */
+            ? 'bg-slate-950/95 backdrop-blur-md shadow-xl py-2.5 sm:py-3 border-b border-slate-800' /* taste-skill-ignore: sticky nav overlay */
+            : 'bg-slate-950/95 backdrop-blur-md py-3 sm:py-4 border-b border-slate-800/80' /* taste-skill-ignore: fixed nav overlay */
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
@@ -403,7 +405,7 @@ export const Header: React.FC = () => {
                             </span>
                           )}
                         </div>
-                        <p className="text-xs text-slate-400 line-clamp-1 mt-0.5 group-hover:text-slate-300">
+                        <p className="text-xs text-slate-400 leading-snug mt-0.5 group-hover:text-slate-300">
                           {item.subtitle}
                         </p>
                       </div>
@@ -482,7 +484,7 @@ export const Header: React.FC = () => {
                             </span>
                           )}
                         </div>
-                        <p className="text-xs text-slate-400 line-clamp-1 mt-0.5 group-hover:text-slate-300">
+                        <p className="text-xs text-slate-400 leading-snug mt-0.5 group-hover:text-slate-300">
                           {item.subtitle}
                         </p>
                       </div>
@@ -560,7 +562,7 @@ export const Header: React.FC = () => {
 
       {/* Mobile Slide-Over Backdrop */}
       <div
-        className={`fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 transition-opacity duration-300 ${
+        className={`fixed inset-0 bg-slate-950/80 backdrop-blur-md z-[55] transition-opacity duration-300 ${
           mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
         onClick={() => setMobileMenuOpen(false)}
@@ -570,7 +572,7 @@ export const Header: React.FC = () => {
       {/* Mobile Slide-Over Drawer Panel */}
       <div
         data-ui="mobile-drawer"
-        className={`fixed top-0 right-0 bottom-0 w-full max-w-sm sm:max-w-md bg-slate-900 border-l border-slate-800 shadow-2xl z-50 flex flex-col transition-transform duration-300 ease-in-out ${
+        className={`fixed inset-y-0 right-0 h-[100dvh] max-h-[100dvh] w-full max-w-sm sm:max-w-md bg-slate-900 border-l border-slate-800 shadow-2xl z-[60] flex flex-col transition-transform duration-300 ease-in-out ${
           mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
         }`} /* taste-skill-ignore: modal drawer overlay */
         role="dialog"
@@ -578,7 +580,7 @@ export const Header: React.FC = () => {
         aria-label="Mobilné navigačné menu"
       >
         {/* Drawer Header */}
-        <div className="p-5 border-b border-slate-800 flex items-center justify-between"> {/* taste-skill-ignore: drawer header */}
+        <div className="shrink-0 px-4 py-3.5 sm:p-5 border-b border-slate-800 flex items-center justify-between"> {/* taste-skill-ignore: drawer header */}
           <Link href="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2">
             <img
               src="/logos/logo-marvol.svg"
@@ -589,7 +591,7 @@ export const Header: React.FC = () => {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(false)}
-            className="p-3 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 min-h-[48px] min-w-[48px] flex items-center justify-center focus:outline-none cursor-pointer"
+            className="p-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 min-h-[44px] min-w-[44px] flex items-center justify-center focus:outline-none cursor-pointer"
             aria-label="Zatvoriť navigáciu"
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -598,8 +600,8 @@ export const Header: React.FC = () => {
           </button>
         </div>
 
-        {/* Drawer Body (Scrollable with strict >= 48px touch targets) */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-3">
+        {/* Drawer Body (Scrollable with min-h-0 so footer never overlaps items) */}
+        <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-5 pb-10 space-y-3">
           {/* Accordion 1: Fotovoltika (Riešenia) */}
           <div className="border border-slate-800 rounded-2xl overflow-hidden bg-slate-950/60">
             <button
@@ -632,11 +634,11 @@ export const Header: React.FC = () => {
                     onClick={() => setMobileMenuOpen(false)}
                     className="block p-3 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 transition-colors min-h-[44px]"
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-semibold text-white">{item.title}</span>
+                    <div className="flex items-start justify-between gap-2">
+                      <span className="font-semibold text-white leading-snug">{item.title}</span>
                       {item.badge && (
                         <span
-                          className={`text-[10px] font-bold px-2 py-0.5 rounded-full border whitespace-nowrap ${getBadgeClasses(
+                          className={`text-[10px] font-bold px-2 py-0.5 rounded-full border whitespace-nowrap shrink-0 ${getBadgeClasses(
                             item.badgeColor
                           )}`}
                         >
@@ -644,7 +646,7 @@ export const Header: React.FC = () => {
                         </span>
                       )}
                     </div>
-                    <div className="text-xs text-slate-400 mt-0.5 line-clamp-1">{item.subtitle}</div>
+                    <div className="text-xs text-slate-400 mt-1 leading-snug">{item.subtitle}</div>
                   </Link>
                 ))}
 
@@ -684,11 +686,11 @@ export const Header: React.FC = () => {
                     onClick={() => setMobileMenuOpen(false)}
                     className="block p-3 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 transition-colors min-h-[44px]"
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-semibold text-white">{item.title}</span>
+                    <div className="flex items-start justify-between gap-2">
+                      <span className="font-semibold text-white leading-snug">{item.title}</span>
                       {item.badge && (
                         <span
-                          className={`text-[10px] font-bold px-2 py-0.5 rounded-full border whitespace-nowrap ${getBadgeClasses(
+                          className={`text-[10px] font-bold px-2 py-0.5 rounded-full border whitespace-nowrap shrink-0 ${getBadgeClasses(
                             item.badgeColor
                           )}`}
                         >
@@ -696,7 +698,7 @@ export const Header: React.FC = () => {
                         </span>
                       )}
                     </div>
-                    <div className="text-xs text-slate-400 mt-0.5 line-clamp-1">{item.subtitle}</div>
+                    <div className="text-xs text-slate-400 mt-1 leading-snug">{item.subtitle}</div>
                   </Link>
                 ))}
                 <div className="pt-2 px-1 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800/40"> {/* taste-skill-ignore: modal drawer divider */}
@@ -742,18 +744,18 @@ export const Header: React.FC = () => {
         </div>
 
         {/* Drawer Footer CTA */}
-        <div className="p-5 border-t border-slate-800 bg-slate-950 space-y-3"> {/* taste-skill-ignore: drawer footer */}
+        <div className="shrink-0 px-4 pt-3.5 pb-[calc(0.875rem+env(safe-area-inset-bottom,0px))] border-t border-slate-800 bg-slate-950 space-y-2"> {/* taste-skill-ignore: drawer footer */}
           <Link
             href={getHashHref('#kalkulacka')}
             onClick={(e) => handleNavClick(e, '#kalkulacka')}
-            className="w-full text-center py-3.5 px-4 rounded-xl font-black text-slate-950 bg-amber-400 hover:bg-amber-300 shadow-amber-500/20 min-h-[48px] flex items-center justify-center active:scale-[0.98] transition-colors cursor-pointer" /* taste-skill-ignore: drawer cta overlay */
+            className="w-full text-center py-3 px-4 rounded-xl font-black text-sm text-slate-950 bg-amber-400 hover:bg-amber-300 shadow-amber-500/20 min-h-[46px] flex items-center justify-center active:scale-[0.98] transition-colors cursor-pointer" /* taste-skill-ignore: drawer cta overlay */
           >
             Nezáväzný návrh ZDARMA
           </Link>
-          <div className="flex items-center justify-between text-xs text-slate-400 pt-2 px-1">
+          <div className="flex items-center justify-between gap-2 text-xs text-slate-400 px-1">
             <a
               href={`tel:${COMPANY_DETAILS.contact.phoneClean}`}
-              className="text-amber-400 font-bold hover:underline flex items-center gap-1.5 min-h-[48px]"
+              className="text-amber-400 font-bold hover:underline flex items-center gap-1.5 min-h-[40px] whitespace-nowrap"
             >
               <svg className="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path

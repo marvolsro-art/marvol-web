@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { Layout } from '@/components/Layout';
 import { LeadForm } from '@/components/LeadForm';
+import { SmartImage } from '@/components/SmartImage';
 import { COMPANY_DETAILS } from '@/constants/company';
 import { Check, BuildingColumns, CurrencyEuro, Bolt, BuildingOffice, Phone, Mail, ClipboardIcon as Clipboard, ChevronDown } from '@/components/icons';
 
@@ -200,26 +201,27 @@ export default function FotovoltikaPreFirmy() {
             <div className="lg:col-span-5">
               <div className="relative group rounded-3xl overflow-hidden border border-slate-800 bg-slate-900">
                 <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/3] overflow-hidden">
-                  <img
+                  <SmartImage
                     src="/images/fotovoltika-firmy/hero.jpg"
                     alt="Priemyselná inštalácia fotovoltiky pre firmy a haly Marvol"
-                    className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
-                    loading="eager"
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    priority={true}
+                    className="object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-slate-950/20" />
+                  <div className="absolute inset-0 bg-slate-950/20 z-10 pointer-events-none" />
                   
                   {/* Status Badges */}
-                  <div className="absolute top-4 left-4 px-3 py-1.5 rounded-full bg-slate-950/90 border border-sky-500/40 text-sky-400 font-semibold text-xs flex items-center gap-1.5">
+                  <div className="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-full bg-slate-950/90 border border-sky-500/40 text-sky-400 font-semibold text-xs flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-sky-400 " />
                     <span>Priemyselná FVE inštalácia</span>
                   </div>
                   
-                  <div className="absolute top-4 right-4 px-3 py-1 bg-sky-500 text-slate-950 font-bold text-xs rounded-full">
+                  <div className="absolute top-4 right-4 z-10 px-3 py-1 bg-sky-500 text-slate-950 font-bold text-xs rounded-full">
                     Lokálny Zdroj
                   </div>
 
                   {/* Bottom Image Overlay Details */}
-                  <div className="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-slate-950/95 border border-slate-800">
+                  <div className="absolute bottom-4 left-4 right-4 z-10 p-4 rounded-2xl bg-slate-950/95 border border-slate-800">
                     <div className="flex items-center justify-between text-xs text-slate-300">
                       <span className="font-bold text-white text-sm">Ploché strechy výrobných & logistických hál</span>
                       <span className="text-sky-400 font-bold">Režim Lokálneho zdroja</span>
@@ -351,11 +353,11 @@ export default function FotovoltikaPreFirmy() {
                 className="bg-slate-950/80 border border-slate-800/60 rounded-2xl p-4 flex flex-col space-y-3 hover:border-slate-700 transition-colors group"
               >
                 <div className="relative aspect-video rounded-xl overflow-hidden bg-slate-900">
-                  <img
+                  <SmartImage
                     src={study.image}
                     alt={study.category}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
 
@@ -373,13 +375,13 @@ export default function FotovoltikaPreFirmy() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7 relative group rounded-2xl overflow-hidden border border-slate-800">
                 <div className="aspect-[16/9] overflow-hidden relative">
-                  <img
+                  <SmartImage
                     src="/images/fotovoltika-firmy/industrial-inverter.jpg"
                     alt="Priemyselná rozvodňa a komerčné striedače FVE Marvol"
-                    className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
-                    loading="lazy"
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    className="object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-950/90 border border-sky-500/40 text-sky-400 font-medium text-xs">
+                  <div className="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-slate-950/90 border border-sky-500/40 text-sky-400 font-medium text-xs">
                     Priemyselná rozvodňa FVE
                   </div>
                 </div>

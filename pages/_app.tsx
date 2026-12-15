@@ -7,15 +7,36 @@ import { useEffect } from "react";
 import { COMPANY_DETAILS } from "@/constants/company";
 import { CookieConsent } from "@/components/CookieConsent";
 import { GA_TRACKING_ID, pageview } from "@/lib/gtag";
+import { scrollToHashElement } from "@/lib/scroll";
 import { Analytics } from "@vercel/analytics/next";
 
 export default function App({ Component, pageProps }: AppProps) {
   const router = useRouter();
 
   useEffect(() => {
+    const scrollIfHashPresent = (url: string) => {
+      const hashIndex = url.indexOf("#");
+      if (hashIndex === -1) return;
+      const hash = url.slice(hashIndex + 1);
+      if (!hash) return;
+      // Wait for new page DOM to mount and layout before calculating offset
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          scrollToHashElement(hash, "smooth");
+        }, 120);
+      });
+    };
+
     const handleRouteChange = (url: string) => {
       pageview(url);
+      scrollIfHashPresent(url);
     };
+
+    // Handle direct initial load with a hash (e.g., /#kalkulacka)
+    if (typeof window !== "undefined" && window.location.hash) {
+      scrollIfHashPresent(window.location.href);
+    }
+
     router.events.on("routeChangeComplete", handleRouteChange);
     return () => {
       router.events.off("routeChangeComplete", handleRouteChange);
@@ -74,7 +95,7 @@ export default function App({ Component, pageProps }: AppProps) {
             "name": "Akú výšku dotácie môžem získať z programu Zelená domácnostiam?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Z programu Zelená domácnostiam môžete získať príspevok na fotovoltiku v sadzbe 575 €/kW (max. 1 150 €) a v schéme Zelená solidarita až do 90 % oprávnených nákladov.",
+              "text": "Z programu Zelená domácnostiam II môžete získať príspevok na fotovoltiku v základnej sadzbe 500 €/kW (max. 2 kW, do 1 000 €), so zvýhodnením +15 % 575 €/kW (do 1 150 €), najviac 50 % oprávnených výdavkov, a v schéme Zelená solidarita až do 90 % oprávnených nákladov.",
             },
           },
           {

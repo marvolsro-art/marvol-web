@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { SmartImage } from '@/components/SmartImage';
 import {
   PhoneIcon,
   FileTextIcon,
@@ -90,13 +91,13 @@ export const ProcessSection: React.FC = () => {
                 <div className="space-y-4">
                   {/* Authentic 16:9 Photography */}
                   <div className="relative aspect-video rounded-xl overflow-hidden bg-slate-900">
-                    <img
+                    <SmartImage
                       src={step.image}
                       alt={step.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      loading="lazy"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 33vw, 20vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <div className="absolute top-2.5 left-2.5 w-6 h-6 rounded-full bg-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center">
+                    <div className="absolute top-2.5 left-2.5 z-10 w-6 h-6 rounded-full bg-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center">
                       {step.step}
                     </div>
                   </div>

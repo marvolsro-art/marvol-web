@@ -30,7 +30,7 @@ export const Layout: React.FC<LayoutProps> = ({
     : `https://marvol.sk${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-slate-950 flex flex-col overflow-x-hidden w-full">
+    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-slate-950 flex flex-col overflow-x-clip w-full">
       <Head>
         <title key="title">{title}</title>
         <meta key="description" name="description" content={description} />
@@ -74,7 +74,7 @@ export const Layout: React.FC<LayoutProps> = ({
 
       <Header />
 
-      <main className={`flex-1 w-full overflow-x-hidden ${isSubpage ? 'pt-28 md:pt-36' : ''}`}>
+      <main className={`flex-1 w-full overflow-x-clip ${isSubpage ? 'pt-40 sm:pt-36 md:pt-36' : ''}`}>
         {children}
       </main>
 

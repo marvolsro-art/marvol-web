@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { SmartImage } from '@/components/SmartImage';
+import { scrollToHashElement } from '@/lib/scroll';
 import {
   SunIcon,
   ShieldIcon,
@@ -15,7 +17,7 @@ import {
 export const Hero: React.FC = () => {
   const [heroCardTab, setHeroCardTab] = useState<'model' | 'photo'>('model');
   return (
-    <section id="fotovoltika" className="relative pt-32 pb-16 sm:pt-36 sm:pb-20 lg:pt-40 lg:pb-24 bg-hero-pattern overflow-hidden text-white">
+    <section id="fotovoltika" className="relative pt-40 pb-16 sm:pt-36 sm:pb-20 lg:pt-40 lg:pb-24 bg-hero-pattern overflow-hidden text-white">
       {/* Ambient Glow Effects (Anti-slop subtle illumination) */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-amber-500/10 blur-[130px] rounded-full pointer-events-none" aria-hidden="true" />
       <div className="absolute top-1/3 right-10 w-[400px] h-[400px] bg-sky-500/5 blur-[140px] rounded-full pointer-events-none" aria-hidden="true" />
@@ -47,8 +49,8 @@ export const Hero: React.FC = () => {
               <div className="flex items-center gap-2.5 bg-slate-900 p-3 rounded-xl text-xs font-medium text-slate-200">
                 <CurrencyEuroIcon className="w-5 h-5 text-amber-400 shrink-0" />
                 <div className="text-left">
-                  <strong className="block text-white font-semibold">Dotácia do 1 150 €</strong>
-                  <span className="text-slate-400 text-[11px]">Vybavenie SIEA na kľúč</span>
+                  <strong className="block text-white font-semibold">Dotácia do 1 000 €</strong>
+                  <span className="text-slate-400 text-[11px]">So zvýhodnením do 1 150 €</span>
                 </div>
               </div>
               <div className="flex items-center gap-2.5 bg-slate-900 p-3 rounded-xl text-xs font-medium text-slate-200">
@@ -71,6 +73,12 @@ export const Hero: React.FC = () => {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3.5 pt-2">
               <a
                 href="#kalkulacka"
+                onClick={(e) => {
+                  if (scrollToHashElement('kalkulacka', 'smooth')) {
+                    e.preventDefault();
+                    window.history.replaceState(null, '', '#kalkulacka');
+                  }
+                }}
                 className="px-7 py-3.5 sm:py-4 rounded-xl font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 transition-colors text-center flex items-center justify-center gap-2 min-h-[48px] tap-target-48 group"
               >
                 <span>Nezáväzná kalkulácia úspor</span>
@@ -81,6 +89,12 @@ export const Hero: React.FC = () => {
 
               <a
                 href="#referencie"
+                onClick={(e) => {
+                  if (scrollToHashElement('referencie', 'smooth')) {
+                    e.preventDefault();
+                    window.history.replaceState(null, '', '#referencie');
+                  }
+                }}
                 className="px-7 py-3.5 sm:py-4 rounded-xl font-semibold text-slate-200 bg-slate-900/90 hover:bg-slate-800 hover:text-white border border-slate-700/80 transition-colors text-center flex items-center justify-center gap-2 min-h-[48px] tap-target-48"
               >
                 <span>Naše realizácie</span>
@@ -214,7 +228,7 @@ export const Hero: React.FC = () => {
                     {/* Window 4: Dotácie notice */}
                     <div className="bg-slate-950 p-3 rounded-xl flex items-center gap-2.5 text-xs text-slate-300">
                       <AlertCircleIcon className="w-4 h-4 text-amber-400 shrink-0" />
-                      <span>S dotáciou <strong>Zelená domácnostiam</strong> ušetríte na fotovoltike až <strong>1 150 €</strong> (Zelená solidarita až <strong>90 %</strong>).</span>
+                      <span>S dotáciou <strong>Zelená domácnostiam</strong> získate na fotovoltiku <strong>do 1 000 €</strong>, so zvýhodnením <strong>do 1 150 €</strong> (Zelená solidarita až <strong>90 %</strong>).</span>
                     </div>
 
                   </div>
@@ -222,6 +236,12 @@ export const Hero: React.FC = () => {
                   {/* Window 5: CTA Action Button */}
                   <a
                     href="#kalkulacka"
+                    onClick={(e) => {
+                      if (scrollToHashElement('kalkulacka', 'smooth')) {
+                        e.preventDefault();
+                        window.history.replaceState(null, '', '#kalkulacka');
+                      }
+                    }}
                     className="block w-full py-3.5 text-center font-bold text-sm rounded-xl text-slate-950 bg-amber-400 hover:bg-amber-300 transition-colors min-h-[48px] tap-target-48 flex items-center justify-center gap-2"
                   >
                     <span>Vypočítať presnú úsporu pre môj dom</span>
@@ -235,26 +255,25 @@ export const Hero: React.FC = () => {
                 {/* View 2: Authentic 16:9 Photography Card (Always present in DOM for SSR LCP and test integrity) */}
                 <div className={heroCardTab === 'photo' ? 'block' : 'hidden'}>
                   <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-950">
-                    <img
+                    <SmartImage
                       src="/images/fotovoltika-domacnosti/hero.jpg"
                       alt="Reálna inštalácia fotovoltiky pre rodinný dom od Marvol s.r.o."
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
-                      loading="eager"
-                      width={1376}
-                      height={768}
+                      sizes="(max-width: 1024px) 100vw, 42vw"
+                      priority={true}
+                      className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
                     />
-                    <div className="absolute inset-0 bg-slate-950/15 pointer-events-none" />
+                    <div className="absolute inset-0 bg-slate-950/15 pointer-events-none z-10" />
 
-                    <div className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-slate-950 text-slate-200 text-xs font-semibold flex items-center gap-1.5">
+                    <div className="absolute top-3.5 left-3.5 z-10 px-3 py-1 rounded-full bg-slate-950 text-slate-200 text-xs font-semibold flex items-center gap-1.5">
                       <span className="w-2 h-2 rounded-full bg-emerald-400" />
                       <span>Reálna inštalácia Marvol</span>
                     </div>
 
-                    <div className="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 font-bold text-xs">
+                    <div className="absolute top-3.5 right-3.5 z-10 px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 font-bold text-xs">
                       <span>Tier 1 panely</span>
                     </div>
 
-                    <div className="absolute bottom-3 left-3 right-3 p-3.5 rounded-xl bg-slate-950 text-xs text-slate-300">
+                    <div className="absolute bottom-3 left-3 right-3 z-10 p-3.5 rounded-xl bg-slate-950 text-xs text-slate-300">
                       <div className="flex items-center justify-between font-semibold text-white">
                         <span>Rodinný dom s LiFePO4 úložiskom</span>
                         <span className="text-emerald-400 font-bold">Úspora až 80 %</span>

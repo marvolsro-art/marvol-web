@@ -38,9 +38,10 @@ export default function MinimalistTestPage() {
     25
   );
   const estimatedSavings = Math.round(monthlyBill * 12 * (withBattery ? 0.76 : 0.52));
-  const estimatedSubsidy = Math.min(Math.round(Math.min(recommendedKwp, 2) * 575), 1150);
+  const estimatedSystemCost = recommendedKwp * 980 + (withBattery ? 3000 : 0);
+  const estimatedSubsidy = Math.floor(Math.min(Math.min(recommendedKwp, 2) * 500, estimatedSystemCost * 0.5));
   const payback = (
-    Math.max(recommendedKwp * 980 + (withBattery ? 3000 : 0) - estimatedSubsidy, 1800) /
+    Math.max(estimatedSystemCost - estimatedSubsidy, 0) /
     estimatedSavings
   ).toFixed(1);
 
@@ -90,8 +91,8 @@ export default function MinimalistTestPage() {
       tag: 'Pre rodinné domy',
       title: 'Solárna nezávislosť bez starostí',
       desc: 'Znížte ročné účty za elektrinu až o 80%. Kompletné riešenie od technického projektu cez štátnu dotáciu SIEA až po revíziu.',
-      metric1: 'do 1 150 €',
-      label1: 'Dotácia SIEA (575 €/kW)',
+      metric1: 'do 1 000 €',
+      label1: 'Dotácia SIEA (so zvýh. do 1 150 €)',
       metric2: '3 – 5 rokov',
       label2: 'Reálna návratnosť',
       img: '/images/fotovoltika-domacnosti/hero.jpg',
@@ -126,7 +127,7 @@ export default function MinimalistTestPage() {
   const faqs = [
     {
       q: 'Aká je aktuálna výška štátnej dotácie SIEA?',
-      a: 'Pre fotovoltiku je sadzba 575 € na 1 kW inštalovaného výkonu (max. 2 kW, celkovo do 1 150 €). Nízkopríjmové domácnosti v programe Zelená solidarita môžu získať podporu až do 90 % oprávnených nákladov a firmy do 50 %. Všetko zabezpečujeme elektronickou rezerváciou za vás.',
+      a: 'Pre fotovoltiku je základná sadzba 500 € na 1 kW inštalovaného výkonu (max. 2 kW, do 1 000 €), so zvýhodnením +15 % je sadzba 575 €/kW (do 1 150 €), najviac 50 % oprávnených výdavkov. Nízkopríjmové domácnosti v programe Zelená solidarita môžu získať podporu až do 90 % oprávnených nákladov a firmy do 50 %. Všetko zabezpečujeme elektronickou rezerváciou za vás.',
     },
     {
       q: 'Ako dlho trvá kompletná realizácia na kľúč?',
@@ -166,10 +167,10 @@ export default function MinimalistTestPage() {
         <div className="max-w-7xl mx-auto flex items-center justify-center gap-1.5 sm:gap-2">
           <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 shrink-0 animate-pulse" />
           <span className="sm:hidden font-medium text-slate-200">
-            Dotácia SIEA: FV do 1 150 € • Firmy do 50 %
+            Dotácia SIEA: do 1 000 € (so zvýh. do 1 150 €) • Firmy do 50 %
           </span>
           <span className="hidden sm:inline font-medium text-slate-200">
-            Nová schéma SIEA: Dotácia 575 € / kW pre fotovoltiku (max. 1 150 €) a do 50 % pre firmy
+            Zelená domácnostiam II: Dotácia do 1 000 €, so zvýhodnením do 1 150 € a do 50 % pre firmy
           </span>
           <a
             href="#konfigurator"
@@ -454,8 +455,8 @@ export default function MinimalistTestPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 text-center">
             <div className="space-y-1 p-2">
-              <div className="text-2xl sm:text-4xl font-black text-white">575 € / kW</div>
-              <div className="text-[11px] sm:text-xs text-slate-400 font-medium">Oficiálna sadzba SIEA (TČ do 4 600 €)</div>
+              <div className="text-2xl sm:text-4xl font-black text-white">500 € / kW</div>
+              <div className="text-[11px] sm:text-xs text-slate-400 font-medium">Základná sadzba SIEA (so zvýhodnením 575 €/kW)</div>
             </div>
             <div className="space-y-1 p-2">
               <div className="text-2xl sm:text-4xl font-black text-amber-400">Až 80 %</div>
@@ -721,7 +722,7 @@ export default function MinimalistTestPage() {
                   </p>
                 </div>
                 <div className="pt-4 border-t border-white/5 flex items-center justify-between text-xs text-slate-400">
-                  <span>Dotácia SIEA: 575 €/kW</span>
+                  <span>Dotácia SIEA: do 1 000 € (so zvýh. do 1 150 €)</span>
                   <Link href="/fotovoltika-pre-domacnosti" className="text-amber-400 font-semibold hover:underline flex items-center gap-1">
                     <span>Podrobnosti</span>
                     <span>&rarr;</span>
@@ -909,7 +910,7 @@ export default function MinimalistTestPage() {
                   100% garancia vybavenia dotácie
                 </h3>
                 <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
-                  Ako registrovaný partner SIEA (Zelená domácnostiam & Zelená podnikom) zabezpečíme elektronickú rezerváciu poukážky aj kompletnú administratívu. Dotácia do 1 150 € (alebo do 50 % pre firmy) je vyplatená priamo na váš účet.
+                  Ako registrovaný partner SIEA (Zelená domácnostiam & Zelená podnikom) zabezpečíme elektronickú rezerváciu poukážky aj kompletnú administratívu. Dotácia do 1 000 €, so zvýhodnením do 1 150 € (alebo do 50 % pre firmy) je vyplatená priamo na váš účet.
                 </p>
               </div>
               <div className="px-6 pb-6 pt-2 text-[11px] text-slate-400 font-medium border-t border-white/5">
@@ -1107,7 +1108,7 @@ export default function MinimalistTestPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-emerald-400 font-bold">✓</span>
-                  <span>Zabezpečenie dotácie SIEA až do 4 600 €</span>
+                  <span>Zabezpečenie dotácie SIEA do 1 000 € (so zvýhodnením do 1 150 €)</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-emerald-400 font-bold">✓</span>
@@ -1262,7 +1263,7 @@ export default function MinimalistTestPage() {
 
                   <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-[11px] text-slate-500 pt-1 text-center">
                     <span>✓ 100% bezplatná obhliadka</span>
-                    <span>✓ Dotácia do 1 150 € / 4 600 €</span>
+                    <span>✓ Dotácia do 1 000 € (so zvýhodnením do 1 150 €)</span>
                     <span>✓ Odpoveď do 24h</span>
                   </div>
 

@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { SmartImage } from '@/components/SmartImage';
+import { scrollToHashElement } from '@/lib/scroll';
 import {
   SunIcon,
   BuildingOfficeIcon,
@@ -199,6 +201,12 @@ export const ServicesSection: React.FC = () => {
                 </Link>
                 <a
                   href="#kalkulacka"
+                  onClick={(e) => {
+                    if (scrollToHashElement('kalkulacka', 'smooth')) {
+                      e.preventDefault();
+                      window.history.replaceState(null, '', '#kalkulacka');
+                    }
+                  }}
                   className="px-6 py-3.5 rounded-xl font-semibold text-slate-200 bg-slate-800 hover:bg-slate-700 transition-colors text-center text-sm min-h-[44px] min-h-[48px] flex items-center justify-center cursor-pointer"
                 >
                   Nezáväzná kalkulácia
@@ -209,13 +217,13 @@ export const ServicesSection: React.FC = () => {
             {/* Right Graphic Panel with Authentic 16:9 Photography */}
             <div className="lg:col-span-5 space-y-4">
               <div className="relative aspect-video rounded-2xl overflow-hidden bg-slate-950">
-                <img
+                <SmartImage
                   src={currentService.image}
                   alt={currentService.title}
-                  className="w-full h-full object-cover"
-                  loading="lazy"
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover"
                 />
-                <div className="absolute bottom-3 left-3 right-3 p-3 bg-slate-950/85 rounded-xl text-xs text-slate-200 flex items-center justify-between">
+                <div className="absolute bottom-3 left-3 right-3 z-10 p-3 bg-slate-950/85 rounded-xl text-xs text-slate-200 flex items-center justify-between">
                   <span className="font-semibold text-white">{currentService.title}</span>
                   <span className="text-emerald-400 font-bold">100% Realizácia na kľúč</span>
                 </div>

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { SmartImage } from '@/components/SmartImage';
 import {
   SunIcon,
   BatteryIcon,
@@ -33,6 +34,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
   );
   const [hasBattery, setHasBattery] = useState<boolean>(true);
   const [hasEV, setHasEV] = useState<boolean>(false);
+  const [hasSubsidyBonus, setHasSubsidyBonus] = useState<boolean>(false);
 
   // Quick inquiry form state
   const [name, setName] = useState<string>('');
@@ -64,7 +66,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
   // MK-2.0: kwp = watts / 1000; mwh = kwp * 1.07;
   const baseKwp = annualMwh / 1.07;
   const evKwp = hasEV ? 1.5 : 0;
-  const minKwp = propertyType === 'home' ? 3.0 : 10.0;
+  const minKwp = propertyType === 'home' ? 1.0 : 10.0;
   const maxKwp = propertyType === 'home' ? 25.0 : 250.0;
   const recommendedKwp = Math.min(
     Math.max(Math.round((baseKwp + (propertyType === 'home' ? evKwp : 0)) * 10) / 10, minKwp),
@@ -85,20 +87,26 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
   const virtualSavings = excessKwh * 0.08;
   const estimatedSavings = Math.round(directSavings + virtualSavings);
 
-  // 5. Štátna dotácia SIEA (Zelená domácnostiam z MK-2.0)
-  // Spotreba >= 3 500 kWh (3.5 MWh) umožňuje dotáciu až na 3 kWp (3 x 575 € = 1 725 €)
-  // Spotreba < 3 500 kWh podporuje max 2 kWp (2 x 575 € = 1 150 €)
-  const maxSubsidyKw = annualKwh >= 3500 ? 3 : 2;
-  const supportedKw = Math.min(recommendedKwp, maxSubsidyKw);
-  const estimatedSubsidy = propertyType === 'home' ? Math.round(supportedKw * 575) : 0;
-
-  // 6. Cena systému na kľúč a reálna návratnosť investície (MK-2.0 riadok 3933)
+  // 5. Cena systému na kľúč (oprávnené výdavky pred dotáciou)
   const estimatedSystemPrice = Math.round(
     recommendedKwp * 1050 +
     (hasBattery ? 3300 : 0) +
     (hasEV ? 950 : 0)
   );
-  const netPrice = Math.max(estimatedSystemPrice - estimatedSubsidy, 2200);
+
+  // 6. Štátna dotácia SIEA – Zelená domácnostiam II (účinné od 21. 10. 2026):
+  // Základná sadzba 500 €/kW, max. 2 kW (max. 1 000 €);
+  // so zvýhodnením +15 % (ORKO alebo ukončenie kúrenia tuhým palivom) 575 €/kW, max. 2 kW (max. 1 150 €);
+  // zároveň najviac 50 % oprávnených výdavkov, zaokrúhlené nadol na celé eurá.
+  const subsidyRatePerKw = hasSubsidyBonus ? 575 : 500;
+  const supportedKw = Math.min(recommendedKwp, 2);
+  const estimatedSubsidy =
+    propertyType === 'home'
+      ? Math.floor(Math.min(subsidyRatePerKw * supportedKw, estimatedSystemPrice * 0.5))
+      : 0;
+
+  // 7. Investícia po dotácii a reálna návratnosť investície
+  const netPrice = Math.max(estimatedSystemPrice - estimatedSubsidy, 0);
   const paybackYears = estimatedSavings > 0 ? (netPrice / estimatedSavings).toFixed(1) : '4.5';
 
   const presets = propertyType === 'home'
@@ -166,7 +174,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
           b_url: bUrl,
           source: 'calculator_section',
           service: propertyType === 'home' ? 'fotovoltika-dom' : 'fotovoltika-firma',
-          message: `Kalkulačka úspor Marvol (MK-2.0): Typ: ${propertyType === 'home' ? 'Rodinný dom' : 'Firma'}, Ročná spotreba: ${annualMwh.toFixed(1)} MWh (${annualKwh.toLocaleString('sk-SK')} kWh/rok, cca ${monthlyEquivalent} €/mes), Výkon: ${recommendedKwp} kWp (~${producedMwh} MWh výroba), Odhadovaná úspora: ${estimatedSavings} €/rok, Batéria: ${hasBattery ? 'Áno' : 'Nie'}, EV Wallbox: ${hasEV ? 'Áno' : 'Nie'}, Štátna dotácia SIEA: ${estimatedSubsidy} €, Návratnosť: ${paybackYears} roka, Cena po dotácii: od ${netPrice.toLocaleString('sk-SK')} €.`,
+          message: `Kalkulačka úspor Marvol (MK-2.0): Typ: ${propertyType === 'home' ? 'Rodinný dom' : 'Firma'}, Ročná spotreba: ${annualMwh.toFixed(1)} MWh (${annualKwh.toLocaleString('sk-SK')} kWh/rok, cca ${monthlyEquivalent} €/mes), Výkon: ${recommendedKwp} kWp (~${producedMwh} MWh výroba), Odhadovaná úspora: ${estimatedSavings} €/rok, Batéria: ${hasBattery ? 'Áno' : 'Nie'}, EV Wallbox: ${hasEV ? 'Áno' : 'Nie'}, Zvýhodnenie +15 %: ${hasSubsidyBonus ? 'Áno (575 €/kW)' : 'Nie (500 €/kW)'}, Štátna dotácia SIEA: ${estimatedSubsidy} €, Návratnosť: ${paybackYears} roka, Cena po dotácii: od ${netPrice.toLocaleString('sk-SK')} €.`,
         }),
       });
 
@@ -185,7 +193,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
   };
 
   return (
-    <section id="kalkulacka" className={`py-20 sm:py-28 bg-slate-950 text-slate-100 relative scroll-mt-20 ${className}`}>
+    <section id="kalkulacka" className={`py-20 sm:py-28 bg-slate-950 text-slate-100 relative scroll-mt-36 sm:scroll-mt-40 md:scroll-mt-44 ${className}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
@@ -198,7 +206,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
             Nakonfigurujte si solárnu elektráreň a dotáciu na mieru
           </h2>
           <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-            Zistite, koľko môžete ušetriť s fotovoltikou Marvol s.r.o. a akú štátnu dotáciu SIEA môžete získať (až do 1 725 € na fotovoltiku z programu Zelená domácnostiam, resp. Zelená podnikom).
+            Zistite, koľko môžete ušetriť s fotovoltikou Marvol s.r.o. a akú štátnu dotáciu SIEA môžete získať (do 1 000 €, so zvýhodnením do 1 150 € z programu Zelená domácnostiam, resp. Zelená podnikom).
           </p>
         </div>
 
@@ -259,7 +267,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
               <input
                 id="calc-annual-mwh"
                 type="range"
-                min={propertyType === 'home' ? 1.5 : 10.0}
+                min={propertyType === 'home' ? 1.0 : 10.0}
                 max={propertyType === 'home' ? 20.0 : 250.0}
                 step={propertyType === 'home' ? 0.5 : 5.0}
                 value={annualMwh}
@@ -268,7 +276,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
               />
 
               <div className="flex justify-between text-xs text-slate-500 font-medium">
-                <span>{propertyType === 'home' ? '1.5 MWh' : '10 MWh'}</span>
+                <span>{propertyType === 'home' ? '1.0 MWh' : '10 MWh'}</span>
                 <span>{propertyType === 'home' ? '5.5 MWh' : '50 MWh'}</span>
                 <span>{propertyType === 'home' ? '12 MWh' : '125 MWh'}</span>
                 <span>{propertyType === 'home' ? '20 MWh+' : '250 MWh+'}</span>
@@ -369,6 +377,39 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                 </div>
               </button>
 
+              {/* SIEA +15% Bonus Toggle (Home only, OFF by default) */}
+              {propertyType === 'home' && (
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={hasSubsidyBonus}
+                  onClick={() => setHasSubsidyBonus(!hasSubsidyBonus)}
+                  className={`w-full min-h-[56px] p-4 rounded-2xl border text-left transition-colors duration-200 flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99] ${
+                    hasSubsidyBonus
+                      ? 'border-emerald-400/40 bg-emerald-400/10'
+                      : 'border-slate-800 bg-slate-950/60 hover:border-slate-700'
+                  }`}
+                >
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${hasSubsidyBonus ? 'bg-emerald-400/20 text-emerald-400' : 'bg-slate-900 text-slate-500'}`}>
+                      <SunIcon className="w-5 h-5 text-emerald-400 shrink-0" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="font-bold text-white text-sm flex items-center gap-1.5 flex-wrap">
+                        <span>Zvýhodnenie dotácie +15 % (575 €/kW)</span>
+                        {hasSubsidyBonus && <CheckIcon className="w-3.5 h-3.5 text-emerald-400 shrink-0" />}
+                      </p>
+                      <p className="text-xs text-slate-400 leading-snug mt-0.5">
+                        Oblasť riadenia kvality ovzdušia (ORKO) alebo ukončenie kúrenia tuhým palivom (max. 1 150 €)
+                      </p>
+                    </div>
+                  </div>
+                  <div className={`w-5 h-5 rounded border flex items-center justify-center shrink-0 ${hasSubsidyBonus ? 'bg-emerald-400 border-emerald-400 text-slate-950 font-bold' : 'border-slate-700 bg-slate-900'}`}>
+                    {hasSubsidyBonus && <CheckIcon className="w-3.5 h-3.5 text-slate-950" />}
+                  </div>
+                </button>
+              )}
+
             </div>
 
           </div>
@@ -402,12 +443,14 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                 {/* 3. State Subsidy */}
                 <div className="bg-slate-950 p-4 rounded-2xl">
                   <p className="text-xs text-slate-400 font-medium">Štátna dotácia SIEA</p>
-                  <p className="text-xl sm:text-2xl font-black text-amber-400 mt-1">
+                  <p className="text-xl sm:text-2xl font-black text-amber-400 mt-1" data-testid="calc-subsidy-value">
                     {estimatedSubsidy > 0 ? `${estimatedSubsidy.toLocaleString('sk-SK')} €` : (propertyType === 'home' ? '0 €' : 'Zelená podnikom')}
                   </p>
-                  <p className="text-[10px] text-slate-500 mt-0.5">
+                  <p className="text-[10px] text-slate-500 mt-0.5 leading-snug">
                     {propertyType === 'home'
-                      ? (annualKwh >= 3500 ? '575 €/kW (max 1 725 €)' : '575 €/kW (max 1 150 €)')
+                      ? (hasSubsidyBonus
+                          ? '575 €/kW (+15 %), max. 2 kW (do 1 150 €)'
+                          : '500 €/kW, max. 2 kW (so zvýhodnením až 1 150 €)')
                       : 'B2B podpora do 50 %'}
                   </p>
                 </div>
@@ -415,14 +458,14 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                 {/* 4. Payback Period */}
                 <div className="bg-slate-950 p-4 rounded-2xl">
                   <p className="text-xs text-slate-400 font-medium">Odhadovaná návratnosť</p>
-                  <p className="text-xl sm:text-2xl font-black text-sky-400 mt-1">{paybackYears} roka</p>
+                  <p className="text-xl sm:text-2xl font-black text-sky-400 mt-1" data-testid="calc-payback-value">{paybackYears} roka</p>
                   <p className="text-[10px] text-slate-500 mt-0.5">životnosť 30+ rokov</p>
                 </div>
 
                 {/* 5. Net Price After Subsidy */}
                 <div className="bg-amber-400/10 p-4 rounded-2xl col-span-2 sm:col-span-2">
                   <p className="text-xs font-semibold text-amber-400">Odhadovaná investícia po štátnej dotácii</p>
-                  <p className="text-2xl font-black text-white mt-0.5">od {netPrice.toLocaleString('sk-SK')} €</p>
+                  <p className="text-2xl font-black text-white mt-0.5" data-testid="calc-netprice-value">od {netPrice.toLocaleString('sk-SK')} €</p>
                   <p className="text-[10px] text-slate-400 mt-0.5">Vrátane montáže na kľúč, asymetrického hybridného striedača, revízie a dotácie SIEA</p>
                 </div>
               </div>
@@ -440,12 +483,12 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                 {/* 1. Solar Panels */}
                 <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center gap-2.5">
-                  <div className="w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-slate-800">
-                    <img
+                  <div className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-slate-800">
+                    <SmartImage
                       src={propertyType === 'home' ? '/images/fotovoltika-domacnosti/hero.jpg' : '/images/fotovoltika-firmy/hero.jpg'}
                       alt="Solárne panely"
-                      className="w-full h-full object-cover"
-                      loading="lazy"
+                      sizes="40px"
+                      className="object-cover"
                     />
                   </div>
                   <div className="min-w-0">
@@ -456,12 +499,12 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
 
                 {/* 2. Inverter */}
                 <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center gap-2.5">
-                  <div className="w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-slate-800">
-                    <img
+                  <div className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-slate-800">
+                    <SmartImage
                       src={propertyType === 'home' ? '/images/fotovoltika-domacnosti/hybrid-system.jpg' : '/images/fotovoltika-firmy/industrial-inverter.jpg'}
                       alt="Striedač"
-                      className="w-full h-full object-cover"
-                      loading="lazy"
+                      sizes="40px"
+                      className="object-cover"
                     />
                   </div>
                   <div className="min-w-0">
@@ -473,12 +516,12 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                 {/* 3. LiFePO4 Battery */}
                 {hasBattery ? (
                   <div className="p-2.5 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center gap-2.5">
-                    <div className="w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-amber-400/20">
-                      <img
+                    <div className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-amber-400/20">
+                      <SmartImage
                         src="/images/bateriove-uloziska/hero.jpg"
                         alt="Batéria"
-                        className="w-full h-full object-cover"
-                        loading="lazy"
+                        sizes="40px"
+                        className="object-cover"
                       />
                     </div>
                     <div className="min-w-0">
@@ -501,12 +544,12 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                 {/* 4. EV Wallbox (if active) */}
                 {hasEV && (
                   <div className="p-2.5 rounded-xl bg-sky-400/10 border border-sky-400/30 flex items-center gap-2.5">
-                    <div className="w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-sky-400/20">
-                      <img
+                    <div className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-sky-400/20">
+                      <SmartImage
                         src="/images/sluzby/montaz-instalacia.jpg"
                         alt="Wallbox"
-                        className="w-full h-full object-cover"
-                        loading="lazy"
+                        sizes="40px"
+                        className="object-cover"
                       />
                     </div>
                     <div className="min-w-0">
@@ -518,12 +561,12 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
 
                 {/* 6. Official Revision */}
                 <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center gap-2.5">
-                  <div className="w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-slate-800">
-                    <img
+                  <div className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-slate-800">
+                    <SmartImage
                       src="/images/sluzby/revizie-dotacie.jpg"
                       alt="Revízia"
-                      className="w-full h-full object-cover"
-                      loading="lazy"
+                      sizes="40px"
+                      className="object-cover"
                     />
                   </div>
                   <div className="min-w-0">

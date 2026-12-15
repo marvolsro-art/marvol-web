@@ -1,6 +1,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { HomeIcon, BuildingOfficeIcon, BatteryIcon, CheckIcon } from '@/components/icons';
+import { SmartImage } from '@/components/SmartImage';
+import { scrollToHashElement } from '@/lib/scroll';
 
 export const TargetAudienceSection: React.FC = () => {
   return (
@@ -28,17 +30,17 @@ export const TargetAudienceSection: React.FC = () => {
             <div className="space-y-5">
               {/* Authentic 16:9 Photograph */}
               <div className="relative aspect-video rounded-xl overflow-hidden bg-slate-900">
-                <img
+                <SmartImage
                   src="/images/fotovoltika-domacnosti/hero.jpg"
                   alt="Fotovoltika pre rodinné domy"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  loading="lazy"
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute top-3 left-3 w-10 h-10 rounded-lg bg-amber-400 text-slate-950 flex items-center justify-center font-bold">
+                <div className="absolute top-3 left-3 z-10 w-10 h-10 rounded-lg bg-amber-400 text-slate-950 flex items-center justify-center font-bold">
                   <HomeIcon className="w-5 h-5 text-slate-950" />
                 </div>
-                <div className="absolute bottom-3 left-3 text-xs font-semibold text-amber-300 bg-slate-950/85 px-2.5 py-1 rounded-md">
-                  Dotácia až 1 150 € / 4 600 €
+                <div className="absolute bottom-3 left-3 z-10 text-xs font-semibold text-amber-300 bg-slate-950/85 px-2.5 py-1 rounded-md">
+                  Dotácia do 1 000 € (so zvýhodnením do 1 150 €)
                 </div>
               </div>
 
@@ -80,6 +82,12 @@ export const TargetAudienceSection: React.FC = () => {
               </Link>
               <a
                 href="#kalkulacka"
+                onClick={(e) => {
+                  if (scrollToHashElement('kalkulacka', 'smooth')) {
+                    e.preventDefault();
+                    window.history.replaceState(null, '', '#kalkulacka');
+                  }
+                }}
                 className="block text-center text-xs font-semibold text-slate-400 hover:text-amber-400 transition-colors py-1.5"
               >
                 Spočítať úsporu v kalkulačke
@@ -92,16 +100,16 @@ export const TargetAudienceSection: React.FC = () => {
             <div className="space-y-5">
               {/* Authentic 16:9 Photograph */}
               <div className="relative aspect-video rounded-xl overflow-hidden bg-slate-900">
-                <img
+                <SmartImage
                   src="/images/fotovoltika-firmy/hero.jpg"
                   alt="Fotovoltika pre firmy a priemysel"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  loading="lazy"
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute top-3 left-3 w-10 h-10 rounded-lg bg-sky-500 text-slate-950 flex items-center justify-center font-bold">
+                <div className="absolute top-3 left-3 z-10 w-10 h-10 rounded-lg bg-sky-500 text-slate-950 flex items-center justify-center font-bold">
                   <BuildingOfficeIcon className="w-5 h-5 text-slate-950" />
                 </div>
-                <div className="absolute bottom-3 left-3 text-xs font-semibold text-sky-300 bg-slate-950/85 px-2.5 py-1 rounded-md">
+                <div className="absolute bottom-3 left-3 z-10 text-xs font-semibold text-sky-300 bg-slate-950/85 px-2.5 py-1 rounded-md">
                   Zelená podnikom & PVSOL
                 </div>
               </div>
@@ -156,16 +164,16 @@ export const TargetAudienceSection: React.FC = () => {
             <div className="space-y-5">
               {/* Authentic 16:9 Photograph */}
               <div className="relative aspect-video rounded-xl overflow-hidden bg-slate-900">
-                <img
+                <SmartImage
                   src="/images/bateriove-uloziska/hero.jpg"
                   alt="Batériové systémy BESS a bytové domy"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  loading="lazy"
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute top-3 left-3 w-10 h-10 rounded-lg bg-emerald-500 text-slate-950 flex items-center justify-center font-bold">
+                <div className="absolute top-3 left-3 z-10 w-10 h-10 rounded-lg bg-emerald-500 text-slate-950 flex items-center justify-center font-bold">
                   <BatteryIcon className="w-5 h-5 text-slate-950" />
                 </div>
-                <div className="absolute bottom-3 left-3 text-xs font-semibold text-emerald-300 bg-slate-950/85 px-2.5 py-1 rounded-md">
+                <div className="absolute bottom-3 left-3 z-10 text-xs font-semibold text-emerald-300 bg-slate-950/85 px-2.5 py-1 rounded-md">
                   LiFePO4 & UPS Záloha
                 </div>
               </div>

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { Layout } from '@/components/Layout';
 import { LeadForm } from '@/components/LeadForm';
+import { SmartImage } from '@/components/SmartImage';
 import { COMPANY_DETAILS } from '@/constants/company';
 import { SunIcon, BoltIcon, ShieldIcon, FileTextIcon, CheckIcon, PhoneIcon, MailIcon, BuildingOfficeIcon } from '@/components/icons';
 
@@ -47,7 +48,7 @@ export default function RevizieDotacie() {
     },
     {
       id: 'dotacie-zelena-domacnostiam',
-      title: 'Vybavenie dotácie Zelená domácnostiam (FV do 1 150 €)',
+      title: 'Vybavenie dotácie Zelená domácnostiam (do 1 000 €, so zvýhodnením do 1 150 €)',
       badge: 'SIEA Zelená domácnostiam',
       badgeColor: 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10',
       description:
@@ -155,7 +156,7 @@ export default function RevizieDotacie() {
       name: 'Úradné revízie fotovoltiky (OPOS) & Dotácie SIEA',
       serviceType: 'Revízie elektrických zariadení OPOS a dotačný servis',
       description:
-        'Odborné prehliadky a skúšky (OPOS) certifikovaným revíznym technikom (§ 24) a vybavenie štátnych dotácií SIEA Zelená domácnostiam (FV do 1 150 €) a Zelená podnikom. Rýchlo a spoľahlivo.',
+        'Odborné prehliadky a skúšky (OPOS) certifikovaným revíznym technikom (§ 24) a vybavenie štátnych dotácií SIEA Zelená domácnostiam (do 1 000 €, so zvýhodnením do 1 150 €) a Zelená podnikom. Rýchlo a spoľahlivo.',
       provider: {
         '@id': 'https://marvol.sk/#organization',
         '@type': 'LocalBusiness',
@@ -278,26 +279,27 @@ export default function RevizieDotacie() {
             <div className="lg:col-span-5">
               <div className="relative group rounded-3xl overflow-hidden border border-slate-700/60  bg-slate-900/90 backdrop-blur-xl">
                 <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/3] overflow-hidden">
-                  <img
+                  <SmartImage
                     src="/images/sluzby/revizie-dotacie.jpg"
                     alt="Odborná revízia OPOS a merania fotovoltiky Marvol"
-                    className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
-                    loading="eager"
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    priority={true}
+                    className="object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-slate-950/40" />
+                  <div className="absolute inset-0 bg-slate-950/40 z-10 pointer-events-none" />
                   
                   {/* Status Badges */}
-                  <div className="absolute top-4 left-4 px-3 py-1.5 rounded-full bg-slate-950/85 backdrop-blur-md border border-sky-500/40 text-sky-400 font-semibold text-xs flex items-center gap-1.5 ">
+                  <div className="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-full bg-slate-950/85 backdrop-blur-md border border-sky-500/40 text-sky-400 font-semibold text-xs flex items-center gap-1.5 ">
                     <span className="w-2 h-2 rounded-full bg-sky-400 animate-pulse" />
                     <span>Odborná revízia OPOS</span>
                   </div>
                   
-                  <div className="absolute top-4 right-4 px-3 py-1 bg-sky-500 text-white font-black text-xs font-semibold rounded-full ">
+                  <div className="absolute top-4 right-4 z-10 px-3 py-1 bg-sky-500 text-white font-black text-xs font-semibold rounded-full ">
                     § 24 MPSVR SR
                   </div>
 
                   {/* Bottom Image Overlay Details */}
-                  <div className="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-slate-950/85 backdrop-blur-md border border-slate-800">
+                  <div className="absolute bottom-4 left-4 right-4 z-10 p-4 rounded-2xl bg-slate-950/85 backdrop-blur-md border border-slate-800">
                     <div className="flex items-center justify-between text-xs text-slate-300">
                       <span className="font-bold text-white text-sm">Kalibrované meranie &amp; vybavenie dotácie</span>
                       <span className="text-sky-400 font-bold">100% Platnosť</span>

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { Layout } from '@/components/Layout';
 import { LeadForm } from '@/components/LeadForm';
+import { SmartImage } from '@/components/SmartImage';
 import { COMPANY_DETAILS } from '@/constants/company';
 import { SunIcon, BoltIcon, ShieldIcon, FileTextIcon, CheckIcon, PhoneIcon, MailIcon, BuildingOfficeIcon } from '@/components/icons';
 
@@ -238,7 +239,7 @@ export default function KonzultaciePoradenstvo() {
               </h1>
 
               <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-                Neplaťte za elektrinu viac, ako musíte. Posúdime váš profil spotreby, navrhneme optimálny výkon fotovoltiky, vypočítame reálnu návratnosť a <strong className="text-white">zabezpečíme štátnu dotáciu Zelená domácnostiam (FV do 1 150 €, TČ do 4 600 €, Solidarita až 90 %)</strong> bez zbytočnej byrokracie.
+                Neplaťte za elektrinu viac, ako musíte. Posúdime váš profil spotreby, navrhneme optimálny výkon fotovoltiky, vypočítame reálnu návratnosť a <strong className="text-white">zabezpečíme štátnu dotáciu Zelená domácnostiam (do 1 000 €, so zvýhodnením do 1 150 €, Solidarita až 90 %)</strong> bez zbytočnej byrokracie.
               </p>
 
               {/* 4 Key Metrics */}
@@ -282,26 +283,27 @@ export default function KonzultaciePoradenstvo() {
             <div className="lg:col-span-5">
               <div className="relative group rounded-3xl overflow-hidden border border-slate-700/60  bg-slate-900/90 backdrop-blur-xl">
                 <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/3] overflow-hidden">
-                  <img
+                  <SmartImage
                     src="/images/sluzby/poradenstvo.jpg"
                     alt="Osobné energetické poradenstvo a ROI analýza Marvol"
-                    className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
-                    loading="eager"
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    priority={true}
+                    className="object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-slate-950/40" />
+                  <div className="absolute inset-0 bg-slate-950/40 z-10 pointer-events-none" />
                   
                   {/* Status Badges */}
-                  <div className="absolute top-4 left-4 px-3 py-1.5 rounded-full bg-slate-950/85 backdrop-blur-md border border-emerald-500/40 text-emerald-400 font-semibold text-xs flex items-center gap-1.5 ">
+                  <div className="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-full bg-slate-950/85 backdrop-blur-md border border-emerald-500/40 text-emerald-400 font-semibold text-xs flex items-center gap-1.5 ">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                     <span>Energetické poradenstvo</span>
                   </div>
                   
-                  <div className="absolute top-4 right-4 px-3 py-1 bg-emerald-500 text-slate-950 font-black text-xs font-semibold rounded-full ">
+                  <div className="absolute top-4 right-4 z-10 px-3 py-1 bg-emerald-500 text-slate-950 font-black text-xs font-semibold rounded-full ">
                     Bezplatný Audit
                   </div>
 
                   {/* Bottom Image Overlay Details */}
-                  <div className="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-slate-950/85 backdrop-blur-md border border-slate-800">
+                  <div className="absolute bottom-4 left-4 right-4 z-10 p-4 rounded-2xl bg-slate-950/85 backdrop-blur-md border border-slate-800">
                     <div className="flex items-center justify-between text-xs text-slate-300">
                       <span className="font-bold text-white text-sm">Osobná analýza návratnosti &amp; úspor</span>
                       <span className="text-emerald-400 font-bold">100% Nezávislé</span>

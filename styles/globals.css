@@ -23,7 +23,7 @@
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100vw;
 }
 
@@ -31,8 +31,22 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100vw;
+}
+
+/* Shimmer animation for branded image loading skeletons */
+@keyframes marvol-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-marvol-shimmer {
+  animation: marvol-shimmer 1.6s ease-in-out infinite;
 }
 
 /* Mobile input iOS Safari auto-zoom prevention: enforces >= 16px font-size on mobile viewports */

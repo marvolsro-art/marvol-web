@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { Layout } from '@/components/Layout';
 import { LeadForm } from '@/components/LeadForm';
+import { SmartImage } from '@/components/SmartImage';
 import { COMPANY_DETAILS } from '@/constants/company';
 import { SunIcon, BoltIcon, ShieldIcon, FileTextIcon, CheckIcon, PhoneIcon, MailIcon, MapPinIcon, BuildingOfficeIcon } from '@/components/icons';
 
@@ -26,7 +27,7 @@ export default function KontaktPage() {
     },
     {
       q: 'Pomôžete nám s vybavením štátnej dotácie SIEA na kľúč?',
-      a: 'Celú administratívu dotácie (Zelená domácnostiam do 1 150 € pri fotovoltike, resp. Zelená solidarita do 90 % a Zelená podnikom pre firmy do 50 %) vyriešime za vás na kľúč. Ako registrovaný oprávnený zhotoviteľ SIEA zabezpečíme kompletnú online rezerváciu prostriedkov aj podanie žiadosti o vyplatenie priamo na váš účet.',
+      a: 'Celú administratívu dotácie (Zelená domácnostiam do 1 000 €, so zvýhodnením do 1 150 € pri fotovoltike, resp. Zelená solidarita do 90 % a Zelená podnikom pre firmy do 50 %) vyriešime za vás na kľúč. Ako registrovaný oprávnený zhotoviteľ SIEA zabezpečíme kompletnú online rezerváciu prostriedkov aj podanie žiadosti o vyplatenie priamo na váš účet.',
     },
   ];
 
@@ -176,20 +177,21 @@ export default function KontaktPage() {
             {/* Office & Showroom Visual Banner */}
             <div className="mt-10 rounded-3xl overflow-hidden border border-slate-800 bg-slate-900/60  relative group">
               <div className="relative aspect-[21/9] sm:aspect-[24/9] min-h-[220px] overflow-hidden">
-                <img
+                <SmartImage
                   src="/images/kontakt/hero.jpg"
                   alt="Zákaznícke centrum a showroom technológií Marvol"
-                  className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
-                  loading="eager"
+                  sizes="100vw"
+                  priority={true}
+                  className="object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-slate-950/40" />
+                <div className="absolute inset-0 bg-slate-950/40 z-10 pointer-events-none" />
                 
-                <div className="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-slate-950/85 backdrop-blur-md border border-amber-500/40 text-amber-400 font-semibold text-xs flex items-center gap-1.5 ">
+                <div className="absolute top-4 left-4 z-10 px-3.5 py-1.5 rounded-full bg-slate-950/85 backdrop-blur-md border border-amber-500/40 text-amber-400 font-semibold text-xs flex items-center gap-1.5 ">
                   <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
                   <span>Zákaznícke centrum a showroom</span>
                 </div>
 
-                <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                   <div className="space-y-1">
                     <h3 className="text-lg sm:text-xl font-black text-white">
                       Radi vás privítame na osobnej konzultácii

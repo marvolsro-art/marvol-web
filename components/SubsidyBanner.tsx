@@ -20,8 +20,8 @@ export const SubsidyBanner: React.FC = () => {
             {/* Factual 3-Figure Strip with clean tone-step surfaces */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3">
               <div className="bg-slate-950/10 p-4 rounded-xl">
-                <span className="block text-2xl font-black text-slate-950 tracking-tight">do 1 150 €</span>
-                <span className="text-xs font-bold text-slate-900 mt-0.5 block">Fotovoltika pre domy</span>
+                <span className="block text-2xl font-black text-slate-950 tracking-tight">do 1 000 €</span>
+                <span className="text-xs font-bold text-slate-900 mt-0.5 block">So zvýhodnením do 1 150 €</span>
               </div>
               <div className="bg-slate-950/10 p-4 rounded-xl">
                 <span className="block text-2xl font-black text-slate-950 tracking-tight">do 50 %</span>

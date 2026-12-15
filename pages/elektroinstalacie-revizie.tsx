@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { Layout } from '@/components/Layout';
 import { LeadForm } from '@/components/LeadForm';
+import { SmartImage } from '@/components/SmartImage';
 import { COMPANY_DETAILS } from '@/constants/company';
 import { Check, FileText, Bolt, Shield, BuildingOffice, Phone, Mail, ClipboardIcon as Clipboard, ChevronDown } from '@/components/icons';
 
@@ -248,26 +249,27 @@ export default function ElektroinstalacieRevizie() {
             <div className="lg:col-span-5">
               <div className="relative group rounded-3xl overflow-hidden border border-slate-800 bg-slate-900">
                 <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/3] overflow-hidden">
-                  <img
+                  <SmartImage
                     src="/images/elektroinstalacie/hero.jpg"
                     alt="Odborná elektroinštalácia a zapojenie rozvádzača Marvol"
-                    className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
-                    loading="eager"
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    priority={true}
+                    className="object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-slate-950/20" />
+                  <div className="absolute inset-0 bg-slate-950/20 z-10 pointer-events-none" />
                   
                   {/* Status Badges */}
-                  <div className="absolute top-4 left-4 px-3 py-1.5 rounded-full bg-slate-950/90 border border-amber-500/40 text-amber-400 font-semibold text-xs flex items-center gap-1.5">
+                  <div className="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-full bg-slate-950/90 border border-amber-500/40 text-amber-400 font-semibold text-xs flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-amber-400 " />
                     <span>Certifikované zapojenie rozvádzača</span>
                   </div>
                   
-                  <div className="absolute top-4 right-4 px-3 py-1 bg-amber-400 text-slate-950 font-bold text-xs rounded-full">
+                  <div className="absolute top-4 right-4 z-10 px-3 py-1 bg-amber-400 text-slate-950 font-bold text-xs rounded-full">
                     § 24 OPOS
                   </div>
 
                   {/* Bottom Image Overlay Details */}
-                  <div className="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-slate-950/95 border border-slate-800">
+                  <div className="absolute bottom-4 left-4 right-4 z-10 p-4 rounded-2xl bg-slate-950/95 border border-slate-800">
                     <div className="flex items-center justify-between text-xs text-slate-300">
                       <span className="font-bold text-white text-sm">Certifikované rozvádzače &amp; revízie</span>
                       <span className="text-amber-400 font-bold">100% Kolaudácia</span>

@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { COMPANY_DETAILS } from '@/constants/company';
+import { scrollToHashElement } from '@/lib/scroll';
 
 export const MobileStickyBar: React.FC = () => {
   const router = useRouter();
@@ -12,10 +13,11 @@ export const MobileStickyBar: React.FC = () => {
   }
 
   // Determine the primary CTA button label and target based on active page
+  const isHome = router.pathname === '/';
   let ctaHref = '#dopyt';
   let ctaLabel = 'Získať návrh';
 
-  if (router.pathname === '/') {
+  if (isHome) {
     ctaHref = '#kalkulacka';
     ctaLabel = 'Kalkulačka úspory';
   } else if (router.pathname === '/kontakt') {
@@ -26,10 +28,13 @@ export const MobileStickyBar: React.FC = () => {
   const handleCtaClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (ctaHref.startsWith('#')) {
       const id = ctaHref.slice(1);
-      const element = document.getElementById(id);
-      if (element) {
+      const scrolled = scrollToHashElement(id, 'smooth');
+      if (scrolled) {
         e.preventDefault();
-        element.scrollIntoView({ behavior: 'smooth' });
+        window.history.replaceState(null, '', `#${id}`);
+      } else if (!isHome) {
+        e.preventDefault();
+        router.push('/#kalkulacka');
       }
     }
   };
@@ -63,13 +68,23 @@ export const MobileStickyBar: React.FC = () => {
       </a>
 
       {/* 2. Action / Calculator / Inquiry Button */}
-      <Link
-        href={ctaHref}
-        onClick={handleCtaClick}
-        className="flex-[1.3] py-3 px-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 active:scale-95 transition-transform min-h-[48px] text-center"
-      >
-        <span className="truncate">{ctaLabel}</span>
-      </Link>
+      {ctaHref.startsWith('#') ? (
+        <a
+          href={ctaHref}
+          onClick={handleCtaClick}
+          className="flex-[1.3] py-3 px-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 active:scale-95 transition-transform min-h-[48px] text-center"
+        >
+          <span className="truncate">{ctaLabel}</span>
+        </a>
+      ) : (
+        <Link
+          href={ctaHref}
+          onClick={handleCtaClick}
+          className="flex-[1.3] py-3 px-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 active:scale-95 transition-transform min-h-[48px] text-center"
+        >
+          <span className="truncate">{ctaLabel}</span>
+        </Link>
+      )}
     </aside>
   );
 };

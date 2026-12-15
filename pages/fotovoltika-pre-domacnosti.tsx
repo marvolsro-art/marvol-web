@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { Layout } from '@/components/Layout';
 import { LeadForm } from '@/components/LeadForm';
+import { SmartImage } from '@/components/SmartImage';
 import { COMPANY_DETAILS } from '@/constants/company';
 import { Check, Sun, Bolt, Battery, Phone, Mail, BuildingOffice, ChevronDown } from '@/components/icons';
 
@@ -16,7 +17,7 @@ export default function FotovoltikaPreDomacnosti() {
   const faqs = [
     {
       q: 'Akú vysokú dotáciu môžem získať na fotovoltiku pre rodinný dom?',
-      a: 'Z národného projektu Zelená domácnostiam (SIEA) môžete získať štátny príspevok v sadzbe 575 € na 1 kW inštalovaného výkonu (podporovaný výkon max. 2 kW, celkovo do výšky 1 150 €, najviac 50 % oprávnených nákladov). Pre nízkopríjmové domácnosti v programe Zelená solidarita predstavuje podpora až do 90 % oprávnených výdavkov. Spoločnosť Marvol s.r.o. vybaví celú online rezerváciu a administratívu.',
+      a: 'Z národného projektu Zelená domácnostiam II (SIEA) môžete získať štátny príspevok v základnej sadzbe 500 € na 1 kW inštalovaného výkonu (podporovaný výkon max. 2 kW, teda do 1 000 €). Pri splnení podmienok zvýhodnenia +15 % (oblasť riadenia kvality ovzdušia alebo ukončenie kúrenia tuhým palivom) je sadzba 575 €/kW, teda do 1 150 €, vždy najviac 50 % oprávnených výdavkov. Pre nízkopríjmové domácnosti v programe Zelená solidarita predstavuje podpora až do 90 % oprávnených výdavkov. Spoločnosť Marvol s.r.o. vybaví celú online rezerváciu a administratívu.',
     },
     {
       q: 'Ako dlho trvá kompletná inštalácia fotovoltickej elektrárne na kľúč?',
@@ -66,7 +67,7 @@ export default function FotovoltikaPreDomacnosti() {
       name: 'Fotovoltika pre rodinné domy na kľúč',
       serviceType: 'Inštalácia fotovoltických systémov pre domácnosti',
       description:
-        'Kompletné dodanie a montáž fotovoltických elektrární pre rodinné domy s vybavením dotácie Zelená domácnostiam v novej schéme SIEA (do 1 150 €, Solidarita až do 90 %).',
+        'Kompletné dodanie a montáž fotovoltických elektrární pre rodinné domy s vybavením dotácie Zelená domácnostiam v schéme SIEA (do 1 000 €, so zvýhodnením do 1 150 €, Solidarita až do 90 %).',
       provider: {
         '@id': 'https://marvol.sk/#organization',
         '@type': 'LocalBusiness',
@@ -103,7 +104,7 @@ export default function FotovoltikaPreDomacnosti() {
   return (
     <Layout
       title="Fotovoltika pre rodinné domy | Dotácia SIEA | Marvol s.r.o."
-      description="Fotovoltika pre rodinné domy na kľúč. Získajte štátnu dotáciu SIEA do 1 150 € a znížte účty za elektrinu až o 80 %. Projekt, montáž a revízia bez starostí."
+      description="Fotovoltika pre rodinné domy na kľúč. Získajte štátnu dotáciu SIEA do 1 000 € (so zvýhodnením do 1 150 €) a znížte účty za elektrinu až o 80 %. Projekt, montáž a revízia bez starostí."
       canonicalPath="/fotovoltika-pre-domacnosti"
       schema={jsonLdSchema}
       isSubpage={true}
@@ -136,7 +137,7 @@ export default function FotovoltikaPreDomacnosti() {
               {/* Subsidy Badge */}
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs sm:text-sm font-bold tracking-wide">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 " />
-                <span>Štátna dotácia Zelená domácnostiam až do {COMPANY_DETAILS.subsidies.maxHomeSubsidy}</span>
+                <span>Štátna dotácia Zelená domácnostiam do 1 000 € (so zvýhodnením do 1 150 €)</span>
               </div>
 
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1]">
@@ -178,21 +179,22 @@ export default function FotovoltikaPreDomacnosti() {
             <div className="lg:col-span-5">
               <div className="relative group rounded-3xl overflow-hidden border border-slate-800 bg-slate-900">
                 <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/3] overflow-hidden">
-                  <img
+                  <SmartImage
                     src="/images/fotovoltika-domacnosti/hero.jpg"
                     alt="Inštalácia fotovoltiky pre rodinný dom Marvol"
-                    className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
-                    loading="eager"
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    priority={true}
+                    className="object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-slate-950/20" />
+                  <div className="absolute inset-0 bg-slate-950/20 z-10 pointer-events-none" />
                   
                   {/* Status Badges */}
-                  <div className="absolute top-4 left-4 px-3 py-1.5 rounded-full bg-slate-950/90 border border-amber-500/40 text-amber-400 font-semibold text-xs flex items-center gap-1.5">
+                  <div className="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-full bg-slate-950/90 border border-amber-500/40 text-amber-400 font-semibold text-xs flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-amber-400 " />
                     <span>Inštalácia rodinného domu</span>
                   </div>
                   
-                  <div className="absolute top-4 right-4 px-3 py-1 bg-amber-400 text-slate-950 font-bold text-xs rounded-full">
+                  <div className="absolute top-4 right-4 z-10 px-3 py-1 bg-amber-400 text-slate-950 font-bold text-xs rounded-full">
                     Marvol Štandard
                   </div>
                 </div>
@@ -296,13 +298,13 @@ export default function FotovoltikaPreDomacnosti() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7 relative group rounded-2xl overflow-hidden border border-slate-800">
                 <div className="aspect-[16/9] overflow-hidden relative">
-                  <img
+                  <SmartImage
                     src="/images/fotovoltika-domacnosti/hybrid-system.jpg"
                     alt="Inštalácia hybridného striedača a LiFePO4 batérie Marvol"
-                    className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
-                    loading="lazy"
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    className="object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-950/90 border border-amber-500/40 text-amber-400 font-medium text-xs">
+                  <div className="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-slate-950/90 border border-amber-500/40 text-amber-400 font-medium text-xs">
                     Inštalácia striedača a úložiska
                   </div>
                 </div>

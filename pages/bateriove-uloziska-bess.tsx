@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { Layout } from '@/components/Layout';
 import { LeadForm } from '@/components/LeadForm';
+import { SmartImage } from '@/components/SmartImage';
 import { COMPANY_DETAILS } from '@/constants/company';
 import { Check, Shield, Bolt, Car, Phone, Mail, ChevronDown } from '@/components/icons';
 
@@ -86,7 +87,7 @@ export default function BaterioveUloziskaBess() {
     },
     {
       q: 'Dá sa na batériové úložisko získať štátna dotácia?',
-      a: 'Áno. Pre rodinné domy je batéria podporovaná v rámci programu Zelená domácnostiam ako integrálna súčasť hybridného systému (dotácia SIEA na fotovoltiku do 1 150 €, v schéme Zelená solidarita až do 90 % oprávnených nákladov). Pre podniky a firmy je priemyselné úložisko BESS oprávneným výdavkom v programe Zelená podnikom (podpora 35 % – 50 % formou nenávratného finančného príspevku).',
+      a: 'Áno. Pre rodinné domy je batéria podporovaná v rámci programu Zelená domácnostiam II ako integrálna súčasť hybridného systému (dotácia SIEA na fotovoltiku do 1 000 €, so zvýhodnením do 1 150 €, v schéme Zelená solidarita až do 90 % oprávnených nákladov). Pre podniky a firmy je priemyselné úložisko BESS oprávneným výdavkom v programe Zelená podnikom (podpora 35 % – 50 % formou nenávratného finančného príspevku).',
     },
   ];
 
@@ -235,26 +236,27 @@ export default function BaterioveUloziskaBess() {
             <div className="lg:col-span-5">
               <div className="relative group rounded-3xl overflow-hidden border border-slate-800 bg-slate-900">
                 <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/3] overflow-hidden">
-                  <img
+                  <SmartImage
                     src="/images/bateriove-uloziska/hero.jpg"
                     alt="Batériové úložisko BESS a smart EV Wallbox Marvol"
-                    className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
-                    loading="eager"
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    priority={true}
+                    className="object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-slate-950/20" />
+                  <div className="absolute inset-0 bg-slate-950/20 z-10 pointer-events-none" />
                   
                   {/* Status Badges */}
-                  <div className="absolute top-4 left-4 px-3 py-1.5 rounded-full bg-slate-950/90 border border-amber-500/40 text-amber-400 font-semibold text-xs flex items-center gap-1.5">
+                  <div className="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-full bg-slate-950/90 border border-amber-500/40 text-amber-400 font-semibold text-xs flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-amber-400 " />
                     <span>BESS batériové úložisko</span>
                   </div>
                   
-                  <div className="absolute top-4 right-4 px-3 py-1 bg-amber-400 text-slate-950 font-bold text-xs rounded-full">
+                  <div className="absolute top-4 right-4 z-10 px-3 py-1 bg-amber-400 text-slate-950 font-bold text-xs rounded-full">
                     Blackout Ready
                   </div>
 
                   {/* Bottom Image Overlay Details */}
-                  <div className="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-slate-950/95 border border-slate-800">
+                  <div className="absolute bottom-4 left-4 right-4 z-10 p-4 rounded-2xl bg-slate-950/95 border border-slate-800">
                     <div className="flex items-center justify-between text-xs text-slate-300">
                       <span className="font-bold text-white text-sm">LiFePO4 batérie &amp; Smart EV Wallbox</span>
                       <span className="text-emerald-400 font-bold">Záloha &lt; 20 ms</span>

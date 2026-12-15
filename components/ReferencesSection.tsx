@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { SmartImage } from '@/components/SmartImage';
 import {
   HomeIcon,
   BuildingOfficeIcon,
@@ -119,11 +120,11 @@ export const ReferencesSection: React.FC = () => {
             >
               {/* Authentic 16:9 Photography */}
               <div className="relative aspect-video rounded-xl overflow-hidden bg-slate-900">
-                <img
+                <SmartImage
                   src={project.image}
                   alt={project.category}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  loading="lazy"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
 
