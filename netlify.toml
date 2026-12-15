@@ -1,0 +1,9 @@
+[build]
+  command = "next build"
+  publish = ".next"
+
+# Prevent search engines from indexing client preview deployments
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
