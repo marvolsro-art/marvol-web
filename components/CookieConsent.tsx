@@ -286,6 +286,7 @@ export const CookieConsent: React.FC = () => {
       {!isOpen && !hideFloatingTrigger && (
         <button
           type="button"
+          data-ui="cookie-floating-btn"
           onClick={() => {
             setShowDetails(true);
             setIsOpen(true);

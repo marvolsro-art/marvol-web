@@ -310,7 +310,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                       }`}
                     >
                       <div className="font-bold">{preset.label}</div>
-                      <div className="text-[10px] text-slate-400 truncate mt-0.5">{preset.desc}</div>
+                      <div className={`text-[10px] truncate mt-0.5 ${annualMwh === preset.value ? 'text-amber-100' : 'text-slate-300'}`}>{preset.desc}</div>
                     </button>
                   ))}
                 </div>

@@ -41,14 +41,14 @@ export const Footer: React.FC = () => {
                 © {new Date().getFullYear()} {COMPANY_DETAILS.legalName}. Všetky práva vyhradené. • Autor webu:{' '}
                 <a
                   href="mailto:mamachej@gmail.com"
-                  className="text-slate-300 hover:text-amber-400 transition-colors underline-offset-2 hover:underline"
+                  className="text-slate-300 hover:text-amber-400 transition-colors underline underline-offset-2"
                 >
                   Ing. Matej Machej
                 </a>{' '}
                 (
                 <a
                   href="mailto:mamachej@gmail.com"
-                  className="text-slate-300 hover:text-amber-400 transition-colors"
+                  className="text-slate-300 hover:text-amber-400 transition-colors underline underline-offset-2"
                 >
                   mamachej@gmail.com
                 </a>
