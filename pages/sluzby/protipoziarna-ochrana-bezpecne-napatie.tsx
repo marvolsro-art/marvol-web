@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Layout } from '@/components/Layout';
 import { LeadForm } from '@/components/LeadForm';
 import { SmartImage } from '@/components/SmartImage';
-import { COMPANY_DETAILS } from '@/constants/company';
+import { COMPANY_DETAILS, SITE_URL } from '@/constants/company';
 import { SunIcon, BoltIcon, ShieldIcon, FileTextIcon, CheckIcon, PhoneIcon, MailIcon, BuildingOfficeIcon } from '@/components/icons';
 
 export default function ProtipoziarnaOchranaBezpecneNapatie() {
@@ -137,32 +137,32 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
           '@type': 'ListItem',
           position: 1,
           name: 'Domov',
-          item: 'https://marvol.sk',
+          item: SITE_URL,
         },
         {
           '@type': 'ListItem',
           position: 2,
           name: 'Služby',
-          item: 'https://marvol.sk/#sluzby',
+          item: `${SITE_URL}/#sluzby`,
         },
         {
           '@type': 'ListItem',
           position: 3,
           name: 'Protipožiarna ochrana & Bezpečné napätie',
-          item: 'https://marvol.sk/sluzby/protipoziarna-ochrana-bezpecne-napatie',
+          item: `${SITE_URL}/sluzby/protipoziarna-ochrana-bezpecne-napatie`,
         },
       ],
     },
     {
       '@context': 'https://schema.org',
       '@type': 'Service',
-      '@id': 'https://marvol.sk/sluzby/protipoziarna-ochrana-bezpecne-napatie#service',
+      '@id': `${SITE_URL}/sluzby/protipoziarna-ochrana-bezpecne-napatie#service`,
       name: 'Protipožiarna ochrana fotovoltiky & Bezpečné napätie',
       serviceType: 'Požiarna bezpečnosť fotovoltiky, Rapid Shutdown a AFDD',
       description:
-        'Maximálna požiarna bezpečnosť fotovoltiky: Rapid Shutdown, zníženie DC napätia pod 120V, AFDD detekcia elektrického oblúka a súlad s STN 92 0203. Chráňte svoj majetok.',
+        'Požiarna bezpečnosť fotovoltiky: Rapid Shutdown, zníženie DC napätia pod 120 V, AFDD detekcia elektrického oblúka a súlad s STN 92 0203.',
       provider: {
-        '@id': 'https://marvol.sk/#organization',
+        '@id': `${SITE_URL}/#organization`,
         '@type': 'LocalBusiness',
         name: COMPANY_DETAILS.legalName,
         telephone: COMPANY_DETAILS.contact.phoneClean,
@@ -284,8 +284,8 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
               <div className="relative group rounded-3xl overflow-hidden border border-slate-700/60  bg-slate-900/90 backdrop-blur-xl">
                 <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/3] overflow-hidden">
                   <SmartImage
-                    src="/images/sluzby/protipoziarna-ochrana.jpg"
-                    alt="Protipožiarny DC odpínač a Rapid Shutdown systému Marvol"
+                    src="/realizacie/detail-zapojenie.jpg"
+                    alt="Detail zapojenia DC rozvádzača s prepäťovou a istiacou ochranou fotovoltiky"
                     sizes="(max-width: 1024px) 100vw, 42vw"
                     priority={true}
                     className="object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
@@ -295,21 +295,21 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
                   {/* Status Badges */}
                   <div className="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-full bg-slate-950/85 backdrop-blur-md border border-rose-500/40 text-rose-400 font-semibold text-xs flex items-center gap-1.5 ">
                     <span className="w-2 h-2 rounded-full bg-rose-400 animate-pulse" />
-                    <span>Rapid Shutdown bezpečnosť</span>
+                    <span>DC ochrany a rozvádzače</span>
                   </div>
                   
-                  <div className="absolute top-4 right-4 z-10 px-3 py-1 bg-rose-500 text-white font-black text-xs font-semibold rounded-full ">
+                  <div className="absolute top-4 right-4 z-10 px-3 py-1 bg-rose-400 text-slate-950 font-black text-xs rounded-full">
                     STN 92 0203
                   </div>
 
                   {/* Bottom Image Overlay Details */}
                   <div className="absolute bottom-4 left-4 right-4 z-10 p-4 rounded-2xl bg-slate-950/85 backdrop-blur-md border border-slate-800">
                     <div className="flex items-center justify-between text-xs text-slate-300">
-                      <span className="font-bold text-white text-sm">DC Rapid Shutdown &amp; AFDD ochrana</span>
+                      <span className="font-bold text-white text-sm">DC rozvádzače, istenie a protipožiarna ochrana</span>
                       <span className="text-rose-400 font-bold">Bezpečné &lt; 120 V</span>
                     </div>
-                    <p className="text-xs text-slate-400 mt-1">
-                      Núdzový hasičský odpínač pre bezpečný zásah vodou a detekcia iskrenia pred vznikom požiaru.
+                    <p className="text-xs text-slate-300 mt-1">
+                      Ukážka zapojenia DC rozvádzačov s prepäťovou ochranou; na požiadanie dopĺňame aj Rapid Shutdown a hasičský vypínač.
                     </p>
                   </div>
                 </div>
@@ -424,7 +424,7 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
             {workflowSteps.map((step) => (
               <div key={step.step} className="bg-slate-950/60 border border-slate-800 rounded-2xl p-6 relative">
                 <div className="text-4xl font-black text-rose-400/30 mb-2">{step.step}</div>
-                <h4 className="text-lg font-bold text-white mb-2">{step.title}</h4>
+                <h3 className="text-lg font-bold text-white mb-2">{step.title}</h3>
                 <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
                   {step.description}
                 </p>

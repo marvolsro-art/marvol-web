@@ -112,6 +112,7 @@ export const Header: React.FC = () => {
     router.pathname.startsWith('/sluzby') ||
     ['/elektroinstalacie-revizie'].includes(router.pathname);
 
+  const isRealizacieActive = router.pathname === '/realizacie';
   const isKontaktActive = router.pathname === '/kontakt';
 
   // Scroll detection for navbar background styling
@@ -331,6 +332,8 @@ export const Header: React.FC = () => {
             <img
               src="/logos/logo-marvol.svg"
               alt="Marvol s.r.o. Logo"
+              width={138}
+              height={52}
               className="h-11 sm:h-12 w-auto max-w-[190px] object-contain group-hover:scale-105 transition-transform"
             />
           </Link>
@@ -508,6 +511,16 @@ export const Header: React.FC = () => {
             </div>
 
 
+            {/* 3. Realizácie (visible top-level item between Fotovoltika and Kalkulačka) */}
+            <Link
+              href="/realizacie"
+              className={`transition-colors font-medium text-sm ${
+                isRealizacieActive ? 'text-amber-400 font-bold' : 'text-slate-200 hover:text-amber-400'
+              }`}
+            >
+              Realizácie
+            </Link>
+
             {/* 4. Kalkulačka úspory */}
             <Link
               href={getHashHref('#kalkulacka')}
@@ -585,6 +598,8 @@ export const Header: React.FC = () => {
             <img
               src="/logos/logo-marvol.svg"
               alt="Marvol s.r.o. Logo"
+              width={118}
+              height={45}
               className="h-9 w-auto max-w-[160px] object-contain"
             />
           </Link>
@@ -714,6 +729,22 @@ export const Header: React.FC = () => {
             )}
           </div>
 
+
+          {/* Standalone Direct Link 1: Realizácie */}
+          <Link
+            href="/realizacie"
+            onClick={() => setMobileMenuOpen(false)}
+            className={`flex items-center p-3.5 rounded-xl font-bold text-sm transition-colors min-h-[48px] ${
+              isRealizacieActive
+                ? 'bg-amber-400/15 text-amber-400 border border-amber-400/30'
+                : 'text-slate-200 hover:bg-slate-800 hover:text-amber-400'
+            }`}
+          >
+            <span className="flex items-center gap-2.5">
+              <SunIcon className="w-4 h-4 text-amber-400 shrink-0" />
+              <span>Realizácie</span>
+            </span>
+          </Link>
 
           {/* Standalone Direct Link 2: Kalkulačka úspory */}
           <Link

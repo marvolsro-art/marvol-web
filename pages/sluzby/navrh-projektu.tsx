@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Layout } from '@/components/Layout';
 import { LeadForm } from '@/components/LeadForm';
 import { SmartImage } from '@/components/SmartImage';
-import { COMPANY_DETAILS } from '@/constants/company';
+import { COMPANY_DETAILS, SITE_URL } from '@/constants/company';
 import { SunIcon, BoltIcon, ShieldIcon, FileTextIcon, CheckIcon, PhoneIcon, MailIcon, BuildingOfficeIcon } from '@/components/icons';
 
 export default function NavrhProjektu() {
@@ -49,32 +49,32 @@ export default function NavrhProjektu() {
           '@type': 'ListItem',
           position: 1,
           name: 'Domov',
-          item: 'https://marvol.sk',
+          item: SITE_URL,
         },
         {
           '@type': 'ListItem',
           position: 2,
           name: 'Služby',
-          item: 'https://marvol.sk/#sluzby',
+          item: `${SITE_URL}/#sluzby`,
         },
         {
           '@type': 'ListItem',
           position: 3,
           name: 'Návrh projektu & Projektovanie',
-          item: 'https://marvol.sk/sluzby/navrh-projektu',
+          item: `${SITE_URL}/sluzby/navrh-projektu`,
         },
       ],
     },
     {
       '@context': 'https://schema.org',
       '@type': 'Service',
-      '@id': 'https://marvol.sk/sluzby/navrh-projektu#service',
+      '@id': `${SITE_URL}/sluzby/navrh-projektu#service`,
       name: 'Návrh projektu fotovoltiky & inžiniering',
       serviceType: 'Elektrotechnické projektovanie a možnosť 3D analýzy zatienenia',
       description:
         'Profesionálny elektrotechnický návrh fotovoltiky, možnosť 3D analýzy zatienenia a jednopólové schémy. Kompletná projektová dokumentácia pre SSD, ZSD, VSD a stavebný úrad.',
       provider: {
-        '@id': 'https://marvol.sk/#organization',
+        '@id': `${SITE_URL}/#organization`,
         '@type': 'LocalBusiness',
         name: COMPANY_DETAILS.legalName,
         telephone: COMPANY_DETAILS.contact.phoneClean,
@@ -196,8 +196,8 @@ export default function NavrhProjektu() {
               <div className="relative group rounded-3xl overflow-hidden border border-slate-700/60  bg-slate-900/90 backdrop-blur-xl">
                 <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/3] overflow-hidden">
                   <SmartImage
-                    src="/images/sluzby/navrh-projektu.jpg"
-                    alt="Projektovanie fotovoltiky s možnosťou 3D simulácie Marvol"
+                    src="/realizacie/po-hala.jpg"
+                    alt="Letecký záber plochej strechy priemyselnej haly s rozmiestnenými fotovoltickými panelmi"
                     sizes="(max-width: 1024px) 100vw, 42vw"
                     priority={true}
                     className="object-cover object-center transform group-hover:scale-105 transition-transform duration-700"

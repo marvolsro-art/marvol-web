@@ -424,7 +424,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
               htmlFor="lead-email"
               className="block text-sm font-medium text-slate-300 mb-1.5"
             >
-              E-mailová adresa <span className="text-xs text-slate-500 font-normal">(nepovinné)</span>
+              E-mailová adresa <span className="text-xs text-slate-400 font-normal">(nepovinné)</span>
             </label>
             <input
               id="lead-email"
@@ -445,7 +445,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
                 htmlFor="lead-city"
                 className="block text-sm font-medium text-slate-300 mb-1.5"
               >
-                Obec / Mesto realizácie <span className="text-xs text-slate-500 font-normal">(nepovinné)</span>
+                Obec / Mesto realizácie <span className="text-xs text-slate-400 font-normal">(nepovinné)</span>
               </label>
               <input
                 id="lead-city"
@@ -504,7 +504,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
             htmlFor="lead-message"
             className="block text-sm font-medium text-slate-300 mb-1.5"
           >
-            Doplňujúce informácie alebo otázka <span className="text-xs text-slate-500 font-normal">(nepovinné)</span>
+            Doplňujúce informácie alebo otázka <span className="text-xs text-slate-400 font-normal">(nepovinné)</span>
           </label>
           <textarea
             id="lead-message"

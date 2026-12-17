@@ -1,15 +1,60 @@
 import React from 'react';
+import Link from 'next/link';
 import { Layout } from '@/components/Layout';
+import { SITE_URL } from '@/constants/company';
 
 export default function PrivacyPolicy() {
+  const breadcrumbs = [
+    { name: 'Domov', href: '/' },
+    { name: 'Ochrana osobných údajov (GDPR)', href: '/ochrana-osobnych-udajov' },
+  ];
+
+  const jsonLdSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Domov',
+        item: SITE_URL,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Ochrana osobných údajov (GDPR)',
+        item: `${SITE_URL}/ochrana-osobnych-udajov`,
+      },
+    ],
+  };
+
   return (
     <Layout
       title="Zásady ochrany osobných údajov (GDPR) | Marvol s.r.o."
       description="Informácie o spracúvaní a ochrane osobných údajov podľa nariadenia GDPR a zákona č. 18/2018 Z. z. v spoločnosti Marvol s.r.o."
       canonicalPath="/ochrana-osobnych-udajov"
+      schema={jsonLdSchema}
       isSubpage={true}
     >
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-slate-300 space-y-8 w-full">
+      {/* Breadcrumb Navigation */}
+      <nav aria-label="Breadcrumb" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2">
+        <ol className="flex items-center space-x-2 text-xs text-slate-400">
+          {breadcrumbs.map((item, index) => (
+            <li key={item.href} className="flex items-center space-x-2">
+              {index > 0 && <span className="text-slate-500">/</span>}
+              {index === breadcrumbs.length - 1 ? (
+                <span className="text-amber-400 font-semibold">{item.name}</span>
+              ) : (
+                <Link href={item.href} className="hover:text-white transition-colors">
+                  {item.name}
+                </Link>
+              )}
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-slate-300 space-y-8 w-full">
         <h1 className="text-3xl sm:text-4xl font-black text-white pb-4">
           Zásady ochrany osobných údajov (GDPR)
         </h1>
@@ -65,7 +110,7 @@ export default function PrivacyPolicy() {
         <div className="space-y-4 text-sm leading-relaxed">
           <h2 className="text-xl font-bold text-white">5. Kontakt pre uplatnenie práv</h2>
           <p>
-            V prípade akýchkoľvek otázok alebo uplatnenia práv ma môžete kontaktovať e-mailom na{' '}
+            V prípade akýchkoľvek otázok alebo uplatnenia práv nás môžete kontaktovať e-mailom na{' '}
             <a href="mailto:marvolsro@gmail.com" className="text-amber-400 underline font-semibold">
               marvolsro@gmail.com
             </a>{' '}

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Layout } from '@/components/Layout';
 import { LeadForm } from '@/components/LeadForm';
 import { SmartImage } from '@/components/SmartImage';
-import { COMPANY_DETAILS } from '@/constants/company';
+import { COMPANY_DETAILS, SITE_URL } from '@/constants/company';
 import { Check, BuildingColumns, CurrencyEuro, Bolt, BuildingOffice, Phone, Mail, ClipboardIcon as Clipboard, ChevronDown } from '@/components/icons';
 
 export default function FotovoltikaPreFirmy() {
@@ -16,16 +16,19 @@ export default function FotovoltikaPreFirmy() {
 
   const caseStudies = [
     {
-      category: 'Priemysel',
-      image: '/images/fotovoltika-firmy/hero.jpg',
+      category: 'Priemyselná hala',
+      image: '/realizacie/realizacia-hala-dron-1.jpg',
+      alt: 'Letecký záber fotovoltických panelov na plochej streche priemyselnej haly',
     },
     {
-      category: 'Priemysel',
-      image: '/images/bateriove-uloziska/hero.jpg',
+      category: 'Priemyselná hala',
+      image: '/realizacie/firma-panorama-strechy.jpg',
+      alt: 'Panoramatický pohľad na strešnú fotovoltickú elektráreň firemného areálu',
     },
     {
-      category: 'Priemysel',
-      image: '/images/fotovoltika-firmy/industrial-inverter.jpg',
+      category: 'Firemný objekt',
+      image: '/realizacie/firma-biela-budova.jpg',
+      alt: 'Fotovoltické panely osadené na streche bielej firemnej budovy',
     },
   ];
 
@@ -65,26 +68,26 @@ export default function FotovoltikaPreFirmy() {
           '@type': 'ListItem',
           position: 1,
           name: 'Domov',
-          item: 'https://marvol.sk',
+          item: SITE_URL,
         },
         {
           '@type': 'ListItem',
           position: 2,
           name: 'Fotovoltika pre firmy a priemysel',
-          item: 'https://marvol.sk/fotovoltika-pre-firmy',
+          item: `${SITE_URL}/fotovoltika-pre-firmy`,
         },
       ],
     },
     {
       '@context': 'https://schema.org',
       '@type': 'Service',
-      '@id': 'https://marvol.sk/fotovoltika-pre-firmy#service',
+      '@id': `${SITE_URL}/fotovoltika-pre-firmy#service`,
       name: 'Fotovoltika pre firmy a priemysel',
       serviceType: 'Komerčné a priemyselné fotovoltické elektrárne',
       description:
         'Návrh a realizácia lokálnych fotovoltických zdrojov od 10 kWp do 500+ kWp pre výrobné haly a administratívne objekty s programom Zelená podnikom.',
       provider: {
-        '@id': 'https://marvol.sk/#organization',
+        '@id': `${SITE_URL}/#organization`,
         '@type': 'LocalBusiness',
         name: 'Marvol s.r.o.',
         telephone: COMPANY_DETAILS.contact.phoneClean,
@@ -202,8 +205,8 @@ export default function FotovoltikaPreFirmy() {
               <div className="relative group rounded-3xl overflow-hidden border border-slate-800 bg-slate-900">
                 <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/3] overflow-hidden">
                   <SmartImage
-                    src="/images/fotovoltika-firmy/hero.jpg"
-                    alt="Priemyselná inštalácia fotovoltiky pre firmy a haly Marvol"
+                    src="/realizacie/realizacia-hala-dron-2.jpg"
+                    alt="Letecký záber fotovoltickej elektrárne na streche priemyselnej haly"
                     sizes="(max-width: 1024px) 100vw, 42vw"
                     priority={true}
                     className="object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
@@ -355,7 +358,7 @@ export default function FotovoltikaPreFirmy() {
                 <div className="relative aspect-video rounded-xl overflow-hidden bg-slate-900">
                   <SmartImage
                     src={study.image}
-                    alt={study.category}
+                    alt={study.alt}
                     sizes="(max-width: 768px) 100vw, 33vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
@@ -376,8 +379,8 @@ export default function FotovoltikaPreFirmy() {
               <div className="lg:col-span-7 relative group rounded-2xl overflow-hidden border border-slate-800">
                 <div className="aspect-[16/9] overflow-hidden relative">
                   <SmartImage
-                    src="/images/fotovoltika-firmy/industrial-inverter.jpg"
-                    alt="Priemyselná rozvodňa a komerčné striedače FVE Marvol"
+                    src="/realizacie/detail-striedace-rozvadzace.jpg"
+                    alt="Nainštalované striedače a rozvádzače v technickej miestnosti komerčnej fotovoltiky"
                     sizes="(max-width: 1024px) 100vw, 58vw"
                     className="object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
                   />
@@ -432,7 +435,7 @@ export default function FotovoltikaPreFirmy() {
           <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
             <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-2">
               <div className="text-3xl font-black text-sky-400/40">1</div>
-              <h4 className="text-base font-bold text-white">Analýza diagramu</h4>
+              <h3 className="text-base font-bold text-white">Analýza diagramu</h3>
               <p className="text-slate-400 text-xs leading-relaxed">
                 Preskúmame vaše 15-minútové odberové maximá a navrhneme presný výkon bez zbytočných prebytkov.
               </p>
@@ -440,7 +443,7 @@ export default function FotovoltikaPreFirmy() {
 
             <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-2">
               <div className="text-3xl font-black text-sky-400/40">2</div>
-              <h4 className="text-base font-bold text-white">Statika & Projekt</h4>
+              <h3 className="text-base font-bold text-white">Statika &amp; Projekt</h3>
               <p className="text-slate-400 text-xs leading-relaxed">
                 Statické posúdenie strechy, požiarna ochrana (rapid shutdown) a projekt pre distribučnú spoločnosť.
               </p>
@@ -448,7 +451,7 @@ export default function FotovoltikaPreFirmy() {
 
             <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-2">
               <div className="text-3xl font-black text-sky-400/40">3</div>
-              <h4 className="text-base font-bold text-white">Audit & Dotácia</h4>
+              <h3 className="text-base font-bold text-white">Audit &amp; Dotácia</h3>
               <p className="text-slate-400 text-xs leading-relaxed">
                 Vypracovanie energetického auditu a podanie kompletnej žiadosti o grant Zelená podnikom.
               </p>
@@ -456,7 +459,7 @@ export default function FotovoltikaPreFirmy() {
 
             <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-2">
               <div className="text-3xl font-black text-sky-400/40">4</div>
-              <h4 className="text-base font-bold text-white">Koordinovaná inštalácia</h4>
+              <h3 className="text-base font-bold text-white">Koordinovaná inštalácia</h3>
               <p className="text-slate-400 text-xs leading-relaxed">
                 Montáž balastných či trapézových systémov za chodu prevádzky a prepájanie VN/NN rozvádzačov počas dohodnutej technologickej odstávky.
               </p>
@@ -464,7 +467,7 @@ export default function FotovoltikaPreFirmy() {
 
             <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-2">
               <div className="text-3xl font-black text-sky-400/40">5</div>
-              <h4 className="text-base font-bold text-white">Revízia & Servis</h4>
+              <h3 className="text-base font-bold text-white">Revízia &amp; Servis</h3>
               <p className="text-slate-400 text-xs leading-relaxed">
                 Oficiálna revízna správa OPOS, kolaudácia, zapojenie do dispečingu a 24/7 monitoring s rýchlym servisom.
               </p>

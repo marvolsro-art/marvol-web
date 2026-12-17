@@ -20,6 +20,7 @@ interface ServiceItem {
   description: string;
   subpage: string;
   image: string;
+  imageAlt: string;
   badge?: string;
   features: string[];
 }
@@ -33,18 +34,19 @@ export const ServicesSection: React.FC = () => {
       icon: SunIcon,
       title: 'Fotovoltika pre rodinné domy',
       shortTitle: 'Fotovoltiku pre domy',
-      subtitle: 'Kompletná výroba vlastnej čistej elektriny zo slnka s dotáciou SIEA',
-      description: 'Zabezpečujeme kompletný proces od bezplatnej obhliadky a výpočtu návratnosti, cez projektovú dokumentáciu, inžiniering až po samotnú montáž a oživenie systému.',
+      subtitle: 'Výroba vlastnej elektriny zo slnka s vybavením dotácie SIEA',
+      description: 'Zabezpečíme celý postup od bezplatnej obhliadky a výpočtu návratnosti, cez projektovú dokumentáciu a pripojenie až po montáž a uvedenie systému do prevádzky.',
       subpage: '/fotovoltika-pre-domacnosti',
-      image: '/images/fotovoltika-domacnosti/hero.jpg',
+      image: '/realizacie/realizacia-dom-zapad-slnka.jpg',
+      imageAlt: 'Fotovoltické panely na streche rodinného domu pri západe slnka',
       badge: 'Zelená domácnostiam',
       features: [
         'Hybridné systémy s batériovým úložiskom',
         'On-Grid systémy pripojené do distribučnej siete',
-        'Prémiové monokryštalické fotovoltické panely Tier 1 s vysokou účinnosťou',
-        'Špičkové asymetrické hybridné striedače najnovšej generácie',
-        'Kompletná administratíva a schválenie distribúcie (SSD, ZSD, VSD)',
-        'Mobilná aplikácia na monitoring výroby a spotreby v reálnom čase',
+        'Monokryštalické fotovoltické panely overených výrobcov',
+        'Trojfázové hybridné striedače s plynulým riadením fáz',
+        'Administratíva a pripojenie do distribučnej siete (SSD, ZSD, VSD)',
+        'Mobilná aplikácia na sledovanie výroby a spotreby v reálnom čase',
       ],
     },
     {
@@ -52,18 +54,19 @@ export const ServicesSection: React.FC = () => {
       icon: BuildingOfficeIcon,
       title: 'Fotovoltika pre firmy & priemysel',
       shortTitle: 'Fotovoltiku pre firmy',
-      subtitle: 'Optimalizácia energetických nákladov pre haly, areály a administratívu',
-      description: 'Znižujte fixné náklady vašej prevádzky a chráňte podnikanie pred fluktuáciou trhových cien elektriny pomocou vlastného lokálneho zdroja.',
+      subtitle: 'Zníženie energetických nákladov pre haly, areály a administratívu',
+      description: 'Znižujte fixné náklady vašej prevádzky a chráňte podnikanie pred výkyvmi trhových cien elektriny pomocou vlastného lokálneho zdroja.',
       subpage: '/fotovoltika-pre-firmy',
-      image: '/images/fotovoltika-firmy/hero.jpg',
+      image: '/realizacie/realizacia-hala-dron-1.jpg',
+      imageAlt: 'Letecký záber fotovoltickej elektrárne na streche priemyselnej haly',
       badge: 'Zelená podnikom',
       features: [
         'Lokálne fotovoltické zdroje od 10 kWp do 500+ kWp',
-        'Aktívne vyrovnávanie odberových špičiek (Peak shaving)',
-        'Podrobný energetický audit s možnosťou 3D PVSOL analýzy oslnenia',
+        'Vyrovnávanie odberových špičiek (Peak shaving)',
+        'Energetický audit a možnosť 3D PVSOL analýzy oslnenia',
         'Priemyselné striedače s telemetriou a SCADA integráciou',
-        'Možnosť financovania a vybavenie dotácie Zelená podnikom',
-        'Garantovaná návratnosť investície v horizonte 3 až 5 rokov',
+        'Podpora pri žiadosti o dotáciu Zelená podnikom',
+        'Orientačná návratnosť firemných inštalácií s dotáciou zvyčajne 3 až 5 rokov',
       ],
     },
     {
@@ -71,18 +74,19 @@ export const ServicesSection: React.FC = () => {
       icon: BatteryIcon,
       title: 'Batériové úložiská BESS & Wallbox',
       shortTitle: 'Batériové úložiská',
-      subtitle: 'Maximálna sebestačnosť, UPS zálohovanie a nabíjanie vozidla zo slnka',
-      description: 'Ukladajte vyrobené prebytky energie na večer a noc. Batériové úložiská BESS v kombinácii s inteligentnými wallboxmi umožňujú nabíjať elektromobil čistou energiou bez čerpania zo siete.',
+      subtitle: 'Vyššia sebestačnosť, záložné napájanie UPS a nabíjanie vozidla zo slnka',
+      description: 'Ukladajte vyrobené prebytky energie na večer a noc. Batériové úložiská BESS v kombinácii s wallboxmi umožňujú nabíjať elektromobil vlastnou elektrinou zo strechy.',
       subpage: '/bateriove-uloziska-bess',
-      image: '/images/bateriove-uloziska/hero.jpg',
+      image: '/realizacie/bess-striedac.jpg',
+      imageAlt: 'Hybridný striedač a batériové úložisko nainštalované v technickej miestnosti',
       badge: 'LiFePO4 Technológia',
       features: [
-        'Bezpečné LiFePO4 moduly s garantovanou životnosťou 6 000+ cyklov',
+        'Bezpečné LiFePO4 moduly so životnosťou nad 6 000 cyklov',
         'Kapacita škálovateľná od 5 kWh (domy) po 120+ kWh (priemysel)',
-        'Trojfázový záložný zdroj (UPS / Emergency Power) pri výpadku siete',
+        'Trojfázový záložný výstup (UPS / EPS) pri výpadku siete',
         'Inteligentné riadenie nabíjania elektromobilu zo solárnych prebytkov',
         'Ochrana pred asymetriou a prepätím rozvodnej siete',
-        'Mobilný prehľad tokov energie s prediktívnym plánovaním',
+        'Prehľad tokov energie v mobilnej aplikácii',
       ],
     },
     {
@@ -90,18 +94,19 @@ export const ServicesSection: React.FC = () => {
       icon: BoltIcon,
       title: 'Elektroinštalácie & Revízie OPOS',
       shortTitle: 'Elektroinštalácie',
-      subtitle: 'Certifikované silnoprúdové montáže, výroba rozvádzačov a revízne správy',
-      description: 'Vykonávame silnoprúdové a slaboprúdové elektroinštalácie, zákazkovú výrobu certifikovaných rozvádzačov, montáž bleskozvodov a úradné revízie pre rodinné domy aj priemyselné objekty.',
+      subtitle: 'Silnoprúdové montáže, výroba rozvádzačov a revízne správy',
+      description: 'Vykonávame silnoprúdové a slaboprúdové elektroinštalácie, výrobu rozvádzačov na mieru, montáž bleskozvodov a odborné prehliadky (OPOS) pre rodinné domy aj priemyselné objekty.',
       subpage: '/elektroinstalacie-revizie',
-      image: '/images/elektroinstalacie/hero.jpg',
+      image: '/realizacie/detail-rozvadzac.jpg',
+      imageAlt: 'Detail zapojenia elektrického rozvádzača s istiacimi prvkami',
       badge: 'Odborná spôsobilosť § 24',
       features: [
-        'Kompletné elektroinštalácie novostavieb a rekonštrukcií podľa noriem STN',
-        'Výroba a zapojenie certifikovaných DC/AC fotovoltických rozvádzačov',
-        'Montáž certifikovanej prepäťovej ochrany a certifikovaných bleskozvodov',
-        'Odborné prehliadky a skúšky (OPOS) potrebné pre kolaudáciu a poisťovňu',
-        'Inštalácia DC hasičských odpínačov Rapid Shutdown pre požiarnu bezpečnosť',
-        'Záručný a autorizovaný pozáručný servis elektroinštalácií',
+        'Elektroinštalácie novostavieb a rekonštrukcií podľa noriem STN',
+        'Výroba a zapojenie DC/AC fotovoltických rozvádzačov',
+        'Montáž prepäťovej ochrany a bleskozvodov',
+        'Odborné prehliadky a skúšky (OPOS) pre kolaudáciu a poisťovňu',
+        'Inštalácia DC odpínačov Rapid Shutdown pre požiarnu bezpečnosť',
+        'Záručný a pozáručný servis elektroinštalácií',
       ],
     },
   ];
@@ -116,7 +121,7 @@ export const ServicesSection: React.FC = () => {
         {/* Section Title */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
           <span className="text-sm font-semibold text-amber-400 px-3 py-1 rounded-full bg-amber-400/10">
-            Komplexné portfólio na kľúč
+            Rozsah našich služieb
           </span>
           <h2 className="text-3xl sm:text-5xl font-black text-white">
             Naše fotovoltické a energetické služby
@@ -219,25 +224,25 @@ export const ServicesSection: React.FC = () => {
               <div className="relative aspect-video rounded-2xl overflow-hidden bg-slate-950">
                 <SmartImage
                   src={currentService.image}
-                  alt={currentService.title}
+                  alt={currentService.imageAlt}
                   sizes="(max-width: 1024px) 100vw, 42vw"
                   className="object-cover"
                 />
-                <div className="absolute bottom-3 left-3 right-3 z-10 p-3 bg-slate-950/85 rounded-xl text-xs text-slate-200 flex items-center justify-between">
+                <div className="absolute bottom-3 left-3 right-3 z-10 p-3 bg-slate-950/90 rounded-xl text-xs text-slate-200 flex items-center justify-between gap-2">
                   <span className="font-semibold text-white">{currentService.title}</span>
-                  <span className="text-emerald-400 font-bold">100% Realizácia na kľúč</span>
+                  <span className="text-emerald-400 font-bold shrink-0">Projekt, montáž, revízia</span>
                 </div>
               </div>
 
               <div className="bg-slate-950/80 p-5 rounded-2xl space-y-3 text-xs sm:text-sm">
                 <div className="flex items-center gap-2 font-bold text-white">
                   <ShieldIcon className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span>Garantované štandardy Marvol s.r.o.</span>
+                  <span>Technické štandardy Marvol s.r.o.</span>
                 </div>
                 <div className="space-y-2 text-xs text-slate-300">
-                  <p><strong className="text-white">Tier 1 komponenty:</strong> Používame výhradne overené a certifikované komponenty popredných svetových výrobcov.</p>
-                  <p><strong className="text-white">Distribúcia & Dotácie:</strong> Žiadosti na SSD, ZSD a VSD aj SIEA vybavíme za vás bez poplatku.</p>
-                  <p><strong className="text-white">Odborná revízia:</strong> Certifikovaný revízny technik vystaví platnú správu OPOS pre kolaudáciu.</p>
+                  <p><strong className="text-white">Overené komponenty:</strong> Pracujeme s panelmi, striedačmi a batériami etablovaných výrobcov so zaručeným servisom.</p>
+                  <p><strong className="text-white">Distribúcia &amp; Dotácie:</strong> Žiadosti pre SSD, ZSD, VSD aj administratívu SIEA vybavíme za vás bez poplatku.</p>
+                  <p><strong className="text-white">Odborná revízia:</strong> Vystavenie východiskovej revíznej správy OPOS pre pripojenie do siete a kolaudáciu.</p>
                 </div>
               </div>
             </div>

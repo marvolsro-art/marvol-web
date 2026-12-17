@@ -217,11 +217,11 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
           <div className="lg:col-span-6 bg-slate-900 border border-slate-800/80 rounded-3xl p-6 sm:p-8 space-y-7">
             
             {/* 1. Property Type Toggle */}
-            <div className="space-y-3">
-              <label className="text-sm font-medium text-slate-300 flex items-center justify-between">
+            <div className="space-y-3" role="group" aria-labelledby="calc-property-heading">
+              <div id="calc-property-heading" className="text-sm font-medium text-slate-300 flex items-center justify-between">
                 <span>1. Typ nehnuteľnosti</span>
-                <span className="text-xs text-slate-500 font-normal">Zvoľte kategóriu</span>
-              </label>
+                <span className="text-xs text-slate-400 font-normal">Zvoľte kategóriu</span>
+              </div>
               <div className="grid grid-cols-2 gap-3">
                 <button
                   type="button"
@@ -257,7 +257,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                   <label htmlFor="calc-annual-mwh" className="text-sm font-medium text-slate-300 block">
                     2. Ročná spotreba elektriny v MWh
                   </label>
-                  <span className="text-xs text-slate-500">Údaj z ročného vyúčtovania alebo faktúry</span>
+                  <span className="text-xs text-slate-400">Údaj z ročného vyúčtovania alebo faktúry</span>
                 </div>
                 <div className="text-2xl sm:text-3xl font-black text-amber-400">
                   {annualMwh.toFixed(1)} MWh <span className="text-xs font-normal text-slate-400">/ rok</span>
@@ -275,7 +275,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                 className="w-full h-12 py-3 bg-transparent rounded-lg appearance-none cursor-pointer accent-amber-400"
               />
 
-              <div className="flex justify-between text-xs text-slate-500 font-medium">
+              <div className="flex justify-between text-xs text-slate-400 font-medium">
                 <span>{propertyType === 'home' ? '1.0 MWh' : '10 MWh'}</span>
                 <span>{propertyType === 'home' ? '5.5 MWh' : '50 MWh'}</span>
                 <span>{propertyType === 'home' ? '12 MWh' : '125 MWh'}</span>
@@ -318,10 +318,10 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
             </div>
 
             {/* 3. Technology Toggles: BESS Battery, Heat Pump, EV Wallbox */}
-            <div className="space-y-3 pt-1">
-              <label className="text-sm font-medium text-slate-300 block">
+            <div className="space-y-3 pt-1" role="group" aria-labelledby="calc-tech-heading">
+              <div id="calc-tech-heading" className="text-sm font-medium text-slate-300 block">
                 3. Technológie &amp; akumulácia
-              </label>
+              </div>
 
               {/* BESS Battery Toggle */}
               <button
@@ -430,14 +430,14 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                 <div className="bg-slate-950 p-4 rounded-2xl">
                   <p className="text-xs text-slate-400 font-medium">Odporúčaný výkon</p>
                   <p className="text-xl sm:text-2xl font-black text-white mt-1">{recommendedKwp} kWp</p>
-                  <p className="text-[10px] text-slate-500 mt-0.5">cca {Math.round(recommendedKwp * 2.2)} panelov (~{producedMwh} MWh/rok)</p>
+                  <p className="text-[10px] text-slate-400 mt-0.5">cca {Math.round(recommendedKwp * 2.2)} panelov (~{producedMwh} MWh/rok)</p>
                 </div>
 
                 {/* 2. Annual Savings */}
                 <div className="bg-slate-950 p-4 rounded-2xl">
                   <p className="text-xs text-slate-400 font-medium">Ročná úspora</p>
                   <p className="text-xl sm:text-2xl font-black text-emerald-400 mt-1">{estimatedSavings.toLocaleString('sk-SK')} € / rok</p>
-                  <p className="text-[10px] text-slate-500 mt-0.5">sadzba 0,18 €/kWh • úspora {Math.round(selfConsumptionRate * 100)} %</p>
+                  <p className="text-[10px] text-slate-400 mt-0.5">sadzba 0,18 €/kWh • úspora {Math.round(selfConsumptionRate * 100)} %</p>
                 </div>
 
                 {/* 3. State Subsidy */}
@@ -446,7 +446,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                   <p className="text-xl sm:text-2xl font-black text-amber-400 mt-1" data-testid="calc-subsidy-value">
                     {estimatedSubsidy > 0 ? `${estimatedSubsidy.toLocaleString('sk-SK')} €` : (propertyType === 'home' ? '0 €' : 'Zelená podnikom')}
                   </p>
-                  <p className="text-[10px] text-slate-500 mt-0.5 leading-snug">
+                  <p className="text-[10px] text-slate-400 mt-0.5 leading-snug">
                     {propertyType === 'home'
                       ? (hasSubsidyBonus
                           ? '575 €/kW (+15 %), max. 2 kW (do 1 150 €)'
@@ -459,14 +459,14 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                 <div className="bg-slate-950 p-4 rounded-2xl">
                   <p className="text-xs text-slate-400 font-medium">Odhadovaná návratnosť</p>
                   <p className="text-xl sm:text-2xl font-black text-sky-400 mt-1" data-testid="calc-payback-value">{paybackYears} roka</p>
-                  <p className="text-[10px] text-slate-500 mt-0.5">životnosť 30+ rokov</p>
+                  <p className="text-[10px] text-slate-400 mt-0.5">životnosť panelov 25+ rokov</p>
                 </div>
 
                 {/* 5. Net Price After Subsidy */}
                 <div className="bg-amber-400/10 p-4 rounded-2xl col-span-2 sm:col-span-2">
                   <p className="text-xs font-semibold text-amber-400">Odhadovaná investícia po štátnej dotácii</p>
                   <p className="text-2xl font-black text-white mt-0.5" data-testid="calc-netprice-value">od {netPrice.toLocaleString('sk-SK')} €</p>
-                  <p className="text-[10px] text-slate-400 mt-0.5">Vrátane montáže na kľúč, asymetrického hybridného striedača, revízie a dotácie SIEA</p>
+                  <p className="text-[10px] text-slate-300 mt-0.5">Vrátane montáže, hybridného striedača, revízie a administratívy SIEA</p>
                 </div>
               </div>
             </div>
@@ -485,15 +485,15 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                 <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center gap-2.5">
                   <div className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-slate-800">
                     <SmartImage
-                      src={propertyType === 'home' ? '/images/fotovoltika-domacnosti/hero.jpg' : '/images/fotovoltika-firmy/hero.jpg'}
-                      alt="Solárne panely"
+                      src="/realizacie/detail-panely-zblizka.jpg"
+                      alt="Detail fotovoltických panelov zblízka"
                       sizes="40px"
                       className="object-cover"
                     />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-xs font-bold text-white truncate">Tier 1 Panely</div>
-                    <div className="text-[10px] text-slate-400 truncate">{recommendedKwp} kWp Tier 1</div>
+                    <div className="text-xs font-bold text-white truncate">Solárne panely</div>
+                    <div className="text-[10px] text-slate-400 truncate">{recommendedKwp} kWp výkon</div>
                   </div>
                 </div>
 
@@ -501,15 +501,15 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                 <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center gap-2.5">
                   <div className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-slate-800">
                     <SmartImage
-                      src={propertyType === 'home' ? '/images/fotovoltika-domacnosti/hybrid-system.jpg' : '/images/fotovoltika-firmy/industrial-inverter.jpg'}
-                      alt="Striedač"
+                      src="/realizacie/bess-striedac.jpg"
+                      alt="Hybridný striedač fotovoltického systému"
                       sizes="40px"
                       className="object-cover"
                     />
                   </div>
                   <div className="min-w-0">
                     <div className="text-xs font-bold text-white truncate">3F Hybridný menič</div>
-                    <div className="text-[10px] text-slate-400 truncate">EPS záskok &lt; 10 ms</div>
+                    <div className="text-[10px] text-slate-400 truncate">Záložný výstup EPS</div>
                   </div>
                 </div>
 
@@ -518,8 +518,8 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                   <div className="p-2.5 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center gap-2.5">
                     <div className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-amber-400/20">
                       <SmartImage
-                        src="/images/bateriove-uloziska/hero.jpg"
-                        alt="Batéria"
+                        src="/realizacie/bess-baterie.jpg"
+                        alt="Batériové moduly LiFePO4 úložiska"
                         sizes="40px"
                         className="object-cover"
                       />
@@ -530,13 +530,13 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                     </div>
                   </div>
                 ) : (
-                  <div className="p-2.5 rounded-xl bg-slate-950/40 border border-dashed border-slate-800 flex items-center gap-2.5 opacity-60">
+                  <div className="p-2.5 rounded-xl bg-slate-950/40 border border-dashed border-slate-800 flex items-center gap-2.5 opacity-75">
                     <div className="w-10 h-10 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center shrink-0">
-                      <BatteryIcon className="w-5 h-5 text-slate-600" />
+                      <BatteryIcon className="w-5 h-5 text-slate-400" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-xs font-semibold text-slate-400 truncate">Bez batérie</div>
-                      <div className="text-[10px] text-slate-500 truncate">Možnosť doplniť</div>
+                      <div className="text-xs font-semibold text-slate-300 truncate">Bez batérie</div>
+                      <div className="text-[10px] text-slate-400 truncate">Možnosť doplniť</div>
                     </div>
                   </div>
                 )}
@@ -546,8 +546,8 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                   <div className="p-2.5 rounded-xl bg-sky-400/10 border border-sky-400/30 flex items-center gap-2.5">
                     <div className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-sky-400/20">
                       <SmartImage
-                        src="/images/sluzby/montaz-instalacia.jpg"
-                        alt="Wallbox"
+                        src="/realizacie/detail-zapojenie.jpg"
+                        alt="Zapojenie rozvádzača pre nabíjanie elektromobilu"
                         sizes="40px"
                         className="object-cover"
                       />
@@ -563,8 +563,8 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                 <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center gap-2.5">
                   <div className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-slate-800">
                     <SmartImage
-                      src="/images/sluzby/revizie-dotacie.jpg"
-                      alt="Revízia"
+                      src="/realizacie/detail-zapojenie.jpg"
+                      alt="Zapojenie a ochranné prvky fotovoltického rozvádzača"
                       sizes="40px"
                       className="object-cover"
                     />

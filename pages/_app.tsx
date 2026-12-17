@@ -4,11 +4,13 @@ import Head from "next/head";
 import Script from "next/script";
 import { useRouter } from "next/router";
 import { useEffect } from "react";
-import { COMPANY_DETAILS } from "@/constants/company";
+import { COMPANY_DETAILS, SITE_URL } from "@/constants/company";
 import { CookieConsent } from "@/components/CookieConsent";
 import { GA_TRACKING_ID, pageview } from "@/lib/gtag";
 import { scrollToHashElement } from "@/lib/scroll";
 import { Analytics } from "@vercel/analytics/next";
+
+const IS_PREVIEW_ENV = process.env.NEXT_PUBLIC_IS_PREVIEW === "true";
 
 export default function App({ Component, pageProps }: AppProps) {
   const router = useRouter();
@@ -48,13 +50,13 @@ export default function App({ Component, pageProps }: AppProps) {
     "@graph": [
       {
         "@type": ["LocalBusiness", "ElectricalContractor"],
-        "@id": "https://marvol.sk/#organization",
+        "@id": `${SITE_URL}/#organization`,
         "name": "Marvol s.r.o.",
         "legalName": COMPANY_DETAILS.legalName,
-        "url": "https://marvol.sk",
-        "logo": "https://marvol.sk/logos/logo-marvol.svg",
-        "image": "https://marvol.sk/og.png",
-        "description": "Špecialista na fotovoltické elektrárne na kľúč, batériové úložiská BESS a elektroinštalácie pre domácnosti a firmy.",
+        "url": SITE_URL,
+        "logo": `${SITE_URL}/logos/logo-marvol.svg`,
+        "image": `${SITE_URL}/og.png`,
+        "description": "Fotovoltické elektrárne, batériové úložiská BESS a elektroinštalácie pre domácnosti a firmy.",
         "telephone": COMPANY_DETAILS.contact.phoneClean,
         "email": COMPANY_DETAILS.contact.email,
         "address": {
@@ -87,56 +89,32 @@ export default function App({ Component, pageProps }: AppProps) {
           },
         ],
       },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Akú výšku dotácie môžem získať z programu Zelená domácnostiam?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Z programu Zelená domácnostiam II môžete získať príspevok na fotovoltiku v základnej sadzbe 500 €/kW (max. 2 kW, do 1 000 €), so zvýhodnením +15 % 575 €/kW (do 1 150 €), najviac 50 % oprávnených výdavkov, a v schéme Zelená solidarita až do 90 % oprávnených nákladov.",
-            },
-          },
-          {
-            "@type": "Question",
-            "name": "Ako dlho trvá realizácia fotovoltickej elektrárne na kľúč?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Kompletná montáž a sprevádzkovanie systému vrátane administratívy a zapojenia trvá zvyčajne 2 až 4 týždne od podpisu zmluvy.",
-            },
-          },
-          {
-            "@type": "Question",
-            "name": "Aká je garancia a záruka na komponenty?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Na solárne panely poskytujeme záruku na výkon až 25 rokov, na striedače a batérie 10 rokov.",
-            },
-          },
-        ],
-      },
     ],
   };
 
   return (
     <>
       <Head>
-        <title key="title">Marvol s.r.o. | Fotovoltické riešenia na kľúč, Batérie &amp; Elektroinštalácie</title>
-        <meta key="description" name="description" content="Marvol s.r.o. - Špecialista na fotovoltické elektrárne na kľúč, batériové úložiská BESS a elektroinštalácie pre domácnosti, firmy a obce s vybavením dotácie." />
+        <title key="title">Marvol s.r.o. | Fotovoltické elektrárne, Batérie &amp; Elektroinštalácie</title>
+        <meta key="description" name="description" content="Marvol s.r.o. - Fotovoltické elektrárne, batériové úložiská BESS a elektroinštalácie pre domácnosti, firmy a obce s vybavením dotácie SIEA." />
         <meta key="viewport" name="viewport" content="width=device-width, initial-scale=1" />
+        <meta
+          key="robots"
+          name="robots"
+          content={IS_PREVIEW_ENV ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}
+        />
         <meta key="og:type" property="og:type" content="website" />
         <meta key="og:site_name" property="og:site_name" content="Marvol s.r.o." />
         <meta key="og:locale" property="og:locale" content="sk_SK" />
-        <meta key="og:title" property="og:title" content="Marvol s.r.o. | Fotovoltické riešenia na kľúč" />
-        <meta key="og:description" property="og:description" content="Znížte náklady na energie až o 80% s fotovoltikou od Marvol s.r.o. Vybavíme za vás dotácie Zelená domácnostiam aj Zelená podnikom." />
-        <meta key="og:url" property="og:url" content="https://marvol.sk/" />
-        <meta key="og:image" property="og:image" content="https://marvol.sk/og.png" />
+        <meta key="og:title" property="og:title" content="Marvol s.r.o. | Fotovoltické elektrárne &amp; Batérie BESS" />
+        <meta key="og:description" property="og:description" content="Fotovoltika a batériové úložiská BESS od Marvol s.r.o. Vybavíme za vás dotácie Zelená domácnostiam aj Zelená podnikom." />
+        <meta key="og:url" property="og:url" content={`${SITE_URL}/`} />
+        <meta key="og:image" property="og:image" content={`${SITE_URL}/og.png`} />
         <meta key="twitter:card" name="twitter:card" content="summary_large_image" />
-        <meta key="twitter:title" name="twitter:title" content="Marvol s.r.o. | Fotovoltické riešenia na kľúč" />
-        <meta key="twitter:description" name="twitter:description" content="Znížte náklady na energie až o 80% s fotovoltikou od Marvol s.r.o. Vybavíme za vás dotácie Zelená domácnostiam aj Zelená podnikom." />
-        <meta key="twitter:image" name="twitter:image" content="https://marvol.sk/og.png" />
-        <link key="canonical" rel="canonical" href="https://marvol.sk/" />
+        <meta key="twitter:title" name="twitter:title" content="Marvol s.r.o. | Fotovoltické elektrárne &amp; Batérie BESS" />
+        <meta key="twitter:description" name="twitter:description" content="Fotovoltika a batériové úložiská BESS od Marvol s.r.o. Vybavíme za vás dotácie Zelená domácnostiam aj Zelená podnikom." />
+        <meta key="twitter:image" name="twitter:image" content={`${SITE_URL}/og.png`} />
+        <link key="canonical" rel="canonical" href={`${SITE_URL}/`} />
         <script
           key="schema-jsonld"
           type="application/ld+json"

@@ -17,8 +17,8 @@ export const TargetAudienceSection: React.FC = () => {
           <h2 className="text-3xl sm:text-4xl font-black text-white">
             Pre kategórie zákazníkov
           </h2>
-          <p className="text-slate-400 text-base">
-            Každý objekt vyžaduje špecifické technické riešenie. Spoločnosť Marvol s.r.o. dodáva certifikované energetické systémy pre všetky typy nehnuteľností.
+          <p className="text-slate-300 text-base">
+            Každý objekt vyžaduje odlišné technické riešenie. Spoločnosť Marvol s.r.o. navrhuje a inštaluje fotovoltické a batériové systémy pre rodinné domy, firmy aj verejné objekty.
           </p>
         </div>
 
@@ -31,8 +31,8 @@ export const TargetAudienceSection: React.FC = () => {
               {/* Authentic 16:9 Photograph */}
               <div className="relative aspect-video rounded-xl overflow-hidden bg-slate-900">
                 <SmartImage
-                  src="/images/fotovoltika-domacnosti/hero.jpg"
-                  alt="Fotovoltika pre rodinné domy"
+                  src="/realizacie/realizacia-moderny-dom.jpg"
+                  alt="Fotovoltické panely na šikmej streche moderného rodinného domu"
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
@@ -101,8 +101,8 @@ export const TargetAudienceSection: React.FC = () => {
               {/* Authentic 16:9 Photograph */}
               <div className="relative aspect-video rounded-xl overflow-hidden bg-slate-900">
                 <SmartImage
-                  src="/images/fotovoltika-firmy/hero.jpg"
-                  alt="Fotovoltika pre firmy a priemysel"
+                  src="/realizacie/firma-panorama-strechy.jpg"
+                  alt="Panoramatický pohľad na fotovoltické panely na streche priemyselného objektu"
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
@@ -165,8 +165,8 @@ export const TargetAudienceSection: React.FC = () => {
               {/* Authentic 16:9 Photograph */}
               <div className="relative aspect-video rounded-xl overflow-hidden bg-slate-900">
                 <SmartImage
-                  src="/images/bateriove-uloziska/hero.jpg"
-                  alt="Batériové systémy BESS a bytové domy"
+                  src="/realizacie/firma-biela-budova.jpg"
+                  alt="Fotovoltické panely na streche bielej administratívnej budovy"
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />

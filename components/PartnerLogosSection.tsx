@@ -35,13 +35,13 @@ export const PartnerLogosSection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="max-w-3xl mb-12 sm:mb-14">
           <p className="text-sm font-semibold text-amber-400 mb-2">
-            Overení technologickí partneri a dodávatelia
+            Komponenty, s ktorými pracujeme
           </p>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white mb-4">
-            Spolupracujeme s lídrami v oblasti solárnej energie
+            Výrobcovia a dodávatelia v našich inštaláciách
           </h2>
           <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
-            Pre rodinné domy aj firemné fotovoltické inštalácie dodávame overené komponenty od svetových výrobcov s predĺženou zárukou až 25 rokov.
+            Pre rodinné domy aj firemné fotovoltické inštalácie používame panely, striedače, batérie, montážne systémy a elektroinštalačný materiál od nasledujúcich výrobcov a veľkoobchodných dodávateľov.
           </p>
         </div>
       </div>

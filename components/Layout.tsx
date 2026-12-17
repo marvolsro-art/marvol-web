@@ -3,6 +3,9 @@ import Head from 'next/head';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { MobileStickyBar } from '@/components/MobileStickyBar';
+import { SITE_URL } from '@/constants/company';
+
+const IS_PREVIEW_ENV = process.env.NEXT_PUBLIC_IS_PREVIEW === 'true';
 
 export interface LayoutProps {
   children: React.ReactNode;
@@ -23,11 +26,12 @@ export const Layout: React.FC<LayoutProps> = ({
   schema,
   isSubpage = true,
   noindex = false,
-  ogImage = 'https://marvol.sk/og.png',
+  ogImage = `${SITE_URL}/og.png`,
 }) => {
   const fullCanonical = canonicalPath.startsWith('http')
     ? canonicalPath
-    : `https://marvol.sk${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
+    : `${SITE_URL}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
+  const shouldNoindex = noindex || IS_PREVIEW_ENV;
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-slate-950 flex flex-col overflow-x-clip w-full">
@@ -39,7 +43,7 @@ export const Layout: React.FC<LayoutProps> = ({
         <meta
           key="robots"
           name="robots"
-          content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+          content={shouldNoindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
         />
 
         {/* Open Graph / Social metadata */}
@@ -52,7 +56,7 @@ export const Layout: React.FC<LayoutProps> = ({
         <meta key="og:image" property="og:image" content={ogImage} />
         <meta key="og:image:width" property="og:image:width" content="1200" />
         <meta key="og:image:height" property="og:image:height" content="630" />
-        <meta key="og:image:alt" property="og:image:alt" content="Marvol s.r.o. - Fotovoltické riešenia na kľúč" />
+        <meta key="og:image:alt" property="og:image:alt" content="Marvol s.r.o. - Fotovoltické elektrárne a batériové úložiská BESS" />
 
         {/* Twitter Card */}
         <meta key="twitter:card" name="twitter:card" content="summary_large_image" />

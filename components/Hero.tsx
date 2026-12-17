@@ -31,17 +31,17 @@ export const Hero: React.FC = () => {
             {/* Top Tagline Badge */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-800 text-amber-400 text-xs sm:text-sm font-semibold">
               <SunIcon className="w-4 h-4 text-amber-400 shrink-0" />
-              <span>Certifikovaný špecialista na fotovoltiku a energetické riešenia</span>
+              <span>Fotovoltika, batériové úložiská a elektroinštalácie po celom Slovensku</span>
             </div>
 
             {/* Main Headline (max 2-line display hierarchy) */}
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-black tracking-tight leading-[1.12]">
-              Kompletné fotovoltické riešenia na kľúč <span className="text-amber-400">pre domy aj firmy</span>
+              Fotovoltické elektrárne <span className="text-amber-400">pre domy aj firmy</span>
             </h1>
 
             {/* Subheading (>= 16px body copy) */}
             <p className="text-base sm:text-lg text-slate-300 font-normal leading-relaxed max-w-2xl mx-auto lg:mx-0">
-              Spoločnosť <strong className="text-white font-semibold">Marvol s.r.o.</strong> zabezpečuje profesionálny návrh, autorizovanú montáž a servis fotovoltických systémov, batériových úložísk BESS a elektroinštalácií. Znížte náklady na energie až o 80 % s využitím štátnych dotácií SIEA.
+              Spoločnosť <strong className="text-white font-semibold">Marvol s.r.o.</strong> zabezpečuje návrh, montáž a servis fotovoltických systémov, batériových úložísk BESS a elektroinštalácií – vrátane pripojenia do distribučnej siete a podkladov k dotáciám SIEA.
             </p>
 
             {/* Value Triggers (Guarantees & Compliance) */}
@@ -87,18 +87,12 @@ export const Hero: React.FC = () => {
                 </svg>
               </a>
 
-              <a
-                href="#referencie"
-                onClick={(e) => {
-                  if (scrollToHashElement('referencie', 'smooth')) {
-                    e.preventDefault();
-                    window.history.replaceState(null, '', '#referencie');
-                  }
-                }}
+              <Link
+                href="/realizacie"
                 className="px-7 py-3.5 sm:py-4 rounded-xl font-semibold text-slate-200 bg-slate-900/90 hover:bg-slate-800 hover:text-white border border-slate-700/80 transition-colors text-center flex items-center justify-center gap-2 min-h-[48px] tap-target-48"
               >
                 <span>Naše realizácie</span>
-              </a>
+              </Link>
             </div>
 
             {/* Quick Navigation Jump Pills to Primary Subpages */}
@@ -183,18 +177,18 @@ export const Hero: React.FC = () => {
                 <div className={heroCardTab === 'model' ? 'block p-6 sm:p-7 space-y-4' : 'hidden'}>
                   
                   {/* Card Header */}
-                  <div className="flex items-center justify-between pb-3.5">
+                  <div className="flex items-center justify-between gap-2 pb-3.5">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-xl bg-amber-400/10 flex items-center justify-center text-amber-400 font-bold shrink-0">
                         <BoltIcon className="w-5 h-5 text-amber-400" />
                       </div>
                       <div>
-                        <h3 className="font-bold text-white text-base">Modelová úspora</h3>
-                        <p className="text-xs text-slate-400">Fotovoltika 10 kWp + Batéria 10 kWh</p>
+                        <h2 className="font-bold text-white text-base">Modelová úspora</h2>
+                        <p className="text-xs text-slate-400">5,1 kWp + batéria • spotreba 5,5 MWh/rok</p>
                       </div>
                     </div>
-                    <span className="bg-emerald-400/10 text-emerald-400 text-xs px-2.5 py-1 rounded-lg font-bold">
-                      A+ Energetická trieda
+                    <span className="bg-emerald-400/10 text-emerald-400 text-xs px-2.5 py-1 rounded-lg font-bold shrink-0">
+                      0,18 €/kWh
                     </span>
                   </div>
 
@@ -204,31 +198,32 @@ export const Hero: React.FC = () => {
                     {/* Window 1: Pôvodné ročné náklady */}
                     <div className="bg-slate-950 p-3.5 rounded-xl flex items-center justify-between">
                       <span className="text-slate-400 text-sm">Pôvodné ročné náklady:</span>
-                      <span className="text-slate-400 font-bold text-sm line-through">2 400 € / rok</span>
+                      <span className="text-slate-300 font-bold text-sm line-through">990 € / rok</span>
                     </div>
 
                     {/* Window 2: Nové náklady s fotovoltikou */}
                     <div className="bg-slate-950 p-3.5 rounded-xl flex items-center justify-between">
                       <span className="text-slate-400 text-sm">Nové náklady s fotovoltikou:</span>
-                      <span className="text-emerald-400 font-extrabold text-sm">480 € / rok</span>
+                      <span className="text-emerald-400 font-extrabold text-sm">116 € / rok</span>
                     </div>
 
                     {/* Window 3: Čistá ročná úspora */}
-                    <div className="bg-amber-400/10 p-4 rounded-xl flex items-center justify-between">
+                    <div className="bg-amber-400/10 p-4 rounded-xl flex items-center justify-between gap-3">
                       <div>
-                        <p className="text-sm font-semibold text-amber-400">Čistá ročná úspora</p>
-                        <p className="text-2xl font-black text-amber-400 mt-0.5">1 920 €</p>
+                        <p className="text-sm font-semibold text-amber-400">Odhadovaná ročná úspora</p>
+                        <p className="text-2xl font-black text-amber-400 mt-0.5">874 € / rok</p>
                       </div>
                       <div className="text-right">
-                        <p className="text-xs text-slate-400">Návratnosť investície</p>
-                        <p className="text-sm font-bold text-white">cca 3.5 - 4.5 roka</p>
+                        <p className="text-xs text-slate-300">Návratnosť investície</p>
+                        <p className="text-sm font-bold text-white">cca 8,8 roka</p>
+                        <p className="text-[11px] text-slate-300 mt-0.5">bez batérie cca 5,9 roka</p>
                       </div>
                     </div>
 
                     {/* Window 4: Dotácie notice */}
                     <div className="bg-slate-950 p-3 rounded-xl flex items-center gap-2.5 text-xs text-slate-300">
                       <AlertCircleIcon className="w-4 h-4 text-amber-400 shrink-0" />
-                      <span>S dotáciou <strong>Zelená domácnostiam</strong> získate na fotovoltiku <strong>do 1 000 €</strong>, so zvýhodnením <strong>do 1 150 €</strong> (Zelená solidarita až <strong>90 %</strong>).</span>
+                      <span>Model zodpovedá predvolenej zostave v kalkulačke (investícia od <strong>7 655 €</strong> po dotácii Zelená domácnostiam <strong>1 000 €</strong>, so zvýhodnením do <strong>1 150 €</strong>).</span>
                     </div>
 
                   </div>
@@ -256,46 +251,44 @@ export const Hero: React.FC = () => {
                 <div className={heroCardTab === 'photo' ? 'block' : 'hidden'}>
                   <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-950">
                     <SmartImage
-                      src="/images/fotovoltika-domacnosti/hero.jpg"
-                      alt="Reálna inštalácia fotovoltiky pre rodinný dom od Marvol s.r.o."
+                      src="/realizacie/hero-hala-zapad-slnka.jpg"
+                      alt="Fotovoltické panely na plochej streche priemyselnej haly pri západe slnka"
                       sizes="(max-width: 1024px) 100vw, 42vw"
                       priority={true}
                       className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
                     />
                     <div className="absolute inset-0 bg-slate-950/15 pointer-events-none z-10" />
 
-                    <div className="absolute top-3.5 left-3.5 z-10 px-3 py-1 rounded-full bg-slate-950 text-slate-200 text-xs font-semibold flex items-center gap-1.5">
+                    <div className="absolute top-3.5 left-3.5 z-10 px-3 py-1 rounded-full bg-slate-950/90 text-slate-200 text-xs font-semibold flex items-center gap-1.5">
                       <span className="w-2 h-2 rounded-full bg-emerald-400" />
                       <span>Reálna inštalácia Marvol</span>
                     </div>
 
-                    <div className="absolute top-3.5 right-3.5 z-10 px-2.5 py-1 rounded-full bg-amber-400 text-slate-950 font-bold text-xs">
-                      <span>Tier 1 panely</span>
-                    </div>
-
-                    <div className="absolute bottom-3 left-3 right-3 z-10 p-3.5 rounded-xl bg-slate-950 text-xs text-slate-300">
+                    <div className="absolute bottom-3 left-3 right-3 z-10 p-3.5 rounded-xl bg-slate-950/90 text-xs text-slate-300">
                       <div className="flex items-center justify-between font-semibold text-white">
-                        <span>Rodinný dom s LiFePO4 úložiskom</span>
-                        <span className="text-emerald-400 font-bold">Úspora až 80 %</span>
+                        <span>Priemyselná hala – plochá strecha</span>
+                        <Link href="/realizacie" className="text-amber-400 hover:text-amber-300 font-bold">
+                          Všetky realizácie →
+                        </Link>
                       </div>
-                      <p className="text-[11px] text-slate-400 mt-1 line-clamp-1">
-                        Kompletná fotovoltická elektráreň s vybavením dotácie Zelená domácnostiam.
+                      <p className="text-[11px] text-slate-300 mt-1 line-clamp-1">
+                        Ukážka fotovoltických panelov na plochej streche z našich realizácií na Slovensku.
                       </p>
                     </div>
                   </div>
 
                   <div className="p-4 bg-slate-950 grid grid-cols-3 gap-3 text-center">
                     <div>
-                      <p className="text-xl sm:text-2xl font-black text-amber-400">350+</p>
-                      <p className="text-[11px] text-slate-400 mt-0.5">Inštalácií</p>
+                      <p className="text-xl sm:text-2xl font-black text-amber-400">25 r.</p>
+                      <p className="text-[11px] text-slate-300 mt-0.5">Záruka na výkon</p>
                     </div>
                     <div>
-                      <p className="text-xl sm:text-2xl font-black text-white">až 80 %</p>
-                      <p className="text-[11px] text-slate-400 mt-0.5">Úspora nákladov</p>
+                      <p className="text-xl sm:text-2xl font-black text-white">1–2 dni</p>
+                      <p className="text-[11px] text-slate-300 mt-0.5">Montáž domu</p>
                     </div>
                     <div>
-                      <p className="text-xl sm:text-2xl font-black text-emerald-400">100 %</p>
-                      <p className="text-[11px] text-slate-400 mt-0.5">Schválenie SIEA</p>
+                      <p className="text-xl sm:text-2xl font-black text-emerald-400">SIEA</p>
+                      <p className="text-[11px] text-slate-300 mt-0.5">Vybavenie dotácie</p>
                     </div>
                   </div>
                 </div>

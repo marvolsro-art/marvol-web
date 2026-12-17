@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Layout } from '@/components/Layout';
 import { LeadForm } from '@/components/LeadForm';
 import { SmartImage } from '@/components/SmartImage';
-import { COMPANY_DETAILS } from '@/constants/company';
+import { COMPANY_DETAILS, SITE_URL } from '@/constants/company';
 import { SunIcon, BoltIcon, ShieldIcon, FileTextIcon, CheckIcon, PhoneIcon, MailIcon, BuildingOfficeIcon } from '@/components/icons';
 
 export default function RevizieDotacie() {
@@ -133,32 +133,32 @@ export default function RevizieDotacie() {
           '@type': 'ListItem',
           position: 1,
           name: 'Domov',
-          item: 'https://marvol.sk',
+          item: SITE_URL,
         },
         {
           '@type': 'ListItem',
           position: 2,
           name: 'Služby',
-          item: 'https://marvol.sk/#sluzby',
+          item: `${SITE_URL}/#sluzby`,
         },
         {
           '@type': 'ListItem',
           position: 3,
           name: 'Revízie & Dotácie SIEA',
-          item: 'https://marvol.sk/sluzby/revizie-dotacie',
+          item: `${SITE_URL}/sluzby/revizie-dotacie`,
         },
       ],
     },
     {
       '@context': 'https://schema.org',
       '@type': 'Service',
-      '@id': 'https://marvol.sk/sluzby/revizie-dotacie#service',
+      '@id': `${SITE_URL}/sluzby/revizie-dotacie#service`,
       name: 'Úradné revízie fotovoltiky (OPOS) & Dotácie SIEA',
       serviceType: 'Revízie elektrických zariadení OPOS a dotačný servis',
       description:
-        'Odborné prehliadky a skúšky (OPOS) certifikovaným revíznym technikom (§ 24) a vybavenie štátnych dotácií SIEA Zelená domácnostiam (do 1 000 €, so zvýhodnením do 1 150 €) a Zelená podnikom. Rýchlo a spoľahlivo.',
+        'Odborné prehliadky a skúšky (OPOS) revíznym technikom (§ 24) a vybavenie štátnych dotácií SIEA Zelená domácnostiam (do 1 000 €, so zvýhodnením do 1 150 €) a Zelená podnikom.',
       provider: {
-        '@id': 'https://marvol.sk/#organization',
+        '@id': `${SITE_URL}/#organization`,
         '@type': 'LocalBusiness',
         name: COMPANY_DETAILS.legalName,
         telephone: COMPANY_DETAILS.contact.phoneClean,
@@ -280,8 +280,8 @@ export default function RevizieDotacie() {
               <div className="relative group rounded-3xl overflow-hidden border border-slate-700/60  bg-slate-900/90 backdrop-blur-xl">
                 <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/3] overflow-hidden">
                   <SmartImage
-                    src="/images/sluzby/revizie-dotacie.jpg"
-                    alt="Odborná revízia OPOS a merania fotovoltiky Marvol"
+                    src="/realizacie/detail-rozvadzac.jpg"
+                    alt="Detail elektrického rozvádzača s istiacimi prvkami pre fotovoltický systém"
                     sizes="(max-width: 1024px) 100vw, 42vw"
                     priority={true}
                     className="object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
@@ -294,7 +294,7 @@ export default function RevizieDotacie() {
                     <span>Odborná revízia OPOS</span>
                   </div>
                   
-                  <div className="absolute top-4 right-4 z-10 px-3 py-1 bg-sky-500 text-white font-black text-xs font-semibold rounded-full ">
+                  <div className="absolute top-4 right-4 z-10 px-3 py-1 bg-sky-400 text-slate-950 font-black text-xs rounded-full">
                     § 24 MPSVR SR
                   </div>
 
@@ -420,7 +420,7 @@ export default function RevizieDotacie() {
             {workflowSteps.map((step) => (
               <div key={step.step} className="bg-slate-950/60 border border-slate-800 rounded-2xl p-6 relative">
                 <div className="text-4xl font-black text-sky-400/30 mb-2">{step.step}</div>
-                <h4 className="text-lg font-bold text-white mb-2">{step.title}</h4>
+                <h3 className="text-lg font-bold text-white mb-2">{step.title}</h3>
                 <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
                   {step.description}
                 </p>

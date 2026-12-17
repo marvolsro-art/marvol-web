@@ -6,7 +6,7 @@ import { PhoneIcon, MailIcon, MapPinIcon, CheckIcon, LockClosedIcon, CookieIcon 
 export const Footer: React.FC = () => {
   return (
     <footer data-ui="footer" className="bg-slate-950 text-slate-400 text-sm border-t border-slate-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-28 sm:pb-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-28 sm:pb-24">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
           
           {/* Col 1: Brand & Statutory (lg:col-span-2 per § 3a Obch. zák. & § 4 zákona o DPH) */}
@@ -16,17 +16,19 @@ export const Footer: React.FC = () => {
                 <img
                   src="/logos/logo-marvol.svg"
                   alt="Marvol s.r.o."
+                  width={132}
+                  height={50}
                   className="h-10 sm:h-11 w-auto max-w-[190px] object-contain"
                 />
               </Link>
             </div>
             
-            <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
-              Certifikovaný špecialista na fotovoltické elektrárne na kľúč, batériové úložiská BESS a kompletné inžinierske služby s úradnými revíziami po celom Slovensku.
+            <p className="text-xs text-slate-300 leading-relaxed max-w-sm">
+              Fotovoltické elektrárne, batériové úložiská BESS a elektroinštalačné služby s odbornými revíziami po celom Slovensku.
             </p>
 
-            <div className="pt-2 text-xs text-slate-500 space-y-1">
-              <p className="font-semibold text-slate-300">
+            <div className="pt-2 text-xs text-slate-400 space-y-1">
+              <p className="font-semibold text-slate-200">
                 {COMPANY_DETAILS.legalName} | {COMPANY_DETAILS.seat.fullAddress}
               </p>
               <p>
@@ -35,18 +37,18 @@ export const Footer: React.FC = () => {
               <p>
                 {COMPANY_DETAILS.registry.legalNotice}
               </p>
-              <p className="pt-1 text-slate-600">
+              <p className="pt-1 text-slate-400">
                 © {new Date().getFullYear()} {COMPANY_DETAILS.legalName}. Všetky práva vyhradené. • Autor webu:{' '}
                 <a
                   href="mailto:mamachej@gmail.com"
-                  className="text-slate-500 hover:text-amber-400 transition-colors underline-offset-2 hover:underline"
+                  className="text-slate-300 hover:text-amber-400 transition-colors underline-offset-2 hover:underline"
                 >
                   Ing. Matej Machej
                 </a>{' '}
                 (
                 <a
                   href="mailto:mamachej@gmail.com"
-                  className="text-slate-500 hover:text-amber-400 transition-colors"
+                  className="text-slate-300 hover:text-amber-400 transition-colors"
                 >
                   mamachej@gmail.com
                 </a>
@@ -57,7 +59,7 @@ export const Footer: React.FC = () => {
 
           {/* Col 2: Fotovoltika */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold uppercase text-white">Fotovoltika</h4>
+            <h2 className="text-xs font-bold uppercase text-white">Fotovoltika</h2>
             <ul className="space-y-2.5 text-xs">
               <li>
                 <Link href="/fotovoltika-pre-domacnosti" className="hover:text-amber-400 transition-colors">
@@ -75,13 +77,13 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
-                <Link href="/#kalkulacka" className="hover:text-amber-400 transition-colors">
-                  Kalkulačka úspory
+                <Link href="/realizacie" className="hover:text-amber-400 transition-colors">
+                  Realizácie
                 </Link>
               </li>
               <li>
-                <Link href="/#referencie" className="hover:text-amber-400 transition-colors">
-                  Referencie realizácií
+                <Link href="/#kalkulacka" className="hover:text-amber-400 transition-colors">
+                  Kalkulačka úspory
                 </Link>
               </li>
             </ul>
@@ -89,7 +91,7 @@ export const Footer: React.FC = () => {
 
           {/* Col 3: Odborné služby */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold uppercase text-white">Odborné služby</h4>
+            <h2 className="text-xs font-bold uppercase text-white">Odborné služby</h2>
             <ul className="space-y-2.5 text-xs">
               <li>
                 <Link href="/sluzby/navrh-projektu" className="hover:text-amber-400 transition-colors">
@@ -126,7 +128,7 @@ export const Footer: React.FC = () => {
 
           {/* Col 4: Kontakt & Certifikácie */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold uppercase text-white">Kontakt &amp; Právne info</h4>
+            <h2 className="text-xs font-bold uppercase text-white">Kontakt &amp; Právne info</h2>
             <ul className="space-y-2.5 text-xs">
               <li>
                 <a

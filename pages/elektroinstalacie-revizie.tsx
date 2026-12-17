@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Layout } from '@/components/Layout';
 import { LeadForm } from '@/components/LeadForm';
 import { SmartImage } from '@/components/SmartImage';
-import { COMPANY_DETAILS } from '@/constants/company';
+import { COMPANY_DETAILS, SITE_URL } from '@/constants/company';
 import { Check, FileText, Bolt, Shield, BuildingOffice, Phone, Mail, ClipboardIcon as Clipboard, ChevronDown } from '@/components/icons';
 
 export default function ElektroinstalacieRevizie() {
@@ -113,26 +113,26 @@ export default function ElektroinstalacieRevizie() {
           '@type': 'ListItem',
           position: 1,
           name: 'Domov',
-          item: 'https://marvol.sk',
+          item: SITE_URL,
         },
         {
           '@type': 'ListItem',
           position: 2,
           name: 'Elektroinštalácie & Revízie',
-          item: 'https://marvol.sk/elektroinstalacie-revizie',
+          item: `${SITE_URL}/elektroinstalacie-revizie`,
         },
       ],
     },
     {
       '@context': 'https://schema.org',
       '@type': 'Service',
-      '@id': 'https://marvol.sk/elektroinstalacie-revizie#service',
-      name: 'Elektroinštalácie a certifikované revízie OPOS',
+      '@id': `${SITE_URL}/elektroinstalacie-revizie#service`,
+      name: 'Elektroinštalácie a revízie OPOS',
       serviceType: 'Elektromontážne práce a revízne správy',
       description:
-        'Silnoprúdové a slaboprúdové rozvody, bleskozvody, výroba certifikovaných rozvádzačov a vydanie odbornej revíznej správy (OPOS) podľa vyhlášky č. 508/2009 Z. z.',
+        'Silnoprúdové a slaboprúdové rozvody, bleskozvody, výroba rozvádzačov a vydanie odbornej revíznej správy (OPOS) podľa vyhlášky č. 508/2009 Z. z.',
       provider: {
-        '@id': 'https://marvol.sk/#organization',
+        '@id': `${SITE_URL}/#organization`,
         '@type': 'LocalBusiness',
         name: 'Marvol s.r.o.',
         telephone: COMPANY_DETAILS.contact.phoneClean,
@@ -250,8 +250,8 @@ export default function ElektroinstalacieRevizie() {
               <div className="relative group rounded-3xl overflow-hidden border border-slate-800 bg-slate-900">
                 <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/3] overflow-hidden">
                   <SmartImage
-                    src="/images/elektroinstalacie/hero.jpg"
-                    alt="Odborná elektroinštalácia a zapojenie rozvádzača Marvol"
+                    src="/realizacie/detail-rozvadzac.jpg"
+                    alt="Detail zapojenia elektrického rozvádzača s ističmi a prepäťovou ochranou"
                     sizes="(max-width: 1024px) 100vw, 42vw"
                     priority={true}
                     className="object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
@@ -261,7 +261,7 @@ export default function ElektroinstalacieRevizie() {
                   {/* Status Badges */}
                   <div className="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-full bg-slate-950/90 border border-amber-500/40 text-amber-400 font-semibold text-xs flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-amber-400 " />
-                    <span>Certifikované zapojenie rozvádzača</span>
+                    <span>Zapojenie rozvádzača podľa STN</span>
                   </div>
                   
                   <div className="absolute top-4 right-4 z-10 px-3 py-1 bg-amber-400 text-slate-950 font-bold text-xs rounded-full">
@@ -271,7 +271,7 @@ export default function ElektroinstalacieRevizie() {
                   {/* Bottom Image Overlay Details */}
                   <div className="absolute bottom-4 left-4 right-4 z-10 p-4 rounded-2xl bg-slate-950/95 border border-slate-800">
                     <div className="flex items-center justify-between text-xs text-slate-300">
-                      <span className="font-bold text-white text-sm">Certifikované rozvádzače &amp; revízie</span>
+                      <span className="font-bold text-white text-sm">Rozvádzače &amp; revízne merania</span>
                       <span className="text-amber-400 font-bold">100% Kolaudácia</span>
                     </div>
                     <p className="text-xs text-slate-400 mt-1">

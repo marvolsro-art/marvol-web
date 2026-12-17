@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 import { Layout } from '@/components/Layout';
 import { LeadForm } from '@/components/LeadForm';
 import { SmartImage } from '@/components/SmartImage';
-import { COMPANY_DETAILS } from '@/constants/company';
+import { COMPANY_DETAILS, SITE_URL } from '@/constants/company';
 import { SunIcon, BoltIcon, ShieldIcon, FileTextIcon, CheckIcon, PhoneIcon, MailIcon, MapPinIcon, BuildingOfficeIcon } from '@/components/icons';
 
 export default function KontaktPage() {
@@ -19,15 +19,15 @@ export default function KontaktPage() {
   const faqs = [
     {
       q: 'Je technická obhliadka nehnuteľnosti a vypracovanie cenovej ponuky skutočne zadarmo?',
-      a: 'Áno, 100% zadarmo a bez akýchkoľvek skrytých poplatkov či záväzkov. Náš certifikovaný technik príde priamo k vám, zameria strechu a navrhne optimálne riešenie pre vašu spotrebu po celom území Slovenska. Neúčtujeme si žiadne cestovné náklady na obhliadku ani poplatok za projektovú štúdiu.',
+      a: 'Áno, obhliadka aj vypracovanie cenovej ponuky sú bezplatné a nezáväzné. Náš technik zameria strechu a navrhne vhodné riešenie pre vašu spotrebu po celom území Slovenska bez poplatkov za obhliadku.',
     },
     {
       q: 'Ako rýchlo od odoslania kontaktného formulára dostanem odpoveď a kalkuláciu?',
-      a: 'Váš dopyt spracovávame prioritne najneskôr do 48 hodín. Špecialista vás bude telefonicky kontaktovať, preberie vaše energetické potreby a dohodne termín osobnej obhliadky alebo zašle orientačný technický návrh s kalkuláciou úspor.',
+      a: 'Váš dopyt spracujeme najneskôr do 48 hodín. Špecialista vás bude telefonicky kontaktovať, preberie vaše požiadavky a dohodne termín obhliadky alebo zašle orientačný technický návrh.',
     },
     {
-      q: 'Pomôžete nám s vybavením štátnej dotácie SIEA na kľúč?',
-      a: 'Celú administratívu dotácie (Zelená domácnostiam do 1 000 €, so zvýhodnením do 1 150 € pri fotovoltike, resp. Zelená solidarita do 90 % a Zelená podnikom pre firmy do 50 %) vyriešime za vás na kľúč. Ako registrovaný oprávnený zhotoviteľ SIEA zabezpečíme kompletnú online rezerváciu prostriedkov aj podanie žiadosti o vyplatenie priamo na váš účet.',
+      q: 'Pomôžete nám s vybavením štátnej dotácie SIEA?',
+      a: 'Celú administratívu dotácie (Zelená domácnostiam do 1 000 €, so zvýhodnením do 1 150 € pri fotovoltike, resp. Zelená solidarita do 90 % a Zelená podnikom pre firmy do 50 %) vyriešime za vás. Ako registrovaný oprávnený zhotoviteľ SIEA zabezpečíme online rezerváciu prostriedkov aj podanie žiadosti o vyplatenie na váš účet.',
     },
   ];
 
@@ -40,32 +40,32 @@ export default function KontaktPage() {
           '@type': 'ListItem',
           position: 1,
           name: 'Domov',
-          item: 'https://marvol.sk',
+          item: SITE_URL,
         },
         {
           '@type': 'ListItem',
           position: 2,
           name: 'Kontakt',
-          item: 'https://marvol.sk/kontakt',
+          item: `${SITE_URL}/kontakt`,
         },
       ],
     },
     {
       '@context': 'https://schema.org',
       '@type': 'ContactPage',
-      '@id': 'https://marvol.sk/kontakt#webpage',
-      url: 'https://marvol.sk/kontakt',
+      '@id': `${SITE_URL}/kontakt#webpage`,
+      url: `${SITE_URL}/kontakt`,
       name: 'Kontakt a bezplatná konzultácia | Marvol s.r.o. Vrútky',
       description:
         `Kontaktujte špecialistov na fotovoltiku Marvol s.r.o. Obhliadky po celom Slovensku zdarma. Telefón: ${COMPANY_DETAILS.contact.phone}, e-mail: ${COMPANY_DETAILS.contact.email}. Sídlo: Vrútky.`,
       mainEntity: {
         '@type': 'LocalBusiness',
-        '@id': 'https://marvol.sk/#organization',
+        '@id': `${SITE_URL}/#organization`,
         name: COMPANY_DETAILS.legalName,
         alternateName: COMPANY_DETAILS.shortName,
         telephone: COMPANY_DETAILS.contact.phoneClean,
         email: COMPANY_DETAILS.contact.email,
-        url: 'https://marvol.sk',
+        url: SITE_URL,
         address: {
           '@type': 'PostalAddress',
           streetAddress: COMPANY_DETAILS.seat.street,
@@ -174,34 +174,34 @@ export default function KontaktPage() {
               </div>
             </div>
 
-            {/* Office & Showroom Visual Banner */}
-            <div className="mt-10 rounded-3xl overflow-hidden border border-slate-800 bg-slate-900/60  relative group">
+            {/* Real Technical Installations Visual Banner */}
+            <div className="mt-10 rounded-3xl overflow-hidden border border-slate-800 bg-slate-900/60 relative group">
               <div className="relative aspect-[21/9] sm:aspect-[24/9] min-h-[220px] overflow-hidden">
                 <SmartImage
-                  src="/images/kontakt/hero.jpg"
-                  alt="Zákaznícke centrum a showroom technológií Marvol"
+                  src="/realizacie/detail-striedace-rozvadzace.jpg"
+                  alt="Nainštalované striedače a rozvádzače z technickej realizácie spoločnosti Marvol"
                   sizes="100vw"
                   priority={true}
                   className="object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-slate-950/40 z-10 pointer-events-none" />
+                <div className="absolute inset-0 bg-slate-950/50 z-10 pointer-events-none" />
                 
-                <div className="absolute top-4 left-4 z-10 px-3.5 py-1.5 rounded-full bg-slate-950/85 backdrop-blur-md border border-amber-500/40 text-amber-400 font-semibold text-xs flex items-center gap-1.5 ">
+                <div className="absolute top-4 left-4 z-10 px-3.5 py-1.5 rounded-full bg-slate-950/85 backdrop-blur-md border border-amber-500/40 text-amber-400 font-semibold text-xs flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-                  <span>Zákaznícke centrum a showroom</span>
+                  <span>Technické zázemie &amp; realizácie Marvol</span>
                 </div>
 
                 <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                   <div className="space-y-1">
-                    <h3 className="text-lg sm:text-xl font-black text-white">
-                      Radi vás privítame na osobnej konzultácii
-                    </h3>
-                    <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
-                      Prekonzultujte technické parametre vášho projektu, pozrite si ukážky technológií a dohodnite bezplatnú obhliadku.
+                    <h2 className="text-lg sm:text-xl font-black text-white">
+                      Odborná konzultácia a bezplatná obhliadka u vás
+                    </h2>
+                    <p className="text-xs sm:text-sm text-slate-200 max-w-xl">
+                      Prekonzultujte technické parametre vášho projektu s našimi technikmi a dohodnite si obhliadku priamo na mieste realizácie.
                     </p>
                   </div>
                   <div className="shrink-0 flex items-center gap-2">
-                    <span className="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-black text-xs ">
+                    <span className="px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-black text-xs">
                       {COMPANY_DETAILS.seat.city}
                     </span>
                   </div>
@@ -353,7 +353,7 @@ export default function KontaktPage() {
                   <div className="flex justify-between py-1.5 ">
                     <span className="text-slate-400">Registrácia:</span>
                     <span className="text-right text-[11px] max-w-[220px]">
-                      Mestský súd Žilina (pôvodne Okresný súd Žilina), oddiel: Sro, vložka č. 74765/L
+                      {COMPANY_DETAILS.registry.court}, oddiel: {COMPANY_DETAILS.registry.section}, vložka č. {COMPANY_DETAILS.registry.insertNumber}
                     </span>
                   </div>
                   <div className="flex justify-between py-1.5">

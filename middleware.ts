@@ -1,9 +1,21 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
-export function middleware(_request: NextRequest) {
-  // Full marketing site & all subpages enabled on the preview branch
-  return NextResponse.next();
+export function middleware(request: NextRequest) {
+  const response = NextResponse.next();
+
+  // Prevent search engines from indexing preview / staging deployments while keeping production indexable
+  const host = (request.headers.get('host') || '').toLowerCase();
+  const isPreviewHost =
+    process.env.VERCEL_ENV === 'preview' ||
+    host.endsWith('.vercel.app') ||
+    host.endsWith('.netlify.app');
+
+  if (isPreviewHost) {
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+  }
+
+  return response;
 }
 
 export const config = {

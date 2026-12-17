@@ -4,9 +4,9 @@ export const WhyUsSection: React.FC = () => {
   const pillars = [
     {
       metric: '25 rokov',
-      title: 'Lineárna garancia výkonu a Tier-1 komponenty',
-      description: 'Inštalujeme výhradne špičkové fotovoltické panely a overené asymetrické hybridné striedače s garantovanou degradáciou pod 0,4 % ročne.',
-      tag: 'Tier-1 komponenty s predĺženou zárukou',
+      title: 'Lineárna garancia výkonu panelov',
+      description: 'Inštalujeme monokryštalické fotovoltické panely a trojfázové hybridné striedače s dlhodobou zárukou výrobcu a nízkou ročnou degradáciou výkonu.',
+      tag: 'Komponenty s dlhodobou zárukou',
     },
     {
       metric: '100 %',
@@ -76,11 +76,11 @@ export const WhyUsSection: React.FC = () => {
         {/* Bottom Statutory Trust Strip */}
         <div className="bg-slate-900/80 p-6 sm:p-8 rounded-3xl flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="space-y-1 text-center sm:text-left">
-            <h4 className="text-lg font-bold text-white">
+            <h3 className="text-lg font-bold text-white">
               Hľadáte energetické riešenie s reálnou návratnosťou?
-            </h4>
-            <p className="text-slate-400 text-sm">
-              Pripravíme pre vás nezáväzný technický návrh s možnosťou 3D vizualizácie a presný rozpočet bez akýchkoľvek záväzkov.
+            </h3>
+            <p className="text-slate-300 text-sm">
+              Pripravíme pre vás nezáväzný technický návrh s možnosťou 3D vizualizácie a orientačný rozpočet.
             </p>
           </div>
           <a

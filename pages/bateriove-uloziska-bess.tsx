@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Layout } from '@/components/Layout';
 import { LeadForm } from '@/components/LeadForm';
 import { SmartImage } from '@/components/SmartImage';
-import { COMPANY_DETAILS } from '@/constants/company';
+import { COMPANY_DETAILS, SITE_URL } from '@/constants/company';
 import { Check, Shield, Bolt, Car, Phone, Mail, ChevronDown } from '@/components/icons';
 
 export default function BaterioveUloziskaBess() {
@@ -29,7 +29,7 @@ export default function BaterioveUloziskaBess() {
         'Hĺbka vybitia až 95% (DoD) bez degradácie kapacity',
         'Prepnutie do záložného režimu za menej ako 20 milisekúnd',
         'Možnosť postupného dokupovania batériových modulov',
-        'Plná integrácia so špičkovými asymetrickými hybridnými striedačmi',
+        'Plná integrácia s trojfázovými hybridnými striedačmi',
       ],
     },
     {
@@ -100,26 +100,26 @@ export default function BaterioveUloziskaBess() {
           '@type': 'ListItem',
           position: 1,
           name: 'Domov',
-          item: 'https://marvol.sk',
+          item: SITE_URL,
         },
         {
           '@type': 'ListItem',
           position: 2,
           name: 'Batériové úložiská BESS & Wallbox',
-          item: 'https://marvol.sk/bateriove-uloziska-bess',
+          item: `${SITE_URL}/bateriove-uloziska-bess`,
         },
       ],
     },
     {
       '@context': 'https://schema.org',
       '@type': 'Service',
-      '@id': 'https://marvol.sk/bateriove-uloziska-bess#service',
+      '@id': `${SITE_URL}/bateriove-uloziska-bess#service`,
       name: 'Batériové úložiská BESS a Wallbox nabíjacie stanice',
       serviceType: 'Inštalácia batériových systémov a nabíjacej infraštruktúry',
       description:
         'Kapacitné batériové systémy LiFePO4 (od 5 kWh do 120+ kWh) s núdzovým UPS zálohovaním a inteligentným nabíjaním elektromobilov zo slnka.',
       provider: {
-        '@id': 'https://marvol.sk/#organization',
+        '@id': `${SITE_URL}/#organization`,
         '@type': 'LocalBusiness',
         name: 'Marvol s.r.o.',
         telephone: COMPANY_DETAILS.contact.phoneClean,
@@ -196,7 +196,7 @@ export default function BaterioveUloziskaBess() {
               </h1>
 
               <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-                Neplytvajte solárnou energiou do siete za zlomkové ceny. Uložte si prebytky do bezpečných <strong className="text-white">LiFePO4 batérií</strong> s mikrosekundovým záložným režimom (UPS) a nabíjajte svoj elektromobil čistou energiou zo slnka.
+                Uložte si denné prebytky do bezpečných <strong className="text-white">LiFePO4 batérií</strong> s rýchlym prepnutím na záložný režim (UPS do 20 ms) a nabíjajte elektromobil energiou z vlastnej strechy.
               </p>
 
               {/* Quick Specs Pillars */}
@@ -237,8 +237,8 @@ export default function BaterioveUloziskaBess() {
               <div className="relative group rounded-3xl overflow-hidden border border-slate-800 bg-slate-900">
                 <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/3] overflow-hidden">
                   <SmartImage
-                    src="/images/bateriove-uloziska/hero.jpg"
-                    alt="Batériové úložisko BESS a smart EV Wallbox Marvol"
+                    src="/realizacie/bess-baterie.jpg"
+                    alt="Modulárne LiFePO4 batériové úložisko nainštalované v technickej miestnosti"
                     sizes="(max-width: 1024px) 100vw, 42vw"
                     priority={true}
                     className="object-cover object-center transform group-hover:scale-105 transition-transform duration-700"

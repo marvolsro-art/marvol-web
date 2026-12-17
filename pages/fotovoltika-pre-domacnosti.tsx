@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Layout } from '@/components/Layout';
 import { LeadForm } from '@/components/LeadForm';
 import { SmartImage } from '@/components/SmartImage';
-import { COMPANY_DETAILS } from '@/constants/company';
+import { COMPANY_DETAILS, SITE_URL } from '@/constants/company';
 import { Check, Sun, Bolt, Battery, Phone, Mail, BuildingOffice, ChevronDown } from '@/components/icons';
 
 export default function FotovoltikaPreDomacnosti() {
@@ -20,24 +20,24 @@ export default function FotovoltikaPreDomacnosti() {
       a: 'Z národného projektu Zelená domácnostiam II (SIEA) môžete získať štátny príspevok v základnej sadzbe 500 € na 1 kW inštalovaného výkonu (podporovaný výkon max. 2 kW, teda do 1 000 €). Pri splnení podmienok zvýhodnenia +15 % (oblasť riadenia kvality ovzdušia alebo ukončenie kúrenia tuhým palivom) je sadzba 575 €/kW, teda do 1 150 €, vždy najviac 50 % oprávnených výdavkov. Pre nízkopríjmové domácnosti v programe Zelená solidarita predstavuje podpora až do 90 % oprávnených výdavkov. Spoločnosť Marvol s.r.o. vybaví celú online rezerváciu a administratívu.',
     },
     {
-      q: 'Ako dlho trvá kompletná inštalácia fotovoltickej elektrárne na kľúč?',
-      a: 'Samotná fyzická montáž panelov na strechu, inštalácia striedača, batérie a elektroinštalačné prepojenie trvá našim certifikovaným technikom obvykle 1 až 2 pracovné dni. Celý proces vrátane vstupnej obhliadky, schválenia žiadosti u distribučnej spoločnosti (SSD, ZSD alebo VSD), online rezervácie dotácie v systéme SIEA a oficiálnej revízie trvá štandardne 3 až 5 týždňov.',
+      q: 'Ako dlho trvá inštalácia fotovoltickej elektrárne pre rodinný dom?',
+      a: 'Samotná fyzická montáž panelov na strechu, inštalácia striedača, batérie a elektroinštalačné prepojenie trvá našim technikom obvykle 1 až 2 pracovné dni. Celý proces vrátane vstupnej obhliadky, schválenia žiadosti u distribučnej spoločnosti (SSD, ZSD alebo VSD), online rezervácie dotácie v systéme SIEA a oficiálnej revízie trvá štandardne 3 až 5 týždňov.',
     },
     {
       q: 'Čo sa stane s prebytočnou vyrobenou elektrinou počas slnečných dní?',
-      a: 'Pokiaľ máte hybridný systém s batériou (LiFePO4), všetka prebytočná energia sa ukladá do vášho vlastného úložiska, odkiaľ ju čerpáte večer a v noci. Pokiaľ je batéria plne nabitá, prebytky môžete posielať do distribučnej siete v rámci služby Virtuálna batéria (od vášho dodávateľa elektriny) alebo ich využiť na ohrev vody v bojleri či nabíjanie elektromobilu.',
+      a: 'Pokiaľ máte hybridný systém s batériou (LiFePO4), prebytočná energia sa ukladá do vlastného úložiska, odkiaľ ju čerpáte večer a v noci. Pokiaľ je batéria plne nabitá, prebytky môžete posielať do distribučnej siete v rámci služby Virtuálna batéria (od vášho dodávateľa elektriny) alebo ich využiť na ohrev vody v bojleri či nabíjanie elektromobilu.',
     },
     {
       q: 'Funguje fotovoltika aj v zime, pri zamračenej oblohe alebo snežení?',
-      a: 'Áno. Prémiové Tier 1 fotovoltické panely využívajú difúzne denné svetlo a vyrábajú elektrinu aj pri zamračenom počasí či miernom daždi. Výroba v zime je pochopiteľne nižšia kvôli kratšiemu slnečnému svitu a nižšej trajektórii slnka (cca 20–25% letného výkonu), avšak systém stále pomáha kryť stálu spotrebu domu (chladnička, stála spotreba, router, osvetlenie).',
+      a: 'Áno. Monokryštalické fotovoltické panely využívajú difúzne denné svetlo a vyrábajú elektrinu aj pri zamračenom počasí či miernom daždi. Výroba v zime je nižšia kvôli kratšiemu slnečnému svitu a nižšej trajektórii slnka (cca 20–25 % letného výkonu), systém však stále pomáha kryť stálu spotrebu domu (chladnička, router, osvetlenie).',
     },
     {
       q: 'Aká je životnosť fotovoltických panelov, meniča a batérií?',
-      a: 'Námi dodávané Tier-1 fotovoltické panely majú lineárnu garanciu výkonu 25 rokov (garantovaný minimálny výkon po 25 rokoch). Hybridné meniče majú životnosť 12–15 rokov s možnosťou predĺženej záruky na 10 rokov. Batérie s chémiou LiFePO4 zvládnu viac ako 6 000 plných nabíjacích cyklov, čo pri bežnom dennom cyklovaní predstavuje životnosť 16 až 20 rokov.',
+      a: 'Dodávané fotovoltické panely majú lineárnu garanciu výkonu 25 rokov od výrobcu. Hybridné meniče majú bežnú životnosť 12–15 rokov s možnosťou predĺženej záruky na 10 rokov. Batérie s chémiou LiFePO4 zvládnu viac ako 6 000 nabíjacích cyklov, čo pri bežnom dennom cyklovaní predstavuje životnosť 16 až 20 rokov.',
     },
     {
       q: 'Vybaví Marvol s.r.o. celú komunikáciu s distribučnou spoločnosťou a štátom?',
-      a: 'Áno, garantujeme 100% bezstarostný proces bez byrokracie. Pripravíme žiadosť o pripojenie do distribučnej sústavy (Stredoslovenská distribučná SSD, Západoslovenská ZSD, Východoslovenská VSD), vypracujeme projektovú dokumentáciu skutočného vyhotovenia, vydáme úradnú revíznu správu (OPOS) a zabezpečíme online rezerváciu dotácie v portáli SIEA Zelená domácnostiam.',
+      a: 'Áno. Pripravíme žiadosť o pripojenie do distribučnej sústavy (SSD, ZSD, VSD), vypracujeme dokumentáciu skutočného vyhotovenia, vydáme revíznu správu (OPOS) a zabezpečíme online rezerváciu dotácie v portáli SIEA Zelená domácnostiam.',
     },
   ];
 
@@ -50,26 +50,26 @@ export default function FotovoltikaPreDomacnosti() {
           '@type': 'ListItem',
           position: 1,
           name: 'Domov',
-          item: 'https://marvol.sk',
+          item: SITE_URL,
         },
         {
           '@type': 'ListItem',
           position: 2,
           name: 'Fotovoltika pre domácnosti',
-          item: 'https://marvol.sk/fotovoltika-pre-domacnosti',
+          item: `${SITE_URL}/fotovoltika-pre-domacnosti`,
         },
       ],
     },
     {
       '@context': 'https://schema.org',
       '@type': 'Service',
-      '@id': 'https://marvol.sk/fotovoltika-pre-domacnosti#service',
-      name: 'Fotovoltika pre rodinné domy na kľúč',
+      '@id': `${SITE_URL}/fotovoltika-pre-domacnosti#service`,
+      name: 'Fotovoltika pre rodinné domy',
       serviceType: 'Inštalácia fotovoltických systémov pre domácnosti',
       description:
-        'Kompletné dodanie a montáž fotovoltických elektrární pre rodinné domy s vybavením dotácie Zelená domácnostiam v schéme SIEA (do 1 000 €, so zvýhodnením do 1 150 €, Solidarita až do 90 %).',
+        'Dodanie a montáž fotovoltických elektrární pre rodinné domy s vybavením dotácie Zelená domácnostiam v schéme SIEA (do 1 000 €, so zvýhodnením do 1 150 €, Solidarita až do 90 %).',
       provider: {
-        '@id': 'https://marvol.sk/#organization',
+        '@id': `${SITE_URL}/#organization`,
         '@type': 'LocalBusiness',
         name: 'Marvol s.r.o.',
         telephone: COMPANY_DETAILS.contact.phoneClean,
@@ -104,7 +104,7 @@ export default function FotovoltikaPreDomacnosti() {
   return (
     <Layout
       title="Fotovoltika pre rodinné domy | Dotácia SIEA | Marvol s.r.o."
-      description="Fotovoltika pre rodinné domy na kľúč. Získajte štátnu dotáciu SIEA do 1 000 € (so zvýhodnením do 1 150 €) a znížte účty za elektrinu až o 80 %. Projekt, montáž a revízia bez starostí."
+      description="Fotovoltika pre rodinné domy od projektu po revíziu. Získajte štátnu dotáciu SIEA do 1 000 € (so zvýhodnením do 1 150 €) a znížte ročné účty za elektrinu."
       canonicalPath="/fotovoltika-pre-domacnosti"
       schema={jsonLdSchema}
       isSubpage={true}
@@ -141,7 +141,7 @@ export default function FotovoltikaPreDomacnosti() {
               </div>
 
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1]">
-                Fotovoltika pre rodinné domy <span className="text-amber-400">na kľúč</span>
+                Fotovoltika pre <span className="text-amber-400">rodinné domy</span>
               </h1>
 
               <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
@@ -180,8 +180,8 @@ export default function FotovoltikaPreDomacnosti() {
               <div className="relative group rounded-3xl overflow-hidden border border-slate-800 bg-slate-900">
                 <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/3] overflow-hidden">
                   <SmartImage
-                    src="/images/fotovoltika-domacnosti/hero.jpg"
-                    alt="Inštalácia fotovoltiky pre rodinný dom Marvol"
+                    src="/realizacie/realizacia-dom-kopce.jpg"
+                    alt="Fotovoltické panely nainštalované na streche rodinného domu v podhorskom prostredí"
                     sizes="(max-width: 1024px) 100vw, 42vw"
                     priority={true}
                     className="object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
@@ -203,7 +203,7 @@ export default function FotovoltikaPreDomacnosti() {
                 <div className="p-4 sm:p-5 grid grid-cols-2 gap-3 bg-slate-900 text-xs">
                   <div className="flex items-center gap-2 text-slate-300">
                     <Check className="w-4 h-4 text-emerald-400 shrink-0 inline-block" />
-                    <span>Tier-1 fotovoltické panely</span>
+                    <span>Overené fotovoltické panely</span>
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
                     <Check className="w-4 h-4 text-emerald-400 shrink-0 inline-block" />
@@ -239,7 +239,7 @@ export default function FotovoltikaPreDomacnosti() {
               Komponenty s overenou 25-ročnou životnosťou
             </h2>
             <p className="text-slate-400 text-sm sm:text-base">
-              Neinštalujeme no-name komponenty. Pre vaše domovy volíme výhradne Tier-1 technológie, ktoré garantujú maximálnu bezpečnosť, vysokú účinnosť a bezproblémový servis.
+              Pre rodinné domy volíme komponenty overených výrobcov s dostupným servisom a dlhodobou zárukou na výkon.
             </p>
           </div>
 
@@ -249,14 +249,14 @@ export default function FotovoltikaPreDomacnosti() {
               <div className="w-12 h-12 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400">
                 <Sun className="w-6 h-6 text-amber-400" />
               </div>
-              <h3 className="text-xl font-black text-white">Tier 1 fotovoltické panely</h3>
+              <h3 className="text-xl font-black text-white">Monokryštalické fotovoltické panely</h3>
               <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
-                Inštalujeme výhradne fotovoltické panely od overených výrobcov svetového ratingu Tier 1 (BloombergNEF). Tento elitný štandard zaručuje 100% robotizovanú výrobu bez mikroskopických chýb, špičkovú účinnosť nad 22,5% a mimoriadny energetický zisk aj pri difúznom svetle, zamračenej oblohe či rannom a večernom osvetlení.
+                Inštalujeme monokryštalické panely z rebríčka BloombergNEF Tier 1 (napr. AIKO, JA Solar, Jinko, LONGi, Trina) s účinnosťou nad 22 % a dobrým výkonom aj pri difúznom svetle alebo zamračenej oblohe.
               </p>
               <ul className="text-xs text-slate-300 space-y-1.5 pt-2">
-                <li>• 12 až 25 rokov produktová záruka</li>
+                <li>• 12 až 25 rokov produktová záruka výrobcu</li>
                 <li>• 25 rokov lineárna garancia výkonu</li>
-                <li>• Celočierny elegantný Full-Black dizajn</li>
+                <li>• Celočierne prevedenie Full-Black</li>
               </ul>
             </div>
 
@@ -265,14 +265,14 @@ export default function FotovoltikaPreDomacnosti() {
               <div className="w-12 h-12 rounded-xl bg-sky-400/10 border border-sky-400/20 flex items-center justify-center text-sky-400">
                 <Bolt className="w-6 h-6 text-sky-400" />
               </div>
-              <h3 className="text-xl font-black text-white">Asymetrické hybridné striedače</h3>
+              <h3 className="text-xl font-black text-white">Trojfázové hybridné striedače</h3>
               <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
-                Používame moderné trojfázové hybridné meniče s plnou asymetriou. To znamená, že ak máte na jednej fáze zapnutú rýchlovarnú kanvicu a na druhej nič, menič pošle energiu presne tam, kde vzniká spotreba.
+                Používame trojfázové hybridné meniče s asymetrickým riadením fáz. Keď na jednej fáze zapnete výkonný spotrebič, striedač nasmeruje vyrobenú energiu presne tam, kde vzniká spotreba.
               </p>
               <ul className="text-xs text-slate-300 space-y-1.5 pt-2">
-                <li>• Mikrosekundový záložný výstup UPS / EPS</li>
+                <li>• Záložný výstup UPS / EPS s prepnutím do 20 ms</li>
                 <li>• Integrovaná prepäťová ochrana DC aj AC typu II</li>
-                <li>• Mobilná aplikácia pre iOS aj Android v slovenčine</li>
+                <li>• Mobilná aplikácia pre iOS aj Android</li>
               </ul>
             </div>
 
@@ -299,8 +299,8 @@ export default function FotovoltikaPreDomacnosti() {
               <div className="lg:col-span-7 relative group rounded-2xl overflow-hidden border border-slate-800">
                 <div className="aspect-[16/9] overflow-hidden relative">
                   <SmartImage
-                    src="/images/fotovoltika-domacnosti/hybrid-system.jpg"
-                    alt="Inštalácia hybridného striedača a LiFePO4 batérie Marvol"
+                    src="/realizacie/bess-striedac.jpg"
+                    alt="Hybridný striedač a batériové úložisko zapojené v technickej miestnosti"
                     sizes="(max-width: 1024px) 100vw, 58vw"
                     className="object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
                   />
@@ -355,7 +355,7 @@ export default function FotovoltikaPreDomacnosti() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 relative">
               <div className="text-3xl font-black text-amber-400/40 mb-2">1</div>
-              <h4 className="text-lg font-bold text-white mb-2">Bezplatná obhliadka</h4>
+              <h3 className="text-lg font-bold text-white mb-2">Bezplatná obhliadka</h3>
               <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
                 Náš technik zameria strechu, preverí orientáciu a stav elektroinštalácie a navrhne optimálny výkon pre vašu spotrebu.
               </p>
@@ -363,7 +363,7 @@ export default function FotovoltikaPreDomacnosti() {
 
             <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 relative">
               <div className="text-3xl font-black text-amber-400/40 mb-2">2</div>
-              <h4 className="text-lg font-bold text-white mb-2">Projekt a žiadosť</h4>
+              <h3 className="text-lg font-bold text-white mb-2">Projekt a žiadosť</h3>
               <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
                 Pripravíme technickú dokumentáciu pre distribúciu (SSD/ZSD/VSD) a zabezpečíme online rezerváciu dotácie v portáli SIEA Zelená domácnostiam.
               </p>
@@ -371,15 +371,15 @@ export default function FotovoltikaPreDomacnosti() {
 
             <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 relative">
               <div className="text-3xl font-black text-amber-400/40 mb-2">3</div>
-              <h4 className="text-lg font-bold text-white mb-2">Montáž za 1–2 dni</h4>
+              <h3 className="text-lg font-bold text-white mb-2">Montáž za 1–2 dni</h3>
               <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
-                Naši certifikovaní montážnici osadia panely, zapoja hybridný striedač, batériu a bezpečnostné ochrany bez poškodenia strešnej krytiny.
+                Naši montážnici osadia panely, zapoja hybridný striedač, batériu a bezpečnostné ochrany bez poškodenia strešnej krytiny.
               </p>
             </div>
 
             <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 relative">
               <div className="text-3xl font-black text-amber-400/40 mb-2">4</div>
-              <h4 className="text-lg font-bold text-white mb-2">Revízia a spustenie</h4>
+              <h3 className="text-lg font-bold text-white mb-2">Revízia a spustenie</h3>
               <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
                 Vydáme úradnú revíznu správu (OPOS), odovzdáme systém distribučnej spoločnosti na osadenie 4-kvadrantného elektromera a zaškolíme vás do mobilnej aplikácie.
               </p>

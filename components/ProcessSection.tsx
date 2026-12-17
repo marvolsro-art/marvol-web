@@ -14,6 +14,7 @@ interface ProcessStep {
   title: string;
   description: string;
   image: string;
+  imageAlt: string;
   subpage: string;
   icon: React.ComponentType<{ className?: string }>;
 }
@@ -22,41 +23,46 @@ export const ProcessSection: React.FC = () => {
   const steps: ProcessStep[] = [
     {
       step: 1,
-      title: 'Bezplatná obhliadka',
-      description: 'Posúdenie nosnosti strechy, orientácie a stavu elektroinštalácie na mieste.',
-      image: '/images/sluzby/poradenstvo.jpg',
+      title: 'Konzultácia & obhliadka',
+      description: 'Posúdenie strechy, orientácie a stavu elektroinštalácie priamo na mieste.',
+      image: '/realizacie/realizacia-pozemna-1.jpg',
+      imageAlt: 'Pozemná fotovoltická konštrukcia v teréne z realizácie Marvol',
       subpage: '/sluzby/konzultacie-poradenstvo',
       icon: PhoneIcon,
     },
     {
       step: 2,
       title: 'Technický návrh & simulácia',
-      description: 'Prepočet výroby a návratnosti s možnosťou fotometrickej 3D vizualizácie v PVSOL.',
-      image: '/images/sluzby/navrh-projektu.jpg',
+      description: 'Prepočet výroby a návratnosti s možnosťou 3D vizualizácie v PVSOL.',
+      image: '/realizacie/pred-hala.jpg',
+      imageAlt: 'Letecký záber plochej strechy haly ako podklad pre návrh fotovoltiky',
       subpage: '/sluzby/navrh-projektu',
       icon: FileTextIcon,
     },
     {
       step: 3,
-      title: 'Montáž na kľúč',
-      description: 'Certifikovaná inštalácia panelov, nosných konštrukcií, striedača a úložiska.',
-      image: '/images/sluzby/montaz-instalacia.jpg',
+      title: 'Montáž a inštalácia',
+      description: 'Inštalácia nosných konštrukcií, fotovoltických panelov, striedača a batérie.',
+      image: '/realizacie/detail-konstrukcia.jpg',
+      imageAlt: 'Detail hliníkovej nosnej konštrukcie pre uchytenie fotovoltických panelov',
       subpage: '/sluzby/instalacia-montaz',
       icon: WrenchIcon,
     },
     {
       step: 4,
-      title: 'Bezpečnosť & DC ochrana',
-      description: 'Inštalácia DC odpínačov Rapid Shutdown a prepäťovej ochrany podľa STN.',
-      image: '/images/sluzby/protipoziarna-ochrana.jpg',
+      title: 'Zapojenie & DC ochrana',
+      description: 'Zapojenie DC/AC rozvádzačov, prepäťovej ochrany a bezpečnostných prvkov podľa STN.',
+      image: '/realizacie/detail-zapojenie.jpg',
+      imageAlt: 'Detail zapojenia DC rozvádzača s prepäťovou a istiacou ochranou',
       subpage: '/sluzby/protipoziarna-ochrana-bezpecne-napatie',
       icon: ShieldIcon,
     },
     {
       step: 5,
       title: 'Revízia OPOS & SIEA',
-      description: 'Revízna správa § 24, odovzdanie do siete distribúcie a vyplatenie dotácie.',
-      image: '/images/sluzby/revizie-dotacie.jpg',
+      description: 'Revízna správa § 24, pripojenie do distribučnej siete a podklady pre dotáciu.',
+      image: '/realizacie/detail-rozvadzac.jpg',
+      imageAlt: 'Detail zapojeného elektrického rozvádzača pripraveného na revíziu OPOS',
       subpage: '/sluzby/revizie-dotacie',
       icon: CheckIcon,
     },
@@ -74,8 +80,8 @@ export const ProcessSection: React.FC = () => {
           <h2 className="text-3xl sm:text-5xl font-black text-white">
             Ako prebieha realizácia fotovoltiky?
           </h2>
-          <p className="text-slate-400 text-base sm:text-lg">
-            S Marvol s.r.o. nemáte žiadne starosti. Celý proces od návrhu po dotácie vyriešime za vás.
+          <p className="text-slate-300 text-base sm:text-lg">
+            Päť prehľadných krokov od obhliadky a projektu po revíziu a pripojenie do distribučnej siete.
           </p>
         </div>
 
@@ -93,7 +99,7 @@ export const ProcessSection: React.FC = () => {
                   <div className="relative aspect-video rounded-xl overflow-hidden bg-slate-900">
                     <SmartImage
                       src={step.image}
-                      alt={step.title}
+                      alt={step.imageAlt}
                       sizes="(max-width: 768px) 100vw, (max-width: 1024px) 33vw, 20vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />

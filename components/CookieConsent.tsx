@@ -107,6 +107,7 @@ export const CookieConsent: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
   const [showCookieTable, setShowCookieTable] = useState(false);
+  const [hideFloatingTrigger, setHideFloatingTrigger] = useState(false);
 
   // Preference state
   const [preferences, setPreferences] = useState(false);
@@ -154,6 +155,35 @@ export const CookieConsent: React.FC = () => {
     window.addEventListener('openCookieSettings', handleOpen);
     return () => window.removeEventListener('openCookieSettings', handleOpen);
   }, []);
+
+  // Hide the floating desktop cookie pill whenever interactive forms, calculator, CTAs, or footer occupy the bottom edge
+  useEffect(() => {
+    if (!mounted || typeof window === 'undefined') return;
+
+    const checkOverlap = () => {
+      const vh = window.innerHeight;
+      const pillTop = vh - 72;
+      const targets = document.querySelectorAll(
+        '#kalkulacka, #kontakt, #dopyt, [data-ui="footer"], form'
+      );
+      let overlaps = false;
+      targets.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh && rect.bottom > pillTop) {
+          overlaps = true;
+        }
+      });
+      setHideFloatingTrigger(overlaps);
+    };
+
+    checkOverlap();
+    window.addEventListener('scroll', checkOverlap, { passive: true });
+    window.addEventListener('resize', checkOverlap, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', checkOverlap);
+      window.removeEventListener('resize', checkOverlap);
+    };
+  }, [mounted]);
 
   const savePreferences = (
     allowPreferences: boolean,
@@ -252,22 +282,22 @@ export const CookieConsent: React.FC = () => {
 
   return (
     <>
-      {/* 1. Persistent Floating Re-open Button (Visible when banner is closed) */}
-      {!isOpen && (
+      {/* 1. Persistent Floating Re-open Button (Desktop only; mobile uses Footer button so nothing overlaps sticky bar/CTAs; auto-hides over calculator/forms/footer) */}
+      {!isOpen && !hideFloatingTrigger && (
         <button
           type="button"
           onClick={() => {
             setShowDetails(true);
             setIsOpen(true);
           }}
-          className="fixed bottom-20 sm:bottom-6 left-3 sm:left-6 z-40 p-2.5 sm:px-3.5 sm:py-2.5 rounded-full bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-amber-400 border border-slate-700/90 flex items-center gap-2 text-xs font-semibold transition-colors duration-200 cursor-pointer group"
+          className="hidden sm:flex fixed bottom-4 left-4 z-40 px-3 py-2 rounded-full bg-slate-900/95 hover:bg-slate-800 text-slate-200 hover:text-amber-400 border border-slate-700/90 items-center gap-2 text-xs font-semibold transition-colors duration-200 cursor-pointer group shadow-lg"
           title="Upraviť nastavenia cookies a súhlasov"
           aria-label="Nastavenia cookies"
         >
           <div className="w-5 h-5 rounded-full bg-amber-400/10 flex items-center justify-center text-amber-400 group-hover:rotate-12 transition-transform">
             <CookieIcon className="w-3.5 h-3.5" />
           </div>
-          <span className="hidden sm:inline">Nastavenia cookies</span>
+          <span>Nastavenia cookies</span>
         </button>
       )}
 
@@ -277,9 +307,9 @@ export const CookieConsent: React.FC = () => {
           role="dialog"
           aria-modal="false"
           aria-labelledby="cookie-banner-title"
-          className="fixed bottom-16 sm:bottom-6 left-3 right-3 sm:left-auto sm:right-6 sm:max-w-lg md:max-w-xl z-50 animate-in fade-in slide-in-from-bottom-5 duration-300"
+          className="fixed bottom-20 sm:bottom-6 left-3 right-3 sm:left-auto sm:right-6 sm:max-w-lg md:max-w-xl z-50 animate-in fade-in slide-in-from-bottom-5 duration-300"
         >
-          <div data-ui="dialog" className="bg-slate-900 border border-slate-700/90 rounded-2xl sm:rounded-3xl p-5 sm:p-6 text-left text-slate-200 shadow-2xl max-h-[85vh] overflow-y-auto">
+          <div data-ui="dialog" className="bg-slate-900 border border-slate-700/90 rounded-2xl sm:rounded-3xl p-5 sm:p-6 text-left text-slate-200 shadow-2xl max-h-[80vh] overflow-y-auto">
             
             {/* Header */}
             <div className="flex items-start gap-3.5 mb-3.5">
@@ -287,9 +317,9 @@ export const CookieConsent: React.FC = () => {
                 <CookieIcon className="w-5 h-5" />
               </div>
               <div>
-                <h3 id="cookie-banner-title" className="text-sm sm:text-base font-black text-white">
+                <h2 id="cookie-banner-title" className="text-sm sm:text-base font-black text-white">
                   Nastavenia súborov cookies &amp; GDPR
-                </h3>
+                </h2>
                 <p className="text-xs text-slate-300 mt-1 leading-relaxed">
                   Tento web používa nevyhnutné súbory cookies na zabezpečenie funkčnosti a bezpečnosti. S vaším slobodným súhlasom využívame aj analytické a preferenčné cookies v súlade s § 109 ods. 8 Zákona o elektronických komunikáciách č. 452/2021 Z. z.
                 </p>
@@ -393,7 +423,7 @@ export const CookieConsent: React.FC = () => {
                             </span>
                           </div>
                           <p className="text-slate-400 leading-snug">{cookie.purpose}</p>
-                          <div className="flex items-center justify-between text-[10px] text-slate-500 pt-1">
+                          <div className="flex items-center justify-between text-[10px] text-slate-400 pt-1">
                             <span>Poskytovateľ: {cookie.provider}</span>
                             <span>Expirácia: {cookie.duration}</span>
                           </div>

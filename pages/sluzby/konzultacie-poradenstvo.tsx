@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Layout } from '@/components/Layout';
 import { LeadForm } from '@/components/LeadForm';
 import { SmartImage } from '@/components/SmartImage';
-import { COMPANY_DETAILS } from '@/constants/company';
+import { COMPANY_DETAILS, SITE_URL } from '@/constants/company';
 import { SunIcon, BoltIcon, ShieldIcon, FileTextIcon, CheckIcon, PhoneIcon, MailIcon, BuildingOfficeIcon } from '@/components/icons';
 
 export default function KonzultaciePoradenstvo() {
@@ -137,32 +137,32 @@ export default function KonzultaciePoradenstvo() {
           '@type': 'ListItem',
           position: 1,
           name: 'Domov',
-          item: 'https://marvol.sk',
+          item: SITE_URL,
         },
         {
           '@type': 'ListItem',
           position: 2,
           name: 'Služby',
-          item: 'https://marvol.sk/#sluzby',
+          item: `${SITE_URL}/#sluzby`,
         },
         {
           '@type': 'ListItem',
           position: 3,
           name: 'Konzultácie a energetické poradenstvo',
-          item: 'https://marvol.sk/sluzby/konzultacie-poradenstvo',
+          item: `${SITE_URL}/sluzby/konzultacie-poradenstvo`,
         },
       ],
     },
     {
       '@context': 'https://schema.org',
       '@type': 'Service',
-      '@id': 'https://marvol.sk/sluzby/konzultacie-poradenstvo#service',
+      '@id': `${SITE_URL}/sluzby/konzultacie-poradenstvo#service`,
       name: 'Energetické poradenstvo & Konzultácie fotovoltiky',
       serviceType: 'Energetické audity, analýza spotreby a dotácie SIEA',
       description:
-        'Nezávislé energetické konzultácie, analýza spotreby, audit návratnosti ROI a dotačné poradenstvo SIEA. Maximalizujte úspory a minimalizujte náklady s Marvol s.r.o.',
+        'Energetické konzultácie, analýza spotreby, výpočet návratnosti a dotačné poradenstvo SIEA. Prehľadný prepočet úspor s Marvol s.r.o.',
       provider: {
-        '@id': 'https://marvol.sk/#organization',
+        '@id': `${SITE_URL}/#organization`,
         '@type': 'LocalBusiness',
         name: COMPANY_DETAILS.legalName,
         telephone: COMPANY_DETAILS.contact.phoneClean,
@@ -249,8 +249,8 @@ export default function KonzultaciePoradenstvo() {
                   <div className="text-slate-400 text-xs mt-0.5">Zníženie ročných výdavkov</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
-                  <div className="text-amber-400 font-black text-xl sm:text-2xl">4 – 6 r.</div>
-                  <div className="text-slate-400 text-xs mt-0.5">Reálna návratnosť ROI</div>
+                  <div className="text-amber-400 font-black text-xl sm:text-2xl">6 – 9 r.</div>
+                  <div className="text-slate-400 text-xs mt-0.5">Orientačná návratnosť (domy)</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
                   <div className="text-sky-400 font-black text-xl sm:text-2xl">SIEA Dotácia</div>
@@ -284,8 +284,8 @@ export default function KonzultaciePoradenstvo() {
               <div className="relative group rounded-3xl overflow-hidden border border-slate-700/60  bg-slate-900/90 backdrop-blur-xl">
                 <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/3] overflow-hidden">
                   <SmartImage
-                    src="/images/sluzby/poradenstvo.jpg"
-                    alt="Osobné energetické poradenstvo a ROI analýza Marvol"
+                    src="/realizacie/realizacia-pozemna-1.jpg"
+                    alt="Fotovoltické panely osadené na pozemnej konštrukcii v teréne"
                     sizes="(max-width: 1024px) 100vw, 42vw"
                     priority={true}
                     className="object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
@@ -424,7 +424,7 @@ export default function KonzultaciePoradenstvo() {
             {workflowSteps.map((step) => (
               <div key={step.step} className="bg-slate-950/60 border border-slate-800 rounded-2xl p-6 relative">
                 <div className="text-4xl font-black text-emerald-400/30 mb-2">{step.step}</div>
-                <h4 className="text-lg font-bold text-white mb-2">{step.title}</h4>
+                <h3 className="text-lg font-bold text-white mb-2">{step.title}</h3>
                 <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
                   {step.description}
                 </p>

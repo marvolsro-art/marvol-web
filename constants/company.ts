@@ -4,9 +4,12 @@
  * Single source of truth across header, footer, contact page, and JSON-LD schema.
  */
 
+export const SITE_URL = 'https://www.marvol.sk';
+
 export const COMPANY_DETAILS = {
   legalName: 'Marvol s. r. o.',
   shortName: 'Marvol',
+  siteUrl: SITE_URL,
   seat: {
     street: 'Chotárna 3394/6',
     city: 'Vrútky',
@@ -16,7 +19,7 @@ export const COMPANY_DETAILS = {
     fullAddress: 'Chotárna 3394/6, 038 61 Vrútky, Slovenská republika',
   },
   registry: {
-    court: 'Mestský súd Žilina (pôvodne Okresný súd Žilina)',
+    court: 'Okresný súd Žilina',
     section: 'Sro',
     insertNumber: '74765/L',
     legalNotice: 'Zapísaná v Obchodnom registri Okresného súdu Žilina, oddiel: Sro, vložka č. 74765/L',

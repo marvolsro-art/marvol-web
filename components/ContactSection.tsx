@@ -81,7 +81,7 @@ export const ContactSection: React.FC = () => {
               <span className="text-amber-400 font-bold text-xs">Oficiálne údaje spoločnosti</span>
               <h3 className="text-2xl font-black text-white">Marvol s. r. o.</h3>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Váš špecializovaný partner pre fotovoltické elektrárne, batériové úložiská a elektroinštalácie na kľúč po celom Slovensku.
+                Dodávateľ fotovoltických elektrární, batériových úložísk a elektroinštalácií po celom Slovensku.
               </p>
             </div>
 
@@ -123,7 +123,7 @@ export const ContactSection: React.FC = () => {
                   <p className="text-xs text-slate-400 font-bold">Sídlo & Registrácia</p>
                   <p className="text-sm font-bold text-white">Chotárna 3394/6, 038 61 Vrútky</p>
                   <p className="text-xs text-slate-400 mt-0.5">IČO: 53 060 091 | DIČ: 2121255961</p>
-                  <p className="text-[11px] text-slate-500">OR OS Žilina, odd. Sro, vl. č. 74765/L</p>
+                  <p className="text-[11px] text-slate-400">OR OS Žilina, odd. Sro, vl. č. 74765/L</p>
                 </div>
               </div>
             </div>
@@ -179,10 +179,11 @@ export const ContactSection: React.FC = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-400 mb-2">
+                    <label htmlFor="contact-name" className="block text-xs font-bold text-slate-300 mb-2">
                       Meno a Priezvisko *
                     </label>
                     <input
+                      id="contact-name"
                       type="text"
                       required
                       placeholder="Ján Novák"
@@ -193,10 +194,11 @@ export const ContactSection: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-400 mb-2">
+                    <label htmlFor="contact-phone" className="block text-xs font-bold text-slate-300 mb-2">
                       Telefónne číslo *
                     </label>
                     <input
+                      id="contact-phone"
                       type="tel"
                       required
                       placeholder="+421 900 000 000"
@@ -209,10 +211,11 @@ export const ContactSection: React.FC = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-400 mb-2">
+                    <label htmlFor="contact-email" className="block text-xs font-bold text-slate-300 mb-2">
                       E-mailová adresa *
                     </label>
                     <input
+                      id="contact-email"
                       type="email"
                       required
                       placeholder="jan.novak@gmail.com"
@@ -223,27 +226,29 @@ export const ContactSection: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-400 mb-2">
+                    <label htmlFor="contact-service" className="block text-xs font-bold text-slate-300 mb-2">
                       Požadovaná služba
                     </label>
                     <select
+                      id="contact-service"
                       value={formData.service}
                       onChange={(e) => setFormData({ ...formData, service: e.target.value })}
                       className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3.5 text-base sm:text-sm text-white focus:outline-none focus:border-amber-400"
                     >
                       <option value="fotovoltika-dom">Fotovoltika pre rodinný dom</option>
                       <option value="fotovoltika-firma">Fotovoltika pre firmu / objekt</option>
-                      <option value="baterie">Batériové úložisko & Wallbox</option>
-                      <option value="elektro">Elektroinštalácie & Revízie</option>
+                      <option value="baterie">Batériové úložisko &amp; Wallbox</option>
+                      <option value="elektro">Elektroinštalácie &amp; Revízie</option>
                     </select>
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-400 mb-2">
+                  <label htmlFor="contact-message" className="block text-xs font-bold text-slate-300 mb-2">
                     Poznámka / Detaily nehnuteľnosti
                   </label>
                   <textarea
+                    id="contact-message"
                     rows={4}
                     placeholder="Uveďte typ strechy, odhadovanú spotrebu alebo lokalitu..."
                     value={formData.message}

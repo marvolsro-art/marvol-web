@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Layout } from '@/components/Layout';
 import { LeadForm } from '@/components/LeadForm';
 import { SmartImage } from '@/components/SmartImage';
-import { COMPANY_DETAILS } from '@/constants/company';
+import { COMPANY_DETAILS, SITE_URL } from '@/constants/company';
 import { SunIcon, BoltIcon, ShieldIcon, FileTextIcon, CheckIcon, PhoneIcon, MailIcon, BuildingOfficeIcon } from '@/components/icons';
 
 export default function InstalaciaMontaz() {
@@ -52,11 +52,11 @@ export default function InstalaciaMontaz() {
       badge: 'Záložné napájanie UPS',
       badgeColor: 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10',
       description:
-        'Montáž a konfigurácia špičkových meničov a bezpečných LiFePO4 batériových modulov. Zabezpečíme plynulý prechod na núdzové napájanie (EPS) pri výpadku siete.',
+        'Montáž a konfigurácia trojfázových striedačov a bezpečných LiFePO4 batériových modulov vrátane zapojenia záložného okruhu (EPS) pri výpadku siete.',
       features: [
-        'Osadenie a zapojenie prémiových asymetrických hybridných striedačov',
+        'Osadenie a zapojenie trojfázových hybridných striedačov',
         'Inštalácia bezpečných LiFePO4 batériových modulov s viacstupňovým BMS a balancovaním článkov',
-        'Zapojenie vyhradeného havarijného okruhu (EPS / Backup) s prepnutím do mikrosekúnd',
+        'Zapojenie vyhradeného havarijného okruhu (EPS / Backup) s prepnutím do 20 ms',
         'Dodržanie predpísaných bezpečnostných odstupov a odvetrania technickej miestnosti',
         'Prepojenie komunikačných zberníc CAN / RS485 a nastavenie online cloudového monitoringu',
       ],
@@ -137,32 +137,32 @@ export default function InstalaciaMontaz() {
           '@type': 'ListItem',
           position: 1,
           name: 'Domov',
-          item: 'https://marvol.sk',
+          item: SITE_URL,
         },
         {
           '@type': 'ListItem',
           position: 2,
           name: 'Služby',
-          item: 'https://marvol.sk/#sluzby',
+          item: `${SITE_URL}/#sluzby`,
         },
         {
           '@type': 'ListItem',
           position: 3,
-          name: 'Montáž a inštalácia na kľúč',
-          item: 'https://marvol.sk/sluzby/instalacia-montaz',
+          name: 'Montáž a inštalácia',
+          item: `${SITE_URL}/sluzby/instalacia-montaz`,
         },
       ],
     },
     {
       '@context': 'https://schema.org',
       '@type': 'Service',
-      '@id': 'https://marvol.sk/sluzby/instalacia-montaz#service',
-      name: 'Montáž a inštalácia fotovoltiky na kľúč',
+      '@id': `${SITE_URL}/sluzby/instalacia-montaz#service`,
+      name: 'Montáž a inštalácia fotovoltiky',
       serviceType: 'Inštalácia fotovoltických panelov, meničov a batérií',
       description:
-        'Profesionálna montáž fotovoltiky, hybridných striedačov a batérií certifikovanými montérmi (§ 22, § 23). Hliníkové konštrukcie, bezchybné elektropráce a záruka.',
+        'Montáž fotovoltiky, hybridných striedačov a batérií elektrikármi (§ 22, § 23). Hliníkové konštrukcie, čisté elektropráce a záruka.',
       provider: {
-        '@id': 'https://marvol.sk/#organization',
+        '@id': `${SITE_URL}/#organization`,
         '@type': 'LocalBusiness',
         name: COMPANY_DETAILS.legalName,
         telephone: COMPANY_DETAILS.contact.phoneClean,
@@ -284,8 +284,8 @@ export default function InstalaciaMontaz() {
               <div className="relative group rounded-3xl overflow-hidden border border-slate-700/60  bg-slate-900/90 backdrop-blur-xl">
                 <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/3] overflow-hidden">
                   <SmartImage
-                    src="/images/sluzby/montaz-instalacia.jpg"
-                    alt="Odborná montáž fotovoltických panelov Marvol"
+                    src="/realizacie/detail-montaz-plechova-strecha.jpg"
+                    alt="Detail uchytenia fotovoltických panelov na plechovej streche"
                     sizes="(max-width: 1024px) 100vw, 42vw"
                     priority={true}
                     className="object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
@@ -349,7 +349,7 @@ export default function InstalaciaMontaz() {
               Technologické postupy
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white">
-              Špičkové montážne a elektroinštalačné práce
+              Montážne a elektroinštalačné práce podľa STN
             </h2>
             <p className="text-slate-400 text-sm sm:text-base">
               Detailný prehľad našich inštalačných postupov, ktoré zaručujú bezporuchovú prevádzku fotovoltiky počas desiatok rokov.
@@ -424,7 +424,7 @@ export default function InstalaciaMontaz() {
             {workflowSteps.map((step) => (
               <div key={step.step} className="bg-slate-950/60 border border-slate-800 rounded-2xl p-6 relative">
                 <div className="text-4xl font-black text-amber-400/30 mb-2">{step.step}</div>
-                <h4 className="text-lg font-bold text-white mb-2">{step.title}</h4>
+                <h3 className="text-lg font-bold text-white mb-2">{step.title}</h3>
                 <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
                   {step.description}
                 </p>

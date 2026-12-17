@@ -93,9 +93,9 @@ export default function MinimalistTestPage() {
       desc: 'Znížte ročné účty za elektrinu až o 80%. Kompletné riešenie od technického projektu cez štátnu dotáciu SIEA až po revíziu.',
       metric1: 'do 1 000 €',
       label1: 'Dotácia SIEA (so zvýh. do 1 150 €)',
-      metric2: '3 – 5 rokov',
+      metric2: '6 – 9 rokov',
       label2: 'Reálna návratnosť',
-      img: '/images/fotovoltika-domacnosti/hero.jpg',
+      img: '/realizacie/realizacia-moderny-dom.jpg',
       features: ['Tier 1 fotovoltické panely', 'Asymetrický 3-fázový menič', '100% online rezervácia dotácie'],
     },
     business: {
@@ -106,7 +106,7 @@ export default function MinimalistTestPage() {
       label1: 'Podpora Zelená podnikom',
       metric2: 'Do 500 kWp',
       label2: 'Inštitút Lokálneho zdroja',
-      img: '/images/fotovoltika-firmy/hero.jpg',
+      img: '/realizacie/firma-panorama-strechy.jpg',
       features: ['Komerčné strešné & pozemné FVE', 'Priemyselné úložiská BESS', 'Optimalizácia 1/4h maxím'],
     },
     storage: {
@@ -117,7 +117,7 @@ export default function MinimalistTestPage() {
       label1: 'Životnosť LiFePO4 batérie',
       metric2: '< 10 ms',
       label2: 'Automatický záskok UPS',
-      img: '/images/bateriove-uloziska/hero.jpg',
+      img: '/realizacie/bess-baterie.jpg',
       features: ['Mikrosekundové prepnutie na batériu', 'Smart riadenie spotových cien', 'Dynamický Wallbox 11/22 kW'],
     },
   };
@@ -610,7 +610,7 @@ export default function MinimalistTestPage() {
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div className="p-2.5 rounded-xl bg-slate-900/60 border border-white/5 flex items-center gap-2.5">
                   <div className="w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-white/10">
-                    <img src="/images/fotovoltika-domacnosti/hero.jpg" alt="Panely" className="w-full h-full object-cover" loading="lazy" />
+                    <img src="/realizacie/realizacia-moderny-dom.jpg" alt="Panely" className="w-full h-full object-cover" loading="lazy" />
                   </div>
                   <div className="min-w-0">
                     <div className="text-xs font-bold text-white truncate">Tier 1 Panely</div>
@@ -620,7 +620,7 @@ export default function MinimalistTestPage() {
 
                 <div className="p-2.5 rounded-xl bg-slate-900/60 border border-white/5 flex items-center gap-2.5">
                   <div className="w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-white/10">
-                    <img src="/images/fotovoltika-domacnosti/hybrid-system.jpg" alt="Striedač" className="w-full h-full object-cover" loading="lazy" />
+                    <img src="/realizacie/bess-striedac.jpg" alt="Striedač" className="w-full h-full object-cover" loading="lazy" />
                   </div>
                   <div className="min-w-0">
                     <div className="text-xs font-bold text-white truncate">3F Menič</div>
@@ -631,7 +631,7 @@ export default function MinimalistTestPage() {
                 {withBattery ? (
                   <div className="p-2.5 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center gap-2.5">
                     <div className="w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-amber-400/20">
-                      <img src="/images/bateriove-uloziska/hero.jpg" alt="Batéria" className="w-full h-full object-cover" loading="lazy" />
+                      <img src="/realizacie/bess-baterie.jpg" alt="Batéria" className="w-full h-full object-cover" loading="lazy" />
                     </div>
                     <div className="min-w-0">
                       <div className="text-xs font-bold text-amber-300 truncate">LiFePO4 Batéria</div>
@@ -652,7 +652,7 @@ export default function MinimalistTestPage() {
 
                 <div className="p-2.5 rounded-xl bg-slate-900/60 border border-white/5 flex items-center gap-2.5">
                   <div className="w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-white/10">
-                    <img src="/images/sluzby/revizie-dotacie.jpg" alt="Revízia" className="w-full h-full object-cover" loading="lazy" />
+                    <img src="/realizacie/detail-rozvadzac.jpg" alt="Revízia" className="w-full h-full object-cover" loading="lazy" />
                   </div>
                   <div className="min-w-0">
                     <div className="text-xs font-bold text-white truncate">Revízia OPOS</div>
@@ -700,7 +700,7 @@ export default function MinimalistTestPage() {
             <div className="glass-minimal glass-minimal-hover rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col justify-between group border border-white/10 hover:border-amber-400/30 transition-all duration-300">
               <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-slate-900">
                 <img
-                  src="/images/fotovoltika-domacnosti/hybrid-system.jpg"
+                  src="/realizacie/bess-striedac.jpg"
                   alt="Tier 1 fotovoltické panely"
                   className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
@@ -735,7 +735,7 @@ export default function MinimalistTestPage() {
             <div className="glass-minimal glass-minimal-hover rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col justify-between group border border-white/10 hover:border-purple-400/30 transition-all duration-300">
               <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-slate-900">
                 <img
-                  src="/images/bateriove-uloziska/hero.jpg"
+                  src="/realizacie/bess-baterie.jpg"
                   alt="LiFePO4 Batériové úložiská BESS"
                   className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
@@ -770,7 +770,7 @@ export default function MinimalistTestPage() {
             <div className="glass-minimal glass-minimal-hover rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col justify-between group border border-white/10 hover:border-amber-400/30 transition-all duration-300">
               <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-slate-900">
                 <img
-                  src="/images/sluzby/revizie-dotacie.jpg"
+                  src="/realizacie/detail-rozvadzac.jpg"
                   alt="Elektroinštalácie a revízie OPOS"
                   className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
@@ -805,7 +805,7 @@ export default function MinimalistTestPage() {
             <div className="glass-minimal glass-minimal-hover rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col md:flex-row justify-between group border border-white/10 hover:border-sky-400/30 transition-all duration-300 md:col-span-2 lg:col-span-2">
               <div className="relative md:w-5/12 aspect-[16/9] md:aspect-auto overflow-hidden border-b md:border-b-0 md:border-r border-white/10 bg-slate-900">
                 <img
-                  src="/images/sluzby/protipoziarna-ochrana.jpg"
+                  src="/realizacie/detail-zapojenie.jpg"
                   alt="Bezpečné napätie a protipožiarna ochrana STN"
                   className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
@@ -868,7 +868,7 @@ export default function MinimalistTestPage() {
             <div className="glass-minimal rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 group hover:border-amber-400/30 transition-all duration-300 flex flex-col justify-between">
               <div className="relative aspect-[16/10] overflow-hidden border-b border-white/10 bg-slate-900">
                 <img
-                  src="/images/elektroinstalacie/hero.jpg"
+                  src="/realizacie/detail-rozvadzac.jpg"
                   alt="Interný certifikovaný elektrotechnik Marvol"
                   className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
@@ -895,7 +895,7 @@ export default function MinimalistTestPage() {
             <div className="glass-minimal rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 group hover:border-emerald-400/30 transition-all duration-300 flex flex-col justify-between">
               <div className="relative aspect-[16/10] overflow-hidden border-b border-white/10 bg-slate-900">
                 <img
-                  src="/images/sluzby/poradenstvo.jpg"
+                  src="/realizacie/realizacia-pozemna-1.jpg"
                   alt="Energetické poradenstvo a dotácia SIEA"
                   className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
@@ -922,7 +922,7 @@ export default function MinimalistTestPage() {
             <div className="glass-minimal rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 group hover:border-sky-400/30 transition-all duration-300 flex flex-col justify-between">
               <div className="relative aspect-[16/10] overflow-hidden border-b border-white/10 bg-slate-900">
                 <img
-                  src="/images/kontakt/hero.jpg"
+                  src="/realizacie/detail-striedace-rozvadzace.jpg"
                   alt="Sídlo a technické centrum Marvol s.r.o. vo Vrútkach"
                   className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                   loading="lazy"
@@ -972,25 +972,25 @@ export default function MinimalistTestPage() {
                 step: '01',
                 title: 'Technický návrh & Obhliadka',
                 desc: 'Zameriame strechu, posúdime tienenie s možnosťou digitálneho 3D modelu a prepočítame reálnu ročnú návratnosť.',
-                img: '/images/sluzby/navrh-projektu.jpg',
+                img: '/realizacie/pred-hala.jpg',
               },
               {
                 step: '02',
                 title: 'Rezervácia dotácie SIEA',
                 desc: 'Zaregistrujeme vašu žiadosť v portáli SIEA a garantujeme kompletné vybavenie štátneho príspevku.',
-                img: '/images/sluzby/poradenstvo.jpg',
+                img: '/realizacie/realizacia-pozemna-1.jpg',
               },
               {
                 step: '03',
                 title: 'Certifikovaná montáž',
                 desc: 'Naši interní montážnici osadia panely, menič a batériu za 1 až 2 dni bez zásahu do funkčnosti domu.',
-                img: '/images/sluzby/montaz-instalacia.jpg',
+                img: '/realizacie/detail-konstrukcia.jpg',
               },
               {
                 step: '04',
                 title: 'Revízia OPOS & Sieť',
                 desc: 'Vydáme úradnú revíznu správu § 24 a zabezpečíme pripojenie u distribučnej spoločnosti (SSD/ZSD/VSD).',
-                img: '/images/sluzby/revizie-dotacie.jpg',
+                img: '/realizacie/detail-rozvadzac.jpg',
               },
             ].map((s) => (
               <div key={s.step} className="group p-4 sm:p-5 rounded-2xl bg-white/[0.02] border border-white/5 space-y-3 hover:border-amber-400/30 transition-all duration-300">
@@ -1040,7 +1040,7 @@ export default function MinimalistTestPage() {
               <div>
                 <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-slate-900">
                   <img
-                    src="/images/kontakt/hero.jpg"
+                    src="/realizacie/detail-striedace-rozvadzace.jpg"
                     alt="Konzultačné centrum a sídlo Marvol s.r.o. vo Vrútkach"
                     className="w-full h-full object-cover object-center"
                     loading="lazy"
