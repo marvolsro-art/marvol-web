@@ -35,7 +35,7 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
       id: 'afci-afdd',
       title: 'AFCI & AFDD – Inteligentná AI detekcia elektrického oblúka',
       badge: 'STN EN 63027',
-      badgeColor: 'border-sky-500/30 text-sky-400 bg-sky-500/10',
+      badgeColor: 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10',
       description:
         'Digitálna ochrana pred vznikom požiaru. Pokročilé algoritmy v reálnom čase analyzujú spektrum prúdu a bleskovo prerušia obvod pri náznaku iskrenia.',
       features: [
@@ -65,7 +65,7 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
       id: 'protipoziarne-prestupy',
       title: 'Certifikované protipožiarne prestupy EI 60 až EI 120',
       badge: 'Hilti Firestop / LSOH',
-      badgeColor: 'border-sky-500/30 text-sky-400 bg-sky-500/10',
+      badgeColor: 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10',
       description:
         'Odborné utesnenie káblových trás cez obvodové plášte, steny a stropy pomocou atestovaných požiarnych manžiet a intumescentných tmelov Hilti.',
       features: [
@@ -253,7 +253,7 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
                   <div className="text-slate-400 text-xs mt-0.5">Čas odpojenia oblúka AFDD</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
-                  <div className="text-sky-400 font-black text-xl sm:text-2xl">EI 60–120</div>
+                  <div className="text-emerald-400 font-black text-xl sm:text-2xl">EI 60–120</div>
                   <div className="text-slate-400 text-xs mt-0.5">Odolnosť prestupov Hilti</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">

@@ -165,7 +165,7 @@ export default function KontaktPage() {
                 <span className="text-slate-400 text-xs">Obhliadka po celej SR</span>
               </div>
               <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-3 text-center">
-                <span className="text-sky-400 font-bold block text-sm sm:text-base">SIEA Dotácia</span>
+                <span className="text-emerald-400 font-bold block text-sm sm:text-base">SIEA Dotácia</span>
                 <span className="text-slate-400 text-xs">Vybavenie na kľúč</span>
               </div>
               <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-3 text-center">
@@ -450,7 +450,7 @@ export default function KontaktPage() {
                       </p>
                     </div>
                     <div className="p-3 bg-slate-950/60 border border-slate-800 rounded-xl">
-                      <span className="text-sky-400 font-bold block mb-1">3. Žiadny nátlak</span>
+                      <span className="text-emerald-400 font-bold block mb-1">3. Žiadny nátlak</span>
                       <p className="text-slate-400 text-[11px]">
                         Návrh a konzultácia sú 100% nezáväzné. Rozhodnutie je plne na vás.
                       </p>

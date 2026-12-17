@@ -237,9 +237,10 @@ export default function CenovaPonukaPage() {
   return (
     <>
       <Head>
-        <title>{pdfFileName}</title>
-        <meta name="description" content="Originálny generátor a cenová ponuka fotovoltického systému MARVOL s.r.o." />
-        <meta name="robots" content="noindex, nofollow" />
+        <title key="title">{pdfFileName}</title>
+        <meta key="description" name="description" content="Interný generátor a cenová ponuka fotovoltického systému MARVOL s.r.o." />
+        <meta key="robots" name="robots" content="noindex, nofollow" />
+        <link key="canonical" rel="canonical" href="https://www.marvol.sk/cenova-ponuka" />
       </Head>
 
       <div className="min-h-screen bg-slate-50 text-slate-900 font-sans antialiased">

@@ -1,96 +1,96 @@
 import React from 'react';
+import { ScrollReveal } from '@/components/ScrollReveal';
 
 export const WhyUsSection: React.FC = () => {
   const pillars = [
     {
       metric: '25 rokov',
       title: 'Lineárna garancia výkonu panelov',
-      description: 'Inštalujeme monokryštalické fotovoltické panely a trojfázové hybridné striedače s dlhodobou zárukou výrobcu a nízkou ročnou degradáciou výkonu.',
+      description:
+        'Montujeme monokryštalické panely a trojfázové hybridné striedače s dlhodobou zárukou výrobcu a overeným servisným zázemím.',
       tag: 'Komponenty s dlhodobou zárukou',
     },
     {
       metric: '100 %',
-      title: 'Úspešnosť vybavenia štátnych dotácií SIEA',
-      description: 'Ako oficiálny registrovaný zhotoviteľ garantujeme správnosť žiadosti v programoch Zelená domácnostiam a Zelená podnikom. Kompletná administrácia.',
-      tag: 'Dotácia Zelená domácnostiam & podnikom',
+      title: 'Kompletná administrácia dotácií SIEA',
+      description:
+        'Ako registrovaný zhotoviteľ pripravíme a odošleme žiadosť v programoch Zelená domácnostiam a Zelená podnikom bez administratívneho poplatku.',
+      tag: 'Zelená domácnostiam & podnikom',
     },
     {
       metric: '§ 24',
-      title: 'Vlastní certifikovaní montážnici a revízni technici',
-      description: 'Nepoužívame anonymné subdodávateľské firmy. Naši technici majú osvedčenia MH SR a revízne oprávnenia podľa vyhlášky 508/2009 Z.z. pre bezpečné odovzdanie do siete.',
+      title: 'Certifikovaní montážnici a revízni technici',
+      description:
+        'Každú inštaláciu realizuje náš vlastný tím s osvedčeniami MH SR a revíznym oprávnením podľa vyhlášky 508/2009 Z.z.',
       tag: 'Oficiálna revízna správa OPOS v cene',
     },
     {
       metric: '24/7',
-      title: 'Diaľkový cloudový dohľad a promptný servis',
-      description: 'Každú elektráreň pripájame na centrálny monitoring. V prípade akejkoľvek anomálie v sieti alebo na striedači dostáva náš dispečing okamžité hlásenie pre rýchly servis.',
-      tag: 'Garancia servisného zásahu',
+      title: 'Diaľkový dohľad a rýchly servisný zásah',
+      description:
+        'Systém pripájame na cloudový monitoring. Pri odchýlke v sieti alebo na striedači vieme chybu diagnostikovať na diaľku a zasiahnuť včas.',
+      tag: 'Monitoring výroby a technická podpora',
     },
   ];
 
   return (
-    <section id="preco-my" className="py-20 sm:py-24 bg-slate-950 text-white relative scroll-mt-36 sm:scroll-mt-40 md:scroll-mt-44">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
-        
-        {/* Section Header */}
-        <div className="max-w-3xl space-y-3">
-          <p className="text-sm font-semibold text-amber-400">
-            Dôvody pre spoluprácu
-          </p>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
-            Technické garancie a dôvody pre spoluprácu
+    <section
+      id="preco-my"
+      aria-labelledby="preco-my-heading"
+      className="py-14 sm:py-18 bg-slate-900 text-white relative scroll-mt-32"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        {/* Left-Aligned Header (no eyebrow pill; Requirement 9 exact heading) */}
+        <ScrollReveal className="max-w-3xl space-y-3 text-left">
+          <h2 id="preco-my-heading" className="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+            Montujeme vlastnými ľuďmi, nie subdodávateľmi
           </h2>
-          <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
-            Každú inštaláciu staviame na overiteľných technických faktoch, vlastných certifikovaných montážnikoch a priamej legislatívnej zodpovednosti bez skrytých poplatkov.
+          <p className="text-slate-300 text-base leading-relaxed">
+            Za návrh, montáž na streche, zapojenie rozvádzača aj revíznu správu nesie zodpovednosť jeden tím s priamym kontaktom.
           </p>
-        </div>
+        </ScrollReveal>
 
         {/* 4-Pillar Engineering Ledger */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
           {pillars.map((pillar, idx) => (
-            <div
-              key={idx}
-              className="bg-slate-900 p-8 rounded-3xl flex flex-col justify-between space-y-6 transition-colors hover:bg-slate-900/90"
-            >
-              <div className="space-y-4">
-                <div className="text-3xl sm:text-4xl font-black text-amber-400">
-                  {pillar.metric}
+            <ScrollReveal key={pillar.metric} delay={idx * 60}>
+              <div className="bg-slate-950 p-6 sm:p-7 rounded-2xl flex flex-col justify-between h-full space-y-5 transition-colors hover:bg-slate-950/90">
+                <div className="space-y-3">
+                  <div className="text-2xl sm:text-3xl font-black text-amber-400 tabular-nums">
+                    {pillar.metric}
+                  </div>
+                  <h3 className="text-lg sm:text-xl font-bold text-white">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-slate-300 text-base leading-relaxed">
+                    {pillar.description}
+                  </p>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-white">
-                  {pillar.title}
-                </h3>
-                <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                  {pillar.description}
-                </p>
-              </div>
 
-              <div className="pt-2">
-                <span className="text-xs font-semibold text-emerald-400">
-                  {pillar.tag}
-                </span>
+                <div className="pt-1">
+                  <span className="text-sm font-semibold text-emerald-400">
+                    {pillar.tag}
+                  </span>
+                </div>
               </div>
-            </div>
+            </ScrollReveal>
           ))}
         </div>
 
-        {/* Bottom Statutory Trust Strip */}
-        <div className="bg-slate-900/80 p-6 sm:p-8 rounded-3xl flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="space-y-1 text-center sm:text-left">
-            <h3 className="text-lg font-bold text-white">
-              Hľadáte energetické riešenie s reálnou návratnosťou?
-            </h3>
-            <p className="text-slate-300 text-sm">
-              Pripravíme pre vás nezáväzný technický návrh s možnosťou 3D vizualizácie a orientačný rozpočet.
-            </p>
-          </div>
+        {/* Bottom Trust Strip — plain text link only (Requirement 3: max 4 calc/inquiry CTA buttons) */}
+        <div className="bg-slate-950 p-5 sm:p-6 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p className="text-sm sm:text-base text-slate-200">
+            <strong className="text-white font-bold">Potrebujete prepočet pre váš objekt?</strong>{' '}
+            Pripravíme nezáväzný technický návrh s možnosťou 3D simulácie oslnenia.
+          </p>
           <a
             href="#kontakt"
-            className="shrink-0 px-8 py-4 rounded-xl font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 transition-colors text-sm min-h-[48px] inline-flex items-center justify-center cursor-pointer"
+            className="shrink-0 text-sm font-bold text-amber-400 hover:text-amber-300 underline underline-offset-4 transition-colors inline-flex items-center gap-1.5 min-h-[44px]"
           >
-            Požiadať o nezáväzný návrh
+            <span>Požiadať o nezáväzný návrh</span>
+            <span aria-hidden="true">→</span>
           </a>
         </div>
-
       </div>
     </section>
   );

@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-Disallow: /test-2
 
 Sitemap: https://www.marvol.sk/sitemap.xml

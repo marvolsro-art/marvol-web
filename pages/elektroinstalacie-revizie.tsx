@@ -34,8 +34,8 @@ export default function ElektroinstalacieRevizie() {
       id: 'rozvadzace',
       title: 'Výroba a montáž rozvádzačov',
       badge: 'Certifikovaná výroba',
-      badgeColor: 'border-sky-500/30 text-sky-400 bg-sky-500/10',
-      description: 'Návrh, kusová certifikovaná výroba a zapojenie domových, priemyselných a špecializovaných fotovoltických DC/AC rozvádzačov na mieru.',
+      badgeColor: 'border-amber-500/30 text-amber-400 bg-amber-500/10',
+      description: 'Návrh, kusová certifikovaná výroba a zapojenie domových, priemyselných a špecializovaných fotovoltických DC/AC rozvádzačov podľa projektu.',
       features: [
         'Kusové overenie, typové skúšky a vystavenie vyhlásenia o zhode (CE)',
         'Výroba fotovoltických DC stringových a AC prepäťových rozvádzačov',
@@ -432,7 +432,7 @@ export default function ElektroinstalacieRevizie() {
               Všetko o elektroinštaláciách a revíznych správach
             </h2>
             <p className="text-slate-400 text-sm">
-              Máte špecifické požiadavky na termín revízie alebo rozvádzač na mieru? Ozvite sa nám.
+              Máte špecifické požiadavky na termín revízie alebo výrobu rozvádzača? Ozvite sa nám.
             </p>
           </div>
 
@@ -479,7 +479,7 @@ export default function ElektroinstalacieRevizie() {
               </h2>
 
               <p className="text-slate-300 text-base leading-relaxed">
-                Potrebujete revíznu správu ku kolaudácii, periodickú prehliadku firmy, montáž bleskozvodu alebo rozvádzač na mieru? Pripravíme vám nezáväznú cenovú ponuku s garanciou rýchleho termínu.
+                Potrebujete revíznu správu ku kolaudácii, periodickú prehliadku firmy, montáž bleskozvodu alebo vlastný rozvádzač? Pripravíme vám nezáväznú cenovú ponuku s garanciou rýchleho termínu.
               </p>
 
               <div className="space-y-4 pt-2">
@@ -515,6 +515,18 @@ export default function ElektroinstalacieRevizie() {
                     <div className="text-xs text-slate-400">Odborná spôsobilosť</div>
                     <span className="text-white font-medium">Osvedčenie § 24 podľa vyhlášky č. 508/2009 Z. z.</span>
                   </div>
+                </div>
+
+                <div className="pt-3 border-t border-slate-800/80 flex flex-wrap gap-4 text-xs sm:text-sm font-semibold">
+                  <Link href="/realizacie" className="text-amber-400 hover:text-amber-300 transition-colors">
+                    Pozrieť naše realizácie →
+                  </Link>
+                  <Link href="/sluzby/protipoziarna-ochrana-bezpecne-napatie" className="text-emerald-400 hover:text-emerald-300 transition-colors">
+                    Protipožiarna ochrana &amp; DC →
+                  </Link>
+                  <Link href="/sluzby/revizie-dotacie" className="text-slate-300 hover:text-white transition-colors">
+                    Revízie &amp; dotácie SIEA →
+                  </Link>
                 </div>
               </div>
             </div>

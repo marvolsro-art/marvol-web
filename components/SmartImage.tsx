@@ -34,12 +34,12 @@ export const SmartImage: React.FC<SmartImageProps> = ({
       {/* Branded ambient fallback + animated shimmer skeleton visible until loaded */}
       <div
         aria-hidden="true"
-        className={`absolute inset-0 bg-gradient-to-br from-slate-800 via-slate-900 to-amber-950/40 transition-opacity duration-500 pointer-events-none ${
+        className={`absolute inset-0 bg-slate-900 transition-opacity duration-500 pointer-events-none ${
           isLoaded ? 'opacity-0' : 'opacity-100'
         }`}
       >
         <div className="absolute inset-0 overflow-hidden">
-          <div className="h-full w-1/2 bg-gradient-to-r from-transparent via-amber-400/15 to-transparent animate-marvol-shimmer" />
+          <div className="h-full w-1/2 bg-amber-400/10 animate-marvol-shimmer" />
         </div>
       </div>
 

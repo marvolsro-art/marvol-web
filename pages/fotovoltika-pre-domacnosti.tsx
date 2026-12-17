@@ -159,7 +159,7 @@ export default function FotovoltikaPreDomacnosti() {
                   <div className="text-slate-400 text-xs mt-0.5">Vybavenie dotácie</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3  col-span-2 sm:col-span-1">
-                  <div className="text-sky-400 font-black text-xl sm:text-2xl">25 rokov</div>
+                  <div className="text-emerald-400 font-black text-xl sm:text-2xl">25 rokov</div>
                   <div className="text-slate-400 text-xs mt-0.5">Garancia výkonu panelov</div>
                 </div>
               </div>
@@ -170,7 +170,7 @@ export default function FotovoltikaPreDomacnosti() {
                   href="#dopyt"
                   className="inline-flex items-center justify-center min-h-[48px] px-7 py-3.5 rounded-xl font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 text-center transition-colors cursor-pointer"
                 >
-                  Požiadať o nezáväznú kalkuláciu na mieru
+                  Požiadať o nezáväznú kalkuláciu
                 </a>
               </div>
             </div>
@@ -262,8 +262,8 @@ export default function FotovoltikaPreDomacnosti() {
 
             {/* Tech 2 */}
             <div className="bg-slate-950 border border-slate-800 rounded-2xl p-6 space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-sky-400/10 border border-sky-400/20 flex items-center justify-center text-sky-400">
-                <Bolt className="w-6 h-6 text-sky-400" />
+              <div className="w-12 h-12 rounded-xl bg-emerald-400/10 border border-emerald-400/20 flex items-center justify-center text-emerald-400">
+                <Bolt className="w-6 h-6 text-emerald-400" />
               </div>
               <h3 className="text-xl font-black text-white">Trojfázové hybridné striedače</h3>
               <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
@@ -500,6 +500,18 @@ export default function FotovoltikaPreDomacnosti() {
                     <div className="text-xs text-slate-400">Sídlo spoločnosti</div>
                     <span className="text-white font-medium">{COMPANY_DETAILS.seat.fullAddress}</span>
                   </div>
+                </div>
+
+                <div className="pt-3 border-t border-slate-800/80 flex flex-wrap gap-4 text-xs sm:text-sm font-semibold">
+                  <Link href="/realizacie" className="text-amber-400 hover:text-amber-300 transition-colors">
+                    Pozrieť naše realizácie →
+                  </Link>
+                  <Link href="/bateriove-uloziska-bess" className="text-emerald-400 hover:text-emerald-300 transition-colors">
+                    Batériové úložiská BESS →
+                  </Link>
+                  <Link href="/sluzby/revizie-dotacie" className="text-slate-300 hover:text-white transition-colors">
+                    Revízie &amp; dotácie SIEA →
+                  </Link>
                 </div>
               </div>
             </div>

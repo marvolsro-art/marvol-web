@@ -34,7 +34,7 @@ export const Layout: React.FC<LayoutProps> = ({
   const shouldNoindex = noindex || IS_PREVIEW_ENV;
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-slate-950 flex flex-col overflow-x-clip w-full">
+    <div className="min-h-dvh bg-slate-950 text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-slate-950 flex flex-col overflow-x-clip w-full">
       <Head>
         <title key="title">{title}</title>
         <meta key="description" name="description" content={description} />

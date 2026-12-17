@@ -1,0 +1,113 @@
+import React from 'react';
+import { AnimatedCounter, ScrollReveal } from '@/components/ScrollReveal';
+import { BoltIcon, ShieldIcon } from '@/components/icons';
+
+/**
+ * Merged Model Savings + SIEA Subsidy section (replaces separate Hero model tab and full-width amber SubsidyBanner).
+ * Preserves all exact calculator baseline figures:
+ * - 5,1 kWp + batéria, spotreba 5,5 MWh/rok, 0,18 €/kWh
+ * - Pôvodné náklady 990 €/rok -> nové 116 €/rok -> úspora 874 €/rok
+ * - Investícia od 7 655 € po dotácii, návratnosť cca 8,8 roka (bez batérie cca 5,9 roka)
+ * - Dotácia Zelená domácnostiam do 1 000 € (so zvýhodnením do 1 150 €), Zelená podnikom do 50 %, 0 € poplatok za administráciu
+ */
+export const ModelSubsidySection: React.FC = () => {
+  return (
+    <section
+      id="dotacie"
+      aria-labelledby="model-dotacie-heading"
+      className="py-14 sm:py-18 bg-slate-900 text-white relative scroll-mt-32"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Centered Header (alternates with left-aligned Hero) */}
+        <ScrollReveal className="text-center max-w-3xl mx-auto mb-10 space-y-3">
+          <h2 id="model-dotacie-heading" className="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+            Modelová úspora a štátne dotácie SIEA
+          </h2>
+          <p className="text-slate-300 text-base leading-relaxed">
+            Reálny príklad z predvolenej zostavy v našej kalkulačke (5,1 kWp + batéria pri spotrebe 5,5 MWh/rok a sadzbe 0,18 €/kWh). Ako registrovaný zhotoviteľ SIEA vybavíme poukážku bez administratívneho poplatku.
+          </p>
+        </ScrollReveal>
+
+        {/* Unified Model + Subsidy Surface */}
+        <ScrollReveal delay={80}>
+          <div className="bg-slate-950 rounded-2xl p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Left: Model Savings Breakdown */}
+            <div className="lg:col-span-7 space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-2">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-amber-400/10 flex items-center justify-center shrink-0">
+                    <BoltIcon className="w-5 h-5 text-amber-400" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg sm:text-xl font-bold text-white">Modelová zostava pre rodinný dom</h3>
+                    <p className="text-xs sm:text-sm text-slate-400">5,1 kWp + batéria • spotreba 5,5 MWh/rok</p>
+                  </div>
+                </div>
+                <span className="text-xs font-bold text-emerald-400 bg-emerald-400/10 px-3 py-1.5 rounded-lg tabular-nums">
+                  0,18 €/kWh
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div className="bg-slate-900 p-4 rounded-xl">
+                  <p className="text-xs text-slate-400">Pôvodné ročné náklady</p>
+                  <p className="text-xl font-bold text-slate-300 line-through mt-1 tabular-nums">990 € / rok</p>
+                </div>
+                <div className="bg-slate-900 p-4 rounded-xl">
+                  <p className="text-xs text-slate-400">Nové náklady s fotovoltikou</p>
+                  <p className="text-xl font-black text-emerald-400 mt-1 tabular-nums">116 € / rok</p>
+                </div>
+              </div>
+
+              <div className="bg-amber-400/10 p-5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <p className="text-xs sm:text-sm font-semibold text-amber-400">Odhadovaná ročná úspora</p>
+                  <p className="text-3xl sm:text-4xl font-black text-amber-400 mt-0.5">
+                    <AnimatedCounter value={874} suffix=" € / rok" />
+                  </p>
+                </div>
+                <div className="sm:text-right space-y-0.5">
+                  <p className="text-xs text-slate-300">Investícia po dotácii od <strong className="text-white tabular-nums">7 655 €</strong></p>
+                  <p className="text-sm font-bold text-white tabular-nums">Návratnosť cca 8,8 roka</p>
+                  <p className="text-xs text-slate-300 tabular-nums">Bez batérie cca 5,9 roka</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Integrated SIEA Subsidy Figures inside the same model card */}
+            <div className="lg:col-span-5 bg-slate-900 rounded-xl p-5 sm:p-6 space-y-5">
+              <div className="flex items-center gap-2.5">
+                <ShieldIcon className="w-5 h-5 text-emerald-400 shrink-0" />
+                <h3 className="text-lg font-bold text-white">Štátne dotácie SIEA v modeli</h3>
+              </div>
+
+              <p className="text-base text-slate-300 leading-relaxed">
+                Zabezpečíme online registráciu poukážky, technickú a revíznu dokumentáciu aj priame vyplatenie príspevku bez skrytých poplatkov.
+              </p>
+
+              <dl className="space-y-2.5 text-sm">
+                <div className="bg-slate-950 rounded-lg px-4 py-3 flex items-baseline justify-between gap-4">
+                  <dt className="text-slate-300">Zelená domácnostiam</dt>
+                  <dd className="text-right">
+                    <span className="block font-black text-amber-400 text-base tabular-nums">do 1 000 €</span>
+                    <span className="block text-xs text-slate-400 tabular-nums">so zvýhodnením do 1 150 €</span>
+                  </dd>
+                </div>
+                <div className="bg-slate-950 rounded-lg px-4 py-3 flex items-baseline justify-between gap-4">
+                  <dt className="text-slate-300">Zelená podnikom (B2B)</dt>
+                  <dd className="font-black text-emerald-400 text-base tabular-nums">do 50 %</dd>
+                </div>
+                <div className="bg-slate-950 rounded-lg px-4 py-3 flex items-baseline justify-between gap-4">
+                  <dt className="text-slate-300">Administrácia SIEA</dt>
+                  <dd className="font-black text-white text-base tabular-nums">0 € poplatok</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </ScrollReveal>
+      </div>
+    </section>
+  );
+};
+
+export default ModelSubsidySection;

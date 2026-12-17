@@ -35,7 +35,7 @@ export default function InstalaciaMontaz() {
       id: 'elektromontaz-normy',
       title: 'Certifikované elektroinštalačné práce (§ 22 / § 23)',
       badge: 'Vyhláška 508/2009 Z. z.',
-      badgeColor: 'border-sky-500/30 text-sky-400 bg-sky-500/10',
+      badgeColor: 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10',
       description:
         'Odborné zapojenie DC a AC elektrických rozvodov certifikovanými elektrotechnikmi. Dbáme na najvyššiu kvalitu spojov, bezpečnosť a protipožiarny štandard.',
       features: [
@@ -65,7 +65,7 @@ export default function InstalaciaMontaz() {
       id: 'ozivenie-diagnostika',
       title: 'Oživenie, diagnostika a odovzdanie',
       badge: 'Protokol o spustení',
-      badgeColor: 'border-sky-500/30 text-sky-400 bg-sky-500/10',
+      badgeColor: 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10',
       description:
         'Komplexné meranie elektrických parametrov každého stringu, testovanie ochrán, spárovanie mobilnej aplikácie a detailné zaškolenie majiteľa.',
       features: [
@@ -249,7 +249,7 @@ export default function InstalaciaMontaz() {
                   <div className="text-slate-400 text-xs mt-0.5">Doba montáže rodinného domu</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
-                  <div className="text-sky-400 font-black text-xl sm:text-2xl">100%</div>
+                  <div className="text-emerald-400 font-black text-xl sm:text-2xl">100%</div>
                   <div className="text-slate-400 text-xs mt-0.5">Certifikované náradie Stäubli</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
@@ -257,7 +257,7 @@ export default function InstalaciaMontaz() {
                   <div className="text-slate-400 text-xs mt-0.5">Odolnosť rozvádzačov</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
-                  <div className="text-sky-400 font-black text-xl sm:text-2xl">10 rokov</div>
+                  <div className="text-emerald-400 font-black text-xl sm:text-2xl">10 rokov</div>
                   <div className="text-slate-400 text-xs mt-0.5">Záruka na montážne práce</div>
                 </div>
               </div>
@@ -516,7 +516,7 @@ export default function InstalaciaMontaz() {
               </h2>
 
               <p className="text-slate-300 text-base leading-relaxed">
-                Certifikovaní technici Marvol s.r.o. zabezpečia bezpečnú a rýchlu inštaláciu vašej fotovoltickej elektrárne. Zanecháme čistú prácu, revíznu správu a bezstarostne fungujúci systém.
+                Certifikovaní technici Marvol s.r.o. zabezpečia bezpečnú a rýchlu inštaláciu vašej fotovoltickej elektrárne. Zanecháme čistú prácu, revíznu správu a spoľahlivo zapojený systém.
               </p>
 
               <div className="space-y-4 pt-2">

@@ -146,20 +146,22 @@ export default function MinimalistTestPage() {
   return (
     <div className="min-h-screen bg-[#07090e] text-slate-100 font-sans selection:bg-amber-400 selection:text-slate-950 relative overflow-x-hidden antialiased">
       <Head>
-        <title>Marvol s.r.o. | Moderná fotovoltika & Energetická sebestačnosť</title>
+        <title key="title">Marvol s.r.o. | Náhľad rozhrania fotovoltiky</title>
         <meta
+          key="description"
           name="description"
-          content="Moderný minimalistický pohľad na fotovoltiku, batériové úložiská a elektroinštalácie pre rodinné domy a firmy na Slovensku. Dotácie SIEA a inžiniering na kľúč."
+          content="Interný náhľad rozhrania pre fotovoltiku, batériové úložiská a elektroinštalácie Marvol s.r.o."
         />
-        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-        <meta name="robots" content="noindex, nofollow" />
+        <meta key="viewport" name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+        <meta key="robots" name="robots" content="noindex, nofollow" />
+        <link key="canonical" rel="canonical" href="https://www.marvol.sk/test-2" />
       </Head>
 
       {/* Ambient background glows */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[350px] sm:w-[700px] h-[300px] sm:h-[500px] bg-gradient-to-b from-amber-500/15 via-sky-500/10 to-transparent blur-[90px] sm:blur-[120px] rounded-full animate-pulse-subtle" />
+        <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[350px] sm:w-[700px] h-[300px] sm:h-[500px] bg-gradient-to-b from-amber-500/15 via-emerald-500/10 to-transparent blur-[90px] sm:blur-[120px] rounded-full animate-pulse-subtle" />
         <div className="absolute top-[40%] -left-32 w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] bg-emerald-500/10 blur-[100px] sm:blur-[130px] rounded-full" />
-        <div className="absolute top-[70%] -right-32 w-[350px] sm:w-[600px] h-[350px] sm:h-[600px] bg-sky-500/10 blur-[110px] sm:blur-[140px] rounded-full" />
+        <div className="absolute top-[70%] -right-32 w-[350px] sm:w-[600px] h-[350px] sm:h-[600px] bg-emerald-500/10 blur-[110px] sm:blur-[140px] rounded-full" />
       </div>
 
       {/* TOP SLIM ANNOUNCEMENT BAR (Mobile Responsive) */}
@@ -483,7 +485,7 @@ export default function MinimalistTestPage() {
               Interaktívna kalkulácia
             </span>
             <h2 className="text-2xl sm:text-5xl font-black text-white tracking-tight">
-              Nakonfigurujte si úsporu na mieru
+              Vypočítajte si orientačnú úsporu
             </h2>
             <p className="text-xs sm:text-base text-slate-400 px-2">
               Zvoľte vašu mesačnú spotrebu a doplnkové technológie. Náš algoritmus vypočíta optimálnu veľkosť systému a výšku štátnej dotácie.
@@ -551,7 +553,7 @@ export default function MinimalistTestPage() {
                 onClick={() => setWithWallbox(!withWallbox)}
                 className={`min-h-[56px] p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border text-left transition-all duration-300 flex items-start gap-3.5 cursor-pointer active:scale-[0.98] ${
                   withWallbox
-                    ? 'border-sky-400/40 bg-sky-400/10 shadow-sm'
+                    ? 'border-emerald-400/40 bg-emerald-400/10 shadow-sm'
                     : 'border-white/5 bg-slate-900/50 hover:border-white/20'
                 }`}
               >
@@ -559,7 +561,7 @@ export default function MinimalistTestPage() {
                 <div>
                   <div className="text-sm font-bold text-white flex items-center gap-1.5">
                     <span>EV Wallbox</span>
-                    {withWallbox && <span className="text-sky-400 text-xs font-bold">✓</span>}
+                    {withWallbox && <span className="text-emerald-400 text-xs font-bold">✓</span>}
                   </div>
                   <div className="text-[11px] text-slate-400 mt-0.5">Inteligentné nabíjanie zo slnečných prebytkov</div>
                 </div>
@@ -594,7 +596,7 @@ export default function MinimalistTestPage() {
 
               <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-white/[0.02] border border-white/5">
                 <span className="text-[11px] sm:text-xs text-slate-400 font-medium">Návratnosť investície</span>
-                <div className="text-xl sm:text-3xl font-black text-sky-400 mt-1">
+                <div className="text-xl sm:text-3xl font-black text-emerald-400 mt-1">
                   ~ {payback} r.
                 </div>
                 <span className="text-[10px] text-slate-500">životnosť 30+ rokov</span>
@@ -802,7 +804,7 @@ export default function MinimalistTestPage() {
             </div>
 
             {/* Card 4: Protipožiarna ochrana & Bezpečnosť (2 cols) */}
-            <div className="glass-minimal glass-minimal-hover rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col md:flex-row justify-between group border border-white/10 hover:border-sky-400/30 transition-all duration-300 md:col-span-2 lg:col-span-2">
+            <div className="glass-minimal glass-minimal-hover rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col md:flex-row justify-between group border border-white/10 hover:border-emerald-400/30 transition-all duration-300 md:col-span-2 lg:col-span-2">
               <div className="relative md:w-5/12 aspect-[16/9] md:aspect-auto overflow-hidden border-b md:border-b-0 md:border-r border-white/10 bg-slate-900">
                 <img
                   src="/realizacie/detail-zapojenie.jpg"
@@ -819,10 +821,10 @@ export default function MinimalistTestPage() {
               </div>
               <div className="p-6 sm:p-8 md:w-7/12 flex flex-col justify-between space-y-6">
                 <div className="space-y-3">
-                  <div className="inline-block text-[11px] font-bold text-sky-400 uppercase tracking-wider">
+                  <div className="inline-block text-[11px] font-bold text-emerald-400 uppercase tracking-wider">
                     Bezpečnostný štandard STN
                   </div>
-                  <h3 className="text-lg sm:text-2xl font-bold text-white group-hover:text-sky-300 transition-colors">
+                  <h3 className="text-lg sm:text-2xl font-bold text-white group-hover:text-emerald-300 transition-colors">
                     Bezpečné napätie & Protipožiarna ochrana
                   </h3>
                   <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
@@ -831,7 +833,7 @@ export default function MinimalistTestPage() {
                 </div>
                 <div className="pt-4 border-t border-white/5 flex items-center justify-between text-xs text-slate-400">
                   <span>Revízie OPOS § 24 v cene</span>
-                  <Link href="/sluzby/protipoziarna-ochrana-bezpecne-napatie" className="text-sky-400 font-semibold hover:underline flex items-center gap-1">
+                  <Link href="/sluzby/protipoziarna-ochrana-bezpecne-napatie" className="text-emerald-400 font-semibold hover:underline flex items-center gap-1">
                     <span>Bezpečnostné štandardy STN</span>
                     <span>&rarr;</span>
                   </Link>
@@ -919,7 +921,7 @@ export default function MinimalistTestPage() {
             </div>
 
             {/* Trust Pillar 3: Zázemie Vrútky */}
-            <div className="glass-minimal rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 group hover:border-sky-400/30 transition-all duration-300 flex flex-col justify-between">
+            <div className="glass-minimal rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 group hover:border-emerald-400/30 transition-all duration-300 flex flex-col justify-between">
               <div className="relative aspect-[16/10] overflow-hidden border-b border-white/10 bg-slate-900">
                 <img
                   src="/realizacie/detail-striedace-rozvadzace.jpg"
@@ -928,12 +930,12 @@ export default function MinimalistTestPage() {
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#07090e] via-[#07090e]/20 to-transparent" />
-                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide uppercase bg-slate-950/80 border border-white/10 text-sky-400 backdrop-blur-md">
+                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide uppercase bg-slate-950/80 border border-white/10 text-emerald-400 backdrop-blur-md">
                   Sklad & Centrála Vrútky
                 </span>
               </div>
               <div className="p-6 sm:p-7 space-y-3 flex-1">
-                <h3 className="text-lg font-bold text-white group-hover:text-sky-300 transition-colors">
+                <h3 className="text-lg font-bold text-white group-hover:text-emerald-300 transition-colors">
                   Slovenská spoločnosť s reálnym zázemím
                 </h3>
                 <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
@@ -962,7 +964,7 @@ export default function MinimalistTestPage() {
               4 kroky k vlastnej elektrine
             </h2>
             <p className="text-xs sm:text-base text-slate-400">
-              Celý proces riadime od A po Z. Vy sa nemusíte zaoberať úradmi ani distribúciou.
+              Postaráme sa o celý postup od projektu po revíziu. Vy sa nemusíte zaoberať úradmi ani distribúciou.
             </p>
           </div>
 
@@ -1079,7 +1081,7 @@ export default function MinimalistTestPage() {
                       href="mailto:marvolsro@gmail.com"
                       className="flex items-center gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/5 hover:border-amber-400/40 text-xs text-slate-200 transition-colors"
                     >
-                      <span className="w-8 h-8 rounded-lg bg-sky-400/10 text-sky-400 flex items-center justify-center text-sm shrink-0">
+                      <span className="w-8 h-8 rounded-lg bg-emerald-400/10 text-emerald-400 flex items-center justify-center text-sm shrink-0">
                         ✉️
                       </span>
                       <div>

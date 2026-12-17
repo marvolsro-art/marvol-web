@@ -166,7 +166,7 @@ export default function PrivacyPolicy() {
                 <tr>
                   <td className="p-3 font-mono font-bold text-amber-300">marvol_calc_state</td>
                   <td className="p-3">Marvol s.r.o.</td>
-                  <td className="p-3 font-semibold text-sky-400">Preferenčné</td>
+                  <td className="p-3 font-semibold text-emerald-400">Preferenčné</td>
                   <td className="p-3">Uchovanie rozpracovaných výpočtov v solárnej kalkulačke</td>
                   <td className="p-3 whitespace-nowrap">Relácia (Session)</td>
                 </tr>

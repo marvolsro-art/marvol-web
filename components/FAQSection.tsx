@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { PhoneIcon } from '@/components/icons';
 import { COMPANY_DETAILS } from '@/constants/company';
+import { ScrollReveal } from '@/components/ScrollReveal';
 
 export interface HomepageFaqItem {
   q: string;
@@ -10,27 +10,27 @@ export interface HomepageFaqItem {
 export const HOMEPAGE_FAQS: HomepageFaqItem[] = [
   {
     q: 'Ako dlho trvá návratnosť investície do fotovoltiky?',
-    a: 'Podľa nášho modelu v kalkulačke (sadzba 0,18 €/kWh a základná dotácia Zelená domácnostiam 1 000 €) je orientačná návratnosť rodinného systému 5,1 kWp pri spotrebe 5,5 MWh/rok približne 5,9 roka bez batérie a 8,8 roka s batériovým úložiskom (investícia od 7 655 € po dotácii, odhadovaná ročná úspora 874 €). Pri vyššej spotrebe (napr. 10 kWp s batériou) sa návratnosť skracuje na cca 7,5 roka. Presný prepočet pre vašu spotrebu si môžete overiť priamo v kalkulačke na tejto stránke.',
+    a: 'Pri modelovej zostave 5,1 kWp (spotreba 5,5 MWh/rok, sadzba 0,18 €/kWh, dotácia 1 000 €) je návratnosť cca 5,9 roka bez batérie a 8,8 roka s batériou (investícia od 7 655 €, úspora 874 €/rok). Presné čísla si overíte v kalkulačke vyššie.',
   },
   {
     q: 'Akú výšku dotácie môžem získať pre svoj rodinný dom?',
-    a: 'Z programu Zelená domácnostiam II môžete na fotovoltiku získať štátny príspevok v základnej sadzbe 500 € na 1 kW (podporovaný výkon do 2 kW, teda do 1 000 €). Pri splnení podmienok zvýhodnenia +15 % (oblasť riadenia kvality ovzdušia alebo ukončenie kúrenia tuhým palivom) je sadzba 575 €/kW, teda do 1 150 €, najviac však 50 % oprávnených výdavkov. Nízkopríjmové domácnosti v programe Zelená solidarita môžu získať podporu až do 90 % oprávnených nákladov a podnikateľské subjekty v programe Zelená podnikom až do 50 %. Spoločnosť Marvol s.r.o. ako registrovaný zhotoviteľ SIEA zabezpečí online rezerváciu prostriedkov aj administráciu.',
+    a: 'Z programu Zelená domácnostiam získate 500 €/kW do 2 kW (max. 1 000 €), so zvýhodnením +15 % (ORKO alebo ukončenie tuhého paliva) 575 €/kW (max. 1 150 €), najviac 50 % nákladov. Zelená solidarita pokrýva do 90 % a Zelená podnikom do 50 %.',
   },
   {
-    q: 'Čo sa stane s vyrobenou elektrinou, ktorú momentálne nespotrebujem?',
-    a: 'Pokiaľ máte hybridný systém s batériou, prebytky energie sa uložia do vašej batérie na večer. V prípade využitia služby Virtuálna batéria (dodávateľ elektriny) posielate prebytky do siete a neskôr si ich čerpáte späť za podmienok vášho dodávateľa.',
+    q: 'Čo sa stane s vyrobenou elektrinou, ktorú hneď nespotrebujem?',
+    a: 'Pri hybridnom systéme sa prebytky uložia do batérie na večer a noc. Bez batérie alebo po jej nabití putujú do virtuálnej batérie vášho dodávateľa elektriny.',
   },
   {
     q: 'Funguje fotovoltický systém aj v zime a počas zamračených dní?',
-    a: 'Áno. Solárne fotovoltické panely vyrábajú elektrinu z denného svetla (difúzneho žiarenia), nie iba z priameho slnečného svitu. Hoci je zimný výkon nižší ako v lete, systém naďalej znižuje vaše účty za elektrinu.',
+    a: 'Áno. Panely vyrábajú elektrinu aj z denného rozptýleného svetla. Zimný výkon je nižší než v lete, no elektráreň stále pokrýva časť dennej spotreby.',
   },
   {
     q: 'Aký je rozdiel medzi On-Grid, Hybridným a Off-Grid systémom?',
-    a: 'On-Grid systém vyrába elektrinu len vtedy, keď funguje verejná sieť. Hybridný systém má vlastné batériové úložisko a funguje aj ako záložný zdroj pri výpadku siete. Off-Grid je plne ostrovný systém pre objekty bez prípojky elektriny.',
+    a: 'On-Grid funguje len pri zapojenej verejnej sieti. Hybridný systém ukladá energiu do batérie a zálohuje dom pri výpadku. Off-Grid je ostrovný systém pre objekty bez prípojky.',
   },
   {
     q: 'Vybaví Marvol s.r.o. zapojenie u distribučnej spoločnosti (SSD, ZSD, VSD)?',
-    a: 'Áno. Pripravíme žiadosť o pripojenie do distribučnej sústavy, projektovú dokumentáciu, odbornú revíznu správu aj finálne odovzdanie pre distribučnú spoločnosť.',
+    a: 'Áno. Zabezpečíme žiadosť o pripojenie, projektovú dokumentáciu, revíznu správu § 24 aj finálne odovzdanie distribútorovi.',
   },
 ];
 
@@ -38,49 +38,47 @@ export const FAQSection: React.FC = () => {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="py-24 bg-slate-900 text-white relative">
+    <section
+      id="faq"
+      aria-labelledby="faq-heading"
+      className="py-14 sm:py-16 bg-slate-950 text-white relative scroll-mt-32"
+    >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        {/* Section Header */}
-        <div className="text-center mb-16 space-y-4">
-          <span className="text-amber-400 text-xs font-bold px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/20">
-            Otázky a Odpovede
-          </span>
-          <h2 className="text-3xl sm:text-5xl font-black text-white">
-            Často kladené otázky (FAQ)
+        {/* Centered Header (no eyebrow pill; alternates with left-aligned WhyUs & PartnerLogos) */}
+        <ScrollReveal className="text-center mb-10 space-y-3">
+          <h2 id="faq-heading" className="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+            Často kladené otázky
           </h2>
           <p className="text-slate-300 text-base">
-            Máte otázky ohľadom fotovoltiky, dotácií alebo montáže? Tu nájdete najčastejšie odpovede.
+            Krátke odpovede k návratnosti, dotáciám SIEA, montáži a pripojeniu do siete.
           </p>
-        </div>
+        </ScrollReveal>
 
         {/* Accordion List */}
-        <div className="space-y-4">
+        <div className="space-y-2.5">
           {HOMEPAGE_FAQS.map((faq, idx) => {
             const isOpen = openIdx === idx;
             return (
-              <div
-                key={idx}
-                data-ui="faq-item"
-                className="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden transition-colors"
-              >
+              <div key={idx} data-ui="faq-item" className="bg-slate-900 rounded-xl px-5 sm:px-6">
                 <button
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpenIdx(isOpen ? null : idx)}
-                  className="w-full px-6 py-5 text-left font-bold text-base text-white flex items-center justify-between gap-4 hover:text-amber-400 transition-colors focus:outline-none cursor-pointer"
+                  className="w-full py-4 sm:py-5 text-left font-bold text-base text-white flex items-center justify-between gap-4 hover:text-amber-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 transition-colors cursor-pointer min-h-[48px]"
                 >
                   <span>{faq.q}</span>
                   <span
                     aria-hidden="true"
-                    className={`w-8 h-8 rounded-full bg-slate-900 flex items-center justify-center text-amber-400 font-bold shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`}
+                    className={`w-7 h-7 rounded-full bg-slate-900 flex items-center justify-center text-amber-400 text-sm font-bold shrink-0 transition-transform duration-200 ${
+                      isOpen ? 'rotate-180' : ''
+                    }`}
                   >
                     ↓
                   </span>
                 </button>
 
                 {isOpen && (
-                  <div className="px-6 pb-6 text-sm text-slate-300 leading-relaxed pt-4">
+                  <div className="pb-5 pr-10 text-sm sm:text-base text-slate-300 leading-relaxed">
                     {faq.a}
                   </div>
                 )}
@@ -89,19 +87,17 @@ export const FAQSection: React.FC = () => {
           })}
         </div>
 
-        {/* CTA Banner at FAQ bottom */}
-        <div className="mt-12 bg-slate-950 border border-amber-500/20 rounded-2xl p-6 text-center space-y-3">
-          <h3 className="text-lg font-bold text-white">Nenašli ste odpoveď na vašu otázku?</h3>
-          <p className="text-xs text-slate-300">Naši energetickí poradcovia vám radi bezplatne odpovedia na akúkoľvek otázku.</p>
+        {/* Single-line phone prompt at FAQ bottom (Requirements 3 & 10) */}
+        <p className="mt-8 text-center text-sm text-slate-300">
+          Máte inú otázku? Zavolajte nám na{' '}
           <a
             href={`tel:${COMPANY_DETAILS.contact.phoneClean}`}
-            className="inline-flex items-center justify-center gap-2 bg-amber-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-xs hover:bg-amber-300 transition-colors min-h-[44px]"
+            className="font-bold text-amber-400 hover:text-amber-300 underline underline-offset-4 transition-colors"
           >
-            <PhoneIcon className="w-4 h-4 text-slate-950 shrink-0" />
-            <span>Zavolať poradcovi: {COMPANY_DETAILS.contact.phone}</span>
+            {COMPANY_DETAILS.contact.phone}
           </a>
-        </div>
-
+          .
+        </p>
       </div>
     </section>
   );

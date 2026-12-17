@@ -153,8 +153,8 @@ export default function FotovoltikaPreFirmy() {
             
             <div className="lg:col-span-7 space-y-6">
               {/* B2B Subsidy Pill */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-xs sm:text-sm font-bold tracking-wide">
-                <span className="w-2 h-2 rounded-full bg-sky-400 " />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs sm:text-sm font-bold tracking-wide">
+                <span className="w-2 h-2 rounded-full bg-amber-400 " />
                 <span>Program Zelená podnikom: Dotácia 35% – 50% oprávnených nákladov</span>
               </div>
 
@@ -178,7 +178,7 @@ export default function FotovoltikaPreFirmy() {
                   <div className="text-slate-400 text-xs mt-0.5">Typická návratnosť FVE</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5  col-span-2 sm:col-span-1">
-                  <div className="text-sky-400 font-black text-xl sm:text-2xl">ESG & CO₂</div>
+                  <div className="text-amber-400 font-black text-xl sm:text-2xl">ESG & CO₂</div>
                   <div className="text-slate-400 text-xs mt-0.5">Zelený audit & certifikácia</div>
                 </div>
               </div>
@@ -214,12 +214,12 @@ export default function FotovoltikaPreFirmy() {
                   <div className="absolute inset-0 bg-slate-950/20 z-10 pointer-events-none" />
                   
                   {/* Status Badges */}
-                  <div className="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-full bg-slate-950/90 border border-sky-500/40 text-sky-400 font-semibold text-xs flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-sky-400 " />
+                  <div className="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-full bg-slate-950/90 border border-amber-500/40 text-amber-400 font-semibold text-xs flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-amber-400 " />
                     <span>Priemyselná FVE inštalácia</span>
                   </div>
                   
-                  <div className="absolute top-4 right-4 z-10 px-3 py-1 bg-sky-500 text-slate-950 font-bold text-xs rounded-full">
+                  <div className="absolute top-4 right-4 z-10 px-3 py-1 bg-amber-500 text-slate-950 font-bold text-xs rounded-full">
                     Lokálny Zdroj
                   </div>
 
@@ -227,7 +227,7 @@ export default function FotovoltikaPreFirmy() {
                   <div className="absolute bottom-4 left-4 right-4 z-10 p-4 rounded-2xl bg-slate-950/95 border border-slate-800">
                     <div className="flex items-center justify-between text-xs text-slate-300">
                       <span className="font-bold text-white text-sm">Ploché strechy výrobných & logistických hál</span>
-                      <span className="text-sky-400 font-bold">Režim Lokálneho zdroja</span>
+                      <span className="text-amber-400 font-bold">Režim Lokálneho zdroja</span>
                     </div>
                     <p className="text-xs text-slate-400 mt-1">
                       Staticky overené bezpenetračné uloženie s aerodynamickým odľahčením konštrukcie.
@@ -238,19 +238,19 @@ export default function FotovoltikaPreFirmy() {
                 {/* Quick Quality Matrix */}
                 <div className="p-4 sm:p-5 grid grid-cols-2 gap-3 bg-slate-900 text-xs">
                   <div className="flex items-center gap-2 text-slate-300">
-                    <Check className="w-4 h-4 text-sky-400 shrink-0 inline-block" />
+                    <Check className="w-4 h-4 text-amber-400 shrink-0 inline-block" />
                     <span>Návratnosť od 3 rokov</span>
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
-                    <Check className="w-4 h-4 text-sky-400 shrink-0 inline-block" />
+                    <Check className="w-4 h-4 text-amber-400 shrink-0 inline-block" />
                     <span>Dotácia Zelená podnikom</span>
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
-                    <Check className="w-4 h-4 text-sky-400 shrink-0 inline-block" />
+                    <Check className="w-4 h-4 text-amber-400 shrink-0 inline-block" />
                     <span>VN/NN inžiniering</span>
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
-                    <Check className="w-4 h-4 text-sky-400 shrink-0 inline-block" />
+                    <Check className="w-4 h-4 text-amber-400 shrink-0 inline-block" />
                     <span>Dispečerský dohľad 24/7</span>
                   </div>
                 </div>
@@ -338,7 +338,7 @@ export default function FotovoltikaPreFirmy() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-            <span className="text-sky-400 text-xs font-bold px-3 py-1 rounded-full bg-sky-400/10 border border-sky-400/20">
+            <span className="text-amber-400 text-xs font-bold px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/20">
               Skutočné výsledky
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-white">
@@ -384,13 +384,13 @@ export default function FotovoltikaPreFirmy() {
                     sizes="(max-width: 1024px) 100vw, 58vw"
                     className="object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-slate-950/90 border border-sky-500/40 text-sky-400 font-medium text-xs">
+                  <div className="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-slate-950/90 border border-amber-500/40 text-amber-400 font-medium text-xs">
                     Priemyselná rozvodňa FVE
                   </div>
                 </div>
               </div>
               <div className="lg:col-span-5 space-y-4">
-                <span className="text-sky-400 text-xs font-bold px-2.5 py-1 rounded bg-sky-400/10 border border-sky-400/20">
+                <span className="text-amber-400 text-xs font-bold px-2.5 py-1 rounded bg-amber-400/10 border border-amber-400/20">
                   Priemyselná spoľahlivosť
                 </span>
                 <h3 className="text-2xl font-black text-white">
@@ -434,7 +434,7 @@ export default function FotovoltikaPreFirmy() {
 
           <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
             <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-2">
-              <div className="text-3xl font-black text-sky-400/40">1</div>
+              <div className="text-3xl font-black text-amber-400/40">1</div>
               <h3 className="text-base font-bold text-white">Analýza diagramu</h3>
               <p className="text-slate-400 text-xs leading-relaxed">
                 Preskúmame vaše 15-minútové odberové maximá a navrhneme presný výkon bez zbytočných prebytkov.
@@ -442,7 +442,7 @@ export default function FotovoltikaPreFirmy() {
             </div>
 
             <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-2">
-              <div className="text-3xl font-black text-sky-400/40">2</div>
+              <div className="text-3xl font-black text-amber-400/40">2</div>
               <h3 className="text-base font-bold text-white">Statika &amp; Projekt</h3>
               <p className="text-slate-400 text-xs leading-relaxed">
                 Statické posúdenie strechy, požiarna ochrana (rapid shutdown) a projekt pre distribučnú spoločnosť.
@@ -450,7 +450,7 @@ export default function FotovoltikaPreFirmy() {
             </div>
 
             <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-2">
-              <div className="text-3xl font-black text-sky-400/40">3</div>
+              <div className="text-3xl font-black text-amber-400/40">3</div>
               <h3 className="text-base font-bold text-white">Audit &amp; Dotácia</h3>
               <p className="text-slate-400 text-xs leading-relaxed">
                 Vypracovanie energetického auditu a podanie kompletnej žiadosti o grant Zelená podnikom.
@@ -458,7 +458,7 @@ export default function FotovoltikaPreFirmy() {
             </div>
 
             <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-2">
-              <div className="text-3xl font-black text-sky-400/40">4</div>
+              <div className="text-3xl font-black text-amber-400/40">4</div>
               <h3 className="text-base font-bold text-white">Koordinovaná inštalácia</h3>
               <p className="text-slate-400 text-xs leading-relaxed">
                 Montáž balastných či trapézových systémov za chodu prevádzky a prepájanie VN/NN rozvádzačov počas dohodnutej technologickej odstávky.
@@ -466,7 +466,7 @@ export default function FotovoltikaPreFirmy() {
             </div>
 
             <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-2">
-              <div className="text-3xl font-black text-sky-400/40">5</div>
+              <div className="text-3xl font-black text-amber-400/40">5</div>
               <h3 className="text-base font-bold text-white">Revízia &amp; Servis</h3>
               <p className="text-slate-400 text-xs leading-relaxed">
                 Oficiálna revízna správa OPOS, kolaudácia, zapojenie do dispečingu a 24/7 monitoring s rýchlym servisom.
@@ -526,7 +526,7 @@ export default function FotovoltikaPreFirmy() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
             <div className="lg:col-span-6 space-y-6">
-              <span className="text-sky-400 text-xs font-bold px-3 py-1 rounded-full bg-sky-400/10 border border-sky-400/20">
+              <span className="text-amber-400 text-xs font-bold px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/20">
                 B2B Konzultácia & Audit
               </span>
 
@@ -540,8 +540,8 @@ export default function FotovoltikaPreFirmy() {
 
               <div className="space-y-4 pt-2">
                 <div className="flex items-center gap-3 text-slate-300 text-sm">
-                  <div className="w-8 h-8 rounded-full bg-sky-400/10 border border-sky-400/30 flex items-center justify-center text-sky-400 shrink-0">
-                    <Phone className="w-4 h-4 text-sky-400" />
+                  <div className="w-8 h-8 rounded-full bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400 shrink-0">
+                    <Phone className="w-4 h-4 text-amber-400" />
                   </div>
                   <div>
                     <div className="text-xs text-slate-400">Priama B2B infolinka</div>
@@ -552,8 +552,8 @@ export default function FotovoltikaPreFirmy() {
                 </div>
 
                 <div className="flex items-center gap-3 text-slate-300 text-sm">
-                  <div className="w-8 h-8 rounded-full bg-sky-400/10 border border-sky-400/30 flex items-center justify-center text-sky-400 shrink-0">
-                    <Mail className="w-4 h-4 text-sky-400" />
+                  <div className="w-8 h-8 rounded-full bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400 shrink-0">
+                    <Mail className="w-4 h-4 text-amber-400" />
                   </div>
                   <div>
                     <div className="text-xs text-slate-400">Komerčné dopyty & projekty</div>
@@ -564,13 +564,25 @@ export default function FotovoltikaPreFirmy() {
                 </div>
 
                 <div className="flex items-center gap-3 text-slate-300 text-sm">
-                  <div className="w-8 h-8 rounded-full bg-sky-400/10 border border-sky-400/30 flex items-center justify-center text-sky-400 shrink-0">
-                    <Clipboard className="w-4 h-4 text-sky-400" />
+                  <div className="w-8 h-8 rounded-full bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400 shrink-0">
+                    <Clipboard className="w-4 h-4 text-amber-400" />
                   </div>
                   <div>
                     <div className="text-xs text-slate-400">Právna forma & IČO</div>
                     <span className="text-white font-medium">{COMPANY_DETAILS.legalName} (IČO: {COMPANY_DETAILS.tax.ico})</span>
                   </div>
+                </div>
+
+                <div className="pt-3 border-t border-slate-800/80 flex flex-wrap gap-4 text-xs sm:text-sm font-semibold">
+                  <Link href="/realizacie" className="text-amber-400 hover:text-amber-300 transition-colors">
+                    Realizácie na priemyselných halách →
+                  </Link>
+                  <Link href="/bateriove-uloziska-bess" className="text-emerald-400 hover:text-emerald-300 transition-colors">
+                    Priemyselné batérie BESS →
+                  </Link>
+                  <Link href="/sluzby/navrh-projektu" className="text-slate-300 hover:text-white transition-colors">
+                    Projektovanie &amp; PVSOL →
+                  </Link>
                 </div>
               </div>
             </div>

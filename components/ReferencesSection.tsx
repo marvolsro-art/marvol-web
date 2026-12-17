@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { SmartImage } from '@/components/SmartImage';
 import { BeforeAfterSlider } from '@/components/BeforeAfterSlider';
+import { ScrollReveal } from '@/components/ScrollReveal';
 import {
   HomeIcon,
   BuildingOfficeIcon,
@@ -10,7 +11,7 @@ import {
 
 interface ReferenceProject {
   type: 'domacnost' | 'hala' | 'pozemna';
-  category: string;
+  category: 'Rodinný dom' | 'Priemyselná hala' | 'Pozemná konštrukcia';
   image: string;
   alt: string;
 }
@@ -23,7 +24,7 @@ export const ReferencesSection: React.FC = () => {
       type: 'domacnost',
       category: 'Rodinný dom',
       image: '/realizacie/realizacia-dom-kopce.jpg',
-      alt: 'Fotovoltické panely nainštalované na šikmej streche rodinného domu v podhorskom prostredí',
+      alt: 'Fotovoltické panely nainštalované na šikmej streche rodinného domu',
     },
     {
       type: 'hala',
@@ -47,7 +48,7 @@ export const ReferencesSection: React.FC = () => {
       type: 'domacnost',
       category: 'Rodinný dom',
       image: '/realizacie/realizacia-dom-zapad-slnka.jpg',
-      alt: 'Fotovoltika na streche rodinného domu pri večernom západe slnka',
+      alt: 'Fotovoltika na streche rodinného domu pri západe slnka',
     },
     {
       type: 'pozemna',
@@ -60,79 +61,94 @@ export const ReferencesSection: React.FC = () => {
   const filteredProjects = filter === 'all' ? projects : projects.filter((p) => p.type === filter);
 
   return (
-    <section id="referencie" className="py-24 bg-slate-900 text-white relative">
+    <section
+      id="referencie"
+      aria-labelledby="realizacie-heading"
+      className="py-14 sm:py-18 bg-slate-900 text-white relative scroll-mt-32"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Left-Aligned Header + Filter Controls (no eyebrow pill; alternates with centered Calculator & Process) */}
+        <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div className="max-w-xl space-y-2.5 text-left">
+            <h2 id="realizacie-heading" className="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+              Ukážky našich realizácií
+            </h2>
+            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Fotografie reálnych inštalácií na rodinných domoch, priemyselných halách a pozemných konštrukciách.
+            </p>
+          </div>
 
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14 space-y-4">
-          <span className="text-sm font-semibold text-amber-400 px-3 py-1 rounded-full bg-amber-400/10">
-            Realizácie po celom Slovensku
-          </span>
-          <h2 className="text-3xl sm:text-5xl font-black text-white">
-            Ukážky našich projektov
-          </h2>
-
-          {/* Filter Buttons */}
-          <div className="flex flex-wrap justify-center gap-3 pt-4">
+          <div
+            role="group"
+            aria-label="Filter realizácií podľa typu objektu"
+            className="flex flex-wrap gap-2"
+          >
             <button
               type="button"
+              aria-pressed={filter === 'all'}
               onClick={() => setFilter('all')}
-              className={`px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors min-h-[48px] flex items-center justify-center cursor-pointer ${
+              className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors min-h-[48px] flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
                 filter === 'all'
                   ? 'bg-amber-400 text-slate-950 font-bold'
-                  : 'bg-slate-950 text-slate-300 hover:text-white'
+                  : 'bg-slate-950 text-slate-300 hover:bg-slate-800 hover:text-white'
               }`}
             >
               Všetko
             </button>
             <button
               type="button"
+              aria-pressed={filter === 'domacnost'}
               onClick={() => setFilter('domacnost')}
-              className={`px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors min-h-[48px] flex items-center gap-2 justify-center cursor-pointer ${
+              className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors min-h-[48px] flex items-center gap-2 justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
                 filter === 'domacnost'
                   ? 'bg-amber-400 text-slate-950 font-bold'
-                  : 'bg-slate-950 text-slate-300 hover:text-white'
+                  : 'bg-slate-950 text-slate-300 hover:bg-slate-800 hover:text-white'
               }`}
             >
-              <HomeIcon className="w-4 h-4" />
+              <HomeIcon className="w-4 h-4 shrink-0" />
               <span>Rodinné domy</span>
             </button>
             <button
               type="button"
+              aria-pressed={filter === 'hala'}
               onClick={() => setFilter('hala')}
-              className={`px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors min-h-[48px] flex items-center gap-2 justify-center cursor-pointer ${
+              className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors min-h-[48px] flex items-center gap-2 justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
                 filter === 'hala'
                   ? 'bg-amber-400 text-slate-950 font-bold'
-                  : 'bg-slate-950 text-slate-300 hover:text-white'
+                  : 'bg-slate-950 text-slate-300 hover:bg-slate-800 hover:text-white'
               }`}
             >
-              <BuildingOfficeIcon className="w-4 h-4" />
+              <BuildingOfficeIcon className="w-4 h-4 shrink-0" />
               <span>Priemyselné haly</span>
             </button>
             <button
               type="button"
+              aria-pressed={filter === 'pozemna'}
               onClick={() => setFilter('pozemna')}
-              className={`px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors min-h-[48px] flex items-center gap-2 justify-center cursor-pointer ${
+              className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors min-h-[48px] flex items-center gap-2 justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
                 filter === 'pozemna'
                   ? 'bg-amber-400 text-slate-950 font-bold'
-                  : 'bg-slate-950 text-slate-300 hover:text-white'
+                  : 'bg-slate-950 text-slate-300 hover:bg-slate-800 hover:text-white'
               }`}
             >
-              <SunIcon className="w-4 h-4" />
+              <SunIcon className="w-4 h-4 shrink-0" />
               <span>Pozemné konštrukcie</span>
             </button>
           </div>
-        </div>
+        </ScrollReveal>
 
-        {/* Projects Cards Grid (linked to /realizacie) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* Anonymous Projects Grid with smooth filter transition */}
+        <div
+          key={filter}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-fade-in-panel"
+        >
           {filteredProjects.map((project) => (
             <Link
               key={project.image}
               href="/realizacie"
-              className="bg-slate-950/80 border border-slate-800/60 rounded-2xl p-4 flex flex-col space-y-3 hover:border-amber-400/40 transition-colors group"
+              className="bg-slate-950 rounded-2xl p-3.5 flex flex-col space-y-3 hover:bg-slate-950/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 transition-colors group"
             >
-              <div className="relative aspect-video rounded-xl overflow-hidden bg-slate-900">
+              <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-slate-900">
                 <SmartImage
                   src={project.image}
                   alt={project.alt}
@@ -141,8 +157,8 @@ export const ReferencesSection: React.FC = () => {
                 />
               </div>
 
-              <div className="flex items-center justify-between gap-2">
-                <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-amber-400 transition-colors">
+              <div className="flex items-center justify-between gap-2 px-1">
+                <h3 className="text-base font-bold text-white group-hover:text-amber-400 transition-colors">
                   {project.category}
                 </h3>
                 <span className="text-xs font-semibold text-amber-400">
@@ -153,25 +169,22 @@ export const ReferencesSection: React.FC = () => {
           ))}
         </div>
 
-        {/* Compact Before/After Slider Showcase on Homepage */}
-        <div className="mt-16 bg-slate-950/80 border border-slate-800 rounded-3xl p-6 sm:p-8">
+        {/* Compact Before/After Comparison Showcase */}
+        <ScrollReveal delay={80} className="mt-10 bg-slate-950 rounded-2xl p-5 sm:p-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-5 space-y-4">
-              <span className="inline-block text-xs font-bold text-amber-400 bg-amber-400/10 border border-amber-400/20 px-3 py-1 rounded-full">
-                Porovnanie pred a po
-              </span>
+            <div className="lg:col-span-5 space-y-4 text-left">
               <h3 className="text-2xl sm:text-3xl font-black text-white leading-tight">
-                Plochá strecha priemyselnej haly pred a po inštalácii fotovoltiky
+                Strecha haly pred a po montáži
               </h3>
-              <p className="text-sm text-slate-300 leading-relaxed">
-                Posuňte jazdec vľavo alebo vpravo a porovnajte strechu haly pred osadením fotovoltických panelov a po dokončení inštalácie.
+              <p className="text-base text-slate-300 leading-relaxed">
+                Porovnanie pred a po: posuňte jazdec vľavo alebo vpravo a porovnajte plochú strechu priemyselnej haly pred osadením fotovoltiky a po dokončení.
               </p>
-              <div className="pt-2">
+              <div className="pt-1">
                 <Link
                   href="/realizacie"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition-colors min-h-[48px]"
+                  className="inline-flex items-center gap-2 text-sm font-bold text-amber-400 hover:text-amber-300 transition-colors min-h-[44px]"
                 >
-                  <span>Všetky realizácie &amp; porovnanie</span>
+                  <span>Všetky realizácie a porovnanie</span>
                   <span aria-hidden="true">→</span>
                 </Link>
               </div>
@@ -183,8 +196,7 @@ export const ReferencesSection: React.FC = () => {
               />
             </div>
           </div>
-        </div>
-
+        </ScrollReveal>
       </div>
     </section>
   );

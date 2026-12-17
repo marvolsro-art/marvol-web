@@ -56,6 +56,15 @@ const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_IS_PREVIEW: isPreviewBuild ? 'true' : 'false',
   },
+  async redirects() {
+    return [
+      {
+        source: '/referencie',
+        destination: '/realizacie',
+        statusCode: 301,
+      },
+    ];
+  },
   async headers() {
     return [
       {

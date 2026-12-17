@@ -245,8 +245,11 @@ export default function RealizaciePage() {
             </div>
           </div>
 
-          {/* Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          {/* Cards Grid with smooth filter transition */}
+          <div
+            key={activeFilter}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 animate-fade-in-panel"
+          >
             {filteredItems.map((item) => (
               <article
                 key={item.id}
@@ -267,6 +270,29 @@ export default function RealizaciePage() {
                 </div>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Internal Linking to Core Services */}
+      <section className="py-12 bg-slate-950 border-t border-slate-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <h2 className="text-lg font-bold text-white">Súvisiace služby a riešenia</h2>
+            <div className="flex flex-wrap gap-4 text-sm font-semibold">
+              <Link href="/fotovoltika-pre-domacnosti" className="text-amber-400 hover:text-amber-300 transition-colors">
+                Fotovoltika pre domácnosti →
+              </Link>
+              <Link href="/fotovoltika-pre-firmy" className="text-amber-400 hover:text-amber-300 transition-colors">
+                Fotovoltika pre firmy →
+              </Link>
+              <Link href="/bateriove-uloziska-bess" className="text-emerald-400 hover:text-emerald-300 transition-colors">
+                Batériové úložiská BESS →
+              </Link>
+              <Link href="/elektroinstalacie-revizie" className="text-amber-400 hover:text-amber-300 transition-colors">
+                Elektroinštalácie &amp; Revízie →
+              </Link>
+            </div>
           </div>
         </div>
       </section>

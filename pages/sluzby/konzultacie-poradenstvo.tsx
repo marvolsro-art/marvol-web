@@ -35,7 +35,7 @@ export default function KonzultaciePoradenstvo() {
       id: 'financny-model-roi',
       title: 'Finančný model a kalkulácia návratnosti ROI',
       badge: 'Reálna matematika úspor',
-      badgeColor: 'border-sky-500/30 text-sky-400 bg-sky-500/10',
+      badgeColor: 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10',
       description:
         'Matematicky podložená kalkulácia úspor očistená od marketingových sľubov. Počítame s reálnym vývojom cien silovej elektriny, distribúcie i degradáciou panelov.',
       features: [
@@ -65,7 +65,7 @@ export default function KonzultaciePoradenstvo() {
       id: 'tarify-virtualna-bateria',
       title: 'Optimalizácia taríf, virtuálna batéria a spotové ceny',
       badge: 'Smart Management',
-      badgeColor: 'border-sky-500/30 text-sky-400 bg-sky-500/10',
+      badgeColor: 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10',
       description:
         'Strategické nastavenie zmlúv s dodávateľmi energií. Posúdime rentabilitu virtuálnej batérie verzus fyzického úložiska a možnosti obchodovania na spotovom trhu.',
       features: [
@@ -253,11 +253,11 @@ export default function KonzultaciePoradenstvo() {
                   <div className="text-slate-400 text-xs mt-0.5">Orientačná návratnosť (domy)</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
-                  <div className="text-sky-400 font-black text-xl sm:text-2xl">SIEA Dotácia</div>
+                  <div className="text-emerald-400 font-black text-xl sm:text-2xl">SIEA Dotácia</div>
                   <div className="text-slate-400 text-xs mt-0.5">100% online vybavenie</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
-                  <div className="text-sky-400 font-black text-xl sm:text-2xl">0 €</div>
+                  <div className="text-emerald-400 font-black text-xl sm:text-2xl">0 €</div>
                   <div className="text-slate-400 text-xs mt-0.5">Vstupná analýza a kalkulácia</div>
                 </div>
               </div>

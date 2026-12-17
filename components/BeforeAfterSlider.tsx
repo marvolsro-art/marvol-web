@@ -167,10 +167,10 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
           className="absolute top-0 bottom-0 z-30 -translate-x-1/2 flex items-center justify-center touch-none focus:outline-none group"
         >
           {/* Crisp vertical divider */}
-          <div className="w-0.5 h-full bg-white shadow-[0_0_12px_rgba(2,6,23,0.85)] pointer-events-none" />
+          <div className="w-0.5 h-full bg-white pointer-events-none" />
 
           {/* Circular grip button (>= 44px touch target) */}
-          <div className="absolute w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-amber-400 text-slate-950 border-2 border-white shadow-xl flex items-center justify-center transition-transform group-hover:scale-105 group-focus-visible:ring-4 group-focus-visible:ring-amber-300">
+          <div className="absolute w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-amber-400 text-slate-950 border-2 border-white flex items-center justify-center transition-transform group-hover:scale-105 group-focus-visible:ring-4 group-focus-visible:ring-amber-300">
             <svg
               className="w-5 h-5"
               fill="none"

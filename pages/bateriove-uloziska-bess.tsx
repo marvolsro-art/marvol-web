@@ -38,7 +38,7 @@ export default function BaterioveUloziskaBess() {
       capacity: '30 kWh – 500+ kWh',
       power: '20 kW – 250 kW',
       badge: 'Priemysel & Firmy',
-      badgeColor: 'border-sky-500/30 text-sky-400 bg-sky-500/10',
+      badgeColor: 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10',
       description: 'Výkonné rackové a kontajnerové batériové systémy (Battery Energy Storage Systems) pre priemyselné haly, polikliniky, servery a energeticky náročné prevádzky.',
       features: [
         'Efektívny "Peak Shaving" – vyrovnávanie 15-minútových odberových špičiek',
@@ -185,8 +185,8 @@ export default function BaterioveUloziskaBess() {
             
             <div className="lg:col-span-7 space-y-6">
               {/* Category Pill */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-xs sm:text-sm font-bold tracking-wide">
-                <span className="w-2 h-2 rounded-full bg-sky-400 " />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs sm:text-sm font-bold tracking-wide">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 " />
                 <span>Energetická sebestačnosť & Bezpečnosť 24/7</span>
               </div>
 
@@ -202,7 +202,7 @@ export default function BaterioveUloziskaBess() {
               {/* Quick Specs Pillars */}
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 ">
-                  <div className="text-sky-400 font-black text-xl sm:text-2xl">&lt; 20 ms</div>
+                  <div className="text-emerald-400 font-black text-xl sm:text-2xl">&lt; 20 ms</div>
                   <div className="text-slate-400 text-xs mt-0.5">Bleskové UPS prepnutie</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 ">
@@ -329,7 +329,7 @@ export default function BaterioveUloziskaBess() {
                   <div className="flex items-center gap-4 text-xs font-semibold py-2 text-slate-300 mb-4">
                     <span className="text-amber-400 font-bold">Kapacita: {cat.capacity}</span>
                     <span className="text-slate-500">•</span>
-                    <span className="text-sky-400 font-bold">Výkon: {cat.power}</span>
+                    <span className="text-emerald-400 font-bold">Výkon: {cat.power}</span>
                   </div>
 
                   <p className="text-slate-400 text-xs sm:text-sm leading-relaxed mb-6">
@@ -368,7 +368,7 @@ export default function BaterioveUloziskaBess() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-            <span className="text-sky-400 text-xs font-bold px-3 py-1 rounded-full bg-sky-400/10 border border-sky-400/20">
+            <span className="text-emerald-400 text-xs font-bold px-3 py-1 rounded-full bg-emerald-400/10 border border-emerald-400/20">
               Technologická prevaha
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-white">
@@ -462,7 +462,7 @@ export default function BaterioveUloziskaBess() {
               </h2>
 
               <p className="text-slate-300 text-base leading-relaxed">
-                Či už chcete zabezpečiť rodinný dom proti blackoutu alebo vyriešiť peak-shaving vo výrobnej hale, pripravíme vám technický návrh na mieru.
+                Či už chcete zabezpečiť rodinný dom proti blackoutu alebo vyriešiť peak-shaving vo výrobnej hale, pripravíme vám presný technický návrh.
               </p>
 
               <div className="space-y-4 pt-2">
@@ -498,6 +498,18 @@ export default function BaterioveUloziskaBess() {
                     <div className="text-xs text-slate-400">Certifikované montáže</div>
                     <span className="text-white font-medium">Záručný a pozáručný servis po celom Slovensku</span>
                   </div>
+                </div>
+
+                <div className="pt-3 border-t border-slate-800/80 flex flex-wrap gap-4 text-xs sm:text-sm font-semibold">
+                  <Link href="/realizacie" className="text-amber-400 hover:text-amber-300 transition-colors">
+                    Pozrieť naše realizácie →
+                  </Link>
+                  <Link href="/fotovoltika-pre-domacnosti" className="text-emerald-400 hover:text-emerald-300 transition-colors">
+                    Fotovoltika pre domy →
+                  </Link>
+                  <Link href="/fotovoltika-pre-firmy" className="text-slate-300 hover:text-white transition-colors">
+                    Fotovoltika pre firmy →
+                  </Link>
                 </div>
               </div>
             </div>

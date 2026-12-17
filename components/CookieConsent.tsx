@@ -291,7 +291,7 @@ export const CookieConsent: React.FC = () => {
             setShowDetails(true);
             setIsOpen(true);
           }}
-          className="hidden sm:flex fixed bottom-4 left-4 z-40 px-3 py-2 rounded-full bg-slate-900/95 hover:bg-slate-800 text-slate-200 hover:text-amber-400 border border-slate-700/90 items-center gap-2 text-xs font-semibold transition-colors duration-200 cursor-pointer group shadow-lg"
+          className="hidden sm:flex fixed bottom-4 left-4 z-40 px-3 py-2 rounded-full bg-slate-900/95 hover:bg-slate-800 text-slate-200 hover:text-amber-400 border border-slate-700/90 items-center gap-2 text-xs font-semibold transition-colors duration-200 cursor-pointer group"
           title="Upraviť nastavenia cookies a súhlasov"
           aria-label="Nastavenia cookies"
         >

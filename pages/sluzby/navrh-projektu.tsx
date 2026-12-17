@@ -161,7 +161,7 @@ export default function NavrhProjektu() {
                   <div className="text-slate-400 text-xs mt-0.5">Presnosť predikcie výroby</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
-                  <div className="text-sky-400 font-black text-xl sm:text-2xl">8 760 h</div>
+                  <div className="text-emerald-400 font-black text-xl sm:text-2xl">8 760 h</div>
                   <div className="text-slate-400 text-xs mt-0.5">Simulácia dráhy slnka</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
@@ -169,7 +169,7 @@ export default function NavrhProjektu() {
                   <div className="text-slate-400 text-xs mt-0.5">Možnosť 3D konceptu</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
-                  <div className="text-sky-400 font-black text-xl sm:text-2xl">100%</div>
+                  <div className="text-emerald-400 font-black text-xl sm:text-2xl">100%</div>
                   <div className="text-slate-400 text-xs mt-0.5">Súlad s STN normami</div>
                 </div>
               </div>

@@ -35,7 +35,7 @@ export default function RevizieDotacie() {
       id: 'periodicke-prehliadky-termovizia',
       title: 'Periodické prehliadky a termovízna diagnostika',
       badge: 'Termokamera Fluke / STN EN 62446',
-      badgeColor: 'border-sky-500/30 text-sky-400 bg-sky-500/10',
+      badgeColor: 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10',
       description:
         'Pravidelný servis a termovízna kontrola zabraňujúca zlyhaniu panelov i rozvádzačov. Nevyhnutné pre trvalú platnosť poistných zmlúv a záruk.',
       features: [
@@ -65,7 +65,7 @@ export default function RevizieDotacie() {
       id: 'dotacie-zelena-podnikom',
       title: 'Dotácie Zelená podnikom pre firmy a prevádzky',
       badge: 'Dotácie pre podniky',
-      badgeColor: 'border-sky-500/30 text-sky-400 bg-sky-500/10',
+      badgeColor: 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10',
       description:
         'Financovanie zelených investícií pre podniky a prevádzky. Pomôžeme vám získať nenávratný finančný príspevok na zníženie energetickej náročnosti výroby.',
       features: [
@@ -224,14 +224,14 @@ export default function RevizieDotacie() {
             
             <div className="lg:col-span-7 space-y-6">
               {/* Badge Pill */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-xs sm:text-sm font-bold tracking-wide">
-                <span className="w-2 h-2 rounded-full bg-sky-400 animate-pulse" />
-                <FileTextIcon className="w-4 h-4 text-sky-400 shrink-0" /><span>Revízny technik § 24 a dotácie SIEA do {COMPANY_DETAILS.subsidies.maxHomeSubsidy}</span>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs sm:text-sm font-bold tracking-wide">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <FileTextIcon className="w-4 h-4 text-emerald-400 shrink-0" /><span>Revízny technik § 24 a dotácie SIEA do {COMPANY_DETAILS.subsidies.maxHomeSubsidy}</span>
               </div>
 
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1]">
                 Úradné revízie fotovoltiky (OPOS) <br className="hidden sm:block" />
-                <span className="text-sky-400">a kompletný dotačný servis SIEA</span>
+                <span className="text-emerald-400">a kompletný dotačný servis SIEA</span>
               </h1>
 
               <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
@@ -241,7 +241,7 @@ export default function RevizieDotacie() {
               {/* 4 Key Metrics */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
-                  <div className="text-sky-400 font-black text-xl sm:text-2xl">§ 24</div>
+                  <div className="text-emerald-400 font-black text-xl sm:text-2xl">§ 24</div>
                   <div className="text-slate-400 text-xs mt-0.5">Revízny technik el. zar.</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
@@ -253,7 +253,7 @@ export default function RevizieDotacie() {
                   <div className="text-slate-400 text-xs mt-0.5">100% vybavenie na kľúč</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
-                  <div className="text-sky-400 font-black text-xl sm:text-2xl">100%</div>
+                  <div className="text-emerald-400 font-black text-xl sm:text-2xl">100%</div>
                   <div className="text-slate-400 text-xs mt-0.5">Schválenie distribúciou</div>
                 </div>
               </div>
@@ -262,7 +262,7 @@ export default function RevizieDotacie() {
               <div className="flex flex-col sm:flex-row gap-4 pt-4">
                 <a
                   href="#dopyt"
-                  className="inline-flex items-center justify-center min-h-[44px] min-h-[48px] px-7 py-3.5 rounded-xl font-black text-slate-950 bg-sky-400 hover:bg-sky-300 text-center transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center min-h-[44px] min-h-[48px] px-7 py-3.5 rounded-xl font-black text-slate-950 bg-emerald-400 hover:bg-emerald-300 text-center transition-colors cursor-pointer"
                 >
                   Objednať revíziu alebo dotáciu
                 </a>
@@ -289,12 +289,12 @@ export default function RevizieDotacie() {
                   <div className="absolute inset-0 bg-slate-950/40 z-10 pointer-events-none" />
                   
                   {/* Status Badges */}
-                  <div className="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-full bg-slate-950/85 backdrop-blur-md border border-sky-500/40 text-sky-400 font-semibold text-xs flex items-center gap-1.5 ">
-                    <span className="w-2 h-2 rounded-full bg-sky-400 animate-pulse" />
+                  <div className="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-full bg-slate-950/85 backdrop-blur-md border border-emerald-500/40 text-emerald-400 font-semibold text-xs flex items-center gap-1.5 ">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                     <span>Odborná revízia OPOS</span>
                   </div>
                   
-                  <div className="absolute top-4 right-4 z-10 px-3 py-1 bg-sky-400 text-slate-950 font-black text-xs rounded-full">
+                  <div className="absolute top-4 right-4 z-10 px-3 py-1 bg-emerald-400 text-slate-950 font-black text-xs rounded-full">
                     § 24 MPSVR SR
                   </div>
 
@@ -302,7 +302,7 @@ export default function RevizieDotacie() {
                   <div className="absolute bottom-4 left-4 right-4 z-10 p-4 rounded-2xl bg-slate-950/85 backdrop-blur-md border border-slate-800">
                     <div className="flex items-center justify-between text-xs text-slate-300">
                       <span className="font-bold text-white text-sm">Kalibrované meranie &amp; vybavenie dotácie</span>
-                      <span className="text-sky-400 font-bold">100% Platnosť</span>
+                      <span className="text-emerald-400 font-bold">100% Platnosť</span>
                     </div>
                     <p className="text-xs text-slate-400 mt-1">
                       Úradné revízne správy pre distribúciu (SSD/ZSD/VSD), poisťovne a preplatenie dotácie SIEA.
@@ -313,19 +313,19 @@ export default function RevizieDotacie() {
                 {/* Quick Quality Matrix */}
                 <div className="p-4 sm:p-5 grid grid-cols-2 gap-3 bg-slate-900/90  text-xs">
                   <div className="flex items-center gap-2 text-slate-300">
-                    <CheckIcon className="w-4 h-4 text-sky-400 shrink-0 inline" />
+                    <CheckIcon className="w-4 h-4 text-emerald-400 shrink-0 inline" />
                     <span>Meranie izolačných stavov a slučky</span>
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
-                    <CheckIcon className="w-4 h-4 text-sky-400 shrink-0 inline" />
+                    <CheckIcon className="w-4 h-4 text-emerald-400 shrink-0 inline" />
                     <span>Kompletné vybavenie dotácie SIEA</span>
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
-                    <CheckIcon className="w-4 h-4 text-sky-400 shrink-0 inline" />
+                    <CheckIcon className="w-4 h-4 text-emerald-400 shrink-0 inline" />
                     <span>Termovízia hot-spotov FLIR</span>
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
-                    <CheckIcon className="w-4 h-4 text-sky-400 shrink-0 inline" />
+                    <CheckIcon className="w-4 h-4 text-emerald-400 shrink-0 inline" />
                     <span>Okamžité odstránenie závad</span>
                   </div>
                 </div>
@@ -341,7 +341,7 @@ export default function RevizieDotacie() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-            <span className="text-sky-400 text-xs font-semibold px-3 py-1 rounded-full bg-sky-400/10 border border-sky-400/20">
+            <span className="text-emerald-400 text-xs font-semibold px-3 py-1 rounded-full bg-emerald-400/10 border border-emerald-400/20">
               Revízne a dotačné služby
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white">
@@ -379,7 +379,7 @@ export default function RevizieDotacie() {
                     </div>
                     {card.features.map((feat, idx) => (
                       <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-300">
-                        <CheckIcon className="w-4 h-4 text-sky-400 shrink-0" />
+                        <CheckIcon className="w-4 h-4 text-emerald-400 shrink-0" />
                         <span>{feat}</span>
                       </div>
                     ))}
@@ -405,7 +405,7 @@ export default function RevizieDotacie() {
       <section className="py-20 bg-slate-900 ">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-            <span className="text-sky-400 text-xs font-semibold px-3 py-1 rounded-full bg-sky-400/10 border border-sky-400/20">
+            <span className="text-emerald-400 text-xs font-semibold px-3 py-1 rounded-full bg-emerald-400/10 border border-emerald-400/20">
               Proces vybavenia
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-white">
@@ -419,7 +419,7 @@ export default function RevizieDotacie() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {workflowSteps.map((step) => (
               <div key={step.step} className="bg-slate-950/60 border border-slate-800 rounded-2xl p-6 relative">
-                <div className="text-4xl font-black text-sky-400/30 mb-2">{step.step}</div>
+                <div className="text-4xl font-black text-emerald-400/30 mb-2">{step.step}</div>
                 <h3 className="text-lg font-bold text-white mb-2">{step.title}</h3>
                 <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
                   {step.description}
@@ -428,9 +428,9 @@ export default function RevizieDotacie() {
             ))}
           </div>
 
-          <div className="mt-12 bg-sky-500/10 border border-sky-500/30 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="mt-12 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="space-y-1">
-              <div className="text-sky-400 font-bold text-base sm:text-lg">
+              <div className="text-emerald-400 font-bold text-base sm:text-lg">
                 Východisková revízna správa v cene inštalácií na kľúč
               </div>
               <div className="text-slate-300 text-xs sm:text-sm">
@@ -439,7 +439,7 @@ export default function RevizieDotacie() {
             </div>
             <a
               href="#dopyt"
-              className="inline-flex items-center justify-center min-h-[44px] min-h-[48px] px-6 py-3.5 bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-sm rounded-xl transition-colors shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center min-h-[44px] min-h-[48px] px-6 py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm rounded-xl transition-colors shrink-0 cursor-pointer"
             >
               Objednať revízneho technika
             </a>
@@ -452,7 +452,7 @@ export default function RevizieDotacie() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center mb-16 space-y-4">
-            <span className="text-sky-400 text-xs font-semibold px-3 py-1 rounded-full bg-sky-400/10 border border-sky-400/20">
+            <span className="text-emerald-400 text-xs font-semibold px-3 py-1 rounded-full bg-emerald-400/10 border border-emerald-400/20">
               Často kladené otázky
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-white">
@@ -473,12 +473,12 @@ export default function RevizieDotacie() {
                 >
                   <button
                     onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                    className="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-white hover:text-sky-400 transition-colors focus:outline-none cursor-pointer"
+                    className="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-white hover:text-emerald-400 transition-colors focus:outline-none cursor-pointer"
                     aria-expanded={isOpen}
                   >
                     <span>{faq.q}</span>
                     <span
-                      className={`text-xl text-sky-400 transition-transform duration-200 shrink-0 ${
+                      className={`text-xl text-emerald-400 transition-transform duration-200 shrink-0 ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                     >
@@ -503,7 +503,7 @@ export default function RevizieDotacie() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
             <div className="lg:col-span-6 space-y-6">
-              <span className="text-sky-400 text-xs font-semibold px-3 py-1 rounded-full bg-sky-400/10 border border-sky-400/20">
+              <span className="text-emerald-400 text-xs font-semibold px-3 py-1 rounded-full bg-emerald-400/10 border border-emerald-400/20">
                 Objednávka revízie & dotácie
               </span>
 
@@ -517,31 +517,31 @@ export default function RevizieDotacie() {
 
               <div className="space-y-4 pt-2">
                 <div className="flex items-center gap-3 text-slate-300 text-sm">
-                  <div className="w-8 h-8 rounded-full bg-sky-400/10 border border-sky-400/30 flex items-center justify-center text-sky-400 font-bold shrink-0">
+                  <div className="w-8 h-8 rounded-full bg-emerald-400/10 border border-emerald-400/30 flex items-center justify-center text-emerald-400 font-bold shrink-0">
                     <PhoneIcon className="w-4 h-4 text-amber-400" />
                   </div>
                   <div>
                     <div className="text-xs text-slate-400">Priamy kontakt na revízneho technika § 24</div>
-                    <a href={`tel:${COMPANY_DETAILS.contact.phoneClean}`} className="inline-flex items-center min-h-[44px] min-h-[48px] py-2 text-white font-bold hover:text-sky-400 transition-colors">
+                    <a href={`tel:${COMPANY_DETAILS.contact.phoneClean}`} className="inline-flex items-center min-h-[44px] min-h-[48px] py-2 text-white font-bold hover:text-emerald-400 transition-colors">
                       {COMPANY_DETAILS.contact.phone}
                     </a>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3 text-slate-300 text-sm">
-                  <div className="w-8 h-8 rounded-full bg-sky-400/10 border border-sky-400/30 flex items-center justify-center text-sky-400 font-bold shrink-0">
+                  <div className="w-8 h-8 rounded-full bg-emerald-400/10 border border-emerald-400/30 flex items-center justify-center text-emerald-400 font-bold shrink-0">
                     <MailIcon className="w-4 h-4 text-amber-400" />
                   </div>
                   <div>
                     <div className="text-xs text-slate-400">E-mail pre revízie a dotačnú agendu</div>
-                    <a href={`mailto:${COMPANY_DETAILS.contact.email}`} className="inline-flex items-center min-h-[44px] min-h-[48px] py-2 text-white font-bold hover:text-sky-400 transition-colors">
+                    <a href={`mailto:${COMPANY_DETAILS.contact.email}`} className="inline-flex items-center min-h-[44px] min-h-[48px] py-2 text-white font-bold hover:text-emerald-400 transition-colors">
                       {COMPANY_DETAILS.contact.email}
                     </a>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3 text-slate-300 text-sm">
-                  <div className="w-8 h-8 rounded-full bg-sky-400/10 border border-sky-400/30 flex items-center justify-center text-sky-400 font-bold shrink-0">
+                  <div className="w-8 h-8 rounded-full bg-emerald-400/10 border border-emerald-400/30 flex items-center justify-center text-emerald-400 font-bold shrink-0">
                     <BuildingOfficeIcon className="w-4 h-4 text-amber-400" />
                   </div>
                   <div>

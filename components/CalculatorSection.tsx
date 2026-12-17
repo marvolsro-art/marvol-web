@@ -193,20 +193,20 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
   };
 
   return (
-    <section id="kalkulacka" className={`py-20 sm:py-28 bg-slate-950 text-slate-100 relative scroll-mt-36 sm:scroll-mt-40 md:scroll-mt-44 ${className}`}>
+    <section id="kalkulacka" className={`py-14 sm:py-18 bg-slate-950 text-slate-100 relative scroll-mt-32 ${className}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-4">
+        {/* Section Header (Eyebrow Pill #2 of max 3, centered) */}
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12 space-y-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-400 text-xs font-semibold">
             <BoltIcon className="w-4 h-4 text-amber-400" />
             <span>Interaktívna kalkulácia úspor</span>
           </div>
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
-            Nakonfigurujte si solárnu elektráreň a dotáciu na mieru
+          <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+            Vypočítajte si výkon, úsporu a štátnu dotáciu
           </h2>
           <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-            Zistite, koľko môžete ušetriť s fotovoltikou Marvol s.r.o. a akú štátnu dotáciu SIEA môžete získať (do 1 000 €, so zvýhodnením do 1 150 € z programu Zelená domácnostiam, resp. Zelená podnikom).
+            Nastavte svoju ročnú spotrebu a zistite orientačnú úsporu, návratnosť aj výšku príspevku SIEA (do 1 000 €, so zvýhodnením do 1 150 € z programu Zelená domácnostiam, resp. Zelená podnikom).
           </p>
         </div>
 
@@ -294,7 +294,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
 
               {/* Quick Presets */}
               <div className="pt-1">
-                <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2">
+                <div className="text-sm font-medium text-slate-300 mb-2">
                   Rýchla predvoľba spotreby:
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -303,14 +303,14 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                       key={preset.value}
                       type="button"
                       onClick={() => setAnnualMwh(preset.value)}
-                      className={`py-2 px-2.5 rounded-xl border text-center transition-colors cursor-pointer text-xs ${
+                      className={`py-2.5 px-2.5 rounded-xl border text-center transition-colors cursor-pointer text-sm ${
                         annualMwh === preset.value
                           ? 'bg-amber-400/20 border-amber-400 text-amber-300 font-bold'
                           : 'bg-slate-950/60 border-slate-800 text-slate-300 hover:border-slate-700'
                       }`}
                     >
                       <div className="font-bold">{preset.label}</div>
-                      <div className={`text-[10px] truncate mt-0.5 ${annualMwh === preset.value ? 'text-amber-100' : 'text-slate-300'}`}>{preset.desc}</div>
+                      <div className={`text-[13px] truncate mt-0.5 ${annualMwh === preset.value ? 'text-amber-100' : 'text-slate-300'}`}>{preset.desc}</div>
                     </button>
                   ))}
                 </div>
@@ -356,23 +356,23 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                 onClick={() => setHasEV(!hasEV)}
                 className={`w-full min-h-[56px] p-4 rounded-2xl border text-left transition-colors duration-200 flex items-center justify-between cursor-pointer active:scale-[0.99] ${
                   hasEV
-                    ? 'border-sky-400/40 bg-sky-400/10'
+                    ? 'border-emerald-400/40 bg-emerald-400/10'
                     : 'border-slate-800 bg-slate-950/60 hover:border-slate-700'
                 }`}
               >
                 <div className="flex items-center gap-3.5">
-                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${hasEV ? 'bg-sky-400/20 text-sky-400' : 'bg-slate-900 text-slate-500'}`}>
-                    <CarIcon className="w-5 h-5 text-sky-400 shrink-0" />
+                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${hasEV ? 'bg-emerald-400/20 text-emerald-400' : 'bg-slate-900 text-slate-500'}`}>
+                    <CarIcon className="w-5 h-5 text-emerald-400 shrink-0" />
                   </div>
                   <div>
                     <p className="font-bold text-white text-sm flex items-center gap-1.5">
                       <span>Wallbox nabíjanie elektromobilu (+1.5 kWp)</span>
-                      {hasEV && <CheckIcon className="w-3.5 h-3.5 text-sky-400" />}
+                      {hasEV && <CheckIcon className="w-3.5 h-3.5 text-emerald-400" />}
                     </p>
                     <p className="text-xs text-slate-400">Inteligentné nabíjanie zo slnečných prebytkov</p>
                   </div>
                 </div>
-                <div className={`w-5 h-5 rounded border flex items-center justify-center shrink-0 ${hasEV ? 'bg-sky-400 border-sky-400 text-slate-950 font-bold' : 'border-slate-700 bg-slate-900'}`}>
+                <div className={`w-5 h-5 rounded border flex items-center justify-center shrink-0 ${hasEV ? 'bg-emerald-400 border-emerald-400 text-slate-950 font-bold' : 'border-slate-700 bg-slate-900'}`}>
                   {hasEV && <CheckIcon className="w-3.5 h-3.5 text-slate-950" />}
                 </div>
               </button>
@@ -411,6 +411,108 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
               )}
 
             </div>
+
+            {/* Interactive Live Savings & Payback Chart (balanced under controls on left column) */}
+            {(() => {
+              const horizonYears = 15;
+              const annualBillBefore = Math.round(annualKwh * 0.18);
+              const annualBillAfter = Math.max(annualBillBefore - estimatedSavings, 0);
+              const savings15y = estimatedSavings * horizonYears;
+              const netBenefit15y = savings15y - netPrice;
+              const maxScale = Math.max(savings15y, netPrice, 1);
+              const paybackNum = parseFloat(paybackYears) || 0;
+              const breakEvenX = Math.min(Math.max((paybackNum / horizonYears) * 320, 12), 308);
+              const netLineY = 108 - Math.min((netPrice / maxScale) * 86, 86);
+              const endSavingsY = 108 - Math.min((savings15y / maxScale) * 86, 86);
+              const afterPct = annualBillBefore > 0 ? Math.max(Math.round((annualBillAfter / annualBillBefore) * 100), 6) : 12;
+
+              return (
+                <div className="bg-slate-950 rounded-2xl p-4 sm:p-5 space-y-3" data-ui="calc-chart">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                    <span className="font-bold text-white">Priebeh návratnosti za 15 rokov</span>
+                    <span className="text-emerald-400 font-bold tabular-nums">
+                      Čistý prínos: {netBenefit15y >= 0 ? '+' : ''}{netBenefit15y.toLocaleString('sk-SK')} €
+                    </span>
+                  </div>
+
+                  <svg
+                    viewBox="0 0 360 128"
+                    role="img"
+                    aria-label={`Graf návratnosti investície ${netPrice.toLocaleString('sk-SK')} eur pri ročnej úspore ${estimatedSavings.toLocaleString('sk-SK')} eur, návratnosť ${paybackYears} roka`}
+                    className="w-full h-auto block"
+                  >
+                    <line x1="20" y1="108" x2="340" y2="108" stroke="#334155" strokeWidth="1" />
+                    <line
+                      x1="20"
+                      y1={netLineY}
+                      x2="340"
+                      y2={netLineY}
+                      stroke="#f59e0b"
+                      strokeWidth="1.5"
+                      strokeDasharray="4 4"
+                    />
+                    <polygon
+                      points={`20,108 340,${endSavingsY} 340,108`}
+                      fill="#10b981"
+                      fillOpacity="0.16"
+                    />
+                    <line
+                      x1="20"
+                      y1="108"
+                      x2="340"
+                      y2={endSavingsY}
+                      stroke="#10b981"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                    />
+                    {paybackNum > 0 && paybackNum <= horizonYears && (
+                      <g>
+                        <line
+                          x1={20 + breakEvenX}
+                          y1={netLineY}
+                          x2={20 + breakEvenX}
+                          y2="108"
+                          stroke="#fbbf24"
+                          strokeWidth="1"
+                          strokeDasharray="2 2"
+                        />
+                        <circle cx={20 + breakEvenX} cy={netLineY} r="4.5" fill="#fbbf24" stroke="#020617" strokeWidth="1.5" />
+                      </g>
+                    )}
+                    <text x="20" y="123" fill="#94a3b8" fontSize="11">0 r.</text>
+                    <text x="172" y="123" fill="#94a3b8" fontSize="11">7,5 r.</text>
+                    <text x="312" y="123" fill="#94a3b8" fontSize="11">15 r.</text>
+                    <text x="24" y={Math.max(netLineY - 5, 13)} fill="#fbbf24" fontSize="11" fontWeight="700">
+                      Investícia {netPrice.toLocaleString('sk-SK')} €
+                    </text>
+                    <text x="336" y={Math.max(endSavingsY - 5, 13)} textAnchor="end" fill="#34d399" fontSize="11" fontWeight="700">
+                      Úspora {savings15y.toLocaleString('sk-SK')} €
+                    </text>
+                  </svg>
+
+                  {/* Compact Annual Cost Bar Comparison */}
+                  <div className="space-y-1.5 pt-2 text-[13px]">
+                    <div className="flex items-center justify-between text-slate-300">
+                      <span>Ročný účet bez FVE</span>
+                      <span className="font-bold tabular-nums">{annualBillBefore.toLocaleString('sk-SK')} €</span>
+                    </div>
+                    <div className="h-2 rounded-full bg-slate-800 overflow-hidden">
+                      <div className="h-full bg-slate-500 rounded-full w-full" />
+                    </div>
+                    <div className="flex items-center justify-between text-slate-200 pt-1">
+                      <span>Ročný účet s fotovoltikou</span>
+                      <span className="font-bold text-emerald-400 tabular-nums">{annualBillAfter.toLocaleString('sk-SK')} €</span>
+                    </div>
+                    <div className="h-2 rounded-full bg-slate-800 overflow-hidden">
+                      <div
+                        className="h-full bg-emerald-400 rounded-full transition-[width] duration-300 ease-out"
+                        style={{ width: `${afterPct}%` }}
+                      />
+                    </div>
+                  </div>
+                </div>
+              );
+            })()}
 
           </div>
 
@@ -458,15 +560,15 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                 {/* 4. Payback Period */}
                 <div className="bg-slate-950 p-4 rounded-2xl">
                   <p className="text-xs text-slate-400 font-medium">Odhadovaná návratnosť</p>
-                  <p className="text-xl sm:text-2xl font-black text-sky-400 mt-1" data-testid="calc-payback-value">{paybackYears} roka</p>
+                  <p className="text-xl sm:text-2xl font-black text-emerald-400 mt-1 tabular-nums" data-testid="calc-payback-value">{paybackYears} roka</p>
                   <p className="text-[10px] text-slate-400 mt-0.5">životnosť panelov 25+ rokov</p>
                 </div>
 
                 {/* 5. Net Price After Subsidy */}
                 <div className="bg-amber-400/10 p-4 rounded-2xl col-span-2 sm:col-span-2">
-                  <p className="text-xs font-semibold text-amber-400">Odhadovaná investícia po štátnej dotácii</p>
-                  <p className="text-2xl font-black text-white mt-0.5" data-testid="calc-netprice-value">od {netPrice.toLocaleString('sk-SK')} €</p>
-                  <p className="text-[10px] text-slate-300 mt-0.5">Vrátane montáže, hybridného striedača, revízie a administratívy SIEA</p>
+                  <p className="text-sm font-semibold text-amber-400">Odhadovaná investícia po štátnej dotácii</p>
+                  <p className="text-2xl font-black text-white mt-0.5 tabular-nums" data-testid="calc-netprice-value">od {netPrice.toLocaleString('sk-SK')} €</p>
+                  <p className="text-[13px] text-slate-300 mt-0.5">Vrátane montáže, hybridného striedača, revízie a administratívy SIEA</p>
                 </div>
               </div>
             </div>
@@ -543,8 +645,8 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
 
                 {/* 4. EV Wallbox (if active) */}
                 {hasEV && (
-                  <div className="p-2.5 rounded-xl bg-sky-400/10 border border-sky-400/30 flex items-center gap-2.5">
-                    <div className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-sky-400/20">
+                  <div className="p-2.5 rounded-xl bg-emerald-400/10 border border-emerald-400/30 flex items-center gap-2.5">
+                    <div className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-emerald-400/20">
                       <SmartImage
                         src="/realizacie/detail-zapojenie.jpg"
                         alt="Zapojenie rozvádzača pre nabíjanie elektromobilu"
@@ -553,7 +655,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                       />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-xs font-bold text-sky-300 truncate">Smart EV Wallbox</div>
+                      <div className="text-xs font-bold text-emerald-300 truncate">Smart EV Wallbox</div>
                       <div className="text-[10px] text-slate-400 truncate">11/22 kW nabíjanie</div>
                     </div>
                   </div>

@@ -4,7 +4,7 @@ export const getServerSideProps: GetServerSideProps = async () => {
   return {
     redirect: {
       destination: '/realizacie',
-      permanent: false,
+      statusCode: 301,
     },
   };
 };

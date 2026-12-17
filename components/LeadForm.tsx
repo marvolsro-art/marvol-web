@@ -47,7 +47,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
   initialMessage,
   source = 'lead_form',
   title = 'Nezáväzný dopyt & konzultácia',
-  subtitle = 'Vyplňte krátky formulár a pripravíme vám bezplatný technický návrh na mieru.',
+  subtitle = 'Vyplňte krátky formulár a pripravíme vám bezplatný technický návrh s rozpočtom.',
   compact = false,
   showLocationField = false,
   prefillData,
@@ -326,8 +326,8 @@ export const LeadForm: React.FC<LeadFormProps> = ({
               </span>
             )}
             {prefillData.hasEV && (
-              <span className="inline-flex items-center gap-1 text-sky-300">
-                <CarIcon className="w-3.5 h-3.5 text-sky-400" /> Wallbox
+              <span className="inline-flex items-center gap-1 text-emerald-300">
+                <CarIcon className="w-3.5 h-3.5 text-emerald-400" /> Wallbox
               </span>
             )}
             {prefillData.estimatedSavings && (
