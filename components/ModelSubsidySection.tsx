@@ -24,7 +24,7 @@ export const ModelSubsidySection: React.FC = () => {
             Modelová úspora a štátne dotácie SIEA
           </h2>
           <p className="text-slate-300 text-base leading-relaxed">
-            Reálny príklad z predvolenej zostavy v našej kalkulačke (5,1 kWp + batéria pri spotrebe 5,5 MWh/rok a sadzbe 0,18 €/kWh). Ako registrovaný zhotoviteľ SIEA vybavíme poukážku bez administratívneho poplatku.
+            Reálny príklad z predvolenej zostavy v našej kalkulačke (5,1 kWp + batéria pri spotrebe 5,5 MWh/rok a sadzbe 0,18 €/kWh). Pomôžeme vám s podkladmi k dotácii Zelená domácnostiam bez administratívneho poplatku.
           </p>
         </ScrollReveal>
 
@@ -82,7 +82,7 @@ export const ModelSubsidySection: React.FC = () => {
               </div>
 
               <p className="text-base text-slate-300 leading-relaxed">
-                Zabezpečíme online registráciu poukážky, technickú a revíznu dokumentáciu aj priame vyplatenie príspevku bez skrytých poplatkov.
+                Pomôžeme vám s dotáciou Zelená domácnostiam. Pripravíme technické podklady, revíznu správu a doklady k žiadosti. Registráciu, rezerváciu prostriedkov aj úplnú žiadosť podáva domácnosť; príspevok SIEA vypláca priamo na jej účet.
               </p>
 
               <dl className="space-y-2.5 text-sm">
@@ -98,7 +98,7 @@ export const ModelSubsidySection: React.FC = () => {
                   <dd className="font-black text-emerald-400 text-base tabular-nums">do 50 %</dd>
                 </div>
                 <div className="bg-slate-950 rounded-lg px-4 py-3 flex items-baseline justify-between gap-4">
-                  <dt className="text-slate-300">Administrácia SIEA</dt>
+                  <dt className="text-slate-300">Podklady k dotácii SIEA</dt>
                   <dd className="font-black text-white text-base tabular-nums">0 € poplatok</dd>
                 </div>
               </dl>

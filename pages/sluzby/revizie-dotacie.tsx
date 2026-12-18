@@ -48,17 +48,17 @@ export default function RevizieDotacie() {
     },
     {
       id: 'dotacie-zelena-domacnostiam',
-      title: 'Vybavenie dotácie Zelená domácnostiam (do 1 000 €, so zvýhodnením do 1 150 €)',
+      title: 'Podklady k dotácii Zelená domácnostiam (do 1 000 €, so zvýhodnením do 1 150 €)',
       badge: 'SIEA Zelená domácnostiam',
       badgeColor: 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10',
       description:
-        'Kompletný servis štátnych dotácií SIEA. Sme registrovaným zhotoviteľom SIEA, vďaka čomu zabezpečíme priamu online rezerváciu prostriedkov a bezproblémové vyplatenie dotácie priamo na váš účet.',
+        'Pomôžeme vám s dotáciou Zelená domácnostiam. Pripravíme technické podklady, revíznu správu a doklady k žiadosti. Registráciu, rezerváciu prostriedkov aj úplnú žiadosť podáva domácnosť; príspevok SIEA vypláca priamo na jej účet.',
       features: [
-        'Kompletná kontrola oprávnenosti žiadateľa a listu vlastníctva nehnuteľnosti',
-        'Zaregistrovanie žiadosti v elektronickom systéme SIEA a online rezervácia finančných prostriedkov',
+        'Kontrola oprávnenosti žiadateľa, zariadenia a listu vlastníctva nehnuteľnosti',
+        'Príprava technických podkladov a revíznej správy pre registráciu a rezerváciu prostriedkov domácnosťou v systéme SIEA',
         'Inštalácia výhradne certifikovaných zariadení evidovaných v zozname oprávnených zariadení',
-        'Kompletné vybavenie a online registrácia dotácie v systéme SIEA s vyplatením na váš bankový účet',
-        'Asistencia pri programe Zelená solidarita pre nízkopríjmové domácnosti (financovanie až do 90%)',
+        'Podklady k dotácii bez chýb – o schválení a poradí rezervácie rozhoduje SIEA',
+        'Asistencia s podkladmi pri programe Zelená solidarita pre nízkopríjmové domácnosti (financovanie až do 90%)',
       ],
     },
     {
@@ -93,13 +93,13 @@ export default function RevizieDotacie() {
     },
     {
       step: '3',
-      title: 'Nahratie podkladov do portálu SIEA',
+      title: 'Príprava podkladov pre systém SIEA',
       description:
-        'Pre potreby dotácie nahráme revíznu správu, fotodokumentáciu výrobného štítku a faktúry priamo do dotačného systému SIEA.',
+        'Pre potreby dotácie pripravíme revíznu správu, fotodokumentáciu výrobného štítku a doklady, ktoré domácnosť priloží k žiadosti v systéme SIEA.',
     },
     {
       step: '4',
-      title: 'Odovzdanie správy & vybavenie dotácie',
+      title: 'Odovzdanie správy & dotačných podkladov',
       description:
         'Dostanete originál revíznej správy pre distribútora (SSD/ZSD/VSD) i poisťovňu s kompletnou dotačnou dokumentáciou.',
     },
@@ -156,7 +156,7 @@ export default function RevizieDotacie() {
       name: 'Úradné revízie fotovoltiky (OPOS) & Dotácie SIEA',
       serviceType: 'Revízie elektrických zariadení OPOS a dotačný servis',
       description:
-        'Odborné prehliadky a skúšky (OPOS) revíznym technikom (§ 24) a vybavenie štátnych dotácií SIEA Zelená domácnostiam (do 1 000 €, so zvýhodnením do 1 150 €) a Zelená podnikom.',
+        'Odborné prehliadky a skúšky (OPOS) revíznym technikom (§ 24) a príprava podkladov k štátnym dotáciám SIEA Zelená domácnostiam (do 1 000 €, so zvýhodnením do 1 150 €) a Zelená podnikom.',
       provider: {
         '@id': `${SITE_URL}/#organization`,
         '@type': 'LocalBusiness',
@@ -193,7 +193,7 @@ export default function RevizieDotacie() {
   return (
     <Layout
       title="Úradné revízie fotovoltiky (OPOS) & Dotácie SIEA | Marvol"
-      description="Úradné revízne správy fotovoltiky (OPOS § 24) a bezplatné vybavenie štátnych dotácií SIEA Zelená domácnostiam a Zelená podnikom. Rýchlo a spoľahlivo."
+      description="Úradné revízne správy fotovoltiky (OPOS § 24) a príprava podkladov k štátnym dotáciám SIEA Zelená domácnostiam a Zelená podnikom."
       canonicalPath="/sluzby/revizie-dotacie"
       schema={jsonLdSchema}
       isSubpage={true}
@@ -231,11 +231,11 @@ export default function RevizieDotacie() {
 
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1]">
                 Úradné revízie fotovoltiky (OPOS) <br className="hidden sm:block" />
-                <span className="text-emerald-400">a kompletný dotačný servis SIEA</span>
+                <span className="text-emerald-400">a podklady k dotáciám SIEA</span>
               </h1>
 
               <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-                Vystavujeme platné úradné revízne správy pre distribučné spoločnosti (SSD, ZSD, VSD) a stavebné úrady. Zároveň zabezpečujeme <strong className="text-white">100% vybavenie a preplatenie štátnych dotácií</strong> z programov Zelená domácnostiam a Zelená podnikom.
+                Vystavujeme platné úradné revízne správy pre distribučné spoločnosti (SSD, ZSD, VSD) a stavebné úrady. Zároveň vám <strong className="text-white">pomôžeme s podkladmi k dotáciám SIEA</strong> v programoch Zelená domácnostiam a Zelená podnikom.
               </p>
 
               {/* 4 Key Metrics */}
@@ -250,7 +250,7 @@ export default function RevizieDotacie() {
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
                   <div className="text-emerald-400 font-black text-xl sm:text-2xl">Dotácie SIEA</div>
-                  <div className="text-slate-400 text-xs mt-0.5">100% vybavenie na kľúč</div>
+                  <div className="text-slate-400 text-xs mt-0.5">Podklady k žiadosti bez chýb</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
                   <div className="text-emerald-400 font-black text-xl sm:text-2xl">100%</div>
@@ -301,7 +301,7 @@ export default function RevizieDotacie() {
                   {/* Bottom Image Overlay Details */}
                   <div className="absolute bottom-4 left-4 right-4 z-10 p-4 rounded-2xl bg-slate-950/85 backdrop-blur-md border border-slate-800">
                     <div className="flex items-center justify-between text-xs text-slate-300">
-                      <span className="font-bold text-white text-sm">Kalibrované meranie &amp; vybavenie dotácie</span>
+                      <span className="font-bold text-white text-sm">Kalibrované meranie &amp; podklady k dotácii</span>
                       <span className="text-emerald-400 font-bold">100% Platnosť</span>
                     </div>
                     <p className="text-xs text-slate-400 mt-1">
@@ -318,7 +318,7 @@ export default function RevizieDotacie() {
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
                     <CheckIcon className="w-4 h-4 text-emerald-400 shrink-0 inline" />
-                    <span>Kompletné vybavenie dotácie SIEA</span>
+                    <span>Podklady k žiadosti o dotáciu SIEA</span>
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
                     <CheckIcon className="w-4 h-4 text-emerald-400 shrink-0 inline" />
@@ -409,7 +409,7 @@ export default function RevizieDotacie() {
               Proces vybavenia
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-white">
-              Ako prebieha revízia a schválenie dotácie
+              Ako prebieha revízia a príprava podkladov k dotácii
             </h2>
             <p className="text-slate-400 text-sm sm:text-base">
               Rýchly postup merania a bezchybné podanie dokumentov na úrady i distribučné spoločnosti.
@@ -508,7 +508,7 @@ export default function RevizieDotacie() {
               </span>
 
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
-                Objednajte si úradnú revíziu alebo dotáciu SIEA
+                Objednajte si úradnú revíziu alebo podklady k dotácii SIEA
               </h2>
 
               <p className="text-slate-300 text-base leading-relaxed">
@@ -561,7 +561,7 @@ export default function RevizieDotacie() {
               <LeadForm
                 initialService="elektro"
                 source="page_sluzby_revizie_dotacie"
-                title="Objednajte si úradnú revíziu alebo dotáciu SIEA"
+                title="Objednajte si úradnú revíziu alebo podklady k dotácii SIEA"
                 subtitle="Vyplňte formulár a náš revízny technik vás bude kontaktovať s termínom merania alebo preverením dotačného nároku."
                 showLocationField={true}
               />

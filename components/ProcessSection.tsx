@@ -87,7 +87,11 @@ export const ProcessSection: React.FC = () => {
       if (!el) return;
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || 800;
-      const ratio = (vh * 0.8 - rect.top) / (rect.height * 0.75);
+      const isMobile = window.innerWidth < 768;
+      // Start advancing only once the section is visibly inside the viewport
+      const startLine = isMobile ? vh * 0.55 : vh * 0.65;
+      const span = isMobile ? Math.max(rect.height * 0.82, vh) : Math.max(rect.height * 0.78, vh * 0.6);
+      const ratio = (startLine - rect.top) / span;
       const clamped = Math.min(Math.max(ratio, 0), 1);
       const stepIdx = Math.max(1, Math.min(5, Math.ceil(clamped * 5)));
       setActiveStep(stepIdx);
@@ -101,8 +105,10 @@ export const ProcessSection: React.FC = () => {
 
     updateProgress();
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, []);

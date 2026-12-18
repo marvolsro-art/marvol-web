@@ -17,11 +17,11 @@ export default function FotovoltikaPreDomacnosti() {
   const faqs = [
     {
       q: 'Akú vysokú dotáciu môžem získať na fotovoltiku pre rodinný dom?',
-      a: 'Z národného projektu Zelená domácnostiam II (SIEA) môžete získať štátny príspevok v základnej sadzbe 500 € na 1 kW inštalovaného výkonu (podporovaný výkon max. 2 kW, teda do 1 000 €). Pri splnení podmienok zvýhodnenia +15 % (oblasť riadenia kvality ovzdušia alebo ukončenie kúrenia tuhým palivom) je sadzba 575 €/kW, teda do 1 150 €, vždy najviac 50 % oprávnených výdavkov. Pre nízkopríjmové domácnosti v programe Zelená solidarita predstavuje podpora až do 90 % oprávnených výdavkov. Spoločnosť Marvol s.r.o. vybaví celú online rezerváciu a administratívu.',
+      a: 'Z národného projektu Zelená domácnostiam II (SIEA) môžete získať štátny príspevok v základnej sadzbe 500 € na 1 kW inštalovaného výkonu (podporovaný výkon max. 2 kW, teda do 1 000 €). Pri splnení podmienok zvýhodnenia +15 % (oblasť riadenia kvality ovzdušia alebo ukončenie kúrenia tuhým palivom) je sadzba 575 €/kW, teda do 1 150 €, vždy najviac 50 % oprávnených výdavkov. Pre nízkopríjmové domácnosti v programe Zelená solidarita predstavuje podpora až do 90 % oprávnených výdavkov. Marvol pripraví podklady k žiadosti; registráciu a rezerváciu prostriedkov podáva domácnosť v systéme SIEA a príspevok SIEA vypláca priamo na jej účet.',
     },
     {
       q: 'Ako dlho trvá inštalácia fotovoltickej elektrárne pre rodinný dom?',
-      a: 'Samotná fyzická montáž panelov na strechu, inštalácia striedača, batérie a elektroinštalačné prepojenie trvá našim technikom obvykle 1 až 2 pracovné dni. Celý proces vrátane vstupnej obhliadky, schválenia žiadosti u distribučnej spoločnosti (SSD, ZSD alebo VSD), online rezervácie dotácie v systéme SIEA a oficiálnej revízie trvá štandardne 3 až 5 týždňov.',
+      a: 'Samotná fyzická montáž panelov na strechu, inštalácia striedača, batérie a elektroinštalačné prepojenie trvá našim technikom obvykle 1 až 2 pracovné dni. Celý proces vrátane vstupnej obhliadky, schválenia žiadosti u distribučnej spoločnosti (SSD, ZSD alebo VSD), prípravy podkladov k dotácii SIEA a oficiálnej revízie trvá štandardne 3 až 5 týždňov.',
     },
     {
       q: 'Čo sa stane s prebytočnou vyrobenou elektrinou počas slnečných dní?',
@@ -36,8 +36,8 @@ export default function FotovoltikaPreDomacnosti() {
       a: 'Dodávané fotovoltické panely majú lineárnu garanciu výkonu 25 rokov od výrobcu. Hybridné meniče majú bežnú životnosť 12–15 rokov s možnosťou predĺženej záruky na 10 rokov. Batérie s chémiou LiFePO4 zvládnu viac ako 6 000 nabíjacích cyklov, čo pri bežnom dennom cyklovaní predstavuje životnosť 16 až 20 rokov.',
     },
     {
-      q: 'Vybaví Marvol s.r.o. celú komunikáciu s distribučnou spoločnosťou a štátom?',
-      a: 'Áno. Pripravíme žiadosť o pripojenie do distribučnej sústavy (SSD, ZSD, VSD), vypracujeme dokumentáciu skutočného vyhotovenia, vydáme revíznu správu (OPOS) a zabezpečíme online rezerváciu dotácie v portáli SIEA Zelená domácnostiam.',
+      q: 'Vybaví Marvol s.r.o. celú komunikáciu s distribučnou spoločnosťou a podklady k dotácii?',
+      a: 'Áno. Pripravíme žiadosť o pripojenie do distribučnej sústavy (SSD, ZSD, VSD), vypracujeme dokumentáciu skutočného vyhotovenia a vydáme revíznu správu (OPOS). Marvol pripraví podklady k žiadosti; registráciu a rezerváciu prostriedkov podáva domácnosť v systéme SIEA.',
     },
   ];
 
@@ -67,7 +67,7 @@ export default function FotovoltikaPreDomacnosti() {
       name: 'Fotovoltika pre rodinné domy',
       serviceType: 'Inštalácia fotovoltických systémov pre domácnosti',
       description:
-        'Dodanie a montáž fotovoltických elektrární pre rodinné domy s vybavením dotácie Zelená domácnostiam v schéme SIEA (do 1 000 €, so zvýhodnením do 1 150 €, Solidarita až do 90 %).',
+        'Dodanie a montáž fotovoltických elektrární pre rodinné domy s prípravou podkladov k dotácii Zelená domácnostiam v schéme SIEA (do 1 000 €, so zvýhodnením do 1 150 €, Solidarita až do 90 %).',
       provider: {
         '@id': `${SITE_URL}/#organization`,
         '@type': 'LocalBusiness',
@@ -145,7 +145,7 @@ export default function FotovoltikaPreDomacnosti() {
               </h1>
 
               <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-                Znížte účty za elektrinu až o <strong className="text-white">80%</strong>, zabezpečte si energetickú sebestačnosť pri výpadkoch a získajte štátnu podporu bez jedinej návštevy úradu. Všetko zabezpečíme za vás – od obhliadky cez projekt až po zapojenie do distribučnej siete.
+                Znížte účty za elektrinu až o <strong className="text-white">80%</strong>, zabezpečte si energetickú sebestačnosť pri výpadkoch a využite štátnu podporu Zelená domácnostiam. Zabezpečíme obhliadku, projekt, montáž, revíziu, zapojenie do distribučnej siete aj podklady k žiadosti o dotáciu.
               </p>
 
               {/* Quick Trust Pillars */}
@@ -155,8 +155,8 @@ export default function FotovoltikaPreDomacnosti() {
                   <div className="text-slate-400 text-xs mt-0.5">Rýchla čistá montáž</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3 ">
-                  <div className="text-emerald-400 font-black text-xl sm:text-2xl">100%</div>
-                  <div className="text-slate-400 text-xs mt-0.5">Vybavenie dotácie</div>
+                  <div className="text-emerald-400 font-black text-xl sm:text-2xl">SIEA</div>
+                  <div className="text-slate-400 text-xs mt-0.5">Podklady k dotácii bez chýb</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3  col-span-2 sm:col-span-1">
                   <div className="text-emerald-400 font-black text-xl sm:text-2xl">25 rokov</div>
@@ -336,19 +336,19 @@ export default function FotovoltikaPreDomacnosti() {
         </div>
       </section>
 
-      {/* Subsidy Process: 100% Zero-Bureaucracy Guarantee */}
+      {/* Subsidy Process */}
       <section className="py-20 bg-slate-950 ">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
             <span className="text-emerald-400 text-xs font-bold px-3 py-1 rounded-full bg-emerald-400/10 border border-emerald-400/20">
-              100% bez byrokracie
+              Pomôžeme vám s podkladmi k dotácii Zelená domácnostiam
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-white">
-              Ako prebieha vybavenie dotácie a inštalácia?
+              Ako prebieha inštalácia a príprava podkladov k dotácii?
             </h2>
             <p className="text-slate-400 text-sm sm:text-base">
-              Celý administratívny proces prebieha pod taktovkou Marvol s.r.o. Vy nemusíte navštevovať žiadne úrady ani vypĺňať zložité technické formuláre.
+              Pomôžeme vám s dotáciou Zelená domácnostiam. Pripravíme technické podklady, revíznu správu a doklady k žiadosti. Registráciu, rezerváciu prostriedkov aj úplnú žiadosť podáva domácnosť; príspevok SIEA vypláca priamo na jej účet.
             </p>
           </div>
 
@@ -363,9 +363,9 @@ export default function FotovoltikaPreDomacnosti() {
 
             <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 relative">
               <div className="text-3xl font-black text-amber-400/40 mb-2">2</div>
-              <h3 className="text-lg font-bold text-white mb-2">Projekt a žiadosť</h3>
+              <h3 className="text-lg font-bold text-white mb-2">Projekt a podklady k žiadosti</h3>
               <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
-                Pripravíme technickú dokumentáciu pre distribúciu (SSD/ZSD/VSD) a zabezpečíme online rezerváciu dotácie v portáli SIEA Zelená domácnostiam.
+                Pripravíme technickú dokumentáciu pre distribúciu (SSD/ZSD/VSD) a doklady k žiadosti, aby domácnosť mohla podať registráciu a rezerváciu prostriedkov v systéme SIEA.
               </p>
             </div>
 
@@ -389,10 +389,10 @@ export default function FotovoltikaPreDomacnosti() {
           <div className="mt-12 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="space-y-1">
               <div className="text-emerald-400 font-bold text-base sm:text-lg">
-                100% garancia vybavenia štátnej dotácie SIEA
+                Podklady k dotácii bez chýb
               </div>
               <div className="text-slate-300 text-xs sm:text-sm">
-                Ako registrovaný oprávnený zhotoviteľ zabezpečíme kompletnú online rezerváciu aj žiadosť o vyplatenie štátnej dotácie na kľúč priamo na váš účet.
+                Skontrolujeme oprávnenosť zariadenia, technickú dokumentáciu a revíziu, aby žiadosť spĺňala podmienky SIEA. O schválení a poradí rezervácie rozhoduje SIEA.
               </div>
             </div>
             <a

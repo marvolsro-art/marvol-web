@@ -57,7 +57,17 @@ export const SolarEnergyFlowSection: React.FC = () => {
     }
 
     let isCancelled = false;
-    let ctx: { revert: () => void } | null = null;
+    let mm: { revert: () => void } | null = null;
+    let cleanupListeners: (() => void) | null = null;
+
+    const syncProgress = (p: number) => {
+      const clamped = Math.min(Math.max(p, 0), 1);
+      setChargePercent(Math.round(15 + clamped * 85));
+      if (clamped < 0.25) setActiveStage(0);
+      else if (clamped < 0.52) setActiveStage(1);
+      else if (clamped < 0.78) setActiveStage(2);
+      else setActiveStage(3);
+    };
 
     const initGsap = async () => {
       try {
@@ -68,10 +78,9 @@ export const SolarEnergyFlowSection: React.FC = () => {
         if (isCancelled || !sectionRef.current || !svgRef.current) return;
 
         gsap.registerPlugin(ScrollTrigger);
+        ScrollTrigger.config({ ignoreMobileResize: true });
 
-        const isMobile = window.innerWidth < 768;
-
-        ctx = gsap.context(() => {
+        const setupTimeline = (isMobile: boolean) => {
           const paths = svgRef.current?.querySelectorAll<SVGPathElement>('[data-flow-path]');
           const panels = svgRef.current?.querySelectorAll<SVGRectElement>('[data-solar-panel]');
           const batteryCells = svgRef.current?.querySelectorAll<SVGRectElement>('[data-battery-cell]');
@@ -109,19 +118,25 @@ export const SolarEnergyFlowSection: React.FC = () => {
           const tl = gsap.timeline({
             scrollTrigger: {
               trigger: sectionRef.current,
-              start: isMobile ? 'top 82%' : 'top 76%',
-              end: isMobile ? 'center 52%' : 'bottom 68%',
-              scrub: isMobile ? 0.4 : 0.7,
+              // Mobile: wait until the top of the section reaches the upper third of the viewport
+              // and stretch scrub across at least one full viewport height so all 4 stages are clearly visible.
+              start: isMobile ? 'top 35%' : 'top 58%',
+              end: isMobile
+                ? () => `+=${Math.max(window.innerHeight, 680)}`
+                : 'bottom 68%',
+              scrub: isMobile ? 0.75 : 0.8,
+              invalidateOnRefresh: true,
+              onRefresh: (self) => {
+                syncProgress(self.progress);
+              },
               onUpdate: (self) => {
-                const p = self.progress;
-                setChargePercent(Math.round(15 + p * 85));
-                if (p < 0.25) setActiveStage(0);
-                else if (p < 0.52) setActiveStage(1);
-                else if (p < 0.78) setActiveStage(2);
-                else setActiveStage(3);
+                syncProgress(self.progress);
               },
             },
           });
+
+          // Sync initial React state with current scroll position (prevents showing 100% before reaching section)
+          syncProgress(tl.scrollTrigger?.progress ?? 0);
 
           // 1. Light up solar panels sequentially
           tl.to(panels, {
@@ -166,7 +181,7 @@ export const SolarEnergyFlowSection: React.FC = () => {
           // Animate charge numeric tracker
           tl.to(stateObj, { charge: 100, duration: 1, ease: 'none' }, 0);
 
-          // Subtle travelling energy dots along the conduits (continuous GPU transform loop)
+          // Subtle travelling energy dots along the conduits (continuous GPU transform loop on desktop)
           if (pulseDots && pulseDots.length > 0 && !isMobile) {
             tl.to(pulseDots, { opacity: 0.95, duration: 0.2 }, 0.35);
 
@@ -192,7 +207,95 @@ export const SolarEnergyFlowSection: React.FC = () => {
               );
             }
           }
+        };
+
+        const matchMedia = gsap.matchMedia();
+        matchMedia.add('(max-width: 767px)', () => {
+          setupTimeline(true);
         }, sectionRef);
+        matchMedia.add('(min-width: 768px)', () => {
+          setupTimeline(false);
+        }, sectionRef);
+        mm = matchMedia;
+
+        // Refresh ScrollTrigger positions after fonts, lazy images above section, resize, or orientation changes
+        let refreshTimer = 0;
+        let lastBodyHeight = document.body.scrollHeight;
+        let lastWindowWidth = window.innerWidth;
+
+        const scheduleRefresh = () => {
+          if (isCancelled) return;
+          if (refreshTimer) window.clearTimeout(refreshTimer);
+          refreshTimer = window.setTimeout(() => {
+            refreshTimer = 0;
+            if (!isCancelled) {
+              ScrollTrigger.refresh();
+            }
+          }, 120);
+        };
+
+        const onWindowLoad = () => scheduleRefresh();
+        const onOrientationChange = () => scheduleRefresh();
+        const onResize = () => {
+          const currentWidth = window.innerWidth;
+          // Avoid thrashing on mobile address-bar-only height changes; refresh on width changes or desktop resize
+          if (currentWidth !== lastWindowWidth || currentWidth >= 768) {
+            lastWindowWidth = currentWidth;
+            scheduleRefresh();
+          }
+        };
+
+        window.addEventListener('load', onWindowLoad);
+        window.addEventListener('resize', onResize, { passive: true });
+        window.addEventListener('orientationchange', onOrientationChange);
+
+        // Refresh once web fonts finish loading
+        if (document.fonts && typeof document.fonts.ready?.then === 'function') {
+          document.fonts.ready.then(() => {
+            scheduleRefresh();
+          });
+        }
+
+        // Refresh when lazy images finish loading and potentially shift layout height above this section
+        const pendingImages: HTMLImageElement[] = [];
+        document.querySelectorAll('img').forEach((img) => {
+          if (!img.complete) {
+            img.addEventListener('load', scheduleRefresh, { once: true });
+            img.addEventListener('error', scheduleRefresh, { once: true });
+            pendingImages.push(img);
+          }
+        });
+
+        // Observe document body height changes (catches late-loading lazy media or dynamic UI above section)
+        let resizeObserver: ResizeObserver | null = null;
+        if (typeof ResizeObserver !== 'undefined') {
+          resizeObserver = new ResizeObserver(() => {
+            const nextHeight = document.body.scrollHeight;
+            if (Math.abs(nextHeight - lastBodyHeight) > 4) {
+              lastBodyHeight = nextHeight;
+              scheduleRefresh();
+            }
+          });
+          resizeObserver.observe(document.body);
+        }
+
+        // Initial post-paint refresh
+        const rafId = window.requestAnimationFrame(() => {
+          if (!isCancelled) ScrollTrigger.refresh();
+        });
+
+        cleanupListeners = () => {
+          window.cancelAnimationFrame(rafId);
+          if (refreshTimer) window.clearTimeout(refreshTimer);
+          window.removeEventListener('load', onWindowLoad);
+          window.removeEventListener('resize', onResize);
+          window.removeEventListener('orientationchange', onOrientationChange);
+          pendingImages.forEach((img) => {
+            img.removeEventListener('load', scheduleRefresh);
+            img.removeEventListener('error', scheduleRefresh);
+          });
+          resizeObserver?.disconnect();
+        };
       } catch {
         // Fallback: stay fully lit and readable
         setChargePercent(100);
@@ -204,7 +307,8 @@ export const SolarEnergyFlowSection: React.FC = () => {
 
     return () => {
       isCancelled = true;
-      ctx?.revert();
+      cleanupListeners?.();
+      mm?.revert();
     };
   }, []);
 
@@ -213,7 +317,7 @@ export const SolarEnergyFlowSection: React.FC = () => {
       ref={sectionRef}
       id="tok-energie"
       aria-labelledby="tok-energie-heading"
-      className="py-14 sm:py-18 bg-slate-950 text-white relative overflow-hidden"
+      className="py-14 sm:py-18 bg-slate-950 text-white relative overflow-x-clip"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Centered Header (alternating alignment with neighbouring left-aligned sections) */}
@@ -228,16 +332,18 @@ export const SolarEnergyFlowSection: React.FC = () => {
 
         {/* Architectural SVG Energy Circuit */}
         <div className="bg-slate-900 rounded-2xl p-4 sm:p-7">
-          <div className="flex items-center justify-between gap-4 pb-3 mb-3 text-xs sm:text-sm">
-            <span className="font-semibold text-slate-200">
-              Tok fotovoltickej energie (DC → AC → LiFePO4 → Dom)
-            </span>
-            <span className="font-bold text-emerald-400 tabular-nums">
-              Nabitie batérie: {chargePercent} %
-            </span>
-          </div>
+          {/* Keep circuit diagram visible while scrolling through the 4 stages on mobile */}
+          <div className="sticky top-[74px] z-20 bg-slate-900 -mx-4 px-4 pt-2 pb-3 mb-2 border-b border-slate-800/70 md:static md:mx-0 md:px-0 md:pt-0 md:pb-0 md:mb-0 md:border-b-0">
+            <div className="flex items-center justify-between gap-4 pb-3 mb-3 text-xs sm:text-sm">
+              <span className="font-semibold text-slate-200">
+                Tok fotovoltickej energie (DC → AC → LiFePO4 → Dom)
+              </span>
+              <span className="font-bold text-emerald-400 tabular-nums shrink-0">
+                Nabitie batérie: {chargePercent} %
+              </span>
+            </div>
 
-          <div className="w-full overflow-hidden">
+            <div className="w-full overflow-hidden">
             <svg
               ref={svgRef}
               viewBox="0 0 960 250"
@@ -358,6 +464,7 @@ export const SolarEnergyFlowSection: React.FC = () => {
                 </text>
               </g>
             </svg>
+            </div>
           </div>
 
           {/* 4-Stage Summary Strip */}

@@ -142,7 +142,7 @@ export const ContactSection: React.FC = () => {
             <div className="flex items-center gap-2.5 text-xs text-slate-300">
               <ShieldIcon className="w-5 h-5 text-emerald-400 shrink-0" />
               <span>
-                <strong className="text-emerald-400">Oprávnený zhotoviteľ SIEA</strong> – Zelená domácnostiam &amp; Zelená podnikom
+                <strong className="text-emerald-400">Fotovoltika, BESS a elektroinštalácie</strong> – podklady pre Zelená domácnostiam &amp; Zelená podnikom
               </span>
             </div>
           </div>

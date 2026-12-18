@@ -32,37 +32,72 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
       return;
     }
 
-    const rect = el.getBoundingClientRect();
-    // Elements already in or above viewport stay immediately visible
-    if (rect.top < window.innerHeight * 0.96) {
+    const isMobile = window.innerWidth < 768;
+    const visibilityRatio = isMobile ? 0.84 : 0.88;
+
+    const isElementInVisibleArea = () => {
+      const rect = el.getBoundingClientRect();
+      // Reveal when element's top enters the visible viewport (above mobile sticky bar)
+      // or if the user already scrolled past it (e.g. hash anchor jump)
+      return rect.top < window.innerHeight * visibilityRatio || rect.bottom <= 0;
+    };
+
+    // Elements already in or above visible viewport stay immediately visible
+    if (isElementInVisibleArea()) {
       setState('shown');
       return;
     }
 
     setState('hidden');
 
+    let revealed = false;
+    let rafId = 0;
+
+    const cleanup = () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', onScrollCheck);
+      window.removeEventListener('resize', onScrollCheck);
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const reveal = () => {
+      if (revealed) return;
+      revealed = true;
+      setState('shown');
+      cleanup();
+    };
+
+    const onScrollCheck = () => {
+      if (rafId || revealed) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        if (isElementInVisibleArea()) {
+          reveal();
+        }
+      });
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
-          setState('shown');
-          observer.disconnect();
+          reveal();
         }
       },
-      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+      {
+        threshold: isMobile ? 0.05 : 0.08,
+        // Account for mobile bottom sticky bar (~70px) so reveals wait until content is truly visible
+        rootMargin: isMobile ? '0px 0px -14% 0px' : '0px 0px -10% 0px',
+      }
     );
 
     observer.observe(el);
+    window.addEventListener('scroll', onScrollCheck, { passive: true });
+    window.addEventListener('resize', onScrollCheck, { passive: true });
 
-    // Failsafe: never allow content to stay hidden
-    const failsafe = window.setTimeout(() => {
-      setState('shown');
-      observer.disconnect();
-    }, 3500);
-
-    return () => {
-      observer.disconnect();
-      window.clearTimeout(failsafe);
-    };
+    return cleanup;
   }, []);
 
   const isHidden = state === 'hidden';
@@ -147,6 +182,7 @@ export const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
       requestAnimationFrame(tick);
     };
 
+    const isMobile = window.innerWidth < 768;
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
@@ -154,7 +190,10 @@ export const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
           observer.disconnect();
         }
       },
-      { threshold: 0.2 }
+      {
+        threshold: 0.2,
+        rootMargin: isMobile ? '0px 0px -14% 0px' : '0px 0px -10% 0px',
+      }
     );
 
     observer.observe(el);

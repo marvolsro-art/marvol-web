@@ -26,8 +26,8 @@ export default function KontaktPage() {
       a: 'Váš dopyt spracujeme najneskôr do 48 hodín. Špecialista vás bude telefonicky kontaktovať, preberie vaše požiadavky a dohodne termín obhliadky alebo zašle orientačný technický návrh.',
     },
     {
-      q: 'Pomôžete nám s vybavením štátnej dotácie SIEA?',
-      a: 'Celú administratívu dotácie (Zelená domácnostiam do 1 000 €, so zvýhodnením do 1 150 € pri fotovoltike, resp. Zelená solidarita do 90 % a Zelená podnikom pre firmy do 50 %) vyriešime za vás. Ako registrovaný oprávnený zhotoviteľ SIEA zabezpečíme online rezerváciu prostriedkov aj podanie žiadosti o vyplatenie na váš účet.',
+      q: 'Pomôžete nám s podkladmi k štátnej dotácii SIEA?',
+      a: 'Pomôžeme vám s dotáciou Zelená domácnostiam (do 1 000 €, so zvýhodnením do 1 150 € pri fotovoltike, resp. Zelená solidarita do 90 % a Zelená podnikom pre firmy do 50 %). Marvol pripraví podklady k žiadosti, technickú dokumentáciu a revíznu správu; registráciu, rezerváciu prostriedkov aj úplnú žiadosť podáva domácnosť v systéme SIEA a príspevok SIEA vypláca priamo na jej účet.',
     },
   ];
 
@@ -166,11 +166,11 @@ export default function KontaktPage() {
               </div>
               <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-3 text-center">
                 <span className="text-emerald-400 font-bold block text-sm sm:text-base">SIEA Dotácia</span>
-                <span className="text-slate-400 text-xs">Vybavenie na kľúč</span>
+                <span className="text-slate-400 text-xs">Podklady bez chýb</span>
               </div>
               <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-3 text-center">
-                <span className="text-emerald-400 font-bold block text-sm sm:text-base">100% Záruka</span>
-                <span className="text-slate-400 text-xs">Oprávnený zhotoviteľ</span>
+                <span className="text-emerald-400 font-bold block text-sm sm:text-base">Na kľúč</span>
+                <span className="text-slate-400 text-xs">Fotovoltika, BESS a elektroinštalácie</span>
               </div>
             </div>
 
@@ -357,9 +357,9 @@ export default function KontaktPage() {
                     </span>
                   </div>
                   <div className="flex justify-between py-1.5">
-                    <span className="text-slate-400">Dotačný štatút:</span>
+                    <span className="text-slate-400">Zameranie:</span>
                     <span className="text-right font-semibold text-emerald-400">
-                      SIEA oprávnený zhotoviteľ
+                      Fotovoltika, BESS a elektroinštalácie
                     </span>
                   </div>
                 </div>
@@ -444,9 +444,9 @@ export default function KontaktPage() {
                       </p>
                     </div>
                     <div className="p-3 bg-slate-950/60 border border-slate-800 rounded-xl">
-                      <span className="text-emerald-400 font-bold block mb-1">2. Garancia dotácie</span>
+                      <span className="text-emerald-400 font-bold block mb-1">2. Podklady k dotácii bez chýb</span>
                       <p className="text-slate-400 text-[11px]">
-                        Kompletná administratíva SIEA a zmluvná garancia vybavenia dotácie.
+                        Skontrolujeme oprávnenosť zariadenia, technickú dokumentáciu a revíziu, aby žiadosť spĺňala podmienky SIEA. O schválení a poradí rezervácie rozhoduje SIEA.
                       </p>
                     </div>
                     <div className="p-3 bg-slate-950/60 border border-slate-800 rounded-xl">

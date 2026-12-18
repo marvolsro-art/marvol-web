@@ -96,7 +96,7 @@ export default function MinimalistTestPage() {
       metric2: '6 – 9 rokov',
       label2: 'Reálna návratnosť',
       img: '/realizacie/realizacia-moderny-dom.jpg',
-      features: ['Tier 1 fotovoltické panely', 'Asymetrický 3-fázový menič', '100% online rezervácia dotácie'],
+      features: ['Tier 1 fotovoltické panely', 'Asymetrický 3-fázový menič', 'Podklady k žiadosti o dotáciu SIEA'],
     },
     business: {
       tag: 'Pre firmy & priemysel',
@@ -127,7 +127,7 @@ export default function MinimalistTestPage() {
   const faqs = [
     {
       q: 'Aká je aktuálna výška štátnej dotácie SIEA?',
-      a: 'Pre fotovoltiku je základná sadzba 500 € na 1 kW inštalovaného výkonu (max. 2 kW, do 1 000 €), so zvýhodnením +15 % je sadzba 575 €/kW (do 1 150 €), najviac 50 % oprávnených výdavkov. Nízkopríjmové domácnosti v programe Zelená solidarita môžu získať podporu až do 90 % oprávnených nákladov a firmy do 50 %. Všetko zabezpečujeme elektronickou rezerváciou za vás.',
+      a: 'Pre fotovoltiku je základná sadzba 500 € na 1 kW inštalovaného výkonu (max. 2 kW, do 1 000 €), so zvýhodnením +15 % je sadzba 575 €/kW (do 1 150 €), najviac 50 % oprávnených výdavkov. Nízkopríjmové domácnosti v programe Zelená solidarita môžu získať podporu až do 90 % oprávnených nákladov a firmy do 50 %. Marvol pripraví podklady k žiadosti; registráciu a rezerváciu prostriedkov podáva domácnosť v systéme SIEA.',
     },
     {
       q: 'Ako dlho trvá kompletná realizácia na kľúč?',
@@ -323,7 +323,7 @@ export default function MinimalistTestPage() {
           <div className="text-center max-w-3xl mx-auto space-y-4 sm:space-y-6">
             <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-300 text-[11px] sm:text-xs tracking-wider uppercase font-semibold backdrop-blur-sm">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-              <span>Oprávnený zhotoviteľ SIEA &bull; Certifikácie STN</span>
+              <span>Fotovoltika, BESS a elektroinštalácie &bull; Certifikácie STN</span>
             </div>
 
             <h1 className="text-3xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white leading-[1.15] sm:leading-[1.08] break-words">
@@ -591,7 +591,7 @@ export default function MinimalistTestPage() {
                 <div className="text-xl sm:text-3xl font-black text-amber-400 mt-1">
                   {estimatedSubsidy} €
                 </div>
-                <span className="text-[10px] text-slate-500">vybavenie na kľúč</span>
+                <span className="text-[10px] text-slate-500">podklady bez chýb</span>
               </div>
 
               <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-white/[0.02] border border-white/5">
@@ -904,19 +904,19 @@ export default function MinimalistTestPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#07090e] via-[#07090e]/20 to-transparent" />
                 <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide uppercase bg-slate-950/80 border border-white/10 text-emerald-400 backdrop-blur-md">
-                  Oprávnený zhotoviteľ SIEA
+                  Dotácie SIEA
                 </span>
               </div>
               <div className="p-6 sm:p-7 space-y-3 flex-1">
                 <h3 className="text-lg font-bold text-white group-hover:text-emerald-300 transition-colors">
-                  100% garancia vybavenia dotácie
+                  Podklady k dotácii bez chýb
                 </h3>
                 <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
-                  Ako registrovaný partner SIEA (Zelená domácnostiam & Zelená podnikom) zabezpečíme elektronickú rezerváciu poukážky aj kompletnú administratívu. Dotácia do 1 000 €, so zvýhodnením do 1 150 € (alebo do 50 % pre firmy) je vyplatená priamo na váš účet.
+                  Pomôžeme vám s dotáciou Zelená domácnostiam (do 1 000 €, so zvýhodnením do 1 150 €) aj Zelená podnikom (do 50 %). Pripravíme technické podklady, revíznu správu a doklady k žiadosti. Registráciu, rezerváciu prostriedkov aj úplnú žiadosť podáva domácnosť; príspevok SIEA vypláca priamo na jej účet.
                 </p>
               </div>
               <div className="px-6 pb-6 pt-2 text-[11px] text-slate-400 font-medium border-t border-white/5">
-                ✓ 0 riziko pre klienta, celú administratívu riešime my
+                ✓ O schválení a poradí rezervácie rozhoduje SIEA
               </div>
             </div>
 
@@ -978,8 +978,8 @@ export default function MinimalistTestPage() {
               },
               {
                 step: '02',
-                title: 'Rezervácia dotácie SIEA',
-                desc: 'Zaregistrujeme vašu žiadosť v portáli SIEA a garantujeme kompletné vybavenie štátneho príspevku.',
+                title: 'Podklady k dotácii SIEA',
+                desc: 'Pripravíme technické podklady a doklady k žiadosti; registráciu a rezerváciu prostriedkov podáva domácnosť v systéme SIEA.',
                 img: '/realizacie/realizacia-pozemna-1.jpg',
               },
               {
@@ -1110,7 +1110,7 @@ export default function MinimalistTestPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-emerald-400 font-bold">✓</span>
-                  <span>Zabezpečenie dotácie SIEA do 1 000 € (so zvýhodnením do 1 150 €)</span>
+                  <span>Podklady k dotácii SIEA do 1 000 € (so zvýhodnením do 1 150 €)</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-emerald-400 font-bold">✓</span>

@@ -1479,8 +1479,8 @@ export default function CenovaPonukaPage() {
                   <div className="text-[8px] text-slate-500 uppercase tracking-tight font-bold">Garantovaný termín montáže</div>
                 </div>
                 <div className="p-2 border border-slate-200 rounded-lg bg-white">
-                  <div className="text-[11px] font-black text-emerald-800">100% SIEA</div>
-                  <div className="text-[8px] text-slate-500 uppercase tracking-tight font-bold">Plná garancia dotácie</div>
+                  <div className="text-[11px] font-black text-emerald-800">SIEA</div>
+                  <div className="text-[8px] text-slate-500 uppercase tracking-tight font-bold">Podklady k dotácii bez chýb</div>
                 </div>
               </div>
 

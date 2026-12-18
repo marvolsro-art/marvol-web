@@ -11,10 +11,10 @@ export const WhyUsSection: React.FC = () => {
       tag: 'Komponenty s dlhodobou zárukou',
     },
     {
-      metric: '100 %',
-      title: 'Kompletná administrácia dotácií SIEA',
+      metric: 'SIEA',
+      title: 'Podklady k dotácii bez chýb',
       description:
-        'Ako registrovaný zhotoviteľ pripravíme a odošleme žiadosť v programoch Zelená domácnostiam a Zelená podnikom bez administratívneho poplatku.',
+        'Skontrolujeme oprávnenosť zariadenia, technickú dokumentáciu a revíziu, aby žiadosť spĺňala podmienky SIEA. O schválení a poradí rezervácie rozhoduje SIEA.',
       tag: 'Zelená domácnostiam & podnikom',
     },
     {
