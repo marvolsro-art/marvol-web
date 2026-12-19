@@ -84,6 +84,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <!-- Obchodné podmienky -->
+  <url>
+    <loc>https://www.marvol.sk/obchodne-podmienky</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
   <!-- Ochrana osobných údajov (GDPR) -->
   <url>
     <loc>https://www.marvol.sk/ochrana-osobnych-udajov</loc>

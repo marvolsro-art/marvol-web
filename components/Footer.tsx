@@ -175,6 +175,12 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li className="pt-1">
+                <Link href="/obchodne-podmienky" className="text-amber-400 hover:underline flex items-center gap-1.5">
+                  <CheckIcon className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                  <span>Obchodné podmienky</span>
+                </Link>
+              </li>
+              <li className="pt-1">
                 <button
                   type="button"
                   onClick={() => {
