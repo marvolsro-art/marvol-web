@@ -119,8 +119,11 @@ textarea,
 
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-in-panel,
-  .animate-marvol-shimmer {
+  .animate-marvol-shimmer,
+  .animate-marquee,
+  .animate-marquee-reverse {
     animation: none !important;
+    transform: none !important;
   }
   html {
     scroll-behavior: auto;

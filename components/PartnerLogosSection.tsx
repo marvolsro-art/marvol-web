@@ -30,8 +30,7 @@ export const PARTNERS_ROW_2: PartnerLogo[] = [
 ];
 
 /**
- * Single static logo row (no marquee animation, no logo repetition).
- * Requirement 8 & Requirement 9 heading rewrite.
+ * Infinite smooth marquee logo strip for partner brands.
  */
 export const PartnerLogosSection: React.FC = () => {
   return (
@@ -51,26 +50,62 @@ export const PartnerLogosSection: React.FC = () => {
           </p>
         </ScrollReveal>
 
-        {/* Single Static Row — Zero Animation, Zero Repetition */}
-        <ul className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
-          {PARTNERS_ROW_1.map((partner) => (
-            <li
-              key={partner.id}
-              className="h-16 sm:h-18 bg-white rounded-xl px-3 py-2.5 flex items-center justify-center"
-              title={partner.name}
+        {/* Infinite Smooth Marquee Strip with Edge Fade */}
+        <div className="relative overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 sm:w-16 bg-gradient-to-r from-slate-900 to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 sm:w-16 bg-gradient-to-l from-slate-900 to-transparent"
+          />
+
+          <div className="animate-marquee hover:[animation-play-state:paused] motion-reduce:animate-none motion-reduce:w-full">
+            <ul className="flex shrink-0 items-center gap-3 pr-3 motion-reduce:grid motion-reduce:w-full motion-reduce:grid-cols-2 motion-reduce:sm:grid-cols-4 motion-reduce:lg:grid-cols-8 motion-reduce:pr-0">
+              {PARTNERS_ROW_1.map((partner) => (
+                <li
+                  key={partner.id}
+                  className="h-16 sm:h-18 w-[144px] sm:w-[152px] shrink-0 motion-reduce:w-auto bg-white rounded-xl px-3 py-2.5 flex items-center justify-center"
+                  title={partner.name}
+                >
+                  <img
+                    src={partner.logo}
+                    alt={`Logo výrobcu ${partner.name}`}
+                    className="max-h-8 sm:max-h-9 max-w-[110px] w-auto h-auto object-contain"
+                    loading="lazy"
+                    decoding="async"
+                    width={110}
+                    height={36}
+                  />
+                </li>
+              ))}
+            </ul>
+
+            <ul
+              aria-hidden="true"
+              className="flex shrink-0 items-center gap-3 pr-3 motion-reduce:hidden"
             >
-              <img
-                src={partner.logo}
-                alt={`Logo výrobcu ${partner.name}`}
-                className="max-h-8 sm:max-h-9 max-w-[110px] w-auto h-auto object-contain"
-                loading="lazy"
-                decoding="async"
-                width={110}
-                height={36}
-              />
-            </li>
-          ))}
-        </ul>
+              {PARTNERS_ROW_1.map((partner) => (
+                <li
+                  key={`${partner.id}-dup`}
+                  className="h-16 sm:h-18 w-[144px] sm:w-[152px] shrink-0 bg-white rounded-xl px-3 py-2.5 flex items-center justify-center"
+                  title={partner.name}
+                >
+                  <img
+                    src={partner.logo}
+                    alt=""
+                    className="max-h-8 sm:max-h-9 max-w-[110px] w-auto h-auto object-contain"
+                    loading="lazy"
+                    decoding="async"
+                    width={110}
+                    height={36}
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
   );
