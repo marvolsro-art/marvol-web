@@ -4,7 +4,7 @@ import { Layout } from '@/components/Layout';
 import { SITE_URL } from '@/constants/company';
 
 const TITLE = 'Všeobecné obchodné podmienky spoločnosti Marvol s. r. o.';
-const FOOTER_LINE = 'Vo Vrútkach, [doplniť dátum]';
+const FOOTER_LINE = 'Vo Vrútkach, deň zverejnenia na www.marvol.sk';
 
 // Text prevzatý verne z návrhu VOP; údaje v hranatých zátvorkách sú na doplnenie.
 const ARTICLES: { title: string; items: string[] }[] = [
@@ -82,7 +82,7 @@ const ARTICLES: { title: string; items: string[] }[] = [
     items: [
       '10.1 Právne vzťahy neupravené týmito VOP sa riadia právnym poriadkom Slovenskej republiky. Spotrebiteľ má právo obrátiť sa so sťažnosťou na Slovenskú obchodnú inšpekciu a využiť alternatívne riešenie sporov podľa zákona č. 391/2015 Z. z.',
       '10.2 Zhotoviteľ si vyhradzuje právo VOP meniť; pre objednávateľa je záväzné znenie účinné v čase uzavretia zmluvy.',
-      '10.3 Tieto VOP nadobúdajú účinnosť dňa [doplniť dátum].',
+      '10.3 Tieto VOP nadobúdajú účinnosť dňom ich zverejnenia na webovej stránke www.marvol.sk.',
     ],
   },
 ];
