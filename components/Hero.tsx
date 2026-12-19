@@ -64,7 +64,7 @@ export const Hero: React.FC = () => {
 
             {/* Shortened Customer-Benefit-First Perex */}
             <p className="text-base sm:text-lg text-slate-300 font-normal leading-relaxed max-w-xl">
-              Znížte účty za elektrinu vlastnou výrobou zo strechy a zálohou v batérii. Navrhneme, namontujeme vlastnými ľuďmi a pripojíme systém vrátane revízie OPOS aj podkladov k dotácii SIEA.
+              Znížte účty za elektrinu vlastnou výrobou zo strechy a zálohou v batérii. Navrhneme, namontujeme vlastnými ľuďmi a pripojíme systém vrátane revízie OPOS aj pomoci s vybavením dotácie SIEA.
             </p>
 
             {/* Primary CTA (#1 of 4 homepage calculator/inquiry CTAs) + Realizácie link */}

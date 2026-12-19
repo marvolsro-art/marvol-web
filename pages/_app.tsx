@@ -96,7 +96,7 @@ export default function App({ Component, pageProps }: AppProps) {
     <>
       <Head>
         <title key="title">Marvol s.r.o. | Fotovoltické elektrárne, Batérie &amp; Elektroinštalácie</title>
-        <meta key="description" name="description" content="Marvol s.r.o. - Fotovoltické elektrárne, batériové úložiská BESS a elektroinštalácie pre domácnosti, firmy a obce s podkladmi k dotácii SIEA." />
+        <meta key="description" name="description" content="Marvol s.r.o. - Fotovoltické elektrárne, batériové úložiská BESS a elektroinštalácie pre domácnosti, firmy a obce s pomocou s vybavením dotácie SIEA." />
         <meta key="viewport" name="viewport" content="width=device-width, initial-scale=1" />
         <meta
           key="robots"
@@ -107,12 +107,12 @@ export default function App({ Component, pageProps }: AppProps) {
         <meta key="og:site_name" property="og:site_name" content="Marvol s.r.o." />
         <meta key="og:locale" property="og:locale" content="sk_SK" />
         <meta key="og:title" property="og:title" content="Marvol s.r.o. | Fotovoltické elektrárne &amp; Batérie BESS" />
-        <meta key="og:description" property="og:description" content="Fotovoltika a batériové úložiská BESS od Marvol s.r.o. Pomôžeme vám s podkladmi k dotáciám Zelená domácnostiam aj Zelená podnikom." />
+        <meta key="og:description" property="og:description" content="Fotovoltika a batériové úložiská BESS od Marvol s.r.o. Pomôžeme vám s vybavením dotácií Zelená domácnostiam aj Zelená podnikom." />
         <meta key="og:url" property="og:url" content={`${SITE_URL}/`} />
         <meta key="og:image" property="og:image" content={`${SITE_URL}/og.png`} />
         <meta key="twitter:card" name="twitter:card" content="summary_large_image" />
         <meta key="twitter:title" name="twitter:title" content="Marvol s.r.o. | Fotovoltické elektrárne &amp; Batérie BESS" />
-        <meta key="twitter:description" name="twitter:description" content="Fotovoltika a batériové úložiská BESS od Marvol s.r.o. Pomôžeme vám s podkladmi k dotáciám Zelená domácnostiam aj Zelená podnikom." />
+        <meta key="twitter:description" name="twitter:description" content="Fotovoltika a batériové úložiská BESS od Marvol s.r.o. Pomôžeme vám s vybavením dotácií Zelená domácnostiam aj Zelená podnikom." />
         <meta key="twitter:image" name="twitter:image" content={`${SITE_URL}/og.png`} />
         <link key="canonical" rel="canonical" href={`${SITE_URL}/`} />
         <script

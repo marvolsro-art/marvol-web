@@ -195,7 +195,7 @@ export const Footer: React.FC = () => {
               </li>
               <li className="text-[11px] text-emerald-400 font-semibold flex items-center gap-1">
                 <CheckIcon className="w-3 h-3 text-emerald-400 shrink-0" />
-                <span>Podklady k dotáciám Zelená domácnostiam &amp; Zelená podnikom</span>
+                <span>Pomoc s vybavením dotácií Zelená domácnostiam &amp; Zelená podnikom</span>
               </li>
             </ul>
           </div>

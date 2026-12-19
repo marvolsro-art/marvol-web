@@ -8,13 +8,13 @@ export const SubsidyBanner: React.FC = () => {
           
           <div className="text-left max-w-3xl space-y-3">
             <p className="text-sm font-bold text-slate-950">
-              Pomôžeme vám s podkladmi k dotácii Zelená domácnostiam
+              Pomôžeme vám s vybavením dotácie Zelená domácnostiam
             </p>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-950 leading-tight">
               Pomôžeme vám s dotáciami Zelená domácnostiam &amp; podnikom
             </h2>
             <p className="text-slate-950/90 font-medium text-base leading-relaxed">
-              Pomôžeme vám s dotáciou Zelená domácnostiam. Pripravíme technické podklady, revíznu správu a doklady k žiadosti. Registráciu, rezerváciu prostriedkov aj úplnú žiadosť podáva domácnosť; príspevok SIEA vypláca priamo na jej účet.
+              Pomôžeme vám s vybavením dotácie Zelená domácnostiam. Pripravíme technické podklady, revíznu správu a doklady k žiadosti. Registráciu, rezerváciu prostriedkov aj úplnú žiadosť podáva domácnosť; príspevok SIEA vypláca priamo na jej účet.
             </p>
 
             {/* Factual 3-Figure Strip with clean tone-step surfaces */}
@@ -29,7 +29,7 @@ export const SubsidyBanner: React.FC = () => {
               </div>
               <div className="bg-slate-950/10 p-4 rounded-xl">
                 <span className="block text-2xl font-black text-slate-950 tracking-tight">0 € poplatok</span>
-                <span className="text-xs font-bold text-slate-900 mt-0.5 block">Podklady k dotácii SIEA</span>
+                <span className="text-xs font-bold text-slate-900 mt-0.5 block">Vybavenie dotácie SIEA</span>
               </div>
             </div>
           </div>
@@ -39,7 +39,7 @@ export const SubsidyBanner: React.FC = () => {
               href="#kontakt"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-slate-950 hover:bg-slate-900 text-white font-extrabold px-8 py-4 rounded-xl transition-colors text-sm min-h-[48px] tap-target-48 group"
             >
-              <span>Konzultovať podklady k dotácii</span>
+              <span>Konzultovať vybavenie dotácie</span>
               <svg className="w-4 h-4 text-amber-400 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>

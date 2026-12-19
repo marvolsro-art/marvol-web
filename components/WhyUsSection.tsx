@@ -12,7 +12,7 @@ export const WhyUsSection: React.FC = () => {
     },
     {
       metric: 'SIEA',
-      title: 'Podklady k dotácii bez chýb',
+      title: 'Pomoc s vybavením dotácie bez chýb',
       description:
         'Skontrolujeme oprávnenosť zariadenia, technickú dokumentáciu a revíziu, aby žiadosť spĺňala podmienky SIEA. O schválení a poradí rezervácie rozhoduje SIEA.',
       tag: 'Zelená domácnostiam & podnikom',

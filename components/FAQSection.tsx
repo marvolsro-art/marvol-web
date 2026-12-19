@@ -14,7 +14,7 @@ export const HOMEPAGE_FAQS: HomepageFaqItem[] = [
   },
   {
     q: 'Akú výšku dotácie môžem získať pre svoj rodinný dom?',
-    a: 'Z programu Zelená domácnostiam získate 500 €/kW do 2 kW (max. 1 000 €), so zvýhodnením +15 % (ORKO alebo ukončenie tuhého paliva) 575 €/kW (max. 1 150 €), najviac 50 % nákladov. Zelená solidarita pokrýva do 90 % a Zelená podnikom do 50 %. Marvol pripraví podklady k žiadosti; registráciu a rezerváciu prostriedkov podáva domácnosť v systéme SIEA.',
+    a: 'Z programu Zelená domácnostiam získate 500 €/kW do 2 kW (max. 1 000 €), so zvýhodnením +15 % (ORKO alebo ukončenie tuhého paliva) 575 €/kW (max. 1 150 €), najviac 50 % nákladov. Zelená solidarita pokrýva do 90 % a Zelená podnikom do 50 %. Marvol vám pomôže s vybavením dotácie; registráciu a rezerváciu prostriedkov podáva domácnosť v systéme SIEA.',
   },
   {
     q: 'Čo sa stane s vyrobenou elektrinou, ktorú hneď nespotrebujem?',

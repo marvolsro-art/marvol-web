@@ -180,7 +180,7 @@ export function buildLeadNotificationHtml(lead: LeadRecord): string {
 
     <div class="footer">
       Marvol s.r.o. Lead Management System • Chotárna 3394/6, 038 61 Vrútky<br/>
-      Fotovoltika, BESS a elektroinštalácie • Podklady k dotáciám Zelená domácnostiam &amp; Zelená podnikom
+      Fotovoltika, BESS a elektroinštalácie • Pomoc s vybavením dotácií Zelená domácnostiam &amp; Zelená podnikom
     </div>
   </div>
 </body>

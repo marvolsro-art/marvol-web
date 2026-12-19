@@ -60,7 +60,7 @@ const STEPS: ProcessStep[] = [
   {
     step: 5,
     title: 'Revízia OPOS & SIEA',
-    description: 'Revízna správa § 24, pripojenie do distribučnej siete a podklady pre dotáciu.',
+    description: 'Revízna správa § 24, pripojenie do distribučnej siete a pomoc s vybavením dotácie.',
     image: '/realizacie/detail-rozvadzac.jpg',
     imageAlt: 'Detail zapojeného elektrického rozvádzača pripraveného na revíziu OPOS',
     subpage: '/sluzby/revizie-dotacie',

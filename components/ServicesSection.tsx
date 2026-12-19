@@ -30,7 +30,7 @@ export const ServicesSection: React.FC = () => {
       id: 'fotovoltika-dom',
       icon: SunIcon,
       title: 'Fotovoltika pre rodinné domy',
-      subtitle: 'Výroba vlastnej elektriny zo strechy s podkladmi k dotácii SIEA',
+      subtitle: 'Výroba vlastnej elektriny zo strechy s pomocou s vybavením dotácie SIEA',
       description:
         'Zabezpečíme celý postup od bezplatnej obhliadky a výpočtu návratnosti, cez projektovú dokumentáciu a pripojenie až po montáž a uvedenie systému do prevádzky.',
       subpage: '/fotovoltika-pre-domacnosti',
@@ -40,7 +40,7 @@ export const ServicesSection: React.FC = () => {
         'Hybridné systémy s batériovým úložiskom alebo On-Grid zapojenie',
         'Monokryštalické fotovoltické panely a trojfázové striedače',
         'Žiadosť o pripojenie do distribučnej siete (SSD, ZSD, VSD)',
-        'Príprava technických podkladov a revíznej správy k dotácii SIEA bez poplatku',
+        'Pomoc s vybavením dotácie SIEA a príprava revíznej správy bez poplatku',
         'Mobilná aplikácia na sledovanie výroby a spotreby v reálnom čase',
       ],
     },
@@ -208,7 +208,7 @@ export const ServicesSection: React.FC = () => {
                   <span>Technické štandardy Marvol s.r.o.</span>
                 </div>
                 <p className="text-slate-300 leading-relaxed">
-                  Pracujeme s overenými komponentmi so zaručeným servisom. Vybavíme pripojenie do SSD, ZSD alebo VSD, pripravíme technické podklady k dotácii SIEA bez poplatku aj východiskovú revíznu správu OPOS.
+                  Pracujeme s overenými komponentmi so zaručeným servisom. Vybavíme pripojenie do SSD, ZSD alebo VSD, pomôžeme s vybavením dotácie SIEA bez poplatku a pripravíme východiskovú revíznu správu OPOS.
                 </p>
               </div>
             </div>

@@ -48,17 +48,17 @@ export default function KonzultaciePoradenstvo() {
     },
     {
       id: 'dotacny-manazment-siea',
-      title: 'Príprava podkladov k dotácii SIEA',
+      title: 'Pomoc s vybavením dotácie SIEA',
       badge: 'Dotácia SIEA',
       badgeColor: 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10',
       description:
-        'Pomôžeme vám s dotáciou Zelená domácnostiam. Pripravíme technické podklady, revíznu správu a doklady k žiadosti. Registráciu, rezerváciu prostriedkov aj úplnú žiadosť podáva domácnosť; príspevok SIEA vypláca priamo na jej účet.',
+        'Pomôžeme vám s vybavením dotácie Zelená domácnostiam. Pripravíme technické podklady, revíznu správu a doklady k žiadosti. Registráciu, rezerváciu prostriedkov aj úplnú žiadosť podáva domácnosť; príspevok SIEA vypláca priamo na jej účet.',
       features: [
         'Bezplatné preverenie splnenia dotačných podmienok na liste vlastníctva nehnuteľnosti',
         'Výber optimálneho programu (Zelená domácnostiam, Zelená solidarita až 90%, Zelená podnikom)',
         'Kontrola oprávnenosti zariadenia, technickej dokumentácie a revíznej správy podľa podmienok SIEA',
         'Usmernenie pre registráciu, rezerváciu prostriedkov a podanie žiadosti domácnosťou v systéme SIEA',
-        'Podklady k dotácii bez chýb – o schválení a poradí rezervácie rozhoduje SIEA',
+        'Pomoc s vybavením dotácie bez chýb – o schválení a poradí rezervácie rozhoduje SIEA',
       ],
     },
     {
@@ -120,7 +120,7 @@ export default function KonzultaciePoradenstvo() {
     },
     {
       q: 'Aké podmienky musím splniť pre získanie dotácie Zelená domácnostiam?',
-      a: 'Nehnuteľnosť musí byť na liste vlastníctva evidovaná ako rodinný dom a nesmie byť vo vlastníctve právnickej osoby ani využívaná na komerčné účely v prevažujúcej miere. Marvol pripraví podklady k žiadosti; registráciu a rezerváciu prostriedkov podáva domácnosť v systéme SIEA.',
+      a: 'Nehnuteľnosť musí byť na liste vlastníctva evidovaná ako rodinný dom a nesmie byť vo vlastníctve právnickej osoby ani využívaná na komerčné účely v prevažujúcej miere. Marvol vám pomôže s vybavením dotácie; registráciu a rezerváciu prostriedkov podáva domácnosť v systéme SIEA.',
     },
     {
       q: 'Poskytujete konzultácie aj pre bytové domy a firmy?',
@@ -239,7 +239,7 @@ export default function KonzultaciePoradenstvo() {
               </h1>
 
               <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-                Neplaťte za elektrinu viac, ako musíte. Posúdime váš profil spotreby, navrhneme optimálny výkon fotovoltiky, vypočítame reálnu návratnosť a <strong className="text-white">pomôžeme vám s podkladmi k dotácii Zelená domácnostiam (do 1 000 €, so zvýhodnením do 1 150 €, Solidarita až 90 %)</strong>.
+                Neplaťte za elektrinu viac, ako musíte. Posúdime váš profil spotreby, navrhneme optimálny výkon fotovoltiky, vypočítame reálnu návratnosť a <strong className="text-white">pomôžeme vám s vybavením dotácie Zelená domácnostiam (do 1 000 €, so zvýhodnením do 1 150 €, Solidarita až 90 %)</strong>.
               </p>
 
               {/* 4 Key Metrics */}
@@ -254,7 +254,7 @@ export default function KonzultaciePoradenstvo() {
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
                   <div className="text-emerald-400 font-black text-xl sm:text-2xl">SIEA Dotácia</div>
-                  <div className="text-slate-400 text-xs mt-0.5">Podklady k žiadosti bez chýb</div>
+                  <div className="text-slate-400 text-xs mt-0.5">Pomoc s vybavením žiadosti bez chýb</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
                   <div className="text-emerald-400 font-black text-xl sm:text-2xl">0 €</div>
@@ -322,7 +322,7 @@ export default function KonzultaciePoradenstvo() {
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
                     <CheckIcon className="w-4 h-4 text-emerald-400 shrink-0 inline" />
-                    <span>Príprava podkladov k dotácii SIEA</span>
+                    <span>Pomoc s vybavením dotácie SIEA</span>
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
                     <CheckIcon className="w-4 h-4 text-emerald-400 shrink-0 inline" />
@@ -435,7 +435,7 @@ export default function KonzultaciePoradenstvo() {
           <div className="mt-12 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="space-y-1">
               <div className="text-emerald-400 font-bold text-base sm:text-lg">
-                Podklady k dotácii bez chýb
+                Pomoc s vybavením dotácie bez chýb
               </div>
               <div className="text-slate-300 text-xs sm:text-sm">
                 Skontrolujeme oprávnenosť zariadenia, technickú dokumentáciu a revíziu, aby žiadosť spĺňala podmienky SIEA. O schválení a poradí rezervácie rozhoduje SIEA.

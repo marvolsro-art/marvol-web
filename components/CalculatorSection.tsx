@@ -578,7 +578,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                 <div className="bg-amber-400/10 p-4 rounded-2xl col-span-2 sm:col-span-2">
                   <p className="text-sm font-semibold text-amber-400">Odhadovaná investícia po štátnej dotácii</p>
                   <p className="text-2xl font-black text-white mt-0.5 tabular-nums" data-testid="calc-netprice-value">od {netPrice.toLocaleString('sk-SK')} €</p>
-                  <p className="text-[13px] text-slate-300 mt-0.5">Vrátane montáže, hybridného striedača, revízie a podkladov k dotácii SIEA</p>
+                  <p className="text-[13px] text-slate-300 mt-0.5">Vrátane montáže, hybridného striedača, revízie a pomoci s vybavením dotácie SIEA</p>
                 </div>
               </div>
             </div>

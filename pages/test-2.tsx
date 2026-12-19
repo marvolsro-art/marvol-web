@@ -96,7 +96,7 @@ export default function MinimalistTestPage() {
       metric2: '6 – 9 rokov',
       label2: 'Reálna návratnosť',
       img: '/realizacie/realizacia-moderny-dom.jpg',
-      features: ['Tier 1 fotovoltické panely', 'Asymetrický 3-fázový menič', 'Podklady k žiadosti o dotáciu SIEA'],
+      features: ['Tier 1 fotovoltické panely', 'Asymetrický 3-fázový menič', 'Pomoc s vybavením dotácie SIEA'],
     },
     business: {
       tag: 'Pre firmy & priemysel',
@@ -127,7 +127,7 @@ export default function MinimalistTestPage() {
   const faqs = [
     {
       q: 'Aká je aktuálna výška štátnej dotácie SIEA?',
-      a: 'Pre fotovoltiku je základná sadzba 500 € na 1 kW inštalovaného výkonu (max. 2 kW, do 1 000 €), so zvýhodnením +15 % je sadzba 575 €/kW (do 1 150 €), najviac 50 % oprávnených výdavkov. Nízkopríjmové domácnosti v programe Zelená solidarita môžu získať podporu až do 90 % oprávnených nákladov a firmy do 50 %. Marvol pripraví podklady k žiadosti; registráciu a rezerváciu prostriedkov podáva domácnosť v systéme SIEA.',
+      a: 'Pre fotovoltiku je základná sadzba 500 € na 1 kW inštalovaného výkonu (max. 2 kW, do 1 000 €), so zvýhodnením +15 % je sadzba 575 €/kW (do 1 150 €), najviac 50 % oprávnených výdavkov. Nízkopríjmové domácnosti v programe Zelená solidarita môžu získať podporu až do 90 % oprávnených nákladov a firmy do 50 %. Marvol vám pomôže s vybavením dotácie; registráciu a rezerváciu prostriedkov podáva domácnosť v systéme SIEA.',
     },
     {
       q: 'Ako dlho trvá kompletná realizácia na kľúč?',
@@ -591,7 +591,7 @@ export default function MinimalistTestPage() {
                 <div className="text-xl sm:text-3xl font-black text-amber-400 mt-1">
                   {estimatedSubsidy} €
                 </div>
-                <span className="text-[10px] text-slate-500">podklady bez chýb</span>
+                <span className="text-[10px] text-slate-500">vybavenie bez chýb</span>
               </div>
 
               <div className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-white/[0.02] border border-white/5">
@@ -909,10 +909,10 @@ export default function MinimalistTestPage() {
               </div>
               <div className="p-6 sm:p-7 space-y-3 flex-1">
                 <h3 className="text-lg font-bold text-white group-hover:text-emerald-300 transition-colors">
-                  Podklady k dotácii bez chýb
+                  Pomoc s vybavením dotácie bez chýb
                 </h3>
                 <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
-                  Pomôžeme vám s dotáciou Zelená domácnostiam (do 1 000 €, so zvýhodnením do 1 150 €) aj Zelená podnikom (do 50 %). Pripravíme technické podklady, revíznu správu a doklady k žiadosti. Registráciu, rezerváciu prostriedkov aj úplnú žiadosť podáva domácnosť; príspevok SIEA vypláca priamo na jej účet.
+                  Pomôžeme vám s vybavením dotácie Zelená domácnostiam (do 1 000 €, so zvýhodnením do 1 150 €) aj Zelená podnikom (do 50 %). Pripravíme technické podklady, revíznu správu a doklady k žiadosti. Registráciu, rezerváciu prostriedkov aj úplnú žiadosť podáva domácnosť; príspevok SIEA vypláca priamo na jej účet.
                 </p>
               </div>
               <div className="px-6 pb-6 pt-2 text-[11px] text-slate-400 font-medium border-t border-white/5">
@@ -978,7 +978,7 @@ export default function MinimalistTestPage() {
               },
               {
                 step: '02',
-                title: 'Podklady k dotácii SIEA',
+                title: 'Vybavenie dotácie SIEA',
                 desc: 'Pripravíme technické podklady a doklady k žiadosti; registráciu a rezerváciu prostriedkov podáva domácnosť v systéme SIEA.',
                 img: '/realizacie/realizacia-pozemna-1.jpg',
               },
@@ -1110,7 +1110,7 @@ export default function MinimalistTestPage() {
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-emerald-400 font-bold">✓</span>
-                  <span>Podklady k dotácii SIEA do 1 000 € (so zvýhodnením do 1 150 €)</span>
+                  <span>Pomoc s vybavením dotácie SIEA do 1 000 € (so zvýhodnením do 1 150 €)</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="text-emerald-400 font-bold">✓</span>

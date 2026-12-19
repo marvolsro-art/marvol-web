@@ -97,7 +97,7 @@ export default function Home() {
   return (
     <Layout
       title="Fotovoltické elektrárne a batérie BESS | Marvol s.r.o."
-      description="Fotovoltika pre rodinné domy a firmy od projektu po revíziu OPOS. Pomôžeme vám s podkladmi k dotácii SIEA Zelená domácnostiam do 1 000 € (so zvýhodnením do 1 150 €) a Zelená podnikom."
+      description="Fotovoltika pre rodinné domy a firmy od projektu po revíziu OPOS. Pomôžeme vám s vybavením dotácie SIEA Zelená domácnostiam do 1 000 € (so zvýhodnením do 1 150 €) a Zelená podnikom."
       canonicalPath="/"
       schema={homepageSchema}
       isSubpage={false}
