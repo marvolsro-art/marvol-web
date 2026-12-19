@@ -109,6 +109,14 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
   const netPrice = Math.max(estimatedSystemPrice - estimatedSubsidy, 0);
   const paybackYears = estimatedSavings > 0 ? (netPrice / estimatedSavings).toFixed(1) : '4.5';
 
+  const sliderMin = propertyType === 'home' ? 1.0 : 10.0;
+  const sliderMax = propertyType === 'home' ? 20.0 : 250.0;
+  const sliderStep = propertyType === 'home' ? 0.5 : 5.0;
+  const sliderProgressPct = Math.min(
+    100,
+    Math.max(0, ((annualMwh - sliderMin) / (sliderMax - sliderMin)) * 100)
+  );
+
   const presets = propertyType === 'home'
     ? [
         { label: '3.5 MWh', value: 3.5, desc: 'Menší dom' },
@@ -267,12 +275,14 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
               <input
                 id="calc-annual-mwh"
                 type="range"
-                min={propertyType === 'home' ? 1.0 : 10.0}
-                max={propertyType === 'home' ? 20.0 : 250.0}
-                step={propertyType === 'home' ? 0.5 : 5.0}
+                min={sliderMin}
+                max={sliderMax}
+                step={sliderStep}
                 value={annualMwh}
+                aria-valuetext={`${annualMwh.toFixed(1)} MWh ročne`}
                 onChange={(e) => setAnnualMwh(parseFloat(e.target.value))}
-                className="w-full h-12 py-3 bg-transparent rounded-lg appearance-none cursor-pointer accent-amber-400"
+                style={{ '--range-progress': `${sliderProgressPct}%` } as React.CSSProperties}
+                className="marvol-range w-full"
               />
 
               <div className="flex justify-between text-xs text-slate-400 font-medium">

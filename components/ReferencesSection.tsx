@@ -68,8 +68,8 @@ export const ReferencesSection: React.FC = () => {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Left-Aligned Header + Filter Controls (no eyebrow pill; alternates with centered Calculator & Process) */}
-        <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-          <div className="max-w-xl space-y-2.5 text-left">
+        <ScrollReveal className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 lg:gap-6 mb-10">
+          <div className="max-w-xl space-y-2.5 text-left min-w-0">
             <h2 id="realizacie-heading" className="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
               Ukážky našich realizácií
             </h2>
@@ -81,13 +81,13 @@ export const ReferencesSection: React.FC = () => {
           <div
             role="group"
             aria-label="Filter realizácií podľa typu objektu"
-            className="flex flex-wrap gap-2"
+            className="grid grid-cols-1 min-[375px]:grid-cols-2 gap-2 w-full sm:max-w-md lg:w-auto lg:max-w-none lg:flex lg:flex-nowrap lg:items-center lg:justify-end lg:gap-2 lg:shrink-0 lg:ml-auto"
           >
             <button
               type="button"
               aria-pressed={filter === 'all'}
               onClick={() => setFilter('all')}
-              className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors min-h-[48px] flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
+              className={`px-2.5 sm:px-3 xl:px-3.5 py-2.5 rounded-xl text-xs xl:text-[13px] font-semibold transition-colors min-h-[46px] inline-flex items-center justify-center whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
                 filter === 'all'
                   ? 'bg-amber-400 text-slate-950 font-bold'
                   : 'bg-slate-950 text-slate-300 hover:bg-slate-800 hover:text-white'
@@ -99,39 +99,39 @@ export const ReferencesSection: React.FC = () => {
               type="button"
               aria-pressed={filter === 'domacnost'}
               onClick={() => setFilter('domacnost')}
-              className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors min-h-[48px] flex items-center gap-2 justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
+              className={`px-2.5 sm:px-3 xl:px-3.5 py-2.5 rounded-xl text-xs xl:text-[13px] font-semibold transition-colors min-h-[46px] inline-flex items-center gap-1.5 justify-center whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
                 filter === 'domacnost'
                   ? 'bg-amber-400 text-slate-950 font-bold'
                   : 'bg-slate-950 text-slate-300 hover:bg-slate-800 hover:text-white'
               }`}
             >
-              <HomeIcon className="w-4 h-4 shrink-0" />
+              <HomeIcon className="w-3.5 h-3.5 shrink-0" />
               <span>Rodinné domy</span>
             </button>
             <button
               type="button"
               aria-pressed={filter === 'hala'}
               onClick={() => setFilter('hala')}
-              className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors min-h-[48px] flex items-center gap-2 justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
+              className={`px-2.5 sm:px-3 xl:px-3.5 py-2.5 rounded-xl text-xs xl:text-[13px] font-semibold transition-colors min-h-[46px] inline-flex items-center gap-1.5 justify-center whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
                 filter === 'hala'
                   ? 'bg-amber-400 text-slate-950 font-bold'
                   : 'bg-slate-950 text-slate-300 hover:bg-slate-800 hover:text-white'
               }`}
             >
-              <BuildingOfficeIcon className="w-4 h-4 shrink-0" />
+              <BuildingOfficeIcon className="w-3.5 h-3.5 shrink-0" />
               <span>Priemyselné haly</span>
             </button>
             <button
               type="button"
               aria-pressed={filter === 'pozemna'}
               onClick={() => setFilter('pozemna')}
-              className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors min-h-[48px] flex items-center gap-2 justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
+              className={`px-2.5 sm:px-3 xl:px-3.5 py-2.5 rounded-xl text-xs xl:text-[13px] font-semibold transition-colors min-h-[46px] inline-flex items-center gap-1.5 justify-center whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
                 filter === 'pozemna'
                   ? 'bg-amber-400 text-slate-950 font-bold'
                   : 'bg-slate-950 text-slate-300 hover:bg-slate-800 hover:text-white'
               }`}
             >
-              <SunIcon className="w-4 h-4 shrink-0" />
+              <SunIcon className="w-3.5 h-3.5 shrink-0" />
               <span>Pozemné konštrukcie</span>
             </button>
           </div>

@@ -321,13 +321,10 @@ export const SolarEnergyFlowSection: React.FC = () => {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Centered Header (alternating alignment with neighbouring left-aligned sections) */}
-        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12 space-y-3">
+        <div className="text-center max-w-3xl mx-auto mb-7 sm:mb-9">
           <h2 id="tok-energie-heading" className="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
             Ako prúdi energia zo strechy do zásuvky
           </h2>
-          <p className="text-slate-300 text-base leading-relaxed">
-            Pri posúvaní stránky vidíte cestu vyrobenej elektriny – od panelov cez striedač a batériu až po spotrebiče v dome.
-          </p>
         </div>
 
         {/* Architectural SVG Energy Circuit */}
@@ -468,19 +465,25 @@ export const SolarEnergyFlowSection: React.FC = () => {
           </div>
 
           {/* 4-Stage Summary Strip */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-4 mt-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 pt-4 mt-3 items-stretch">
             {STAGES.map((stage, idx) => {
               const isHighlighted = idx <= activeStage;
               return (
                 <div
                   key={stage.id}
-                  className={`p-3.5 rounded-xl transition-colors duration-300 ${
+                  className={`h-full px-3.5 py-3.5 xl:px-3 rounded-xl flex flex-col transition-colors duration-300 ${
                     isHighlighted ? 'bg-slate-950' : 'bg-slate-950/50'
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2 mb-1">
-                    <span className="text-sm font-bold text-white">{stage.label}</span>
-                    <span className={`text-xs font-bold tabular-nums ${idx >= 2 ? 'text-emerald-400' : 'text-amber-400'}`}>
+                  <div className="flex items-center justify-between gap-2 mb-1.5 min-h-[20px]">
+                    <span className="text-[13px] sm:text-sm xl:text-[13.5px] font-bold text-white leading-5 whitespace-nowrap">
+                      {stage.label}
+                    </span>
+                    <span
+                      className={`text-[11px] sm:text-xs xl:text-[11px] font-bold leading-5 tabular-nums whitespace-nowrap shrink-0 text-right tracking-tight ${
+                        idx >= 2 ? 'text-emerald-400' : 'text-amber-400'
+                      }`}
+                    >
                       {stage.metric}
                     </span>
                   </div>

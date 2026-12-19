@@ -205,9 +205,9 @@ export default function RealizaciePage() {
       {/* Filterable Realizations Gallery */}
       <section aria-labelledby="galeria-heading" className="py-16 sm:py-20 bg-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="space-y-2">
-              <h2 id="galeria-heading" className="text-2xl sm:text-4xl font-black text-white">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 lg:gap-6">
+            <div className="space-y-2 min-w-0">
+              <h2 id="galeria-heading" className="text-2xl sm:text-4xl font-black text-white leading-tight">
                 Galéria inštalácií podľa typu objektu
               </h2>
               <p className="text-sm text-slate-300">
@@ -219,7 +219,7 @@ export default function RealizaciePage() {
             <div
               role="group"
               aria-label="Filter realizácií podľa typu objektu"
-              className="flex flex-wrap gap-2.5"
+              className="grid grid-cols-1 min-[375px]:grid-cols-2 gap-2 w-full sm:max-w-md lg:w-auto lg:max-w-none lg:flex lg:flex-nowrap lg:items-center lg:justify-end lg:gap-2 lg:shrink-0 lg:ml-auto"
             >
               {FILTERS.map((f) => {
                 const isActive = activeFilter === f.id;
@@ -229,15 +229,15 @@ export default function RealizaciePage() {
                     type="button"
                     aria-pressed={isActive}
                     onClick={() => setActiveFilter(f.id)}
-                    className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors min-h-[48px] inline-flex items-center gap-2 cursor-pointer ${
+                    className={`px-2.5 sm:px-3 xl:px-3.5 py-2.5 rounded-xl text-xs xl:text-[13px] font-semibold transition-colors min-h-[46px] inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
                       isActive
-                        ? 'bg-amber-400 text-slate-950 font-bold'
+                        ? 'bg-amber-400 text-slate-950 border border-amber-400 font-bold'
                         : 'bg-slate-950 text-slate-200 border border-slate-800 hover:border-slate-700 hover:text-white'
                     }`}
                   >
-                    {f.id === 'domy' && <HomeIcon className="w-4 h-4 shrink-0" />}
-                    {f.id === 'haly' && <BuildingOfficeIcon className="w-4 h-4 shrink-0" />}
-                    {f.id === 'pozemne' && <SunIcon className="w-4 h-4 shrink-0" />}
+                    {f.id === 'domy' && <HomeIcon className="w-3.5 h-3.5 shrink-0" />}
+                    {f.id === 'haly' && <BuildingOfficeIcon className="w-3.5 h-3.5 shrink-0" />}
+                    {f.id === 'pozemne' && <SunIcon className="w-3.5 h-3.5 shrink-0" />}
                     <span>{f.label}</span>
                   </button>
                 );

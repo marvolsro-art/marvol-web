@@ -175,3 +175,165 @@ textarea,
   content-visibility: auto;
   contain-intrinsic-size: 1px 800px;
 }
+
+/* Cross-browser range slider styling (WebKit/Blink + Firefox) */
+@layer components {
+  .marvol-range {
+    --range-progress: 0%;
+    --range-track-height: 0.5rem;
+    --range-thumb-size: 1.5rem;
+    --range-track-bg: #334155;
+    --range-track-ring: rgba(148, 163, 184, 0.38);
+    --range-fill-start: #f59e0b;
+    --range-fill-end: #fbbf24;
+    --range-thumb-bg: #fbbf24;
+    --range-thumb-hover: #fcd34d;
+    --range-thumb-border: #f8fafc;
+    --range-thumb-core: #020617;
+
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    height: 2.75rem;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  @media (pointer: coarse) {
+    .marvol-range {
+      --range-thumb-size: 1.75rem;
+      height: 3rem;
+    }
+  }
+
+  .marvol-range:focus {
+    outline: none;
+  }
+
+  .marvol-range::-moz-focus-outer {
+    border: 0;
+  }
+
+  /* WebKit / Blink Track */
+  .marvol-range::-webkit-slider-runnable-track {
+    width: 100%;
+    height: var(--range-track-height);
+    border-radius: 9999px;
+    background: linear-gradient(
+      to right,
+      var(--range-fill-start) 0%,
+      var(--range-fill-end) var(--range-progress),
+      var(--range-track-bg) var(--range-progress),
+      var(--range-track-bg) 100%
+    );
+    box-shadow:
+      inset 0 1px 2px rgba(2, 6, 23, 0.45),
+      inset 0 0 0 1px var(--range-track-ring);
+  }
+
+  /* WebKit / Blink Thumb */
+  .marvol-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    box-sizing: border-box;
+    width: var(--range-thumb-size);
+    height: var(--range-thumb-size);
+    margin-top: calc((var(--range-track-height) - var(--range-thumb-size)) / 2);
+    border-radius: 9999px;
+    background: var(--range-thumb-bg);
+    border: 2.5px solid var(--range-thumb-border);
+    box-shadow:
+      0 0 0 1px rgba(2, 6, 23, 0.55),
+      0 3px 10px rgba(2, 6, 23, 0.5),
+      0 0 12px rgba(245, 158, 11, 0.28);
+    cursor: grab;
+    transition: transform 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .marvol-range:hover::-webkit-slider-thumb {
+    background: var(--range-thumb-hover);
+    transform: scale(1.08);
+  }
+
+  .marvol-range:active::-webkit-slider-thumb {
+    cursor: grabbing;
+    transform: scale(1.04);
+  }
+
+  .marvol-range:focus-visible::-webkit-slider-thumb {
+    box-shadow:
+      0 0 0 3px var(--range-thumb-core),
+      0 0 0 6px var(--range-thumb-bg),
+      0 4px 12px rgba(2, 6, 23, 0.6);
+  }
+
+  /* Firefox Track */
+  .marvol-range::-moz-range-track {
+    width: 100%;
+    height: var(--range-track-height);
+    border: 0;
+    border-radius: 9999px;
+    background: linear-gradient(
+      to right,
+      var(--range-fill-start) 0%,
+      var(--range-fill-end) var(--range-progress),
+      var(--range-track-bg) var(--range-progress),
+      var(--range-track-bg) 100%
+    );
+    box-shadow:
+      inset 0 1px 2px rgba(2, 6, 23, 0.45),
+      inset 0 0 0 1px var(--range-track-ring);
+  }
+
+  /* Firefox Filled Progress */
+  .marvol-range::-moz-range-progress {
+    height: var(--range-track-height);
+    border-radius: 9999px;
+    background: linear-gradient(
+      90deg,
+      var(--range-fill-start) 0%,
+      var(--range-fill-end) 100%
+    );
+  }
+
+  /* Firefox Thumb */
+  .marvol-range::-moz-range-thumb {
+    box-sizing: border-box;
+    width: var(--range-thumb-size);
+    height: var(--range-thumb-size);
+    border-radius: 9999px;
+    background: var(--range-thumb-bg);
+    border: 2.5px solid var(--range-thumb-border);
+    box-shadow:
+      0 0 0 1px rgba(2, 6, 23, 0.55),
+      0 3px 10px rgba(2, 6, 23, 0.5),
+      0 0 12px rgba(245, 158, 11, 0.28);
+    cursor: grab;
+    transition: transform 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .marvol-range:hover::-moz-range-thumb {
+    background: var(--range-thumb-hover);
+    transform: scale(1.08);
+  }
+
+  .marvol-range:active::-moz-range-thumb {
+    cursor: grabbing;
+    transform: scale(1.04);
+  }
+
+  .marvol-range:focus-visible::-moz-range-thumb {
+    box-shadow:
+      0 0 0 3px var(--range-thumb-core),
+      0 0 0 6px var(--range-thumb-bg),
+      0 4px 12px rgba(2, 6, 23, 0.6);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marvol-range::-webkit-slider-thumb,
+    .marvol-range::-moz-range-thumb {
+      transition: none;
+    }
+  }
+}
