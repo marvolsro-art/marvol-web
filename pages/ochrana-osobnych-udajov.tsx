@@ -92,10 +92,67 @@ export default function PrivacyPolicy() {
           <p>
             Osobné údaje spracúvame po dobu trvania predzmluvných rokovaní a realizácie projektu, najviac však po dobu 5 rokov od ich poskytnutia, pokiaľ nevznikne zmluvný vzťah alebo zákonná povinnosť archivácie.
           </p>
+          <ul className="list-disc pl-5 space-y-1">
+            <li>
+              <strong className="text-white">Dopyty a predzmluvné rokovania:</strong> najviac 5 rokov od poskytnutia údajov.
+            </li>
+            <li>
+              <strong className="text-white">Účtovné a zmluvné doklady:</strong> archivujeme 10 rokov podľa zákona č. 431/2002 Z. z. o účtovníctve.
+            </li>
+          </ul>
         </div>
 
         <div className="space-y-4 text-sm leading-relaxed">
-          <h2 className="text-xl font-bold text-white">4. Práva dotknutej osoby</h2>
+          <h2 className="text-xl font-bold text-white">4. Sprostredkovatelia a príjemcovia osobných údajov</h2>
+          <p>
+            Pri prevádzke webu a spracúvaní dopytov využívame tieto služby, ktoré môžu v našom mene spracúvať osobné údaje:
+          </p>
+          <ul className="list-disc pl-5 space-y-1">
+            <li>
+              <strong className="text-white">Vercel Inc.</strong> – hosting webu a meranie návštevnosti a výkonu webu (Vercel Web Analytics).
+            </li>
+            <li>
+              <strong className="text-white">Google LLC (Google Analytics 4)</strong> – analýza návštevnosti webu, a to len s Vaším súhlasom v nastaveniach cookies.
+            </li>
+            <li>
+              <strong className="text-white">Poskytovateľ doručovania e-mailov</strong> (služba Resend alebo SMTP server prevádzkovateľa) – doručenie údajov z kontaktných formulárov a kalkulačky na e-mail prevádzkovateľa.
+            </li>
+          </ul>
+          <p>
+            Osobné údaje neposkytujeme tretím stranám na marketingové účely ani ich nepredávame.
+          </p>
+        </div>
+
+        <div className="space-y-4 text-sm leading-relaxed">
+          <h2 className="text-xl font-bold text-white">5. Prenos údajov do tretích krajín</h2>
+          <p>
+            Spoločnosti Vercel Inc. a Google LLC sídlia v USA, preto môže dochádzať k prenosu osobných údajov do USA. Prenos sa uskutočňuje na základe rozhodnutia Európskej komisie o primeranosti ochrany (rámec EU–US Data Privacy Framework), prípadne na základe štandardných zmluvných doložiek schválených Európskou komisiou.
+          </p>
+        </div>
+
+        <div className="space-y-4 text-sm leading-relaxed">
+          <h2 className="text-xl font-bold text-white">6. Povinnosť poskytnúť údaje</h2>
+          <p>
+            Poskytnutie osobných údajov je dobrovoľné. Bez poskytnutia kontaktných údajov však nie je možné vypracovať cenovú ponuku ani dohodnúť obhliadku nehnuteľnosti.
+          </p>
+        </div>
+
+        <div className="space-y-4 text-sm leading-relaxed">
+          <h2 className="text-xl font-bold text-white">7. Automatizované rozhodovanie a profilovanie</h2>
+          <p>
+            Pri spracúvaní Vašich osobných údajov sa nevykonáva žiadne automatizované individuálne rozhodovanie s právnymi účinkami ani profilovanie.
+          </p>
+        </div>
+
+        <div className="space-y-4 text-sm leading-relaxed">
+          <h2 className="text-xl font-bold text-white">8. Zodpovedná osoba</h2>
+          <p>
+            Prevádzkovateľ nemá ustanovenú zodpovednú osobu (DPO). Vo veciach ochrany osobných údajov nás kontaktujte na kontaktoch uvedených v článku 10.
+          </p>
+        </div>
+
+        <div className="space-y-4 text-sm leading-relaxed">
+          <h2 className="text-xl font-bold text-white">9. Práva dotknutej osoby</h2>
           <p>Ako dotknutá osoba máte právo:</p>
           <ul className="list-disc pl-5 space-y-1">
             <li>Požadovať prístup k svojim osobným údajom.</li>
@@ -108,7 +165,7 @@ export default function PrivacyPolicy() {
         </div>
 
         <div className="space-y-4 text-sm leading-relaxed">
-          <h2 className="text-xl font-bold text-white">5. Kontakt pre uplatnenie práv</h2>
+          <h2 className="text-xl font-bold text-white">10. Kontakt pre uplatnenie práv</h2>
           <p>
             V prípade akýchkoľvek otázok alebo uplatnenia práv nás môžete kontaktovať e-mailom na{' '}
             <a href="mailto:marvolsro@gmail.com" className="text-amber-400 underline font-semibold">
@@ -119,7 +176,7 @@ export default function PrivacyPolicy() {
         </div>
 
         <div className="space-y-5 text-sm leading-relaxed border-t border-slate-800 pt-8">
-          <h2 className="text-xl font-bold text-white">6. Súbory cookies a zásady ich používania</h2>
+          <h2 className="text-xl font-bold text-white">11. Súbory cookies a zásady ich používania</h2>
           <p>
             Tento web využíva súbory cookies a technológie lokálneho úložiska (Local Storage) na zabezpečenie základných technických funkcií webu a s vaším predchádzajúcim, dobrovoľným a výslovným súhlasom aj na anonymnú analýzu návštevnosti a optimalizáciu výkonu webu.
           </p>
@@ -214,6 +271,13 @@ export default function PrivacyPolicy() {
           </div>
           <p className="text-xs text-slate-400 pt-2">
             Súbory cookies môžete kedykoľvek odstrániť alebo zablokovať aj priamo v nastaveniach svojho internetového prehliadača (Google Chrome, Mozilla Firefox, Apple Safari, Microsoft Edge). V prípade zablokovania nevyhnutných cookies však web nemusí fungovať korektne.
+          </p>
+        </div>
+
+        <div className="space-y-4 text-sm leading-relaxed border-t border-slate-800 pt-8">
+          <h2 className="text-xl font-bold text-white">12. Účinnosť zásad</h2>
+          <p>
+            Tieto zásady ochrany osobných údajov nadobúdajú účinnosť dňom ich zverejnenia na www.marvol.sk, rovnako ako Všeobecné obchodné podmienky.
           </p>
         </div>
       </div>
