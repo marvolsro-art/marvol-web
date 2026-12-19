@@ -11,7 +11,7 @@ const ARTICLES: { title: string; items: string[] }[] = [
   {
     title: '1. Úvodné ustanovenia',
     items: [
-      '1.1 Tieto všeobecné obchodné podmienky (ďalej len „VOP") upravujú práva a povinnosti spoločnosti **Marvol s. r. o.**, so sídlom Chotárna 3394/6, 038 61 Vrútky, IČO: 53 060 091, DIČ: 2121255961, [IČ DPH: doplniť], zapísanej v Obchodnom registri [doplniť súd, oddiel a vložku] (ďalej len „zhotoviteľ") a objednávateľa pri dodávke a montáži fotovoltických systémov, batériových úložísk, elektroinštalácií a súvisiacich služieb (ďalej len „dielo").',
+      '1.1 Tieto všeobecné obchodné podmienky (ďalej len „VOP") upravujú práva a povinnosti spoločnosti **Marvol s. r. o.**, so sídlom Chotárna 3394/6, 038 61 Vrútky, IČO: 53 060 091, DIČ: 2121255961, IČ DPH: SK2121255961 (platiteľ DPH od 1. 7. 2020), zapísanej v Obchodnom registri Okresného súdu Žilina, oddiel: Sro, vložka č. 74807/L (ďalej len „zhotoviteľ") a objednávateľa pri dodávke a montáži fotovoltických systémov, batériových úložísk, elektroinštalácií a súvisiacich služieb (ďalej len „dielo").',
       '1.2 Kontakt na zhotoviteľa: telefón +421 908 403 042, e-mail marvolsro@gmail.com, prevádzková doba pondelok až piatok 8:00 – 18:00.',
       '1.3 Objednávateľom je fyzická osoba – spotrebiteľ alebo právnická osoba / fyzická osoba – podnikateľ (ďalej len „objednávateľ"). Na vzťahy so spotrebiteľom sa vzťahujú aj ustanovenia zákona č. 108/2024 Z. z. o ochrane spotrebiteľa a Občianskeho zákonníka; na vzťahy s podnikateľom ustanovenia Obchodného zákonníka.',
       '1.4 Tieto VOP sú neoddeliteľnou súčasťou zmluvy o dielo, cenovej ponuky a objednávky. Odchylné dojednania v písomnej zmluve majú prednosť pred týmito VOP.',

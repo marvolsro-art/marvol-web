@@ -21,8 +21,8 @@ export const COMPANY_DETAILS = {
   registry: {
     court: 'Okresný súd Žilina',
     section: 'Sro',
-    insertNumber: '74765/L',
-    legalNotice: 'Zapísaná v Obchodnom registri Okresného súdu Žilina, oddiel: Sro, vložka č. 74765/L',
+    insertNumber: '74807/L',
+    legalNotice: 'Zapísaná v Obchodnom registri Okresného súdu Žilina, oddiel: Sro, vložka č. 74807/L',
   },
   tax: {
     ico: '53 060 091',
