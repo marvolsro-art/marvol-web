@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { SmartImage } from '@/components/SmartImage';
+import { COMPANY_DETAILS } from '@/constants/company';
+import { calculateSolarEstimate } from '@/lib/calculator';
 import {
   SunIcon,
   BatteryIcon,
@@ -57,57 +59,24 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
     }
   };
 
-  // --- MK-2.0 VZORCE A PREPOČTY ---
-  // 1. Ročná spotreba v kWh a ekvivalent mesačnej faktúry (MK-2.0 sadzba 0,18 € / kWh)
-  const annualKwh = Math.round(annualMwh * 1000);
-  const monthlyEquivalent = Math.round((annualKwh * 0.18) / 12);
-
-  // 2. Dimenzovanie výkonu podľa ročnej spotreby (1 kWp vyrobí v SR cca 1,07 MWh / 1 070 kWh)
-  // MK-2.0: kwp = watts / 1000; mwh = kwp * 1.07;
-  const baseKwp = annualMwh / 1.07;
-  const evKwp = hasEV ? 1.5 : 0;
-  const minKwp = propertyType === 'home' ? 1.0 : 10.0;
-  const maxKwp = propertyType === 'home' ? 25.0 : 250.0;
-  const recommendedKwp = Math.min(
-    Math.max(Math.round((baseKwp + (propertyType === 'home' ? evKwp : 0)) * 10) / 10, minKwp),
-    maxKwp
-  );
-
-  // 3. Ročná výroba elektriny
-  const producedMwh = Math.round(recommendedKwp * 1.07 * 100) / 100;
-  const producedKwh = Math.round(producedMwh * 1000);
-
-  // 4. Miera vlastnej spotreby a ročná finančná úspora (MK-2.0 priemerná úspora 0,18 € / kWh)
-  // BESS Batéria: 80 % priama spotreba/akumulácia (0,18 €), 20 % výkup/virtuálna batéria (0,08 €)
-  // Bez batérie: 55 % priama spotreba (0,18 €), 45 % výkup do siete (0,08 €)
-  const selfConsumptionRate = hasBattery ? 0.80 : 0.55;
-  const usableKwh = Math.min(producedKwh, annualKwh);
-  const directSavings = usableKwh * selfConsumptionRate * 0.18;
-  const excessKwh = Math.max(0, producedKwh - (usableKwh * selfConsumptionRate));
-  const virtualSavings = excessKwh * 0.08;
-  const estimatedSavings = Math.round(directSavings + virtualSavings);
-
-  // 5. Cena systému na kľúč (oprávnené výdavky pred dotáciou)
-  const estimatedSystemPrice = Math.round(
-    recommendedKwp * 1050 +
-    (hasBattery ? 3300 : 0) +
-    (hasEV ? 950 : 0)
-  );
-
-  // 6. Štátna dotácia SIEA – Zelená domácnostiam II (účinné od 21. 10. 2026):
-  // Základná sadzba 500 €/kW, max. 2 kW (max. 1 000 €);
-  // so zvýhodnením +15 % (ORKO alebo ukončenie kúrenia tuhým palivom) 575 €/kW, max. 2 kW (max. 1 150 €);
-  // zároveň najviac 50 % oprávnených výdavkov, zaokrúhlené nadol na celé eurá.
-  const subsidyRatePerKw = hasSubsidyBonus ? 575 : 500;
-  const supportedKw = Math.min(recommendedKwp, 2);
-  const estimatedSubsidy =
-    propertyType === 'home'
-      ? Math.floor(Math.min(subsidyRatePerKw * supportedKw, estimatedSystemPrice * 0.5))
-      : 0;
-
-  // 7. Investícia po dotácii a reálna návratnosť investície
-  const netPrice = Math.max(estimatedSystemPrice - estimatedSubsidy, 0);
-  const paybackYears = estimatedSavings > 0 ? (netPrice / estimatedSavings).toFixed(1) : '4.5';
+  // --- MK-2.0 VZORCE A PREPOČTY (zdieľaný výpočet so serverom) ---
+  const {
+    annualKwh,
+    monthlyEquivalent,
+    recommendedKwp,
+    producedMwh,
+    selfConsumptionRate,
+    estimatedSavings,
+    estimatedSubsidy,
+    netPrice,
+    paybackYears,
+  } = calculateSolarEstimate({
+    propertyType,
+    annualMwh,
+    hasBattery,
+    hasEV,
+    hasSubsidyBonus,
+  });
 
   const sliderMin = propertyType === 'home' ? 1.0 : 10.0;
   const sliderMax = propertyType === 'home' ? 20.0 : 250.0;
@@ -171,30 +140,35 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
           city: city.trim() || undefined,
           propertyType,
           annualMwh,
-          annualKwh,
-          monthlyBill: monthlyEquivalent,
           hasBattery,
           hasEV,
-          recommendedKwp,
-          estimatedSavings,
-          netPrice,
-          subsidy: estimatedSubsidy,
+          hasSubsidyBonus: propertyType === 'home' ? hasSubsidyBonus : false,
           b_url: bUrl,
           source: 'calculator_section',
           service: propertyType === 'home' ? 'fotovoltika-dom' : 'fotovoltika-firma',
-          message: `Kalkulačka úspor Marvol (MK-2.0): Typ: ${propertyType === 'home' ? 'Rodinný dom' : 'Firma'}, Ročná spotreba: ${annualMwh.toFixed(1)} MWh (${annualKwh.toLocaleString('sk-SK')} kWh/rok, cca ${monthlyEquivalent} €/mes), Výkon: ${recommendedKwp} kWp (~${producedMwh} MWh výroba), Odhadovaná úspora: ${estimatedSavings} €/rok, Batéria: ${hasBattery ? 'Áno' : 'Nie'}, EV Wallbox: ${hasEV ? 'Áno' : 'Nie'}, Zvýhodnenie +15 %: ${hasSubsidyBonus ? 'Áno (575 €/kW)' : 'Nie (500 €/kW)'}, Štátna dotácia SIEA: ${estimatedSubsidy} €, Návratnosť: ${paybackYears} roka, Cena po dotácii: od ${netPrice.toLocaleString('sk-SK')} €.`,
         }),
       });
 
-      const data = await res.json();
-      if (res.ok && data.success) {
+      let data: { success?: boolean; emailSent?: boolean; leadId?: string; message?: string } = {};
+      try {
+        data = await res.json();
+      } catch {
+        data = {};
+      }
+
+      if (res.ok && data.success && data.emailSent !== false) {
         setSubmitted(true);
         setSubmittedLeadId(data.leadId || `LEAD-${Date.now()}`);
       } else {
-        setErrorMsg(data.message || 'Chyba pri spracovaní dopytu. Skontrolujte prosím údaje a skúste znova.');
+        setErrorMsg(
+          data.message ||
+            `Dopyt sa nepodarilo elektronicky odoslať. Zavolajte nám prosím priamo na ${COMPANY_DETAILS.contact.phone} alebo napíšte na ${COMPANY_DETAILS.contact.email}.`
+        );
       }
     } catch {
-      setErrorMsg('Nastala chyba spojenia so serverom. Skúste to prosím znova.');
+      setErrorMsg(
+        `Nastala chyba spojenia so serverom. Zavolajte nám prosím priamo na ${COMPANY_DETAILS.contact.phone} alebo napíšte na ${COMPANY_DETAILS.contact.email}.`
+      );
     } finally {
       setSubmitting(false);
     }
@@ -710,9 +684,22 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                   </h4>
 
                   {errorMsg && (
-                    <div className="bg-rose-500/10 border border-rose-500/30 p-3 rounded-xl text-xs text-rose-300 flex items-center gap-2">
-                      <AlertCircleIcon className="w-4 h-4 text-rose-400 shrink-0" />
-                      <span>{errorMsg}</span>
+                    <div
+                      role="alert"
+                      className="bg-rose-500/10 border border-rose-500/30 p-3.5 rounded-xl text-xs text-rose-200 space-y-2"
+                    >
+                      <div className="flex items-start gap-2">
+                        <AlertCircleIcon className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                        <span>{errorMsg}</span>
+                      </div>
+                      <div className="pl-6 flex flex-wrap gap-x-4 gap-y-1 text-rose-100 font-semibold">
+                        <a href={`tel:${COMPANY_DETAILS.contact.phoneClean}`} className="underline hover:text-amber-300">
+                          {COMPANY_DETAILS.contact.phone}
+                        </a>
+                        <a href={`mailto:${COMPANY_DETAILS.contact.email}`} className="underline hover:text-amber-300">
+                          {COMPANY_DETAILS.contact.email}
+                        </a>
+                      </div>
                     </div>
                   )}
 

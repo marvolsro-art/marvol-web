@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import type { LeadRequestBody } from '@/pages/api/lead';
+import { COMPANY_DETAILS } from '@/constants/company';
 import {
   CheckIcon,
   ClockIcon,
@@ -161,21 +162,25 @@ export const LeadForm: React.FC<LeadFormProps> = ({
           message: formData.message.trim() || undefined,
           source: prefillData?.source || source,
           b_url: bUrl,
-          // Prefill calculator telemetry
+          // Prefill calculator inputs (derived values are recalculated authoritatively on server)
           propertyType: prefillData?.propertyType,
+          annualMwh: prefillData?.annualMwh,
+          annualKwh: prefillData?.annualKwh,
           monthlyBill: prefillData?.monthlyBill,
           hasBattery: prefillData?.hasBattery,
           hasEV: prefillData?.hasEV,
-          recommendedKwp: prefillData?.recommendedKwp,
-          estimatedSavings: prefillData?.estimatedSavings,
-          netPrice: prefillData?.netPrice,
-          subsidy: prefillData?.subsidy,
+          hasSubsidyBonus: prefillData?.hasSubsidyBonus,
         }),
       });
 
-      const data = await response.json();
+      let data: { success?: boolean; emailSent?: boolean; leadId?: string; message?: string } = {};
+      try {
+        data = await response.json();
+      } catch {
+        data = {};
+      }
 
-      if (response.ok && data.success) {
+      if (response.ok && data.success && data.emailSent !== false) {
         const id = data.leadId || `LEAD-${Date.now()}`;
         setSuccessLeadId(id);
         if (onSuccess) {
@@ -183,12 +188,14 @@ export const LeadForm: React.FC<LeadFormProps> = ({
         }
       } else {
         setErrorMsg(
-          data.message || 'Nepodarilo sa odoslať dopyt. Skontrolujte prosím zadané údaje a skúste to znova.'
+          data.message ||
+            `Nepodarilo sa elektronicky odoslať dopyt. Zavolajte nám prosím na ${COMPANY_DETAILS.contact.phone} alebo napíšte na ${COMPANY_DETAILS.contact.email}.`
         );
       }
-    } catch (err) {
-      console.error('Lead submission network error:', err);
-      setErrorMsg('Došlo k chybe spojenia so serverom. Skontrolujte internetové pripojenie alebo nás kontaktujte telefonicky.');
+    } catch {
+      setErrorMsg(
+        `Došlo k chybe spojenia so serverom. Zavolajte nám prosím priamo na ${COMPANY_DETAILS.contact.phone} alebo napíšte na ${COMPANY_DETAILS.contact.email}.`
+      );
     } finally {
       setSubmitting(false);
     }
@@ -346,10 +353,20 @@ export const LeadForm: React.FC<LeadFormProps> = ({
       {errorMsg && (
         <div
           role="alert"
-          className="mb-5 bg-rose-500/10 border border-rose-500/30 p-3.5 rounded-xl text-xs sm:text-sm text-rose-300 flex items-start gap-2.5"
+          className="mb-5 bg-rose-500/10 border border-rose-500/30 p-3.5 rounded-xl text-xs sm:text-sm text-rose-200 space-y-2"
         >
-          <AlertCircleIcon className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
-          <span className="leading-snug">{errorMsg}</span>
+          <div className="flex items-start gap-2.5">
+            <AlertCircleIcon className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
+            <span className="leading-snug">{errorMsg}</span>
+          </div>
+          <div className="pl-7 flex flex-wrap gap-x-4 gap-y-1 text-xs text-rose-100 font-semibold">
+            <a href={`tel:${COMPANY_DETAILS.contact.phoneClean}`} className="underline hover:text-amber-300">
+              {COMPANY_DETAILS.contact.phone}
+            </a>
+            <a href={`mailto:${COMPANY_DETAILS.contact.email}`} className="underline hover:text-amber-300">
+              {COMPANY_DETAILS.contact.email}
+            </a>
+          </div>
         </div>
       )}
 

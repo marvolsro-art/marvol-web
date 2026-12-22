@@ -43,14 +43,25 @@ export const ContactSection: React.FC = () => {
         }),
       });
 
-      const data = await res.json();
-      if (res.ok && data.success) {
+      let data: { success?: boolean; emailSent?: boolean; message?: string } = {};
+      try {
+        data = await res.json();
+      } catch {
+        data = {};
+      }
+
+      if (res.ok && data.success && data.emailSent !== false) {
         setSubmitted(true);
       } else {
-        setErrorMsg(data.message || 'Chyba pri spracovaní dopytu.');
+        setErrorMsg(
+          data.message ||
+            `Dopyt sa nepodarilo elektronicky odoslať. Zavolajte nám prosím priamo na ${COMPANY_DETAILS.contact.phone} alebo napíšte na ${COMPANY_DETAILS.contact.email}.`
+        );
       }
     } catch {
-      setErrorMsg('Nastala chyba spojenia so serverom. Skúste to prosím znova.');
+      setErrorMsg(
+        `Nastala chyba spojenia so serverom. Zavolajte nám prosím priamo na ${COMPANY_DETAILS.contact.phone} alebo napíšte na ${COMPANY_DETAILS.contact.email}.`
+      );
     } finally {
       setSubmitting(false);
     }
@@ -166,8 +177,19 @@ export const ContactSection: React.FC = () => {
                 </h3>
 
                 {errorMsg && (
-                  <div className="bg-rose-500/10 border border-rose-500/30 p-3 rounded-xl text-xs text-rose-300">
-                    {errorMsg}
+                  <div
+                    role="alert"
+                    className="bg-rose-500/10 border border-rose-500/30 p-3.5 rounded-xl text-xs text-rose-200 space-y-2"
+                  >
+                    <p>{errorMsg}</p>
+                    <div className="flex flex-wrap gap-x-4 gap-y-1 text-rose-100 font-semibold">
+                      <a href={`tel:${COMPANY_DETAILS.contact.phoneClean}`} className="underline hover:text-amber-300">
+                        {COMPANY_DETAILS.contact.phone}
+                      </a>
+                      <a href={`mailto:${COMPANY_DETAILS.contact.email}`} className="underline hover:text-amber-300">
+                        {COMPANY_DETAILS.contact.email}
+                      </a>
+                    </div>
                   </div>
                 )}
 

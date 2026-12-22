@@ -7,11 +7,6 @@ import { scrollToHashElement } from '@/lib/scroll';
 export const MobileStickyBar: React.FC = () => {
   const router = useRouter();
 
-  // If on minimalist test-2 page, it already renders its own custom configurator bar
-  if (router.pathname === '/test-2') {
-    return null;
-  }
-
   // Determine the primary CTA button label and target based on active page
   const isHome = router.pathname === '/';
   let ctaHref = '#dopyt';

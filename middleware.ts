@@ -8,6 +8,8 @@ export function middleware(request: NextRequest) {
   const host = (request.headers.get('host') || '').toLowerCase();
   const isPreviewHost =
     process.env.VERCEL_ENV === 'preview' ||
+    process.env.CONTEXT === 'deploy-preview' ||
+    process.env.CONTEXT === 'branch-deploy' ||
     host.endsWith('.vercel.app') ||
     host.endsWith('.netlify.app');
 

@@ -14,14 +14,14 @@
     "watch:drive": "node scripts/watch-sync-drive.js"
   },
   "dependencies": {
-    "@tailwindcss/postcss": "4.1.11",
+    "@tailwindcss/postcss": "4.3.5",
     "@vercel/analytics": "^1.5.0",
     "gsap": "^3.15.1",
-    "next": "16.4.5",
-    "nodemailer": "^10.3.1",
-    "react": "19.2.3",
-    "react-dom": "19.2.3",
-    "tailwindcss": "4.1.11"
+    "next": "16.5.3",
+    "nodemailer": "^10.6.11",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "4.3.5"
   },
   "devDependencies": {
     "@svgr/webpack": "^8.1.0",
@@ -31,5 +31,17 @@
     "@types/react-dom": "19",
     "typescript": "5"
   },
-  "packageManager": "pnpm@9.15.1+sha256.9e534e70afef06374f6126b44bda5760947135ce16a30aef1010e965fb7e3e3e"
+  "packageManager": "pnpm@9.15.1+sha256.9e534e70afef06374f6126b44bda5760947135ce16a30aef1010e965fb7e3e3e",
+  "pnpm": {
+    "overrides": {
+      "js-yaml": ">=4.3.2",
+      "svgo": ">=3.3.5",
+      "@babel/core": ">=7.29.6",
+      "@babel/plugin-transform-modules-systemjs": ">=7.29.4",
+      "browserslist": ">=4.28.7",
+      "source-map-js": ">=1.2.2",
+      "css-what": ">=8.1.0",
+      "semver@>=6.0.0 <6.3.2": ">=6.3.2"
+    }
+  }
 }

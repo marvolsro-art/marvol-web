@@ -2,8 +2,5 @@
   command = "next build"
   publish = ".next"
 
-# Prevent search engines from indexing client preview deployments
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
+# Indexovanie preview vs. produkcia sa riadi dynamicky cez middleware.ts
+# (X-Robots-Tag: noindex, nofollow iba na preview/branch nasadeniach, nie globálne).

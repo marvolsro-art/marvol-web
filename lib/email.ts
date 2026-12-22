@@ -1,4 +1,6 @@
 import nodemailer from 'nodemailer';
+import { COMPANY_DETAILS } from '../constants/company';
+import { recordEmailAttemptResult } from './health-state';
 import type { LeadRecord } from '../pages/api/lead';
 
 export interface EmailDispatchResult {
@@ -6,6 +8,40 @@ export interface EmailDispatchResult {
   provider?: 'resend' | 'smtp';
   messageId?: string;
   error?: string;
+}
+
+export interface EmailConfigurationStatus {
+  configured: boolean;
+  providers: Array<'resend' | 'smtp'>;
+}
+
+const RESEND_TIMEOUT_MS = 8_000;
+const SMTP_CONNECTION_TIMEOUT_MS = 8_000;
+const SMTP_GREETING_TIMEOUT_MS = 8_000;
+const SMTP_SOCKET_TIMEOUT_MS = 10_000;
+
+export function getEmailConfigurationStatus(): EmailConfigurationStatus {
+  const providers: Array<'resend' | 'smtp'> = [];
+
+  if (process.env.RESEND_API_KEY && process.env.RESEND_API_KEY.trim().length > 0) {
+    providers.push('resend');
+  }
+
+  if (
+    process.env.SMTP_HOST &&
+    process.env.SMTP_HOST.trim().length > 0 &&
+    process.env.SMTP_USER &&
+    process.env.SMTP_USER.trim().length > 0 &&
+    process.env.SMTP_PASS &&
+    process.env.SMTP_PASS.trim().length > 0
+  ) {
+    providers.push('smtp');
+  }
+
+  return {
+    configured: providers.length > 0,
+    providers,
+  };
 }
 
 export function escapeHtml(str: string): string {
@@ -25,16 +61,13 @@ export function sanitizeEmailSubject(subject: string): string {
   return subject.replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
-/**
- * Formats Slovak currency or string
- */
 function formatEur(value?: number): string {
-  if (typeof value !== 'number' || isNaN(value)) return '-';
+  if (typeof value !== 'number' || Number.isNaN(value)) return '-';
   return `${value.toLocaleString('sk-SK')} €`;
 }
 
 /**
- * Builds high-converting, professional HTML email for Marvol sales team
+ * Builds HTML email for Marvol sales team using server-verified calculation data.
  */
 export function buildLeadNotificationHtml(lead: LeadRecord): string {
   const isCalculatorLead =
@@ -44,7 +77,9 @@ export function buildLeadNotificationHtml(lead: LeadRecord): string {
 
   const sanitizedPhone = lead.phone.replace(/[^\d+]/g, '');
   const quickCallUrl = `tel:${sanitizedPhone}`;
-  const quickMailUrl = lead.email ? `mailto:${encodeURIComponent(lead.email)}?subject=Marvol%20s.r.o.%20-%20Odpoved%20na%20dopyt` : '';
+  const quickMailUrl = lead.email
+    ? `mailto:${encodeURIComponent(lead.email)}?subject=Marvol%20s.r.o.%20-%20Odpoved%20na%20dopyt`
+    : '';
 
   const safeName = escapeHtml(lead.name);
   const safePhone = escapeHtml(lead.phone);
@@ -52,7 +87,9 @@ export function buildLeadNotificationHtml(lead: LeadRecord): string {
   const safeCity = lead.city ? escapeHtml(lead.city) : '';
   const safeService = lead.service ? escapeHtml(lead.service) : '';
   const safeSource = escapeHtml(lead.source);
-  const safeMessage = lead.message ? escapeHtml(lead.message).replace(/\n/g, '<br/>') : '';
+  const safeMessage = lead.message
+    ? escapeHtml(lead.message).replace(/\n/g, '<br/>')
+    : '';
 
   return `
 <!DOCTYPE html>
@@ -65,7 +102,7 @@ export function buildLeadNotificationHtml(lead: LeadRecord): string {
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #0b0f19; margin: 0; padding: 24px 12px; color: #0f172a; }
     .card { max-width: 620px; margin: 0 auto; background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.15); border: 1px solid #e2e8f0; }
     .header { background: linear-gradient(135deg, #020617 0%, #0f172a 100%); padding: 32px 28px; text-align: left; border-bottom: 3px solid #f59e0b; }
-    .brand-pill { display: inline-block; background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; padding: 4px 10px; rounded-radius: 6px; margin-bottom: 12px; }
+    .brand-pill { display: inline-block; background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; padding: 4px 10px; border-radius: 6px; margin-bottom: 12px; }
     .header h1 { margin: 0 0 6px 0; font-size: 24px; color: #ffffff; font-weight: 900; letter-spacing: -0.5px; }
     .header p { margin: 0; font-size: 13px; color: #94a3b8; }
     .content { padding: 28px; }
@@ -73,7 +110,7 @@ export function buildLeadNotificationHtml(lead: LeadRecord): string {
     .section-title:first-child { margin-top: 0; }
     .table-data { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
     .table-data td { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
-    .table-data td.label { font-weight: 600; color: #64748b; width: 38%; }
+    .table-data td.label { font-weight: 600; color: #64748b; width: 42%; }
     .table-data td.value { font-weight: 700; color: #0f172a; }
     .kpi-grid { display: table; width: 100%; margin: 16px 0; border-spacing: 8px; border-collapse: separate; }
     .kpi-cell { display: table-cell; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; text-align: center; width: 33.33%; }
@@ -92,13 +129,12 @@ export function buildLeadNotificationHtml(lead: LeadRecord): string {
 <body>
   <div class="card">
     <div class="header">
-      <div class="brand-pill">⚡ Nový dopyt z webu</div>
+      <div class="brand-pill">Nový dopyt z webu</div>
       <h1>${safeName}</h1>
-      <p>Prijaté: ${new Date(lead.timestamp).toLocaleString('sk-SK', { timeZone: 'Europe/Bratislava' })} • ID: ${lead.id}</p>
+      <p>Prijaté: ${new Date(lead.timestamp).toLocaleString('sk-SK', { timeZone: 'Europe/Bratislava' })} • ID: ${escapeHtml(lead.id)}</p>
     </div>
 
     <div class="content">
-      
       <div class="section-title">Kontaktné údaje zákazníka</div>
       <table class="table-data">
         <tr>
@@ -128,11 +164,11 @@ export function buildLeadNotificationHtml(lead: LeadRecord): string {
       </table>
 
       ${isCalculatorLead ? `
-      <div class="section-title">Parametre solárnej kalkulácie</div>
+      <div class="section-title">Parametre solárnej kalkulácie (overené serverom)</div>
       <div class="kpi-grid">
         <div class="kpi-cell">
           <div class="kpi-sub">Výkon FVE</div>
-          <div class="kpi-num">${lead.recommendedKwp ? `${lead.recommendedKwp} kWp` : '-'}</div>
+          <div class="kpi-num">${lead.recommendedKwp !== undefined ? `${lead.recommendedKwp} kWp` : '-'}</div>
         </div>
         <div class="kpi-cell">
           <div class="kpi-sub">Ročná úspora</div>
@@ -146,8 +182,24 @@ export function buildLeadNotificationHtml(lead: LeadRecord): string {
 
       <table class="table-data" style="margin-top: 8px;">
         <tr>
+          <td class="label">Typ objektu</td>
+          <td class="value">${lead.propertyType === 'business' ? 'Firma / Objekt' : 'Rodinný dom'}</td>
+        </tr>
+        <tr>
+          <td class="label">Ročná spotreba</td>
+          <td class="value">${lead.annualMwh !== undefined ? `${lead.annualMwh.toFixed(1)} MWh (${(lead.annualKwh ?? Math.round(lead.annualMwh * 1000)).toLocaleString('sk-SK')} kWh)` : '-'}</td>
+        </tr>
+        <tr>
+          <td class="label">Odhadovaná cena pred dotáciou</td>
+          <td class="value">${formatEur(lead.estimatedSystemPrice)}</td>
+        </tr>
+        <tr>
           <td class="label">Investícia po dotácii</td>
           <td class="value" style="color: #0f172a; font-size: 16px;">${formatEur(lead.netPrice)}</td>
+        </tr>
+        <tr>
+          <td class="label">Odhadovaná návratnosť</td>
+          <td class="value">${lead.paybackYears ? `${escapeHtml(lead.paybackYears)} roka` : '-'}</td>
         </tr>
         <tr>
           <td class="label">Mesačný účet za elektrinu</td>
@@ -155,11 +207,15 @@ export function buildLeadNotificationHtml(lead: LeadRecord): string {
         </tr>
         <tr>
           <td class="label">Batériové úložisko BESS</td>
-          <td class="value">${lead.hasBattery ? '✅ Áno (Hybridný systém)' : '❌ Nie (On-Grid)'}</td>
+          <td class="value">${lead.hasBattery ? 'Áno (Hybridný systém)' : 'Nie (On-Grid)'}</td>
         </tr>
         <tr>
           <td class="label">EV Wallbox (nabíjanie auta)</td>
-          <td class="value">${lead.hasEV ? '✅ Áno' : '❌ Nie'}</td>
+          <td class="value">${lead.hasEV ? 'Áno' : 'Nie'}</td>
+        </tr>
+        <tr>
+          <td class="label">Zvýhodnenie dotácie +15 %</td>
+          <td class="value">${lead.hasSubsidyBonus ? 'Áno (575 €/kW)' : 'Nie (500 €/kW)'}</td>
         </tr>
       </table>
       ` : ''}
@@ -172,10 +228,9 @@ export function buildLeadNotificationHtml(lead: LeadRecord): string {
       ` : ''}
 
       <div class="actions">
-        <a href="${quickCallUrl}" class="btn btn-call">📞 Zavolať zákazníkovi</a>
-        ${lead.email ? `<a href="${quickMailUrl}" class="btn btn-mail">✉️ Odpovedať na e-mail</a>` : ''}
+        <a href="${quickCallUrl}" class="btn btn-call">Zavolať zákazníkovi</a>
+        ${lead.email ? `<a href="${quickMailUrl}" class="btn btn-mail">Odpovedať na e-mail</a>` : ''}
       </div>
-
     </div>
 
     <div class="footer">
@@ -188,9 +243,6 @@ export function buildLeadNotificationHtml(lead: LeadRecord): string {
   `.trim();
 }
 
-/**
- * Builds plain-text fallback version for mail clients that do not support HTML
- */
 export function buildLeadNotificationPlainText(lead: LeadRecord): string {
   const lines: string[] = [
     `=== NOVÝ DOPYT PRE MARVOL S.R.O. ===`,
@@ -213,14 +265,19 @@ export function buildLeadNotificationPlainText(lead: LeadRecord): string {
   ) {
     lines.push(
       ``,
-      `PARAMETRE KALKULÁCIE:`,
-      `- Odporúčaný výkon FVE: ${lead.recommendedKwp ? `${lead.recommendedKwp} kWp` : '-'}`,
-      `- Odhadovaná ročná úspora: ${lead.estimatedSavings ? `${lead.estimatedSavings} € / rok` : '-'}`,
+      `PARAMETRE KALKULÁCIE (OVERENÉ SERVEROM):`,
+      `- Typ objektu: ${lead.propertyType === 'business' ? 'Firma / Objekt' : 'Rodinný dom'}`,
+      `- Ročná spotreba: ${lead.annualMwh !== undefined ? `${lead.annualMwh.toFixed(1)} MWh` : '-'}`,
+      `- Odporúčaný výkon FVE: ${lead.recommendedKwp !== undefined ? `${lead.recommendedKwp} kWp` : '-'}`,
+      `- Odhadovaná ročná úspora: ${lead.estimatedSavings !== undefined ? `${lead.estimatedSavings} € / rok` : '-'}`,
+      `- Cena pred dotáciou: ${lead.estimatedSystemPrice !== undefined ? `${lead.estimatedSystemPrice} €` : '-'}`,
       `- Štátna dotácia SIEA: ${lead.subsidy !== undefined ? `${lead.subsidy} €` : '-'}`,
-      `- Odhadovaná investícia po dotácii: ${lead.netPrice ? `${lead.netPrice} €` : '-'}`,
+      `- Investícia po dotácii: ${lead.netPrice !== undefined ? `${lead.netPrice} €` : '-'}`,
+      `- Odhadovaná návratnosť: ${lead.paybackYears ? `${lead.paybackYears} roka` : '-'}`,
       `- Mesačná platba za elektrinu: ${lead.monthlyBill ? `${lead.monthlyBill} €` : '-'}`,
       `- Batéria: ${lead.hasBattery ? 'Áno' : 'Nie'}`,
-      `- EV Wallbox: ${lead.hasEV ? 'Áno' : 'Nie'}`
+      `- EV Wallbox: ${lead.hasEV ? 'Áno' : 'Nie'}`,
+      `- Zvýhodnenie dotácie +15 %: ${lead.hasSubsidyBonus ? 'Áno' : 'Nie'}`
     );
   }
 
@@ -233,9 +290,10 @@ export function buildLeadNotificationPlainText(lead: LeadRecord): string {
 }
 
 /**
- * Dispatches lead email notification via available provider:
- * 1. Resend (HTTP REST API - zero config, instant)
- * 2. SMTP (Nodemailer - for standard Websupport / Gmail / custom mail server)
+ * Dispatches lead email notification via available provider with strict timeouts
+ * and PII-free error logging:
+ * 1. Resend (HTTP REST API)
+ * 2. SMTP (Nodemailer)
  */
 export async function sendLeadNotificationEmail(
   lead: LeadRecord
@@ -243,29 +301,33 @@ export async function sendLeadNotificationEmail(
   const recipientEmail =
     process.env.NOTIFICATION_EMAIL ||
     process.env.LEAD_RECIPIENT_EMAIL ||
-    'marvolsro@gmail.com';
+    COMPANY_DETAILS.contact.email;
 
-  const rawSubject = `⚡ Nový dopyt: ${lead.name} (${lead.service || 'Fotovoltika'}) [${lead.phone}]`;
+  const rawSubject = `Nový dopyt: ${lead.name} (${lead.service || 'Fotovoltika'}) [${lead.phone}]`;
   const subject = sanitizeEmailSubject(rawSubject);
-  const cleanReplyTo = lead.email ? lead.email.replace(/[\r\n\s]+/g, '').trim() : undefined;
+  const cleanReplyTo = lead.email
+    ? lead.email.replace(/[\r\n\s]+/g, '').trim()
+    : undefined;
   const htmlContent = buildLeadNotificationHtml(lead);
   const plainTextContent = buildLeadNotificationPlainText(lead);
 
-  let lastError: string | undefined;
+  let lastErrorCode: string | undefined;
 
-  // ---------------------------------------------------------------------------
   // METHOD 1: Resend HTTP REST API
-  // ---------------------------------------------------------------------------
-  const resendApiKey = process.env.RESEND_API_KEY;
+  const resendApiKey = process.env.RESEND_API_KEY?.trim();
   if (resendApiKey) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), RESEND_TIMEOUT_MS);
+
     try {
-      const fromEmail = process.env.RESEND_FROM || 'Marvol Web <onboarding@resend.dev>';
+      const fromEmail =
+        process.env.RESEND_FROM?.trim() || 'Marvol Web <onboarding@resend.dev>';
 
       const response = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${resendApiKey.trim()}`,
+          Authorization: `Bearer ${resendApiKey}`,
         },
         body: JSON.stringify({
           from: fromEmail,
@@ -275,33 +337,45 @@ export async function sendLeadNotificationEmail(
           html: htmlContent,
           text: plainTextContent,
         }),
+        signal: controller.signal,
       });
 
-      const data = await response.json();
+      let data: { id?: string; name?: string } | null = null;
+      try {
+        data = (await response.json()) as { id?: string; name?: string };
+      } catch {
+        data = null;
+      }
 
       if (response.ok && data?.id) {
+        recordEmailAttemptResult(true);
         return {
           success: true,
           provider: 'resend',
           messageId: data.id,
         };
-      } else {
-        lastError = data?.message || (typeof data === 'object' ? JSON.stringify(data) : 'RESEND_DISPATCH_FAILED');
-        console.error('[EMAIL_RESEND_ERROR]', data);
-        // Continue to check if SMTP is configured as fallback
       }
+
+      lastErrorCode = `RESEND_HTTP_${response.status}`;
+      console.error(
+        `[EMAIL_RESEND_ERROR] leadId=${lead.id} status=${response.status} type=${data?.name || 'unknown'}`
+      );
     } catch (err: unknown) {
-      lastError = err instanceof Error ? err.message : String(err);
-      console.error('[EMAIL_RESEND_FETCH_ERROR]', err);
+      const isTimeout =
+        err instanceof Error && err.name === 'AbortError';
+      lastErrorCode = isTimeout ? 'RESEND_TIMEOUT' : 'RESEND_NETWORK_ERROR';
+      console.error(
+        `[EMAIL_RESEND_FETCH_ERROR] leadId=${lead.id} code=${lastErrorCode}`
+      );
+    } finally {
+      clearTimeout(timer);
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // METHOD 2: Custom SMTP (Websupport / Gmail / Dedicated Mail Server)
-  // ---------------------------------------------------------------------------
-  const smtpHost = process.env.SMTP_HOST;
-  const smtpUser = process.env.SMTP_USER;
-  const smtpPass = process.env.SMTP_PASS;
+  // METHOD 2: Custom SMTP (Nodemailer)
+  const smtpHost = process.env.SMTP_HOST?.trim();
+  const smtpUser = process.env.SMTP_USER?.trim();
+  const smtpPass = process.env.SMTP_PASS?.trim();
 
   if (smtpHost && smtpUser && smtpPass) {
     try {
@@ -311,18 +385,21 @@ export async function sendLeadNotificationEmail(
           ? process.env.SMTP_SECURE === 'true'
           : smtpPort === 465;
 
-      const fromAddress = process.env.SMTP_FROM || `Marvol s.r.o. <${smtpUser}>`;
+      const fromAddress =
+        process.env.SMTP_FROM?.trim() || `Marvol s.r.o. <${smtpUser}>`;
 
       const transporter = nodemailer.createTransport({
         host: smtpHost,
         port: smtpPort,
         secure: smtpSecure,
+        connectionTimeout: SMTP_CONNECTION_TIMEOUT_MS,
+        greetingTimeout: SMTP_GREETING_TIMEOUT_MS,
+        socketTimeout: SMTP_SOCKET_TIMEOUT_MS,
         auth: {
           user: smtpUser,
           pass: smtpPass,
         },
         tls: {
-          // Enforce valid TLS certificate verification
           rejectUnauthorized: true,
         },
       });
@@ -336,30 +413,36 @@ export async function sendLeadNotificationEmail(
         html: htmlContent,
       });
 
+      recordEmailAttemptResult(true);
       return {
         success: true,
         provider: 'smtp',
         messageId: info.messageId,
       };
     } catch (err: unknown) {
-      console.error('[EMAIL_SMTP_ERROR]', err);
+      const errCode =
+        err && typeof err === 'object' && 'code' in err && typeof err.code === 'string'
+          ? `SMTP_${err.code}`
+          : 'SMTP_DELIVERY_ERROR';
+      lastErrorCode = errCode;
+      console.error(`[EMAIL_SMTP_ERROR] leadId=${lead.id} code=${errCode}`);
+      recordEmailAttemptResult(false, errCode);
       return {
         success: false,
         provider: 'smtp',
-        error: err instanceof Error ? err.message : String(err),
+        error: errCode,
       };
     }
   }
 
-  // ---------------------------------------------------------------------------
-  // NO PROVIDER CONFIGURED: Return informative state without crashing
-  // ---------------------------------------------------------------------------
-  console.warn(
-    '[EMAIL_SERVICE] No active email provider configured (RESEND_API_KEY or SMTP_HOST/SMTP_USER/SMTP_PASS). Lead was saved locally in data/leads.json, but email was not sent.'
+  const finalError = lastErrorCode || 'NO_EMAIL_PROVIDER_CONFIGURED';
+  recordEmailAttemptResult(false, finalError);
+  console.error(
+    `[EMAIL_SERVICE_UNAVAILABLE] leadId=${lead.id} code=${finalError}`
   );
 
   return {
     success: false,
-    error: lastError || 'NO_EMAIL_PROVIDER_CONFIGURED',
+    error: finalError,
   };
 }
