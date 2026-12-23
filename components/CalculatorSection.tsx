@@ -90,7 +90,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
     ? [
         { label: '3.5 MWh', value: 3.5, desc: 'Menší dom' },
         { label: '5.5 MWh', value: 5.5, desc: 'Štandardný dom' },
-        { label: '8.0 MWh', value: 8.0, desc: 'Klíma / čerpadlo' },
+        { label: '8.0 MWh', value: 8.0, desc: 'Klíma / vykurovanie' },
         { label: '12.0 MWh', value: 12.0, desc: 'Väčšia rodina' },
       ]
     : [
@@ -301,7 +301,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
               </div>
             </div>
 
-            {/* 3. Technology Toggles: BESS Battery, Heat Pump, EV Wallbox */}
+            {/* 3. Technology Toggles: BESS Battery, EV Wallbox */}
             <div className="space-y-3 pt-1" role="group" aria-labelledby="calc-tech-heading">
               <div id="calc-tech-heading" className="text-sm font-medium text-slate-300 block">
                 3. Technológie &amp; akumulácia

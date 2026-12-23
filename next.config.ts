@@ -63,16 +63,6 @@ const nextConfig: NextConfig = {
         destination: '/realizacie',
         statusCode: 301,
       },
-      {
-        source: '/eshop',
-        destination: '/',
-        statusCode: 301,
-      },
-      {
-        source: '/tepelne-cerpadla',
-        destination: '/fotovoltika-pre-domacnosti',
-        statusCode: 301,
-      },
     ];
   },
   async headers() {
