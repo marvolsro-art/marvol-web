@@ -37,15 +37,15 @@ export default function PrivacyPolicy() {
       isSubpage={true}
     >
       {/* Breadcrumb Navigation */}
-      <nav aria-label="Breadcrumb" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2">
-        <ol className="flex items-center space-x-2 text-xs text-slate-400">
+      <nav aria-label="Breadcrumb" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-1">
+        <ol className="flex items-center space-x-2 text-xs text-slate-300">
           {breadcrumbs.map((item, index) => (
             <li key={item.href} className="flex items-center space-x-2">
-              {index > 0 && <span className="text-slate-500">/</span>}
+              {index > 0 && <span aria-hidden="true" className="text-slate-400">/</span>}
               {index === breadcrumbs.length - 1 ? (
-                <span className="text-amber-400 font-semibold">{item.name}</span>
+                <span aria-current="page" className="text-amber-400 font-semibold">{item.name}</span>
               ) : (
-                <Link href={item.href} className="hover:text-white transition-colors">
+                <Link href={item.href} className="inline-flex items-center min-h-[44px] py-1 hover:text-white transition-colors">
                   {item.name}
                 </Link>
               )}
@@ -201,55 +201,72 @@ export default function PrivacyPolicy() {
           </ul>
 
           <h3 className="text-base font-bold text-white pt-2">Detailný zoznam používaných cookies:</h3>
-          <div className="overflow-x-auto rounded-xl border border-slate-800 bg-slate-900/60">
-            <table className="w-full text-left text-xs border-collapse">
-              <thead>
-                <tr className="border-b border-slate-800 bg-slate-900 text-slate-300 font-bold">
-                  <th className="p-3">Názov</th>
-                  <th className="p-3">Poskytovateľ</th>
-                  <th className="p-3">Kategória</th>
-                  <th className="p-3">Účel</th>
-                  <th className="p-3">Expirácia</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-800/60 text-slate-300">
-                <tr>
-                  <td className="p-3 font-mono font-bold text-amber-300">marvol_cookie_consent</td>
-                  <td className="p-3">Marvol s. r. o.</td>
-                  <td className="p-3 font-semibold text-emerald-400">Nevyhnutné</td>
-                  <td className="p-3">Uloženie voľby súhlasu a Consent ID pre preukázateľnosť podľa GDPR</td>
-                  <td className="p-3 whitespace-nowrap">12 mesiacov</td>
-                </tr>
-                <tr>
-                  <td className="p-3 font-mono font-bold text-amber-300">marvol_calc_state</td>
-                  <td className="p-3">Marvol s. r. o.</td>
-                  <td className="p-3 font-semibold text-emerald-400">Preferenčné</td>
-                  <td className="p-3">Uchovanie rozpracovaných výpočtov v solárnej kalkulačke</td>
-                  <td className="p-3 whitespace-nowrap">Relácia (Session)</td>
-                </tr>
-                <tr>
-                  <td className="p-3 font-mono font-bold text-amber-300">_ga</td>
-                  <td className="p-3">Google LLC (GA4)</td>
-                  <td className="p-3 font-semibold text-amber-400">Analytické</td>
-                  <td className="p-3">Rozlíšenie relácií pre agregované anonymné štatistiky návštevnosti</td>
-                  <td className="p-3 whitespace-nowrap">2 roky</td>
-                </tr>
-                <tr>
-                  <td className="p-3 font-mono font-bold text-amber-300">_ga_YH051CYNV3</td>
-                  <td className="p-3">Google LLC (GA4)</td>
-                  <td className="p-3 font-semibold text-amber-400">Analytické</td>
-                  <td className="p-3">Udržiavanie stavu relácie pre meranie stability a rýchlosti načítania</td>
-                  <td className="p-3 whitespace-nowrap">2 roky</td>
-                </tr>
-                <tr>
-                  <td className="p-3 font-mono font-bold text-amber-300">_gcl_au</td>
-                  <td className="p-3">Google LLC</td>
-                  <td className="p-3 font-semibold text-purple-400">Marketingové</td>
-                  <td className="p-3">Voliteľné anonymné konverzné meranie efektívnosti kampaní</td>
-                  <td className="p-3 whitespace-nowrap">90 dní</td>
-                </tr>
-              </tbody>
-            </table>
+          <div className="space-y-1.5">
+            <p className="sm:hidden text-xs text-amber-400 font-medium flex items-center justify-end gap-1">
+              <span>Posuňte tabuľku vodorovne</span>
+              <span aria-hidden="true">→</span>
+            </p>
+            <div className="relative rounded-xl border border-slate-800 bg-slate-900/60 overflow-hidden">
+              <div
+                role="region"
+                aria-label="Detailný zoznam používaných cookies"
+                tabIndex={0}
+                className="overflow-x-auto overscroll-x-contain"
+              >
+                <table className="w-full min-w-[600px] text-left text-xs border-collapse">
+                  <thead>
+                    <tr className="border-b border-slate-800 bg-slate-900 text-slate-200 font-bold">
+                      <th className="p-3 whitespace-nowrap">Názov</th>
+                      <th className="p-3 whitespace-nowrap">Poskytovateľ</th>
+                      <th className="p-3 whitespace-nowrap">Kategória</th>
+                      <th className="p-3">Účel</th>
+                      <th className="p-3 whitespace-nowrap">Expirácia</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/60 text-slate-300">
+                    <tr>
+                      <td className="p-3 font-mono font-bold text-amber-300 whitespace-nowrap">marvol_cookie_consent</td>
+                      <td className="p-3 whitespace-nowrap">Marvol s. r. o.</td>
+                      <td className="p-3 font-semibold text-emerald-400 whitespace-nowrap">Nevyhnutné</td>
+                      <td className="p-3 min-w-[200px]">Uloženie voľby súhlasu a Consent ID pre preukázateľnosť podľa GDPR</td>
+                      <td className="p-3 whitespace-nowrap">12 mesiacov</td>
+                    </tr>
+                    <tr>
+                      <td className="p-3 font-mono font-bold text-amber-300 whitespace-nowrap">marvol_calc_state</td>
+                      <td className="p-3 whitespace-nowrap">Marvol s. r. o.</td>
+                      <td className="p-3 font-semibold text-emerald-400 whitespace-nowrap">Preferenčné</td>
+                      <td className="p-3 min-w-[200px]">Uchovanie rozpracovaných výpočtov v solárnej kalkulačke</td>
+                      <td className="p-3 whitespace-nowrap">Relácia (Session)</td>
+                    </tr>
+                    <tr>
+                      <td className="p-3 font-mono font-bold text-amber-300 whitespace-nowrap">_ga</td>
+                      <td className="p-3 whitespace-nowrap">Google LLC (GA4)</td>
+                      <td className="p-3 font-semibold text-amber-400 whitespace-nowrap">Analytické</td>
+                      <td className="p-3 min-w-[200px]">Rozlíšenie relácií pre agregované anonymné štatistiky návštevnosti</td>
+                      <td className="p-3 whitespace-nowrap">2 roky</td>
+                    </tr>
+                    <tr>
+                      <td className="p-3 font-mono font-bold text-amber-300 whitespace-nowrap">_ga_YH051CYNV3</td>
+                      <td className="p-3 whitespace-nowrap">Google LLC (GA4)</td>
+                      <td className="p-3 font-semibold text-amber-400 whitespace-nowrap">Analytické</td>
+                      <td className="p-3 min-w-[200px]">Udržiavanie stavu relácie pre meranie stability a rýchlosti načítania</td>
+                      <td className="p-3 whitespace-nowrap">2 roky</td>
+                    </tr>
+                    <tr>
+                      <td className="p-3 font-mono font-bold text-amber-300 whitespace-nowrap">_gcl_au</td>
+                      <td className="p-3 whitespace-nowrap">Google LLC</td>
+                      <td className="p-3 font-semibold text-amber-400 whitespace-nowrap">Marketingové</td>
+                      <td className="p-3 min-w-[200px]">Voliteľné anonymné konverzné meranie efektívnosti kampaní</td>
+                      <td className="p-3 whitespace-nowrap">90 dní</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none sm:hidden absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-slate-950/90 to-transparent"
+              />
+            </div>
           </div>
 
           <h3 className="text-base font-bold text-white pt-2">Správa, zmena a odvolanie súhlasu:</h3>
@@ -264,7 +281,7 @@ export default function PrivacyPolicy() {
                   window.dispatchEvent(new CustomEvent('openCookieSettings'));
                 }
               }}
-              className="py-2.5 px-5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm transition-colors shadow-lg shadow-amber-400/20 cursor-pointer"
+              className="min-h-[44px] inline-flex items-center py-2.5 px-5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm transition-colors shadow-lg shadow-amber-400/20 cursor-pointer"
             >
               🍪 Otvoriť nastavenia cookies a odvolať súhlas
             </button>

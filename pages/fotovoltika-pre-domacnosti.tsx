@@ -99,15 +99,15 @@ export default function FotovoltikaPreDomacnosti() {
       isSubpage={true}
     >
       {/* Breadcrumb Navigation */}
-      <nav aria-label="Breadcrumb" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2">
-        <ol className="flex items-center space-x-2 text-xs text-slate-400">
+      <nav aria-label="Breadcrumb" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-1">
+        <ol className="flex items-center space-x-2 text-xs text-slate-300">
           {breadcrumbs.map((item, index) => (
             <li key={item.href} className="flex items-center space-x-2">
-              {index > 0 && <span className="text-slate-600">/</span>}
+              {index > 0 && <span aria-hidden="true" className="text-slate-400">/</span>}
               {index === breadcrumbs.length - 1 ? (
-                <span className="text-amber-400 font-semibold">{item.name}</span>
+                <span aria-current="page" className="text-amber-400 font-semibold">{item.name}</span>
               ) : (
-                <Link href={item.href} className="hover:text-white transition-colors">
+                <Link href={item.href} className="inline-flex items-center min-h-[44px] py-1 hover:text-white transition-colors">
                   {item.name}
                 </Link>
               )}
@@ -134,7 +134,7 @@ export default function FotovoltikaPreDomacnosti() {
               </h1>
 
               <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-                Znížte účty za elektrinu až o <strong className="text-white">80%</strong>, zabezpečte si energetickú sebestačnosť pri výpadkoch a využite štátnu podporu Zelená domácnostiam. Zabezpečíme obhliadku, projekt, montáž, revíziu, zapojenie do distribučnej siete aj pomoc s vybavením dotácie.
+                Znížte účty za elektrinu až o <strong className="text-white">80 %</strong>, zabezpečte si energetickú sebestačnosť pri výpadkoch a využite štátnu podporu Zelená domácnostiam. Zabezpečíme obhliadku, projekt, montáž, revíziu, zapojenie do distribučnej siete aj pomoc s vybavením dotácie.
               </p>
 
               {/* Quick Trust Pillars */}
@@ -271,8 +271,8 @@ export default function FotovoltikaPreDomacnosti() {
                 <Battery className="w-6 h-6 text-emerald-400" />
               </div>
               <h3 className="text-xl font-black text-white">Bezpečné LiFePO4 batérie</h3>
-              <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
-                Lítium-železo-fosfátová chémia (LiFePO4) je celosvetovo považovaná za najbezpečnejšiu technológiu pre domáce úložiská. Netrpí rizikom samovznietenia ani tepelného úniku a ponúka viac ako 6 000 plných nabíjacích cyklov pri 90% DoD.
+              <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                Lítium-železo-fosfátová chémia (LiFePO4) je celosvetovo považovaná za najbezpečnejšiu technológiu pre domáce úložiská. Netrpí rizikom samovznietenia ani tepelného úniku a ponúka viac ako 6 000 plných nabíjacích cyklov pri 90 % DoD.
               </p>
               <ul className="text-xs text-slate-300 space-y-1.5 pt-2">
                 <li>• Životnosť 16 až 20 rokov pri dennom cyklovaní</li>
@@ -343,33 +343,33 @@ export default function FotovoltikaPreDomacnosti() {
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 relative">
-              <div className="text-3xl font-black text-amber-400/40 mb-2">1</div>
+              <div className="text-3xl font-black text-amber-400 mb-2">1</div>
               <h3 className="text-lg font-bold text-white mb-2">Bezplatná obhliadka</h3>
-              <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
+              <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
                 Náš technik zameria strechu, preverí orientáciu a stav elektroinštalácie a navrhne optimálny výkon pre vašu spotrebu.
               </p>
             </div>
 
             <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 relative">
-              <div className="text-3xl font-black text-amber-400/40 mb-2">2</div>
+              <div className="text-3xl font-black text-amber-400 mb-2">2</div>
               <h3 className="text-lg font-bold text-white mb-2">Projekt a vybavenie dotácie</h3>
-              <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
+              <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
                 Pripravíme technickú dokumentáciu pre distribúciu (SSD/ZSD/VSD) a doklady k žiadosti, aby domácnosť mohla podať registráciu a rezerváciu prostriedkov v systéme SIEA.
               </p>
             </div>
 
             <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 relative">
-              <div className="text-3xl font-black text-amber-400/40 mb-2">3</div>
+              <div className="text-3xl font-black text-amber-400 mb-2">3</div>
               <h3 className="text-lg font-bold text-white mb-2">Montáž za 1–2 dni</h3>
-              <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
+              <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
                 Naši montážnici osadia panely, zapoja hybridný striedač, batériu a bezpečnostné ochrany bez poškodenia strešnej krytiny.
               </p>
             </div>
 
             <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 relative">
-              <div className="text-3xl font-black text-amber-400/40 mb-2">4</div>
+              <div className="text-3xl font-black text-amber-400 mb-2">4</div>
               <h3 className="text-lg font-bold text-white mb-2">Revízia a spustenie</h3>
-              <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
+              <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
                 Vydáme úradnú revíznu správu (OPOS), odovzdáme systém distribučnej spoločnosti na osadenie 4-kvadrantného elektromera a zaškolíme vás do mobilnej aplikácie.
               </p>
             </div>
@@ -423,7 +423,7 @@ export default function FotovoltikaPreDomacnosti() {
                     id={`dom-faq-btn-${idx}`}
                     aria-controls={`dom-faq-panel-${idx}`}
                     onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                    className="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-white hover:text-amber-400 transition-colors focus:outline-none cursor-pointer"
+                    className="w-full min-h-[48px] p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-white hover:text-amber-400 transition-colors cursor-pointer"
                     aria-expanded={isOpen}
                   >
                     <span>{faq.q}</span>
@@ -446,7 +446,7 @@ export default function FotovoltikaPreDomacnosti() {
       </section>
 
       {/* Lead Form Consultation Section */}
-      <section id="dopyt" className="py-20 bg-slate-950">
+      <section id="dopyt" className="py-20 bg-slate-950 scroll-mt-32 sm:scroll-mt-36">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
@@ -469,8 +469,8 @@ export default function FotovoltikaPreDomacnosti() {
                     <Phone className="w-4 h-4 text-amber-400" />
                   </div>
                   <div>
-                    <div className="text-xs text-slate-400">Priamy telefonický kontakt</div>
-                    <a href={`tel:${COMPANY_DETAILS.contact.phoneClean}`} className="text-white font-bold hover:text-amber-400">
+                    <div className="text-xs text-slate-300">Priamy telefonický kontakt</div>
+                    <a href={`tel:${COMPANY_DETAILS.contact.phoneClean}`} className="inline-flex items-center min-h-[44px] text-white font-bold hover:text-amber-400 whitespace-nowrap">
                       {COMPANY_DETAILS.contact.phone}
                     </a>
                   </div>
@@ -481,8 +481,8 @@ export default function FotovoltikaPreDomacnosti() {
                     <Mail className="w-4 h-4 text-amber-400" />
                   </div>
                   <div>
-                    <div className="text-xs text-slate-400">E-mailové poradenstvo</div>
-                    <a href={`mailto:${COMPANY_DETAILS.contact.email}`} className="text-white font-bold hover:text-amber-400">
+                    <div className="text-xs text-slate-300">E-mailové poradenstvo</div>
+                    <a href={`mailto:${COMPANY_DETAILS.contact.email}`} className="inline-flex items-center min-h-[44px] text-white font-bold hover:text-amber-400">
                       {COMPANY_DETAILS.contact.email}
                     </a>
                   </div>

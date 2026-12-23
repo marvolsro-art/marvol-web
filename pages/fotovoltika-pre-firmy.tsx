@@ -39,7 +39,7 @@ export default function FotovoltikaPreFirmy() {
     },
     {
       q: 'Aké dotácie môžu firmy čerpať z programu Zelená podnikom?',
-      a: 'Schéma Zelená podnikom (administrovaná SIEA / Ministerstvom hospodárstva SR) poskytuje podnikom nenávratný finančný príspevok (NFP) vo výške 35% až 50% oprávnených nákladov na inštaláciu fotovoltiky a priemyselných batériových úložísk. Nevyhnutnou podmienkou je vypracovanie energetického auditu akreditovaným audítorom. Marvol s. r. o. zabezpečuje energetický audit aj kompletnú žiadosť o dotáciu.',
+      a: 'Schéma Zelená podnikom (administrovaná SIEA / Ministerstvom hospodárstva SR) poskytuje podnikom nenávratný finančný príspevok (NFP) vo výške 35 % až 50 % oprávnených nákladov na inštaláciu fotovoltiky a priemyselných batériových úložísk. Nevyhnutnou podmienkou je vypracovanie energetického auditu akreditovaným audítorom. Marvol s. r. o. zabezpečuje energetický audit aj kompletnú žiadosť o dotáciu.',
     },
     {
       q: 'Ako fotovoltika chráni firmu pred pokutami za prekročenie rezervovanej kapacity (RK)?',
@@ -117,15 +117,15 @@ export default function FotovoltikaPreFirmy() {
       isSubpage={true}
     >
       {/* Breadcrumb Navigation */}
-      <nav aria-label="Breadcrumb" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2">
-        <ol className="flex items-center space-x-2 text-xs text-slate-400">
+      <nav aria-label="Breadcrumb" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-1">
+        <ol className="flex items-center space-x-2 text-xs text-slate-300">
           {breadcrumbs.map((item, index) => (
             <li key={item.href} className="flex items-center space-x-2">
-              {index > 0 && <span className="text-slate-600">/</span>}
+              {index > 0 && <span aria-hidden="true" className="text-slate-400">/</span>}
               {index === breadcrumbs.length - 1 ? (
-                <span className="text-amber-400 font-semibold">{item.name}</span>
+                <span aria-current="page" className="text-amber-400 font-semibold">{item.name}</span>
               ) : (
-                <Link href={item.href} className="hover:text-white transition-colors">
+                <Link href={item.href} className="inline-flex items-center min-h-[44px] py-1 hover:text-white transition-colors">
                   {item.name}
                 </Link>
               )}
@@ -144,7 +144,7 @@ export default function FotovoltikaPreFirmy() {
               {/* B2B Subsidy Pill */}
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs sm:text-sm font-bold tracking-wide">
                 <span className="w-2 h-2 rounded-full bg-amber-400 " />
-                <span>Program Zelená podnikom: Dotácia 35% – 50% oprávnených nákladov</span>
+                <span>Program Zelená podnikom: Dotácia 35 % – 50 % oprávnených nákladov</span>
               </div>
 
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1]">
@@ -261,8 +261,8 @@ export default function FotovoltikaPreFirmy() {
             <h2 className="text-3xl sm:text-4xl font-black text-white">
               Maximálny profit: Lokálny zdroj & Zelená podnikom
             </h2>
-            <p className="text-slate-400 text-sm sm:text-base">
-              Využite slovenské legislatívne výhody na zníženie distribučných poplatkov a získajte až 50% investície späť prostredníctvom štátneho grantu.
+            <p className="text-slate-300 text-sm sm:text-base">
+              Využite slovenské legislatívne výhody na zníženie distribučných poplatkov a získajte až 50 % investície späť prostredníctvom štátneho grantu.
             </p>
           </div>
 
@@ -306,7 +306,7 @@ export default function FotovoltikaPreFirmy() {
               <div className="space-y-3 pt-2 text-xs sm:text-sm text-slate-300">
                 <div className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-emerald-400 shrink-0 inline-block" />
-                  <span><strong>Financovanie 35% až 50%:</strong> Výrazné skrátenie návratnosti investície na 2 až 3,5 roka.</span>
+                  <span><strong>Financovanie 35 % až 50 %:</strong> Výrazné skrátenie návratnosti investície na 2 až 3,5 roka.</span>
                 </div>
                 <div className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-emerald-400 shrink-0 inline-block" />
@@ -323,7 +323,7 @@ export default function FotovoltikaPreFirmy() {
       </section>
 
       {/* Case Studies / References */}
-      <section id="referencie-b2b" className="py-20 bg-slate-900 ">
+      <section id="referencie-b2b" className="py-20 bg-slate-900 scroll-mt-32 sm:scroll-mt-36">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
@@ -390,7 +390,7 @@ export default function FotovoltikaPreFirmy() {
                 </p>
                 <div className="pt-2 flex flex-wrap gap-2 text-xs">
                   <span className="px-3 py-1 rounded-lg bg-slate-950 border border-slate-800 text-slate-300">
-                    Účinnosť striedačov &gt; 98,7%
+                    Účinnosť striedačov &gt; 98,7 %
                   </span>
                   <span className="px-3 py-1 rounded-lg bg-slate-950 border border-slate-800 text-slate-300">
                     Automatické obmedzenie pri záporných cenách
@@ -423,41 +423,41 @@ export default function FotovoltikaPreFirmy() {
 
           <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
             <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-2">
-              <div className="text-3xl font-black text-amber-400/40">1</div>
+              <div className="text-3xl font-black text-amber-400">1</div>
               <h3 className="text-base font-bold text-white">Analýza diagramu</h3>
-              <p className="text-slate-400 text-xs leading-relaxed">
+              <p className="text-slate-300 text-xs leading-relaxed">
                 Preskúmame vaše 15-minútové odberové maximá a navrhneme presný výkon bez zbytočných prebytkov.
               </p>
             </div>
 
             <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-2">
-              <div className="text-3xl font-black text-amber-400/40">2</div>
+              <div className="text-3xl font-black text-amber-400">2</div>
               <h3 className="text-base font-bold text-white">Statika &amp; Projekt</h3>
-              <p className="text-slate-400 text-xs leading-relaxed">
+              <p className="text-slate-300 text-xs leading-relaxed">
                 Statické posúdenie strechy, požiarna ochrana (rapid shutdown) a projekt pre distribučnú spoločnosť.
               </p>
             </div>
 
             <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-2">
-              <div className="text-3xl font-black text-amber-400/40">3</div>
+              <div className="text-3xl font-black text-amber-400">3</div>
               <h3 className="text-base font-bold text-white">Audit &amp; Dotácia</h3>
-              <p className="text-slate-400 text-xs leading-relaxed">
+              <p className="text-slate-300 text-xs leading-relaxed">
                 Vypracovanie energetického auditu a podanie kompletnej žiadosti o grant Zelená podnikom.
               </p>
             </div>
 
             <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-2">
-              <div className="text-3xl font-black text-amber-400/40">4</div>
+              <div className="text-3xl font-black text-amber-400">4</div>
               <h3 className="text-base font-bold text-white">Koordinovaná inštalácia</h3>
-              <p className="text-slate-400 text-xs leading-relaxed">
+              <p className="text-slate-300 text-xs leading-relaxed">
                 Montáž balastných či trapézových systémov za chodu prevádzky a prepájanie VN/NN rozvádzačov počas dohodnutej technologickej odstávky.
               </p>
             </div>
 
             <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-2">
-              <div className="text-3xl font-black text-amber-400/40">5</div>
+              <div className="text-3xl font-black text-amber-400">5</div>
               <h3 className="text-base font-bold text-white">Revízia &amp; Servis</h3>
-              <p className="text-slate-400 text-xs leading-relaxed">
+              <p className="text-slate-300 text-xs leading-relaxed">
                 Oficiálna revízna správa OPOS, kolaudácia, zapojenie do dispečingu a 24/7 monitoring s rýchlym servisom.
               </p>
             </div>
@@ -494,7 +494,7 @@ export default function FotovoltikaPreFirmy() {
                     id={`firmy-faq-btn-${idx}`}
                     aria-controls={`firmy-faq-panel-${idx}`}
                     onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                    className="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-white hover:text-amber-400 transition-colors focus:outline-none cursor-pointer"
+                    className="w-full min-h-[48px] p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-white hover:text-amber-400 transition-colors cursor-pointer"
                     aria-expanded={isOpen}
                   >
                     <span>{faq.q}</span>
@@ -517,7 +517,7 @@ export default function FotovoltikaPreFirmy() {
       </section>
 
       {/* B2B Lead Form Consultation Section */}
-      <section id="dopyt" className="py-20 bg-slate-950">
+      <section id="dopyt" className="py-20 bg-slate-950 scroll-mt-32 sm:scroll-mt-36">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
@@ -540,8 +540,8 @@ export default function FotovoltikaPreFirmy() {
                     <Phone className="w-4 h-4 text-amber-400" />
                   </div>
                   <div>
-                    <div className="text-xs text-slate-400">Priama B2B infolinka</div>
-                    <a href={`tel:${COMPANY_DETAILS.contact.phoneClean}`} className="text-white font-bold hover:text-amber-400">
+                    <div className="text-xs text-slate-300">Priama B2B infolinka</div>
+                    <a href={`tel:${COMPANY_DETAILS.contact.phoneClean}`} className="inline-flex items-center min-h-[44px] text-white font-bold hover:text-amber-400 whitespace-nowrap">
                       {COMPANY_DETAILS.contact.phone}
                     </a>
                   </div>
@@ -552,8 +552,8 @@ export default function FotovoltikaPreFirmy() {
                     <Mail className="w-4 h-4 text-amber-400" />
                   </div>
                   <div>
-                    <div className="text-xs text-slate-400">Komerčné dopyty & projekty</div>
-                    <a href={`mailto:${COMPANY_DETAILS.contact.email}`} className="text-white font-bold hover:text-amber-400">
+                    <div className="text-xs text-slate-300">Komerčné dopyty & projekty</div>
+                    <a href={`mailto:${COMPANY_DETAILS.contact.email}`} className="inline-flex items-center min-h-[44px] text-white font-bold hover:text-amber-400">
                       {COMPANY_DETAILS.contact.email}
                     </a>
                   </div>

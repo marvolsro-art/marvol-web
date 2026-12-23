@@ -52,14 +52,20 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
 
     let revealed = false;
     let rafId = 0;
+    let failsafeTimer = 0;
 
     const cleanup = () => {
       observer.disconnect();
       window.removeEventListener('scroll', onScrollCheck);
       window.removeEventListener('resize', onScrollCheck);
+      window.removeEventListener('hashchange', onScrollCheck);
       if (rafId) {
         window.cancelAnimationFrame(rafId);
         rafId = 0;
+      }
+      if (failsafeTimer) {
+        window.clearTimeout(failsafeTimer);
+        failsafeTimer = 0;
       }
     };
 
@@ -96,6 +102,9 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
     observer.observe(el);
     window.addEventListener('scroll', onScrollCheck, { passive: true });
     window.addEventListener('resize', onScrollCheck, { passive: true });
+    window.addEventListener('hashchange', onScrollCheck);
+    // Failsafe guarantee so content can never remain stuck at opacity-0 if IntersectionObserver misses
+    failsafeTimer = window.setTimeout(reveal, 1400);
 
     return cleanup;
   }, []);

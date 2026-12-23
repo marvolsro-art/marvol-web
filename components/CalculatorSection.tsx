@@ -88,10 +88,10 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
 
   const presets = propertyType === 'home'
     ? [
-        { label: '3.5 MWh', value: 3.5, desc: 'Menší dom' },
-        { label: '5.5 MWh', value: 5.5, desc: 'Štandardný dom' },
-        { label: '8.0 MWh', value: 8.0, desc: 'Klíma / vykurovanie' },
-        { label: '12.0 MWh', value: 12.0, desc: 'Väčšia rodina' },
+        { label: '3,5 MWh', value: 3.5, desc: 'Menší dom' },
+        { label: '5,5 MWh', value: 5.5, desc: 'Štandardný dom' },
+        { label: '8,0 MWh', value: 8.0, desc: 'Klíma / vykurovanie' },
+        { label: '12,0 MWh', value: 12.0, desc: 'Väčšia rodina' },
       ]
     : [
         { label: '25 MWh', value: 25.0, desc: 'Kancelárie' },
@@ -99,6 +99,14 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
         { label: '100 MWh', value: 100.0, desc: 'Stredná výroba' },
         { label: '200 MWh', value: 200.0, desc: 'Priemyselný areál' },
       ];
+
+  const formattedAnnualMwh = annualMwh.toLocaleString('sk-SK', {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  });
+  const formattedRecommendedKwp = recommendedKwp.toLocaleString('sk-SK');
+  const formattedProducedMwh = producedMwh.toLocaleString('sk-SK');
+  const formattedPaybackYears = paybackYears.replace('.', ',');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -112,7 +120,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
 
     const trimmedPhone = phone.trim();
     if (!PHONE_REGEX.test(trimmedPhone)) {
-      setErrorMsg('Prosím, zadajte platné telefónne číslo (napr. +421 900 000 000).');
+      setErrorMsg('Prosím, zadajte platné telefónne číslo (napr. +421 900 123 456).');
       return;
     }
 
@@ -207,6 +215,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
               <div className="grid grid-cols-2 gap-3">
                 <button
                   type="button"
+                  aria-pressed={propertyType === 'home'}
                   onClick={() => handlePropertyTypeChange('home')}
                   className={`min-h-[48px] py-3.5 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2.5 border transition-colors cursor-pointer active:scale-[0.98] ${
                     propertyType === 'home'
@@ -219,6 +228,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                 </button>
                 <button
                   type="button"
+                  aria-pressed={propertyType === 'business'}
                   onClick={() => handlePropertyTypeChange('business')}
                   className={`min-h-[48px] py-3.5 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2.5 border transition-colors cursor-pointer active:scale-[0.98] ${
                     propertyType === 'business'
@@ -234,15 +244,15 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
 
             {/* 2. Annual Electricity Consumption Slider (MWh) */}
             <div className="space-y-4">
-              <div className="flex justify-between items-center">
+              <div className="flex justify-between items-center gap-2">
                 <div>
                   <label htmlFor="calc-annual-mwh" className="text-sm font-medium text-slate-300 block">
                     2. Ročná spotreba elektriny v MWh
                   </label>
-                  <span className="text-xs text-slate-400">Údaj z ročného vyúčtovania alebo faktúry</span>
+                  <span className="text-xs text-slate-300">Údaj z ročného vyúčtovania alebo faktúry</span>
                 </div>
-                <div className="text-2xl sm:text-3xl font-black text-amber-400">
-                  {annualMwh.toFixed(1)} MWh <span className="text-xs font-normal text-slate-400">/ rok</span>
+                <div className="text-2xl sm:text-3xl font-black text-amber-400 tabular-nums whitespace-nowrap">
+                  {formattedAnnualMwh} MWh <span className="text-xs font-normal text-slate-300">/ rok</span>
                 </div>
               </div>
 
@@ -253,15 +263,15 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                 max={sliderMax}
                 step={sliderStep}
                 value={annualMwh}
-                aria-valuetext={`${annualMwh.toFixed(1)} MWh ročne`}
+                aria-valuetext={`${formattedAnnualMwh} MWh ročne`}
                 onChange={(e) => setAnnualMwh(parseFloat(e.target.value))}
                 style={{ '--range-progress': `${sliderProgressPct}%` } as React.CSSProperties}
                 className="marvol-range w-full"
               />
 
-              <div className="flex justify-between text-xs text-slate-400 font-medium">
-                <span>{propertyType === 'home' ? '1.0 MWh' : '10 MWh'}</span>
-                <span>{propertyType === 'home' ? '5.5 MWh' : '50 MWh'}</span>
+              <div className="flex justify-between text-xs text-slate-300 font-medium">
+                <span>{propertyType === 'home' ? '1,0 MWh' : '10 MWh'}</span>
+                <span>{propertyType === 'home' ? '5,5 MWh' : '50 MWh'}</span>
                 <span>{propertyType === 'home' ? '12 MWh' : '125 MWh'}</span>
                 <span>{propertyType === 'home' ? '20 MWh+' : '250 MWh+'}</span>
               </div>
@@ -271,7 +281,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                 <span>
                   Ročne: <strong className="text-white">{annualKwh.toLocaleString('sk-SK')} kWh</strong>
                 </span>
-                <span className="text-slate-400">
+                <span className="text-slate-300">
                   Mesačná platba: cca <strong className="text-amber-300">{monthlyEquivalent} € / mes.</strong>
                 </span>
               </div>
@@ -281,13 +291,14 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                 <div className="text-sm font-medium text-slate-300 mb-2">
                   Rýchla predvoľba spotreby:
                 </div>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2" role="group" aria-label="Rýchla predvoľba spotreby">
                   {presets.map((preset) => (
                     <button
                       key={preset.value}
                       type="button"
+                      aria-pressed={annualMwh === preset.value}
                       onClick={() => setAnnualMwh(preset.value)}
-                      className={`py-2.5 px-2.5 rounded-xl border text-center transition-colors cursor-pointer text-sm ${
+                      className={`min-h-[48px] py-2.5 px-2.5 rounded-xl border text-center transition-colors cursor-pointer text-sm ${
                         annualMwh === preset.value
                           ? 'bg-amber-400/20 border-amber-400 text-amber-300 font-bold'
                           : 'bg-slate-950/60 border-slate-800 text-slate-300 hover:border-slate-700'
@@ -310,6 +321,8 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
               {/* BESS Battery Toggle */}
               <button
                 type="button"
+                role="switch"
+                aria-checked={hasBattery}
                 onClick={() => setHasBattery(!hasBattery)}
                 className={`w-full min-h-[56px] p-4 rounded-2xl border text-left transition-colors duration-200 flex items-center justify-between cursor-pointer active:scale-[0.99] ${
                   hasBattery
@@ -318,7 +331,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                 }`}
               >
                 <div className="flex items-center gap-3.5">
-                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${hasBattery ? 'bg-amber-400/20 text-amber-400' : 'bg-slate-900 text-slate-500'}`}>
+                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${hasBattery ? 'bg-amber-400/20 text-amber-400' : 'bg-slate-900 text-slate-400'}`}>
                     <BatteryIcon className="w-5 h-5 text-amber-400 shrink-0" />
                   </div>
                   <div>
@@ -326,7 +339,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                       <span>Batériové úložisko LiFePO4 (BESS)</span>
                       {hasBattery && <CheckIcon className="w-3.5 h-3.5 text-amber-400" />}
                     </p>
-                    <p className="text-xs text-slate-400">Uloženie prebytkov na noc a záloha UPS pri výpadku</p>
+                    <p className="text-xs text-slate-300">Uloženie prebytkov na noc a záloha UPS pri výpadku</p>
                   </div>
                 </div>
                 <div className={`w-5 h-5 rounded border flex items-center justify-center shrink-0 ${hasBattery ? 'bg-amber-400 border-amber-400 text-slate-950 font-bold' : 'border-slate-700 bg-slate-900'}`}>
@@ -337,6 +350,8 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
               {/* EV Wallbox Toggle */}
               <button
                 type="button"
+                role="switch"
+                aria-checked={hasEV}
                 onClick={() => setHasEV(!hasEV)}
                 className={`w-full min-h-[56px] p-4 rounded-2xl border text-left transition-colors duration-200 flex items-center justify-between cursor-pointer active:scale-[0.99] ${
                   hasEV
@@ -345,7 +360,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                 }`}
               >
                 <div className="flex items-center gap-3.5">
-                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${hasEV ? 'bg-emerald-400/20 text-emerald-400' : 'bg-slate-900 text-slate-500'}`}>
+                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${hasEV ? 'bg-emerald-400/20 text-emerald-400' : 'bg-slate-900 text-slate-400'}`}>
                     <CarIcon className="w-5 h-5 text-emerald-400 shrink-0" />
                   </div>
                   <div>
@@ -357,7 +372,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                       </span>
                       {hasEV && <CheckIcon className="w-3.5 h-3.5 text-emerald-400" />}
                     </p>
-                    <p className="text-xs text-slate-400">Inteligentné nabíjanie zo slnečných prebytkov</p>
+                    <p className="text-xs text-slate-300">Inteligentné nabíjanie zo slnečných prebytkov</p>
                   </div>
                 </div>
                 <div className={`w-5 h-5 rounded border flex items-center justify-center shrink-0 ${hasEV ? 'bg-emerald-400 border-emerald-400 text-slate-950 font-bold' : 'border-slate-700 bg-slate-900'}`}>
@@ -365,7 +380,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                 </div>
               </button>
 
-              {/* SIEA +15% Bonus Toggle (Home only, OFF by default) */}
+              {/* SIEA +15 % Bonus Toggle (Home only, OFF by default) */}
               {propertyType === 'home' && (
                 <button
                   type="button"
@@ -379,7 +394,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                   }`}
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
-                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${hasSubsidyBonus ? 'bg-emerald-400/20 text-emerald-400' : 'bg-slate-900 text-slate-500'}`}>
+                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${hasSubsidyBonus ? 'bg-emerald-400/20 text-emerald-400' : 'bg-slate-900 text-slate-400'}`}>
                       <SunIcon className="w-5 h-5 text-emerald-400 shrink-0" />
                     </div>
                     <div className="min-w-0">
@@ -387,7 +402,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                         <span>Zvýhodnenie dotácie +15 % (575 €/kW)</span>
                         {hasSubsidyBonus && <CheckIcon className="w-3.5 h-3.5 text-emerald-400 shrink-0" />}
                       </p>
-                      <p className="text-xs text-slate-400 leading-snug mt-0.5">
+                      <p className="text-xs text-slate-300 leading-snug mt-0.5">
                         Oblasť riadenia kvality ovzdušia (ORKO) alebo ukončenie kúrenia tuhým palivom (max. 1 150 €)
                       </p>
                     </div>
@@ -426,7 +441,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                   <svg
                     viewBox="0 0 360 128"
                     role="img"
-                    aria-label={`Graf návratnosti investície ${netPrice.toLocaleString('sk-SK')} eur pri ročnej úspore ${estimatedSavings.toLocaleString('sk-SK')} eur, návratnosť ${paybackYears} roka`}
+                    aria-label={`Graf návratnosti investície ${netPrice.toLocaleString('sk-SK')} eur pri ročnej úspore ${estimatedSavings.toLocaleString('sk-SK')} eur, návratnosť ${formattedPaybackYears} roka`}
                     className="w-full h-auto block"
                   >
                     <line x1="20" y1="108" x2="340" y2="108" stroke="#334155" strokeWidth="1" />
@@ -518,25 +533,25 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 {/* 1. Recommended Power */}
                 <div className="bg-slate-950 p-4 rounded-2xl">
-                  <p className="text-xs text-slate-400 font-medium">Odporúčaný výkon</p>
-                  <p className="text-xl sm:text-2xl font-black text-white mt-1">{recommendedKwp} kWp</p>
-                  <p className="text-[10px] text-slate-400 mt-0.5">cca {Math.round(recommendedKwp * 2.2)} panelov (~{producedMwh} MWh/rok)</p>
+                  <p className="text-xs text-slate-300 font-medium">Odporúčaný výkon</p>
+                  <p className="text-xl sm:text-2xl font-black text-white mt-1 tabular-nums">{formattedRecommendedKwp} kWp</p>
+                  <p className="text-[11px] text-slate-300 mt-0.5">cca {Math.round(recommendedKwp * 2.2)} panelov (~{formattedProducedMwh} MWh/rok)</p>
                 </div>
 
                 {/* 2. Annual Savings */}
                 <div className="bg-slate-950 p-4 rounded-2xl">
-                  <p className="text-xs text-slate-400 font-medium">Ročná úspora</p>
-                  <p className="text-xl sm:text-2xl font-black text-emerald-400 mt-1">{estimatedSavings.toLocaleString('sk-SK')} € / rok</p>
-                  <p className="text-[10px] text-slate-400 mt-0.5">sadzba 0,18 €/kWh • úspora {Math.round(selfConsumptionRate * 100)} %</p>
+                  <p className="text-xs text-slate-300 font-medium">Ročná úspora</p>
+                  <p className="text-xl sm:text-2xl font-black text-emerald-400 mt-1 tabular-nums">{estimatedSavings.toLocaleString('sk-SK')} € / rok</p>
+                  <p className="text-[11px] text-slate-300 mt-0.5">sadzba 0,18 €/kWh • úspora {Math.round(selfConsumptionRate * 100)} %</p>
                 </div>
 
                 {/* 3. State Subsidy */}
                 <div className="bg-slate-950 p-4 rounded-2xl">
-                  <p className="text-xs text-slate-400 font-medium">Štátna dotácia SIEA</p>
-                  <p className="text-xl sm:text-2xl font-black text-amber-400 mt-1" data-testid="calc-subsidy-value">
+                  <p className="text-xs text-slate-300 font-medium">Štátna dotácia SIEA</p>
+                  <p className="text-xl sm:text-2xl font-black text-amber-400 mt-1 tabular-nums" data-testid="calc-subsidy-value">
                     {estimatedSubsidy > 0 ? `${estimatedSubsidy.toLocaleString('sk-SK')} €` : (propertyType === 'home' ? '0 €' : 'Zelená podnikom')}
                   </p>
-                  <p className="text-[10px] text-slate-400 mt-0.5 leading-snug">
+                  <p className="text-[11px] text-slate-300 mt-0.5 leading-snug">
                     {propertyType === 'home'
                       ? (hasSubsidyBonus
                           ? '575 €/kW (+15 %), max. 2 kW (do 1 150 €)'
@@ -547,9 +562,9 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
 
                 {/* 4. Payback Period */}
                 <div className="bg-slate-950 p-4 rounded-2xl">
-                  <p className="text-xs text-slate-400 font-medium">Odhadovaná návratnosť</p>
-                  <p className="text-xl sm:text-2xl font-black text-emerald-400 mt-1 tabular-nums" data-testid="calc-payback-value">{paybackYears} roka</p>
-                  <p className="text-[10px] text-slate-400 mt-0.5">životnosť panelov 25+ rokov</p>
+                  <p className="text-xs text-slate-300 font-medium">Odhadovaná návratnosť</p>
+                  <p className="text-xl sm:text-2xl font-black text-emerald-400 mt-1 tabular-nums" data-testid="calc-payback-value">{formattedPaybackYears} roka</p>
+                  <p className="text-[11px] text-slate-300 mt-0.5">životnosť panelov 25+ rokov</p>
                 </div>
 
                 {/* 5. Net Price After Subsidy */}
@@ -583,7 +598,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                   </div>
                   <div className="min-w-0">
                     <div className="text-xs font-bold text-white truncate">Solárne panely</div>
-                    <div className="text-[10px] text-slate-400 truncate">{recommendedKwp} kWp výkon</div>
+                    <div className="text-[11px] text-slate-300 truncate">{formattedRecommendedKwp} kWp výkon</div>
                   </div>
                 </div>
 
@@ -649,19 +664,19 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                   </div>
                 )}
 
-                {/* 6. Official Revision */}
+                {/* 6. Official Revision (distinct real switchboard photo from Wallbox) */}
                 <div className="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center gap-2.5">
                   <div className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-slate-800">
                     <SmartImage
-                      src="/realizacie/detail-zapojenie.jpg"
-                      alt="Zapojenie a ochranné prvky fotovoltického rozvádzača"
+                      src="/realizacie/detail-rozvadzac.jpg"
+                      alt="Detail elektrického rozvádzača s istiacimi a meracími prvkami pre revíziu OPOS"
                       sizes="40px"
                       className="object-cover"
                     />
                   </div>
                   <div className="min-w-0">
                     <div className="text-xs font-bold text-white truncate">Revízia OPOS</div>
-                    <div className="text-[10px] text-slate-400 truncate">§ 24 a distribúcia</div>
+                    <div className="text-[11px] text-slate-300 truncate">§ 24 a distribúcia</div>
                   </div>
                 </div>
 
@@ -682,7 +697,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                   </p>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
+                <form onSubmit={handleSubmit} noValidate className="space-y-4">
                   <h4 className="text-base font-bold text-white">
                     Získať nezáväznú ponuku &amp; obhliadku ZDARMA
                   </h4>
@@ -697,7 +712,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                         <span>{errorMsg}</span>
                       </div>
                       <div className="pl-6 flex flex-wrap gap-x-4 gap-y-1 text-rose-100 font-semibold">
-                        <a href={`tel:${COMPANY_DETAILS.contact.phoneClean}`} className="underline hover:text-amber-300">
+                        <a href={`tel:${COMPANY_DETAILS.contact.phoneClean}`} className="underline hover:text-amber-300 whitespace-nowrap">
                           {COMPANY_DETAILS.contact.phone}
                         </a>
                         <a href={`mailto:${COMPANY_DETAILS.contact.email}`} className="underline hover:text-amber-300">
@@ -709,7 +724,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
 
                   {/* Honeypot field for bot protection */}
                   <div className="hidden" aria-hidden="true" style={{ display: 'none', position: 'absolute', left: '-9999px' }}>
-                    <label htmlFor="calc_b_url">Leave blank</label>
+                    <label htmlFor="calc_b_url">Nechajte toto pole prázdne</label>
                     <input
                       id="calc_b_url"
                       type="text"
@@ -723,70 +738,78 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label htmlFor="calc-name" className="block text-xs font-semibold text-slate-400 mb-1">
-                        Meno a Priezvisko <span className="text-amber-400">*</span>
+                      <label htmlFor="calc-name" className="block text-xs font-semibold text-slate-200 mb-1">
+                        Meno a priezvisko <span className="text-amber-400">*</span>
                       </label>
                       <input
                         id="calc-name"
                         type="text"
                         required
+                        autoComplete="name"
                         placeholder="Ján Novák"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-base sm:text-sm text-white focus:outline-none focus:border-amber-400 transition-colors"
+                        className="w-full min-h-[48px] bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-base sm:text-sm text-white placeholder-slate-400 focus:border-amber-400 transition-colors"
                       />
                     </div>
                     <div>
-                      <label htmlFor="calc-phone" className="block text-xs font-semibold text-slate-400 mb-1">
+                      <label htmlFor="calc-phone" className="block text-xs font-semibold text-slate-200 mb-1">
                         Telefónne číslo <span className="text-amber-400">*</span>
                       </label>
                       <input
                         id="calc-phone"
                         type="tel"
                         required
-                        placeholder="+421 900 000 000"
+                        autoComplete="tel"
+                        placeholder="+421 900 123 456"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-base sm:text-sm text-white focus:outline-none focus:border-amber-400 transition-colors"
+                        className="w-full min-h-[48px] bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-base sm:text-sm text-white placeholder-slate-400 focus:border-amber-400 transition-colors"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label htmlFor="calc-email" className="block text-xs font-semibold text-slate-400 mb-1">E-mailová adresa</label>
+                      <label htmlFor="calc-email" className="block text-xs font-semibold text-slate-200 mb-1">
+                        E-mailová adresa <span className="font-normal text-slate-300">(nepovinné)</span>
+                      </label>
                       <input
                         id="calc-email"
                         type="email"
-                        placeholder="jan.novak@gmail.com"
+                        autoComplete="email"
+                        placeholder="jan.novak@priklad.sk"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-base sm:text-sm text-white focus:outline-none focus:border-amber-400 transition-colors"
+                        className="w-full min-h-[48px] bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-base sm:text-sm text-white placeholder-slate-400 focus:border-amber-400 transition-colors"
                       />
                     </div>
                     <div>
-                      <label htmlFor="calc-city" className="block text-xs font-semibold text-slate-400 mb-1">Mesto / Obec realizácie</label>
+                      <label htmlFor="calc-city" className="block text-xs font-semibold text-slate-200 mb-1">
+                        Mesto / Obec realizácie <span className="font-normal text-slate-300">(nepovinné)</span>
+                      </label>
                       <input
                         id="calc-city"
                         type="text"
+                        autoComplete="address-level2"
                         placeholder="napr. Martin, Žilina, Vrútky..."
                         value={city}
                         onChange={(e) => setCity(e.target.value)}
-                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-base sm:text-sm text-white focus:outline-none focus:border-amber-400 transition-colors"
+                        className="w-full min-h-[48px] bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-base sm:text-sm text-white placeholder-slate-400 focus:border-amber-400 transition-colors"
                       />
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-2.5 pt-1">
+                  <div className="flex items-start gap-2.5 pt-1 min-h-[44px]">
                     <input
                       type="checkbox"
                       id="gdpr-calc"
                       required
                       checked={gdprConsent}
                       onChange={(e) => setGdprConsent(e.target.checked)}
-                      className="w-4 h-4 mt-0.5 accent-amber-400 rounded cursor-pointer shrink-0"
+                      className="w-5 h-5 mt-0.5 accent-amber-400 rounded cursor-pointer shrink-0"
                     />
-                    <label htmlFor="gdpr-calc" className="text-xs text-slate-400 leading-tight cursor-pointer select-none">
+                    <label htmlFor="gdpr-calc" className="text-xs text-slate-300 leading-snug cursor-pointer select-none">
                       Súhlasím so spracovaním osobných údajov spoločnosťou Marvol s. r. o. podľa{' '}
                       <Link href="/ochrana-osobnych-udajov" target="_blank" className="text-amber-400 underline hover:text-amber-300">
                         Zásad GDPR

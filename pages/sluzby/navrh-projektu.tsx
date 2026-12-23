@@ -110,7 +110,7 @@ export default function NavrhProjektu() {
   const faqs = [
     {
       q: 'Prečo je 3D analýza zatienenia taká dôležitá pred montážou panelov?',
-      a: 'Aj malý lokálny tieň z komína, vikiera či susedného stromu na jedinom solárnom článku môže znížiť výkon celého stringu o 30 až 50%. Pri zložitejších strechách preto ponúkame možnosť fotometrickej 3D simulácie v PV*SOL, ktorá presne nasimuluje dráhu slnka počas celých 8 760 hodín v roku. Vďaka tomu panely umiestnime iba na nezatienené plochy alebo navrhneme výkonové optimizéry, čím ochránime vašu investíciu.',
+      a: 'Aj malý lokálny tieň z komína, vikiera či susedného stromu na jedinom solárnom článku môže znížiť výkon celého stringu o 30 až 50 %. Pri zložitejších strechách preto ponúkame možnosť fotometrickej 3D simulácie v PV*SOL, ktorá presne nasimuluje dráhu slnka počas celých 8 760 hodín v roku. Vďaka tomu panely umiestnime iba na nezatienené plochy alebo navrhneme výkonové optimizéry, čím ochránime vašu investíciu.',
     },
     {
       q: 'Aký je rozdiel medzi projektom pre rodinný dom a komerčnú firmu?',
@@ -188,15 +188,15 @@ export default function NavrhProjektu() {
       isSubpage={true}
     >
       {/* Breadcrumb Navigation */}
-      <nav aria-label="Breadcrumb" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2">
-        <ol className="flex items-center space-x-2 text-xs text-slate-400">
+      <nav aria-label="Breadcrumb" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-1">
+        <ol className="flex items-center space-x-2 text-xs text-slate-300">
           {breadcrumbs.map((item, index) => (
             <li key={item.href} className="flex items-center space-x-2">
-              {index > 0 && <span className="text-slate-600">/</span>}
+              {index > 0 && <span aria-hidden="true" className="text-slate-400">/</span>}
               {index === breadcrumbs.length - 1 ? (
-                <span className="text-amber-400 font-semibold">{item.name}</span>
+                <span aria-current="page" className="text-amber-400 font-semibold">{item.name}</span>
               ) : (
-                <Link href={item.href} className="hover:text-white transition-colors">
+                <Link href={item.href} className="inline-flex items-center min-h-[44px] py-1 hover:text-white transition-colors">
                   {item.name}
                 </Link>
               )}
@@ -248,18 +248,19 @@ export default function NavrhProjektu() {
               </div>
 
               {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row gap-4 pt-4">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3.5 pt-4">
                 <a
                   href="#dopyt"
-                  className="inline-flex items-center justify-center min-h-[44px] min-h-[48px] px-7 py-3.5 rounded-xl font-black text-slate-950 bg-amber-400 hover:bg-amber-300 text-center transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center min-h-[48px] px-6 py-3.5 rounded-xl font-black text-slate-950 bg-amber-400 hover:bg-amber-300 text-center transition-colors cursor-pointer whitespace-nowrap"
                 >
                   Nezáväzný dopyt na projekt
                 </a>
                 <a
                   href={`tel:${COMPANY_DETAILS.contact.phoneClean}`}
-                  className="inline-flex items-center justify-center min-h-[44px] min-h-[48px] px-7 py-3.5 rounded-xl font-bold text-white bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-center transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[48px] px-6 py-3.5 rounded-xl font-bold text-white bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-center transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  Zavolajte projektantovi: {COMPANY_DETAILS.contact.phone}
+                  <span>Zavolajte projektantovi:</span>
+                  <span className="whitespace-nowrap">{COMPANY_DETAILS.contact.phone}</span>
                 </a>
               </div>
             </div>
@@ -328,7 +329,7 @@ export default function NavrhProjektu() {
 
 
       {/* 4 Parameter Cards Section: Rozsah návrhu */}
-      <section id="parametre" className="py-20 bg-slate-950">
+      <section id="parametre" className="py-20 bg-slate-950 scroll-mt-32 sm:scroll-mt-36">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
             <span className="text-amber-400 text-xs font-semibold px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/20">
@@ -408,9 +409,9 @@ export default function NavrhProjektu() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {workflowSteps.map((step) => (
               <div key={step.step} className="bg-slate-950/60 border border-slate-800 rounded-2xl p-6 relative">
-                <div className="text-4xl font-black text-amber-400/30 mb-2">{step.step}</div>
+                <div className="text-4xl font-black text-amber-400 mb-2">{step.step}</div>
                 <h3 className="text-lg font-bold text-white mb-2">{step.title}</h3>
-                <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
+                <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
                   {step.description}
                 </p>
               </div>
@@ -465,7 +466,7 @@ export default function NavrhProjektu() {
                     id={`navrh-faq-btn-${idx}`}
                     aria-controls={`navrh-faq-panel-${idx}`}
                     onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                    className="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-white hover:text-amber-400 transition-colors focus:outline-none cursor-pointer"
+                    className="w-full min-h-[48px] p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-white hover:text-amber-400 transition-colors cursor-pointer"
                     aria-expanded={isOpen}
                   >
                     <span>{faq.q}</span>
@@ -494,7 +495,7 @@ export default function NavrhProjektu() {
       </section>
 
       {/* Lead Form Consultation Section */}
-      <section id="dopyt" className="py-20 bg-slate-900">
+      <section id="dopyt" className="py-20 bg-slate-900 scroll-mt-32 sm:scroll-mt-36">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
@@ -518,7 +519,7 @@ export default function NavrhProjektu() {
                   </div>
                   <div>
                     <div className="text-xs text-slate-400">Priamy kontakt na projektantov</div>
-                    <a href={`tel:${COMPANY_DETAILS.contact.phoneClean}`} className="inline-flex items-center min-h-[44px] min-h-[48px] py-2 text-white font-bold hover:text-amber-400 transition-colors">
+                    <a href={`tel:${COMPANY_DETAILS.contact.phoneClean}`} className="inline-flex items-center min-h-[48px] py-2 text-white font-bold hover:text-amber-400 transition-colors whitespace-nowrap">
                       {COMPANY_DETAILS.contact.phone}
                     </a>
                   </div>

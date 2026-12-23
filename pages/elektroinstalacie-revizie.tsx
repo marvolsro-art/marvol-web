@@ -27,7 +27,7 @@ export default function ElektroinstalacieRevizie() {
         'Priemyselné rozvody v káblových žľaboch a podlahových kanáloch',
         'Prípojky nízkeho napätia (NN) od uličnej skrine po elektromerový rozvádzač',
         'Prepojovanie záložných generátorov a automatických prepínačov sietí (ATS)',
-        '100% súlad s STN 33 2000 a požiarnymi predpismi',
+        '100 % súlad s STN 33 2000 a požiarnymi predpismi',
       ],
     },
     {
@@ -162,15 +162,15 @@ export default function ElektroinstalacieRevizie() {
       isSubpage={true}
     >
       {/* Breadcrumb Navigation */}
-      <nav aria-label="Breadcrumb" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2">
-        <ol className="flex items-center space-x-2 text-xs text-slate-400">
+      <nav aria-label="Breadcrumb" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-1">
+        <ol className="flex items-center space-x-2 text-xs text-slate-300">
           {breadcrumbs.map((item, index) => (
             <li key={item.href} className="flex items-center space-x-2">
-              {index > 0 && <span className="text-slate-600">/</span>}
+              {index > 0 && <span aria-hidden="true" className="text-slate-400">/</span>}
               {index === breadcrumbs.length - 1 ? (
-                <span className="text-amber-400 font-semibold">{item.name}</span>
+                <span aria-current="page" className="text-amber-400 font-semibold">{item.name}</span>
               ) : (
-                <Link href={item.href} className="hover:text-white transition-colors">
+                <Link href={item.href} className="inline-flex items-center min-h-[44px] py-1 hover:text-white transition-colors">
                   {item.name}
                 </Link>
               )}
@@ -211,9 +211,9 @@ export default function ElektroinstalacieRevizie() {
                   <div className="text-amber-400 font-black text-xl sm:text-2xl">CE & Atest</div>
                   <div className="text-slate-400 text-xs mt-0.5">Výroba rozvádzačov na kľúč</div>
                 </div>
-                <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5  col-span-2 sm:col-span-1">
-                  <div className="text-emerald-400 font-black text-xl sm:text-2xl">100% Platnosť</div>
-                  <div className="text-slate-400 text-xs mt-0.5">Pre kolaudáciu a úrady</div>
+                <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 col-span-2 sm:col-span-1">
+                  <div className="text-emerald-400 font-black text-xl sm:text-2xl">100 % Platnosť</div>
+                  <div className="text-slate-300 text-xs mt-0.5">Pre kolaudáciu a úrady</div>
                 </div>
               </div>
 
@@ -261,7 +261,7 @@ export default function ElektroinstalacieRevizie() {
                   <div className="absolute bottom-4 left-4 right-4 z-10 p-4 rounded-2xl bg-slate-950/95 border border-slate-800">
                     <div className="flex items-center justify-between text-xs text-slate-300">
                       <span className="font-bold text-white text-sm">Rozvádzače &amp; revízne merania</span>
-                      <span className="text-amber-400 font-bold">100% Kolaudácia</span>
+                      <span className="text-amber-400 font-bold">100 % Kolaudácia</span>
                     </div>
                     <p className="text-xs text-slate-400 mt-1">
                       Precízne zapojenie podľa STN noriem, kalibrované merania a okamžité odstránenie závad.
@@ -296,7 +296,7 @@ export default function ElektroinstalacieRevizie() {
       </section>
 
       {/* Service Offerings Grid */}
-      <section id="sluzby-elektro" className="py-20 bg-slate-950 ">
+      <section id="sluzby-elektro" className="py-20 bg-slate-950 scroll-mt-32 sm:scroll-mt-36">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
@@ -438,7 +438,7 @@ export default function ElektroinstalacieRevizie() {
                     id={`elektro-faq-btn-${idx}`}
                     aria-controls={`elektro-faq-panel-${idx}`}
                     onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                    className="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-white hover:text-amber-400 transition-colors focus:outline-none cursor-pointer"
+                    className="w-full min-h-[48px] p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-white hover:text-amber-400 transition-colors cursor-pointer"
                     aria-expanded={isOpen}
                   >
                     <span>{faq.q}</span>
@@ -461,7 +461,7 @@ export default function ElektroinstalacieRevizie() {
       </section>
 
       {/* Lead Form Consultation Section */}
-      <section id="dopyt" className="py-20 bg-slate-900">
+      <section id="dopyt" className="py-20 bg-slate-900 scroll-mt-32 sm:scroll-mt-36">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
@@ -484,8 +484,8 @@ export default function ElektroinstalacieRevizie() {
                     <Phone className="w-4 h-4 text-amber-400" />
                   </div>
                   <div>
-                    <div className="text-xs text-slate-400">Priamy kontakt na technika</div>
-                    <a href={`tel:${COMPANY_DETAILS.contact.phoneClean}`} className="text-white font-bold hover:text-amber-400">
+                    <div className="text-xs text-slate-300">Priamy kontakt na technika</div>
+                    <a href={`tel:${COMPANY_DETAILS.contact.phoneClean}`} className="inline-flex items-center min-h-[44px] text-white font-bold hover:text-amber-400 whitespace-nowrap">
                       {COMPANY_DETAILS.contact.phone}
                     </a>
                   </div>
@@ -496,8 +496,8 @@ export default function ElektroinstalacieRevizie() {
                     <Mail className="w-4 h-4 text-amber-400" />
                   </div>
                   <div>
-                    <div className="text-xs text-slate-400">E-mail pre projektovú dokumentáciu</div>
-                    <a href={`mailto:${COMPANY_DETAILS.contact.email}`} className="text-white font-bold hover:text-amber-400">
+                    <div className="text-xs text-slate-300">E-mail pre projektovú dokumentáciu</div>
+                    <a href={`mailto:${COMPANY_DETAILS.contact.email}`} className="inline-flex items-center min-h-[44px] text-white font-bold hover:text-amber-400">
                       {COMPANY_DETAILS.contact.email}
                     </a>
                   </div>

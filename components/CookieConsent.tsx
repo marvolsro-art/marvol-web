@@ -1,17 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { CookieIcon, ShieldIcon, CheckIcon } from '@/components/icons';
-import { updateGtagConsent } from '@/lib/gtag';
+import { CookieIcon, ShieldIcon } from '@/components/icons';
+import {
+  COOKIE_CONSENT_STORAGE_KEY,
+  type StoredCookieConsent,
+  clearAnalyticsCookies,
+  readValidCookieConsent,
+  setAnalyticsDisabledFlag,
+  updateGtagConsent,
+} from '@/lib/gtag';
 
-export interface CookiePreferences {
-  necessary: true;
-  preferences: boolean;
-  analytics: boolean;
-  marketing: boolean;
-  consentId: string;
-  version: string;
-  updatedAt: string;
-}
+export type CookiePreferences = StoredCookieConsent;
 
 export interface CookieDeclaration {
   name: string;
@@ -71,7 +70,6 @@ export const COOKIE_DECLARATIONS: CookieDeclaration[] = [
   },
 ];
 
-const STORAGE_KEY = 'marvol_cookie_consent';
 const POLICY_VERSION = 'v2.0';
 
 function generateConsentId(): string {
@@ -107,7 +105,6 @@ export const CookieConsent: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
   const [showCookieTable, setShowCookieTable] = useState(false);
-  const [hideFloatingTrigger, setHideFloatingTrigger] = useState(false);
 
   // Preference state
   const [preferences, setPreferences] = useState(false);
@@ -119,31 +116,24 @@ export const CookieConsent: React.FC = () => {
   useEffect(() => {
     setMounted(true);
 
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored) {
-        const parsed: CookiePreferences = JSON.parse(stored);
-        const allowPreferences = Boolean(parsed.preferences);
-        const allowAnalytics = Boolean(parsed.analytics);
-        const allowMarketing = Boolean(parsed.marketing);
+    const validStored = readValidCookieConsent();
+    if (validStored) {
+      setPreferences(validStored.preferences);
+      setAnalytics(validStored.analytics);
+      setMarketing(validStored.marketing);
+      setCurrentConsentId(validStored.consentId);
+      setCurrentUpdatedAt(validStored.updatedAt);
 
-        setPreferences(allowPreferences);
-        setAnalytics(allowAnalytics);
-        setMarketing(allowMarketing);
-        setCurrentConsentId(parsed.consentId || '');
-        setCurrentUpdatedAt(parsed.updatedAt || '');
-
-        updateGtagConsent({
-          preferences: allowPreferences,
-          analytics: allowAnalytics,
-          marketing: allowMarketing,
-        });
-        setIsOpen(false);
-      } else {
-        // No consent recorded yet -> open banner
-        setIsOpen(true);
-      }
-    } catch {
+      updateGtagConsent({
+        preferences: validStored.preferences,
+        analytics: validStored.analytics,
+        marketing: validStored.marketing,
+      });
+      setIsOpen(false);
+    } else {
+      // Missing or expired (>12 months) consent -> ensure analytics disabled & open banner
+      setAnalyticsDisabledFlag(true);
+      clearAnalyticsCookies();
       setIsOpen(true);
     }
 
@@ -156,34 +146,17 @@ export const CookieConsent: React.FC = () => {
     return () => window.removeEventListener('openCookieSettings', handleOpen);
   }, []);
 
-  // Hide the floating desktop cookie pill whenever interactive forms, calculator, CTAs, or footer occupy the bottom edge
+  // Broadcast banner open/close state so MobileStickyBar hides while cookie banner is visible
   useEffect(() => {
-    if (!mounted || typeof window === 'undefined') return;
-
-    const checkOverlap = () => {
-      const vh = window.innerHeight;
-      const pillTop = vh - 72;
-      const targets = document.querySelectorAll(
-        '#kalkulacka, #kontakt, #dopyt, [data-ui="footer"], form'
-      );
-      let overlaps = false;
-      targets.forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < vh && rect.bottom > pillTop) {
-          overlaps = true;
-        }
-      });
-      setHideFloatingTrigger(overlaps);
-    };
-
-    checkOverlap();
-    window.addEventListener('scroll', checkOverlap, { passive: true });
-    window.addEventListener('resize', checkOverlap, { passive: true });
+    if (!mounted || typeof document === 'undefined') return;
+    document.documentElement.dataset.cookieBannerOpen = isOpen ? 'true' : 'false';
+    window.dispatchEvent(
+      new CustomEvent('marvolCookieBannerVisibility', { detail: { open: isOpen } })
+    );
     return () => {
-      window.removeEventListener('scroll', checkOverlap);
-      window.removeEventListener('resize', checkOverlap);
+      delete document.documentElement.dataset.cookieBannerOpen;
     };
-  }, [mounted]);
+  }, [mounted, isOpen]);
 
   const savePreferences = (
     allowPreferences: boolean,
@@ -205,7 +178,7 @@ export const CookieConsent: React.FC = () => {
     };
 
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(newPreferences));
+      localStorage.setItem(COOKIE_CONSENT_STORAGE_KEY, JSON.stringify(newPreferences));
       updateGtagConsent({
         preferences: allowPreferences,
         analytics: allowAnalytics,
@@ -226,7 +199,6 @@ export const CookieConsent: React.FC = () => {
     setIsOpen(false);
     setShowDetails(false);
 
-    // Send audit log for telecommunication and GDPR compliance proof
     sendConsentAudit(consentId, action, {
       necessary: true,
       preferences: allowPreferences,
@@ -249,8 +221,9 @@ export const CookieConsent: React.FC = () => {
 
   const handleRevokeConsent = () => {
     try {
-      localStorage.removeItem(STORAGE_KEY);
-      // Deny everything in Google Consent Mode
+      localStorage.removeItem(COOKIE_CONSENT_STORAGE_KEY);
+      localStorage.removeItem('marvol_calc_state');
+      clearAnalyticsCookies();
       updateGtagConsent({
         preferences: false,
         analytics: false,
@@ -278,271 +251,282 @@ export const CookieConsent: React.FC = () => {
     setIsOpen(true);
   };
 
-  if (!mounted) return null;
+  if (!mounted || !isOpen) return null;
 
   return (
-    <>
-      {/* 1. Persistent Floating Re-open Button (Desktop only; mobile uses Footer button so nothing overlaps sticky bar/CTAs; auto-hides over calculator/forms/footer) */}
-      {!isOpen && !hideFloatingTrigger && (
-        <button
-          type="button"
-          data-ui="cookie-floating-btn"
-          onClick={() => {
-            setShowDetails(true);
-            setIsOpen(true);
-          }}
-          className="hidden sm:flex fixed bottom-4 left-4 z-40 px-3 py-2 rounded-full bg-slate-900/95 hover:bg-slate-800 text-slate-200 hover:text-amber-400 border border-slate-700/90 items-center gap-2 text-xs font-semibold transition-colors duration-200 cursor-pointer group"
-          title="Upraviť nastavenia cookies a súhlasov"
-          aria-label="Nastavenia cookies"
-        >
-          <div className="w-5 h-5 rounded-full bg-amber-400/10 flex items-center justify-center text-amber-400 group-hover:rotate-12 transition-transform">
-            <CookieIcon className="w-3.5 h-3.5" />
+    <div
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="cookie-banner-title"
+      data-ui="cookie-banner"
+      className="fixed bottom-[max(0.5rem,env(safe-area-inset-bottom,0px))] sm:bottom-6 left-2.5 right-2.5 sm:left-auto sm:right-6 sm:max-w-lg md:max-w-xl z-50 animate-in fade-in slide-in-from-bottom-5 duration-300"
+    >
+      <div
+        data-ui="dialog"
+        className="bg-slate-900/98 backdrop-blur-md border border-slate-700/90 rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 text-left text-slate-200 shadow-2xl max-h-[78dvh] overflow-y-auto"
+      >
+        {/* Compact Header */}
+        <div className="flex items-start gap-2.5 sm:gap-3 mb-2.5 sm:mb-3.5">
+          <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-400 shrink-0 mt-0.5">
+            <CookieIcon className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
-          <span>Nastavenia cookies</span>
-        </button>
-      )}
+          <div className="min-w-0">
+            <h2 id="cookie-banner-title" className="text-[13px] sm:text-base font-black text-white leading-snug">
+              Nastavenia súborov cookies &amp; GDPR
+            </h2>
+            <p className="text-[11px] sm:text-xs text-slate-300 mt-0.5 sm:mt-1 leading-snug sm:leading-relaxed">
+              Používame nevyhnutné cookies na chod webu a s vaším súhlasom aj analytické a preferenčné cookies (§ 109 ods. 8 zák. č. 452/2021 Z. z.).
+            </p>
+          </div>
+        </div>
 
-      {/* 2. Main Cookie Consent Dialog / Banner */}
-      {isOpen && (
-        <div
-          role="dialog"
-          aria-modal="false"
-          aria-labelledby="cookie-banner-title"
-          className="fixed bottom-20 sm:bottom-6 left-3 right-3 sm:left-auto sm:right-6 sm:max-w-lg md:max-w-xl z-50 animate-in fade-in slide-in-from-bottom-5 duration-300"
-        >
-          <div data-ui="dialog" className="bg-slate-900 border border-slate-700/90 rounded-2xl sm:rounded-3xl p-5 sm:p-6 text-left text-slate-200 shadow-2xl max-h-[80vh] overflow-y-auto">
-            
-            {/* Header */}
-            <div className="flex items-start gap-3.5 mb-3.5">
-              <div className="w-10 h-10 rounded-xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-400 shrink-0">
-                <CookieIcon className="w-5 h-5" />
-              </div>
-              <div>
-                <h2 id="cookie-banner-title" className="text-sm sm:text-base font-black text-white">
-                  Nastavenia súborov cookies &amp; GDPR
-                </h2>
-                <p className="text-xs text-slate-300 mt-1 leading-relaxed">
-                  Tento web používa nevyhnutné súbory cookies na zabezpečenie funkčnosti a bezpečnosti. S vaším slobodným súhlasom využívame aj analytické a preferenčné cookies v súlade s § 109 ods. 8 Zákona o elektronických komunikáciách č. 452/2021 Z. z.
+        {/* Detailed Categories and Cookie Table (When expanded) */}
+        {showDetails && (
+          <div className="space-y-3 pt-3 pb-2 border-t border-slate-800 text-xs"> {/* taste-skill-ignore */}
+            {/* 1. Necessary (Always on) */}
+            <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center justify-between gap-3">
+              <div className="space-y-0.5">
+                <label htmlFor="cookie-necessary" className="flex items-center gap-1.5 font-bold text-white flex-wrap">
+                  <ShieldIcon className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <span>1. Nevyhnutné cookies (Technické)</span>
+                  <span className="text-[10px] text-emerald-400 uppercase tracking-wider font-extrabold bg-emerald-500/10 px-1.5 py-0.5 rounded">
+                    Vždy aktívne
+                  </span>
+                </label>
+                <p className="text-[11px] text-slate-300">
+                  Potrebné pre bezpečný chod webu, ochranu pred botmi a uloženie voľby súhlasu (12 mesiacov).
                 </p>
               </div>
+              <input
+                id="cookie-necessary"
+                type="checkbox"
+                checked={true}
+                disabled
+                className="w-5 h-5 rounded text-amber-400 bg-slate-800 border-slate-700 opacity-60 cursor-not-allowed shrink-0"
+              />
             </div>
 
-            {/* Detailed Categories and Cookie List (When expanded) */}
-            {showDetails && (
-              <div className="space-y-3.5 pt-3 pb-2 border-t border-slate-800 text-xs"> {/* taste-skill-ignore */}
-                
-                {/* 1. Necessary (Always on) */}
-                <div className="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center justify-between gap-3">
-                  <div className="space-y-0.5">
-                    <div className="flex items-center gap-1.5 font-bold text-white">
-                      <ShieldIcon className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                      <span>1. Nevyhnutné cookies (Technické)</span>
-                      <span className="text-[10px] text-emerald-400 uppercase tracking-wider font-extrabold ml-1 bg-emerald-500/10 px-1.5 py-0.5 rounded">
-                        Vždy aktívne
-                      </span>
-                    </div>
-                    <p className="text-[11px] text-slate-400">
-                      Potrebné pre bezpečný chod webu, ochranu pred botmi a uloženie voľby súhlasu. Tieto cookies nemožno vypnúť.
-                    </p>
-                  </div>
-                  <input
-                    type="checkbox"
-                    checked={true}
-                    disabled
-                    aria-label="Nevyhnutné cookies sú vždy aktívne"
-                    className="w-4 h-4 rounded text-amber-400 bg-slate-800 border-slate-700 opacity-60 cursor-not-allowed"
-                  />
-                </div>
-
-                {/* 2. Preferences */}
-                <label className="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center justify-between gap-3 cursor-pointer hover:border-slate-700 transition-colors">
-                  <div className="space-y-0.5">
-                    <span className="font-bold text-white block">2. Preferenčné cookies (Funkčné)</span>
-                    <p className="text-[11px] text-slate-400">
-                      Umožňujú zapamätať si vaše zvolené hodnoty a prepočty v solárnej kalkulačke pri prechádzaní webom.
-                    </p>
-                  </div>
-                  <input
-                    type="checkbox"
-                    checked={preferences}
-                    onChange={(e) => setPreferences(e.target.checked)}
-                    className="w-4 h-4 rounded text-amber-400 focus:ring-amber-400 bg-slate-800 border-slate-700 cursor-pointer"
-                  />
-                </label>
-
-                {/* 3. Analytics */}
-                <label className="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center justify-between gap-3 cursor-pointer hover:border-slate-700 transition-colors">
-                  <div className="space-y-0.5">
-                    <span className="font-bold text-white block">3. Analytické cookies (Štatistické)</span>
-                    <p className="text-[11px] text-slate-400">
-                      Anonymné meranie návštevnosti (GA4) bez sledovania identity, slúžiace na zrýchlenie a skvalitnenie obsahu webu.
-                    </p>
-                  </div>
-                  <input
-                    type="checkbox"
-                    checked={analytics}
-                    onChange={(e) => setAnalytics(e.target.checked)}
-                    className="w-4 h-4 rounded text-amber-400 focus:ring-amber-400 bg-slate-800 border-slate-700 cursor-pointer"
-                  />
-                </label>
-
-                {/* 4. Marketing */}
-                <label className="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center justify-between gap-3 cursor-pointer hover:border-slate-700 transition-colors">
-                  <div className="space-y-0.5">
-                    <span className="font-bold text-white block">4. Marketingové cookies</span>
-                    <p className="text-[11px] text-slate-400">
-                      Umožňujú vyhodnotiť efektivitu online kampaní a zobraziť relevantné informácie o dotáciách.
-                    </p>
-                  </div>
-                  <input
-                    type="checkbox"
-                    checked={marketing}
-                    onChange={(e) => setMarketing(e.target.checked)}
-                    className="w-4 h-4 rounded text-amber-400 focus:ring-amber-400 bg-slate-800 border-slate-700 cursor-pointer"
-                  />
-                </label>
-
-                {/* Expandable Table of Specific Cookies */}
-                <div className="pt-1">
-                  <button
-                    type="button"
-                    onClick={() => setShowCookieTable(!showCookieTable)}
-                    className="w-full text-left text-xs font-semibold text-amber-400 hover:text-amber-300 flex items-center justify-between py-2 px-3 bg-slate-950/60 rounded-xl border border-slate-800 transition-colors cursor-pointer"
-                  >
-                    <span>Zobraziť detailný zoznam konkrétnych cookies ({COOKIE_DECLARATIONS.length} položiek)</span>
-                    <span className="text-xs">{showCookieTable ? '▲ Skryť' : '▼ Rozbaliť'}</span>
-                  </button>
-
-                  {showCookieTable && (
-                    <div className="mt-2 space-y-2 max-h-48 overflow-y-auto pr-1">
-                      {COOKIE_DECLARATIONS.map((cookie) => (
-                        <div key={cookie.name} className="p-2.5 rounded-lg bg-slate-950/90 border border-slate-800/80 text-[11px] space-y-1">
-                          <div className="flex items-center justify-between">
-                            <span className="font-semibold text-amber-300">{cookie.name}</span>
-                            <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-semibold">
-                              {cookie.categoryLabel}
-                            </span>
-                          </div>
-                          <p className="text-slate-400 leading-snug">{cookie.purpose}</p>
-                          <div className="flex items-center justify-between text-[10px] text-slate-400 pt-1">
-                            <span>Poskytovateľ: {cookie.provider}</span>
-                            <span>Expirácia: {cookie.duration}</span>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-
-                {/* Consent Audit ID Display for Verification */}
-                {currentConsentId && (
-                  <div className="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/60 text-[10px] text-slate-400 space-y-0.5">
-                    <p className="truncate">
-                      <span className="font-semibold text-slate-300">ID vášho súhlasu:</span> {currentConsentId}
-                    </p>
-                    {currentUpdatedAt && (
-                      <p>
-                        <span className="font-semibold text-slate-300">Dátum zaznamenania:</span>{' '}
-                        {new Date(currentUpdatedAt).toLocaleString('sk-SK')} (verzia {POLICY_VERSION})
-                      </p>
-                    )}
-                  </div>
-                )}
-
-                <div className="text-[11px] text-slate-400 pt-1">
-                  Kompletné informácie nájdete v{' '}
-                  <Link
-                    href="/ochrana-osobnych-udajov"
-                    className="text-amber-400 hover:underline font-semibold"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    Zásadách ochrany osobných údajov a cookies
-                  </Link>.
-                </div>
+            {/* 2. Preferences */}
+            <label
+              htmlFor="cookie-preferences"
+              className="p-3 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center justify-between gap-3 cursor-pointer hover:border-slate-700 transition-colors"
+            >
+              <div className="space-y-0.5">
+                <span className="font-bold text-white block">2. Preferenčné cookies (Funkčné)</span>
+                <p className="text-[11px] text-slate-300">
+                  Umožňujú zapamätať si vaše zvolené hodnoty v solárnej kalkulačke pri prechádzaní webom.
+                </p>
               </div>
-            )}
+              <input
+                id="cookie-preferences"
+                type="checkbox"
+                checked={preferences}
+                onChange={(e) => setPreferences(e.target.checked)}
+                className="w-5 h-5 rounded text-amber-400 bg-slate-800 border-slate-700 cursor-pointer shrink-0"
+              />
+            </label>
 
-            {/* Action Buttons */}
-            <div className="pt-3 border-t border-slate-800/80"> {/* taste-skill-ignore */}
-              
-              {!showDetails ? (
-                /* Primary Equal-Weight Decision Layout (Strict Anti-Dark Pattern) */
-                <div className="space-y-2.5">
-                  <div className="grid grid-cols-2 gap-2.5">
-                    <button
-                      type="button"
-                      onClick={handleRejectAll}
-                      className="min-h-[44px] py-2.5 px-3 sm:px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-bold border border-slate-700 transition-colors flex items-center justify-center text-center cursor-pointer active:scale-[0.98]"
-                    >
-                      Odmietnuť všetky
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleAcceptAll}
-                      className="min-h-[44px] py-2.5 px-3 sm:px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-black border border-amber-400 transition-colors flex items-center justify-center text-center cursor-pointer active:scale-[0.98]"
-                    >
-                      Prijať všetky
-                    </button>
-                  </div>
+            {/* 3. Analytics */}
+            <label
+              htmlFor="cookie-analytics"
+              className="p-3 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center justify-between gap-3 cursor-pointer hover:border-slate-700 transition-colors"
+            >
+              <div className="space-y-0.5">
+                <span className="font-bold text-white block">3. Analytické cookies (Štatistické)</span>
+                <p className="text-[11px] text-slate-300">
+                  Anonymné meranie návštevnosti (GA4 a Vercel Analytics) načítané výlučne po vašom súhlase.
+                </p>
+              </div>
+              <input
+                id="cookie-analytics"
+                type="checkbox"
+                checked={analytics}
+                onChange={(e) => setAnalytics(e.target.checked)}
+                className="w-5 h-5 rounded text-amber-400 bg-slate-800 border-slate-700 cursor-pointer shrink-0"
+              />
+            </label>
 
-                  <div className="text-center pt-0.5">
-                    <button
-                      type="button"
-                      onClick={() => setShowDetails(true)}
-                      className="text-xs text-slate-400 hover:text-amber-400 font-semibold underline underline-offset-4 py-1 px-2 cursor-pointer transition-colors"
-                    >
-                      Prispôsobiť nastavenia a zobraziť zoznam cookies →
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                /* Detailed Category Management Action Bar */
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setShowDetails(false)}
-                      className="text-xs text-slate-400 hover:text-white font-semibold py-2 px-2.5 rounded-lg border border-slate-800 bg-slate-950 cursor-pointer"
-                    >
-                      ← Návrat
-                    </button>
-                    {currentConsentId && (
-                      <button
-                        type="button"
-                        onClick={handleRevokeConsent}
-                        className="text-xs text-rose-400 hover:text-rose-300 font-semibold py-2 px-2.5 rounded-lg border border-rose-900/40 bg-rose-950/20 hover:bg-rose-950/40 cursor-pointer transition-colors"
-                        title="Vymaže uložený súhlas z prehliadača"
-                      >
-                        Odvolať súhlas
-                      </button>
-                    )}
-                  </div>
+            {/* 4. Marketing */}
+            <label
+              htmlFor="cookie-marketing"
+              className="p-3 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center justify-between gap-3 cursor-pointer hover:border-slate-700 transition-colors"
+            >
+              <div className="space-y-0.5">
+                <span className="font-bold text-white block">4. Marketingové cookies</span>
+                <p className="text-[11px] text-slate-300">
+                  Umožňujú vyhodnotiť efektivitu online kampaní a zobraziť relevantné informácie o dotáciách.
+                </p>
+              </div>
+              <input
+                id="cookie-marketing"
+                type="checkbox"
+                checked={marketing}
+                onChange={(e) => setMarketing(e.target.checked)}
+                className="w-5 h-5 rounded text-amber-400 bg-slate-800 border-slate-700 cursor-pointer shrink-0"
+              />
+            </label>
 
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={handleSaveCustom}
-                      className="flex-1 sm:flex-none min-h-[40px] py-2 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold border border-slate-700 transition-colors cursor-pointer"
+            {/* Expandable Scrollable Table of Specific Cookies */}
+            <div className="pt-1">
+              <button
+                type="button"
+                aria-expanded={showCookieTable}
+                aria-controls="cookie-declarations-table"
+                onClick={() => setShowCookieTable(!showCookieTable)}
+                className="w-full min-h-[44px] text-left text-xs font-semibold text-amber-400 hover:text-amber-300 flex items-center justify-between gap-2 py-2.5 px-3 bg-slate-950/60 rounded-xl border border-slate-800 transition-colors cursor-pointer"
+              >
+                <span>Zoznam konkrétnych cookies ({COOKIE_DECLARATIONS.length} položiek)</span>
+                <span className="text-xs shrink-0">{showCookieTable ? '▲ Skryť' : '▼ Rozbaliť'}</span>
+              </button>
+
+              {showCookieTable && (
+                <div id="cookie-declarations-table" className="mt-2 space-y-1.5">
+                  <p className="sm:hidden text-[11px] text-amber-400 font-medium flex items-center justify-end gap-1">
+                    <span>Posuňte tabuľku vodorovne</span>
+                    <span aria-hidden="true">→</span>
+                  </p>
+                  <div className="relative rounded-xl border border-slate-800 bg-slate-950/90 overflow-hidden">
+                    <div
+                      role="region"
+                      aria-label="Tabuľka deklarovaných cookies"
+                      tabIndex={0}
+                      className="overflow-x-auto max-h-48 overflow-y-auto overscroll-contain"
                     >
-                      Uložiť vybrané
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleAcceptAll}
-                      className="flex-1 sm:flex-none min-h-[40px] py-2 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black border border-amber-400 transition-colors cursor-pointer"
-                    >
-                      Prijať všetky
-                    </button>
+                      <table className="w-full min-w-[520px] text-left text-[11px] border-collapse">
+                        <thead>
+                          <tr className="border-b border-slate-800 bg-slate-900 text-slate-200 font-bold">
+                            <th className="p-2.5">Názov</th>
+                            <th className="p-2.5">Kategória</th>
+                            <th className="p-2.5">Poskytovateľ</th>
+                            <th className="p-2.5">Expirácia</th>
+                            <th className="p-2.5">Účel</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-800/70 text-slate-300">
+                          {COOKIE_DECLARATIONS.map((cookie) => (
+                            <tr key={cookie.name}>
+                              <td className="p-2.5 font-mono font-bold text-amber-300 whitespace-nowrap">{cookie.name}</td>
+                              <td className="p-2.5 font-semibold text-emerald-400 whitespace-nowrap">{cookie.categoryLabel}</td>
+                              <td className="p-2.5 whitespace-nowrap">{cookie.provider}</td>
+                              <td className="p-2.5 whitespace-nowrap">{cookie.duration}</td>
+                              <td className="p-2.5 min-w-[180px] leading-snug">{cookie.purpose}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none sm:hidden absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-slate-950/95 to-transparent"
+                    />
                   </div>
                 </div>
               )}
-
             </div>
 
+            {/* Consent Audit ID Display */}
+            {currentConsentId && (
+              <div className="p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/60 text-[11px] text-slate-300 space-y-0.5">
+                <p className="truncate">
+                  <span className="font-semibold text-white">ID vášho súhlasu:</span> {currentConsentId}
+                </p>
+                {currentUpdatedAt && (
+                  <p>
+                    <span className="font-semibold text-white">Dátum zaznamenania:</span>{' '}
+                    {new Date(currentUpdatedAt).toLocaleString('sk-SK')} (platnosť 12 mesiacov, {POLICY_VERSION})
+                  </p>
+                )}
+              </div>
+            )}
+
+            <div className="text-[11px] text-slate-300 pt-1">
+              Podrobnosti nájdete v{' '}
+              <Link
+                href="/ochrana-osobnych-udajov"
+                className="text-amber-400 hover:underline font-semibold"
+                onClick={() => setIsOpen(false)}
+              >
+                Zásadách ochrany osobných údajov a cookies
+              </Link>
+              .
+            </div>
           </div>
+        )}
+
+        {/* Action Buttons */}
+        <div className="pt-2.5 border-t border-slate-800/80"> {/* taste-skill-ignore */}
+          {!showDetails ? (
+            <div className="space-y-1.5">
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={handleRejectAll}
+                  className="min-h-[44px] py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-bold border border-slate-700 transition-colors flex items-center justify-center text-center cursor-pointer active:scale-[0.98]"
+                >
+                  Odmietnuť všetky
+                </button>
+                <button
+                  type="button"
+                  onClick={handleAcceptAll}
+                  className="min-h-[44px] py-2 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-black border border-amber-400 transition-colors flex items-center justify-center text-center cursor-pointer active:scale-[0.98]"
+                >
+                  Prijať všetky
+                </button>
+              </div>
+
+              <div className="text-center">
+                <button
+                  type="button"
+                  onClick={() => setShowDetails(true)}
+                  className="min-h-[36px] sm:min-h-[40px] inline-flex items-center justify-center text-[11px] sm:text-xs text-slate-300 hover:text-amber-400 font-semibold underline underline-offset-4 py-1 px-2 cursor-pointer transition-colors"
+                >
+                  Prispôsobiť nastavenia a zoznam cookies →
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setShowDetails(false)}
+                  className="min-h-[44px] text-xs text-slate-300 hover:text-white font-semibold py-2 px-3 rounded-xl border border-slate-800 bg-slate-950 cursor-pointer"
+                >
+                  ← Návrat
+                </button>
+                {currentConsentId && (
+                  <button
+                    type="button"
+                    onClick={handleRevokeConsent}
+                    className="min-h-[44px] text-xs text-rose-300 hover:text-rose-200 font-semibold py-2 px-3 rounded-xl border border-rose-800/60 bg-rose-950/30 hover:bg-rose-950/50 cursor-pointer transition-colors"
+                    title="Vymaže uložený súhlas aj analytické cookies z prehliadača"
+                  >
+                    Odvolať súhlas
+                  </button>
+                )}
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleSaveCustom}
+                  className="flex-1 sm:flex-none min-h-[44px] py-2 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold border border-slate-700 transition-colors cursor-pointer"
+                >
+                  Uložiť vybrané
+                </button>
+                <button
+                  type="button"
+                  onClick={handleAcceptAll}
+                  className="flex-1 sm:flex-none min-h-[44px] py-2 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black border border-amber-400 transition-colors cursor-pointer"
+                >
+                  Prijať všetky
+                </button>
+              </div>
+            </div>
+          )}
         </div>
-      )}
-    </>
+      </div>
+    </div>
   );
 };
 

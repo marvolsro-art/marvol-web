@@ -329,13 +329,19 @@ export const SolarEnergyFlowSection: React.FC = () => {
 
         {/* Architectural SVG Energy Circuit */}
         <div className="bg-slate-900 rounded-2xl p-4 sm:p-7">
-          {/* Keep circuit diagram visible while scrolling through the 4 stages on mobile */}
-          <div className="sticky top-[74px] z-20 bg-slate-900 -mx-4 px-4 pt-2 pb-3 mb-2 border-b border-slate-800/70 md:static md:mx-0 md:px-0 md:pt-0 md:pb-0 md:mb-0 md:border-b-0">
-            <div className="flex items-center justify-between gap-4 pb-3 mb-3 text-xs sm:text-sm">
+          {/* Keep circuit diagram visible below fixed header while scrolling through the 4 stages on mobile */}
+          <div
+            data-ui="energy-flow-sticky"
+            className="sticky top-[var(--header-height,120px)] z-20 bg-slate-900 -mx-4 px-4 pt-2.5 pb-3 mb-2 border-b border-slate-800/70 md:static md:mx-0 md:px-0 md:pt-0 md:pb-0 md:mb-0 md:border-b-0"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 pb-2.5 mb-2.5 text-xs sm:text-sm">
               <span className="font-semibold text-slate-200">
                 Tok fotovoltickej energie (DC → AC → LiFePO4 → Dom)
               </span>
-              <span className="font-bold text-emerald-400 tabular-nums shrink-0">
+              <span
+                data-testid="battery-charge-indicator"
+                className="font-bold text-emerald-400 tabular-nums shrink-0 whitespace-nowrap"
+              >
                 Nabitie batérie: {chargePercent} %
               </span>
             </div>

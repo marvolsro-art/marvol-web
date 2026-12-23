@@ -63,6 +63,39 @@ body {
   }
 }
 
+/* Ensure anchor jumps always clear the fixed header */
+[id] {
+  scroll-margin-top: calc(var(--header-height, 124px) + 1rem);
+}
+
+/* Hide mobile sticky bar whenever the cookie consent banner is open */
+[data-cookie-banner-open="true"] [data-ui="mobile-sticky-bar"] {
+  display: none !important;
+}
+
+/* WCAG AA accessible placeholder contrast (>= 7.5:1 on slate-950, >= 6.6:1 on slate-900) */
+input::placeholder,
+textarea::placeholder {
+  color: #94a3b8;
+  opacity: 1;
+}
+
+/* Global visible keyboard focus indicator (WCAG 2.4.7 & 2.4.11) */
+a:focus-visible,
+button:focus-visible,
+input:not(.marvol-range):focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[role="button"]:focus-visible,
+[role="tab"]:focus-visible,
+[role="switch"]:focus-visible,
+[role="menuitem"]:focus-visible,
+[tabindex]:not([tabindex="-1"]):not([role="slider"]):focus-visible {
+  outline: 2px solid #fbbf24 !important;
+  outline-offset: 2px;
+}
+
 /* Touch manipulation: removes 300ms tap delay on mobile devices */
 button,
 a,
@@ -119,11 +152,16 @@ textarea,
 
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-in-panel,
-  .animate-marvol-shimmer,
+  .animate-marvol-shimmer {
+    animation: none !important;
+    transform: none !important;
+  }
   .animate-marquee,
   .animate-marquee-reverse {
     animation: none !important;
     transform: none !important;
+    width: 100% !important;
+    display: block !important;
   }
   html {
     scroll-behavior: auto;

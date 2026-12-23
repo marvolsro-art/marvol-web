@@ -87,15 +87,15 @@ export default function KontaktPage() {
       isSubpage={true}
     >
       {/* Breadcrumb Navigation */}
-      <nav aria-label="Breadcrumb" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2">
-        <ol className="flex items-center space-x-2 text-xs text-slate-400">
+      <nav aria-label="Breadcrumb" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-1">
+        <ol className="flex items-center space-x-2 text-xs text-slate-300">
           {breadcrumbs.map((item, index) => (
             <li key={item.href} className="flex items-center space-x-2">
-              {index > 0 && <span className="text-slate-600">/</span>}
+              {index > 0 && <span aria-hidden="true" className="text-slate-400">/</span>}
               {index === breadcrumbs.length - 1 ? (
-                <span className="text-amber-400 font-semibold">{item.name}</span>
+                <span aria-current="page" className="text-amber-400 font-semibold">{item.name}</span>
               ) : (
-                <Link href={item.href} className="hover:text-white transition-colors">
+                <Link href={item.href} className="inline-flex items-center min-h-[44px] py-1 hover:text-white transition-colors">
                   {item.name}
                 </Link>
               )}
@@ -109,8 +109,8 @@ export default function KontaktPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             {/* Nationwide Coverage Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold font-semibold mb-6">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold mb-6">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true" />
               <span>Pôsobnosť po celom Slovensku • Bezplatná osobná obhliadka</span>
             </div>
 
@@ -128,53 +128,56 @@ export default function KontaktPage() {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
               <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-3 text-center">
                 <span className="text-amber-400 font-bold block text-sm sm:text-base">do 48 hodín</span>
-                <span className="text-slate-400 text-xs">Odpoveď a kalkulácia</span>
+                <span className="text-slate-300 text-xs">Odpoveď a kalkulácia</span>
               </div>
               <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-3 text-center">
                 <span className="text-emerald-400 font-bold block text-sm sm:text-base">0 €</span>
-                <span className="text-slate-400 text-xs">Obhliadka po celej SR</span>
+                <span className="text-slate-300 text-xs">Obhliadka po celej SR</span>
               </div>
               <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-3 text-center">
                 <span className="text-emerald-400 font-bold block text-sm sm:text-base">SIEA Dotácia</span>
-                <span className="text-slate-400 text-xs">Vybavenie bez chýb</span>
+                <span className="text-slate-300 text-xs">Vybavenie bez chýb</span>
               </div>
               <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-3 text-center">
                 <span className="text-emerald-400 font-bold block text-sm sm:text-base">Na kľúč</span>
-                <span className="text-slate-400 text-xs">Fotovoltika, BESS a elektroinštalácie</span>
+                <span className="text-slate-300 text-xs">Fotovoltika, BESS a elektroinštalácie</span>
               </div>
             </div>
+          </div>
 
-            {/* Real Technical Installations Visual Banner */}
-            <div className="mt-10 rounded-3xl overflow-hidden border border-slate-800 bg-slate-900/60 relative group">
-              <div className="relative aspect-[21/9] sm:aspect-[24/9] min-h-[220px] overflow-hidden">
-                <SmartImage
-                  src="/realizacie/detail-striedace-rozvadzace.jpg"
-                  alt="Nainštalované striedače a rozvádzače z technickej realizácie spoločnosti Marvol"
-                  sizes="100vw"
-                  priority={true}
-                  className="object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-slate-950/50 z-10 pointer-events-none" />
-                
-                <div className="absolute top-4 left-4 z-10 px-3.5 py-1.5 rounded-full bg-slate-950/85 backdrop-blur-md border border-amber-500/40 text-amber-400 font-semibold text-xs flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-                  <span>Technické zázemie &amp; realizácie Marvol</span>
+          {/* Real Technical Installations Visual Banner — full width of max-w-7xl container */}
+          <div
+            data-ui="kontakt-hero-banner"
+            className="mt-10 w-full rounded-3xl overflow-hidden border border-slate-800 bg-slate-900/60 relative group"
+          >
+            <div className="relative aspect-[21/9] sm:aspect-[24/9] min-h-[220px] overflow-hidden">
+              <SmartImage
+                src="/realizacie/detail-striedace-rozvadzace.jpg"
+                alt="Nainštalované striedače a rozvádzače z technickej realizácie spoločnosti Marvol"
+                sizes="(max-width: 1280px) 100vw, 1216px"
+                priority={true}
+                className="object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
+              />
+              <div className="absolute inset-0 bg-slate-950/50 z-10 pointer-events-none" />
+
+              <div className="absolute top-4 left-4 z-10 px-3.5 py-1.5 rounded-full bg-slate-950/85 backdrop-blur-md border border-amber-500/40 text-amber-400 font-semibold text-xs flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" aria-hidden="true" />
+                <span>Technické zázemie &amp; realizácie Marvol</span>
+              </div>
+
+              <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div className="space-y-1">
+                  <h2 className="text-lg sm:text-xl font-black text-white">
+                    Odborná konzultácia a bezplatná obhliadka u vás
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-200 max-w-xl">
+                    Prekonzultujte technické parametre vášho projektu s našimi technikmi a dohodnite si obhliadku priamo na mieste realizácie.
+                  </p>
                 </div>
-
-                <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                  <div className="space-y-1">
-                    <h2 className="text-lg sm:text-xl font-black text-white">
-                      Odborná konzultácia a bezplatná obhliadka u vás
-                    </h2>
-                    <p className="text-xs sm:text-sm text-slate-200 max-w-xl">
-                      Prekonzultujte technické parametre vášho projektu s našimi technikmi a dohodnite si obhliadku priamo na mieste realizácie.
-                    </p>
-                  </div>
-                  <div className="shrink-0 flex items-center gap-2">
-                    <span className="px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-black text-xs">
-                      {COMPANY_DETAILS.seat.city}
-                    </span>
-                  </div>
+                <div className="shrink-0 flex items-center gap-2">
+                  <span className="px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-black text-xs">
+                    {COMPANY_DETAILS.seat.city}
+                  </span>
                 </div>
               </div>
             </div>
@@ -185,7 +188,7 @@ export default function KontaktPage() {
       {/* Main 2-Column Responsive Layout */}
       <section className="pb-16 lg:pb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             
             {/* Column 1: Direct Channels, Statutory Info & Interactive Map (5 cols) */}
             <div className="lg:col-span-5 space-y-6">
@@ -210,7 +213,7 @@ export default function KontaktPage() {
                     </div>
                     <a
                       href={`tel:${COMPANY_DETAILS.contact.phoneClean}`}
-                      className="text-lg sm:text-xl font-black text-white hover:text-amber-400 transition-colors inline-flex items-center min-h-[48px] py-2 gap-2"
+                      className="text-lg sm:text-xl font-black text-white hover:text-amber-400 transition-colors inline-flex items-center min-h-[48px] py-2 gap-2 whitespace-nowrap"
                     >
                       <span className="text-amber-400"><PhoneIcon className="w-4 h-4 text-amber-400 inline" /></span>
                       <span>{COMPANY_DETAILS.contact.phone}</span>
@@ -365,7 +368,7 @@ export default function KontaktPage() {
               {/* Nationwide coverage card */}
               <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 text-xs text-slate-300 space-y-2">
                 <div className="flex items-center gap-2 text-white font-bold text-sm">
-                  <span className="text-amber-400"></span>
+                  <MapPinIcon className="w-4 h-4 text-amber-400 shrink-0" />
                   <span>Celoslovenská montážna sieť</span>
                 </div>
                 <p className="leading-relaxed text-slate-400">
@@ -389,9 +392,9 @@ export default function KontaktPage() {
 
             </div>
 
-            {/* Column 2: LeadForm Integration (7 cols) */}
-            <div id="dopyt" className="lg:col-span-7 space-y-6 scroll-mt-24">
-              <div className="sticky top-28">
+            {/* Column 2: LeadForm Integration (7 cols — stretches to grid row height so inner sticky stays pinned below fixed header) */}
+            <div id="dopyt" className="lg:col-span-7 scroll-mt-36">
+              <div data-ui="kontakt-sticky-form" className="lg:sticky lg:top-[calc(var(--header-height,112px)+1.25rem)] space-y-6">
                 <LeadForm
                   initialService={queryService}
                   source="page_kontakt"
@@ -401,28 +404,28 @@ export default function KontaktPage() {
                 />
 
                 {/* Trust guarantee banner below form */}
-                <div className="mt-6 bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 space-y-3">
-                  <div className="text-xs font-bold font-semibold text-slate-300 flex items-center gap-2">
+                <div className="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 space-y-3">
+                  <div className="text-xs font-bold text-slate-300 flex items-center gap-2">
                     <span className="text-amber-400"><ShieldIcon className="w-4 h-4 text-amber-400 inline" /></span>
                     <span>Čo garantujeme pri každom dopyte:</span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                     <div className="p-3 bg-slate-950/60 border border-slate-800 rounded-xl">
                       <span className="text-amber-400 font-bold block mb-1">1. Bezplatná štúdia</span>
-                      <p className="text-slate-400 text-[11px]">
+                      <p className="text-slate-300 text-[11px]">
                         Presný prepočet ročnej výroby energie a návratnosti investície.
                       </p>
                     </div>
                     <div className="p-3 bg-slate-950/60 border border-slate-800 rounded-xl">
                       <span className="text-emerald-400 font-bold block mb-1">2. Pomoc s vybavením dotácie bez chýb</span>
-                      <p className="text-slate-400 text-[11px]">
+                      <p className="text-slate-300 text-[11px]">
                         Skontrolujeme oprávnenosť zariadenia, technickú dokumentáciu a revíziu, aby žiadosť spĺňala podmienky SIEA. O schválení a poradí rezervácie rozhoduje SIEA.
                       </p>
                     </div>
                     <div className="p-3 bg-slate-950/60 border border-slate-800 rounded-xl">
                       <span className="text-emerald-400 font-bold block mb-1">3. Žiadny nátlak</span>
-                      <p className="text-slate-400 text-[11px]">
-                        Návrh a konzultácia sú 100% nezáväzné. Rozhodnutie je plne na vás.
+                      <p className="text-slate-300 text-[11px]">
+                        Návrh a konzultácia sú 100 % nezáväzné. Rozhodnutie je plne na vás.
                       </p>
                     </div>
                   </div>
@@ -462,7 +465,7 @@ export default function KontaktPage() {
                     id={`kontakt-faq-btn-${idx}`}
                     aria-controls={`kontakt-faq-panel-${idx}`}
                     onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                    className="w-full min-h-[48px] p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-bold text-white hover:text-amber-400 transition-colors focus:outline-none cursor-pointer"
+                    className="w-full min-h-[48px] p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-bold text-white hover:text-amber-400 transition-colors cursor-pointer"
                     aria-expanded={isOpen}
                   >
                     <span className="text-base sm:text-lg flex items-center gap-3">
@@ -503,7 +506,7 @@ export default function KontaktPage() {
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <a
                 href={`tel:${COMPANY_DETAILS.contact.phoneClean}`}
-                className="inline-flex items-center justify-center min-h-[48px] px-6 py-3.5 rounded-xl bg-amber-400 text-slate-950 font-bold text-sm hover:bg-amber-300 transition-colors gap-2 cursor-pointer"
+                className="inline-flex items-center justify-center min-h-[48px] px-6 py-3.5 rounded-xl bg-amber-400 text-slate-950 font-bold text-sm hover:bg-amber-300 transition-colors gap-2 cursor-pointer whitespace-nowrap"
               >
                 <span><PhoneIcon className="w-4 h-4 text-slate-950 inline" /></span>
                 <span>{COMPANY_DETAILS.contact.phone}</span>
@@ -512,9 +515,9 @@ export default function KontaktPage() {
                 href={COMPANY_DETAILS.contact.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center min-h-[48px] px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-colors gap-2 cursor-pointer"
+                className="inline-flex items-center justify-center min-h-[48px] px-6 py-3.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-sm transition-colors gap-2 cursor-pointer whitespace-nowrap"
               >
-                <span><PhoneIcon className="w-4 h-4 text-white inline" /></span>
+                <span><PhoneIcon className="w-4 h-4 text-slate-950 inline" /></span>
                 <span>WhatsApp</span>
               </a>
             </div>

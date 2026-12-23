@@ -145,9 +145,16 @@ export const Layout: React.FC<LayoutProps> = ({
         )}
       </Head>
 
+      <a
+        href="#hlavny-obsah"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-3 focus:min-h-[44px] focus:inline-flex focus:items-center focus:rounded-xl focus:bg-amber-400 focus:text-slate-950 focus:font-black focus:text-sm focus:shadow-2xl"
+      >
+        Preskočiť na hlavný obsah
+      </a>
+
       <Header />
 
-      <main className={`flex-1 w-full overflow-x-clip ${isSubpage ? 'pt-40 sm:pt-36 md:pt-36' : ''}`}>
+      <main id="hlavny-obsah" tabIndex={-1} className={`flex-1 w-full focus:outline-none ${isSubpage ? 'pt-40 sm:pt-36 md:pt-36' : ''}`}>
         {children}
       </main>
 

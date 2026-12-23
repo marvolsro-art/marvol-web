@@ -15,7 +15,6 @@ export type ServiceType =
   | 'fotovoltika-dom'
   | 'fotovoltika-firma'
   | 'baterie'
-  | 'cerpadlo'
   | 'elektro'
   | 'vseobecny-kontakt';
 
@@ -130,7 +129,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
 
     const trimmedPhone = formData.phone.trim();
     if (!PHONE_REGEX.test(trimmedPhone)) {
-      setErrorMsg('Prosím, zadajte platné telefónne číslo (napr. +421 908 403 042).');
+      setErrorMsg('Prosím, zadajte platné telefónne číslo (napr. +421 900 123 456).');
       return;
     }
 
@@ -324,7 +323,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
             {prefillData.recommendedKwp && (
               <span>
                 Výkon:{' '}
-                <strong className="text-slate-200">{prefillData.recommendedKwp} kWp</strong>
+                <strong className="text-slate-200">{prefillData.recommendedKwp.toLocaleString('sk-SK')} kWp</strong>
               </span>
             )}
             {prefillData.hasBattery && (
@@ -394,7 +393,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
           <div>
             <label
               htmlFor="lead-name"
-              className="block text-sm font-medium text-slate-300 mb-1.5"
+              className="block text-sm font-medium text-slate-200 mb-1.5"
             >
               Meno a priezvisko <span className="text-amber-400">*</span>
             </label>
@@ -408,14 +407,14 @@ export const LeadForm: React.FC<LeadFormProps> = ({
               onChange={(e) =>
                 setFormData({ ...formData, name: e.target.value })
               }
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-base sm:text-sm text-white placeholder-slate-600 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-colors"
+              className="w-full min-h-[48px] bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-base sm:text-sm text-white placeholder-slate-400 focus:border-amber-400 transition-colors"
             />
           </div>
 
           <div>
             <label
               htmlFor="lead-phone"
-              className="block text-sm font-medium text-slate-300 mb-1.5"
+              className="block text-sm font-medium text-slate-200 mb-1.5"
             >
               Telefónne číslo <span className="text-amber-400">*</span>
             </label>
@@ -424,12 +423,12 @@ export const LeadForm: React.FC<LeadFormProps> = ({
               type="tel"
               required
               autoComplete="tel"
-              placeholder="+421 908 403 042"
+              placeholder="+421 900 123 456"
               value={formData.phone}
               onChange={(e) =>
                 setFormData({ ...formData, phone: e.target.value })
               }
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-base sm:text-sm text-white placeholder-slate-600 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-colors"
+              className="w-full min-h-[48px] bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-base sm:text-sm text-white placeholder-slate-400 focus:border-amber-400 transition-colors"
             />
           </div>
         </div>
@@ -439,9 +438,9 @@ export const LeadForm: React.FC<LeadFormProps> = ({
           <div>
             <label
               htmlFor="lead-email"
-              className="block text-sm font-medium text-slate-300 mb-1.5"
+              className="block text-sm font-medium text-slate-200 mb-1.5"
             >
-              E-mailová adresa <span className="text-xs text-slate-400 font-normal">(nepovinné)</span>
+              E-mailová adresa <span className="text-xs text-slate-300 font-normal">(nepovinné)</span>
             </label>
             <input
               id="lead-email"
@@ -452,7 +451,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
               onChange={(e) =>
                 setFormData({ ...formData, email: e.target.value })
               }
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-base sm:text-sm text-white placeholder-slate-600 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-colors"
+              className="w-full min-h-[48px] bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-base sm:text-sm text-white placeholder-slate-400 focus:border-amber-400 transition-colors"
             />
           </div>
 
@@ -460,9 +459,9 @@ export const LeadForm: React.FC<LeadFormProps> = ({
             <div>
               <label
                 htmlFor="lead-city"
-                className="block text-sm font-medium text-slate-300 mb-1.5"
+                className="block text-sm font-medium text-slate-200 mb-1.5"
               >
-                Obec / Mesto realizácie <span className="text-xs text-slate-400 font-normal">(nepovinné)</span>
+                Obec / Mesto realizácie <span className="text-xs text-slate-300 font-normal">(nepovinné)</span>
               </label>
               <input
                 id="lead-city"
@@ -473,7 +472,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
                 onChange={(e) =>
                   setFormData({ ...formData, city: e.target.value })
                 }
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-base sm:text-sm text-white placeholder-slate-600 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-colors"
+                className="w-full min-h-[48px] bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-base sm:text-sm text-white placeholder-slate-400 focus:border-amber-400 transition-colors"
               />
             </div>
           )}
@@ -483,7 +482,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
         <div>
           <label
             htmlFor="lead-service"
-            className="block text-sm font-medium text-slate-300 mb-1.5"
+            className="block text-sm font-medium text-slate-200 mb-1.5"
           >
             Požadované riešenie / služba <span className="text-amber-400">*</span>
           </label>
@@ -495,7 +494,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
               onChange={(e) =>
                 setFormData({ ...formData, service: e.target.value })
               }
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-base sm:text-sm text-white focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-colors appearance-none pr-10 cursor-pointer"
+              className="w-full min-h-[48px] bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-base sm:text-sm text-white focus:border-amber-400 transition-colors appearance-none pr-10 cursor-pointer"
             >
               {SERVICE_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -507,7 +506,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
                 <option value={formData.service}>{formData.service}</option>
               )}
             </select>
-            <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-400">
+            <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-300" aria-hidden="true">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
               </svg>
@@ -519,9 +518,9 @@ export const LeadForm: React.FC<LeadFormProps> = ({
         <div>
           <label
             htmlFor="lead-message"
-            className="block text-sm font-medium text-slate-300 mb-1.5"
+            className="block text-sm font-medium text-slate-200 mb-1.5"
           >
-            Doplňujúce informácie alebo otázka <span className="text-xs text-slate-400 font-normal">(nepovinné)</span>
+            Doplňujúce informácie alebo otázka <span className="text-xs text-slate-300 font-normal">(nepovinné)</span>
           </label>
           <textarea
             id="lead-message"
@@ -531,23 +530,23 @@ export const LeadForm: React.FC<LeadFormProps> = ({
             onChange={(e) =>
               setFormData({ ...formData, message: e.target.value })
             }
-            className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-base sm:text-sm text-white placeholder-slate-600 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-colors resize-none"
+            className="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-base sm:text-sm text-white placeholder-slate-400 focus:border-amber-400 transition-colors resize-none"
           />
         </div>
 
         {/* Row 5: GDPR Consent Checkbox */}
-        <div className="flex items-start gap-3 pt-1">
+        <div className="flex items-start gap-3 pt-1 min-h-[44px]">
           <input
             id="lead-gdpr"
             type="checkbox"
             required
             checked={gdprConsent}
             onChange={(e) => setGdprConsent(e.target.checked)}
-            className="w-4 h-4 mt-0.5 rounded border-slate-700 bg-slate-950 text-amber-500 focus:ring-amber-400 focus:ring-offset-slate-900 cursor-pointer shrink-0"
+            className="w-5 h-5 mt-0.5 rounded border-slate-600 bg-slate-950 text-amber-400 accent-amber-400 cursor-pointer shrink-0"
           />
           <label
             htmlFor="lead-gdpr"
-            className="text-xs text-slate-400 leading-snug cursor-pointer select-none"
+            className="text-xs text-slate-300 leading-snug cursor-pointer select-none"
           >
             Súhlasím so spracovaním osobných údajov za účelom vypracovania bezplatnej cenovej ponuky spoločnosťou Marvol s. r. o. podľa{' '}
             <Link
@@ -599,7 +598,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
           </span>
           <span className="flex items-center gap-1.5">
             <CheckIcon className="w-3.5 h-3.5 text-emerald-400 shrink-0" strokeWidth={2.5} />
-            <span>Odpoveď do 24h</span>
+            <span>Odpoveď do 48 h</span>
           </span>
         </div>
       </div>

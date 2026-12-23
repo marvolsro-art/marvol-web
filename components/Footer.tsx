@@ -58,31 +58,31 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Col 2: Fotovoltika */}
-          <div className="space-y-3">
+          <div className="space-y-2">
             <h2 className="text-xs font-bold uppercase text-white">Fotovoltika</h2>
-            <ul className="space-y-2.5 text-xs">
+            <ul className="space-y-0.5 text-xs text-slate-300">
               <li>
-                <Link href="/fotovoltika-pre-domacnosti" className="hover:text-amber-400 transition-colors">
+                <Link href="/fotovoltika-pre-domacnosti" className="inline-flex items-center min-h-[44px] sm:min-h-[36px] py-1 hover:text-amber-400 transition-colors">
                   Fotovoltika pre rodinné domy
                 </Link>
               </li>
               <li>
-                <Link href="/fotovoltika-pre-firmy" className="hover:text-amber-400 transition-colors">
+                <Link href="/fotovoltika-pre-firmy" className="inline-flex items-center min-h-[44px] sm:min-h-[36px] py-1 hover:text-amber-400 transition-colors">
                   Komerčná fotovoltika pre firmy
                 </Link>
               </li>
               <li>
-                <Link href="/bateriove-uloziska-bess" className="hover:text-amber-400 transition-colors">
+                <Link href="/bateriove-uloziska-bess" className="inline-flex items-center min-h-[44px] sm:min-h-[36px] py-1 hover:text-amber-400 transition-colors">
                   Batériové úložiská BESS &amp; Wallbox
                 </Link>
               </li>
               <li>
-                <Link href="/realizacie" className="hover:text-amber-400 transition-colors">
+                <Link href="/realizacie" className="inline-flex items-center min-h-[44px] sm:min-h-[36px] py-1 hover:text-amber-400 transition-colors">
                   Realizácie
                 </Link>
               </li>
               <li>
-                <Link href="/#kalkulacka" className="hover:text-amber-400 transition-colors">
+                <Link href="/#kalkulacka" className="inline-flex items-center min-h-[44px] sm:min-h-[36px] py-1 hover:text-amber-400 transition-colors">
                   Kalkulačka úspory
                 </Link>
               </li>
@@ -90,36 +90,36 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Col 3: Odborné služby */}
-          <div className="space-y-3">
+          <div className="space-y-2">
             <h2 className="text-xs font-bold uppercase text-white">Odborné služby</h2>
-            <ul className="space-y-2.5 text-xs">
+            <ul className="space-y-0.5 text-xs text-slate-300">
               <li>
-                <Link href="/sluzby/navrh-projektu" className="hover:text-amber-400 transition-colors">
+                <Link href="/sluzby/navrh-projektu" className="inline-flex items-center min-h-[44px] sm:min-h-[36px] py-1 hover:text-amber-400 transition-colors">
                   Návrh projektu &amp; Projektovanie
                 </Link>
               </li>
               <li>
-                <Link href="/sluzby/instalacia-montaz" className="hover:text-amber-400 transition-colors">
+                <Link href="/sluzby/instalacia-montaz" className="inline-flex items-center min-h-[44px] sm:min-h-[36px] py-1 hover:text-amber-400 transition-colors">
                   Montáž a inštalácia na kľúč
                 </Link>
               </li>
               <li>
-                <Link href="/sluzby/konzultacie-poradenstvo" className="hover:text-amber-400 transition-colors">
+                <Link href="/sluzby/konzultacie-poradenstvo" className="inline-flex items-center min-h-[44px] sm:min-h-[36px] py-1 hover:text-amber-400 transition-colors">
                   Konzultácie &amp; Energetický audit
                 </Link>
               </li>
               <li>
-                <Link href="/sluzby/protipoziarna-ochrana-bezpecne-napatie" className="hover:text-amber-400 transition-colors">
+                <Link href="/sluzby/protipoziarna-ochrana-bezpecne-napatie" className="inline-flex items-center min-h-[44px] sm:min-h-[36px] py-1 hover:text-amber-400 transition-colors">
                   Protipožiarna ochrana &amp; Safe DC
                 </Link>
               </li>
               <li>
-                <Link href="/sluzby/revizie-dotacie" className="hover:text-amber-400 transition-colors">
+                <Link href="/sluzby/revizie-dotacie" className="inline-flex items-center min-h-[44px] sm:min-h-[36px] py-1 hover:text-amber-400 transition-colors">
                   Revízie &amp; Dotácie SIEA
                 </Link>
               </li>
               <li>
-                <Link href="/elektroinstalacie-revizie" className="hover:text-amber-400 transition-colors">
+                <Link href="/elektroinstalacie-revizie" className="inline-flex items-center min-h-[44px] sm:min-h-[36px] py-1 hover:text-amber-400 transition-colors">
                   Elektroinštalácie &amp; Revízie
                 </Link>
               </li>
@@ -127,13 +127,13 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Col 4: Kontakt & Certifikácie */}
-          <div className="space-y-3">
+          <div className="space-y-2">
             <h2 className="text-xs font-bold uppercase text-white">Kontakt &amp; Právne info</h2>
-            <ul className="space-y-2.5 text-xs">
+            <ul className="space-y-0.5 text-xs text-slate-300">
               <li>
                 <a
                   href={`tel:${COMPANY_DETAILS.contact.phoneClean}`}
-                  className="text-white font-bold hover:text-amber-400 transition-colors flex items-center gap-1.5"
+                  className="text-white font-bold hover:text-amber-400 transition-colors inline-flex items-center min-h-[44px] sm:min-h-[36px] py-1 gap-1.5 whitespace-nowrap"
                 >
                   <PhoneIcon className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                   <span>{COMPANY_DETAILS.contact.phone}</span>
@@ -142,7 +142,7 @@ export const Footer: React.FC = () => {
               <li>
                 <a
                   href={`mailto:${COMPANY_DETAILS.contact.email}`}
-                  className="hover:text-amber-400 transition-colors flex items-center gap-1.5"
+                  className="hover:text-amber-400 transition-colors inline-flex items-center min-h-[44px] sm:min-h-[36px] py-1 gap-1.5 whitespace-nowrap"
                 >
                   <MailIcon className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                   <span>{COMPANY_DETAILS.contact.email}</span>
@@ -153,34 +153,34 @@ export const Footer: React.FC = () => {
                   href={COMPANY_DETAILS.contact.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-emerald-400 hover:text-emerald-300 transition-colors flex items-center gap-1.5"
+                  className="text-emerald-400 hover:text-emerald-300 transition-colors inline-flex items-center min-h-[44px] sm:min-h-[36px] py-1 gap-1.5"
                 >
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" aria-hidden="true" />
                   <span>WhatsApp konzultácia</span>
                 </a>
               </li>
-              <li className="pt-1">
+              <li>
                 <Link
                   href="/kontakt"
-                  className="hover:text-amber-400 transition-colors flex items-center gap-1.5"
+                  className="hover:text-amber-400 transition-colors inline-flex items-center min-h-[44px] sm:min-h-[36px] py-1 gap-1.5"
                 >
                   <MapPinIcon className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                   <span>Kontakt &amp; Sídlo spoločnosti</span>
                 </Link>
               </li>
-              <li className="pt-1">
-                <Link href="/ochrana-osobnych-udajov" className="text-amber-400 hover:underline flex items-center gap-1.5">
+              <li>
+                <Link href="/ochrana-osobnych-udajov" className="text-amber-400 hover:underline inline-flex items-center min-h-[44px] sm:min-h-[36px] py-1 gap-1.5">
                   <LockClosedIcon className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                   <span>Ochrana osobných údajov (GDPR)</span>
                 </Link>
               </li>
-              <li className="pt-1">
-                <Link href="/obchodne-podmienky" className="text-amber-400 hover:underline flex items-center gap-1.5">
+              <li>
+                <Link href="/obchodne-podmienky" className="text-amber-400 hover:underline inline-flex items-center min-h-[44px] sm:min-h-[36px] py-1 gap-1.5">
                   <CheckIcon className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                   <span>Obchodné podmienky</span>
                 </Link>
               </li>
-              <li className="pt-1">
+              <li>
                 <button
                   type="button"
                   onClick={() => {
@@ -188,7 +188,7 @@ export const Footer: React.FC = () => {
                       window.dispatchEvent(new CustomEvent('openCookieSettings'));
                     }
                   }}
-                  className="hover:text-amber-400 transition-colors flex items-center gap-1.5 text-xs text-slate-400 cursor-pointer"
+                  className="hover:text-amber-400 transition-colors inline-flex items-center min-h-[44px] sm:min-h-[36px] py-1 gap-1.5 text-xs text-slate-300 cursor-pointer"
                   aria-label="Otvoriť nastavenia cookies"
                 >
                   <CookieIcon className="w-3.5 h-3.5 text-amber-400 shrink-0" />

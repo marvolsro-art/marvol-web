@@ -26,7 +26,7 @@ export default function BaterioveUloziskaBess() {
       features: [
         'Overená a bezpečná chémia LiFePO4 (nehorľavá)',
         'Životnosť viac ako 6 000 plných nabíjacích cyklov (15+ rokov)',
-        'Hĺbka vybitia až 95% (DoD) bez degradácie kapacity',
+        'Hĺbka vybitia až 95 % (DoD) bez degradácie kapacity',
         'Prepnutie do záložného režimu za menej ako 20 milisekúnd',
         'Možnosť postupného dokupovania batériových modulov',
         'Plná integrácia s trojfázovými hybridnými striedačmi',
@@ -46,7 +46,7 @@ export default function BaterioveUloziskaBess() {
         'Záloha citlivých IT technológií, CNC strojov a chladiarenských boxov',
         'Vnútorné rackové skrine alebo vonkajšie klimatizované kontajnery',
         'SCADA a Modbus TCP rozhranie pre dispečerské riadenie',
-        'Dotovateľné z programu Zelená podnikom (až 50% NFP)',
+        'Dotovateľné z programu Zelená podnikom (až 50 % NFP)',
       ],
     },
     {
@@ -79,11 +79,11 @@ export default function BaterioveUloziskaBess() {
     },
     {
       q: 'Ako funguje nabíjanie elektromobilu výhradne zo slnka cez Smart Wallbox?',
-      a: 'Náš inteligentný Wallbox komunikuje v reálnom čase so smart metrom v rozvádzači. Keď zistí, že fotovoltika vyrába napríklad 4,2 kW prebytkov, ktoré dom nespotrebúva, Wallbox plynule nastaví nabíjací prúd auta presne na túto hodnotu. Jazdíte tak na skutočne bezplatnú a 100% čistú slnečnú energiu bez odberu drahej elektriny zo siete.',
+      a: 'Náš inteligentný Wallbox komunikuje v reálnom čase so smart metrom v rozvádzači. Keď zistí, že fotovoltika vyrába napríklad 4,2 kW prebytkov, ktoré dom nespotrebúva, Wallbox plynule nastaví nabíjací prúd auta presne na túto hodnotu. Jazdíte tak na skutočne bezplatnú a 100 % čistú slnečnú energiu bez odberu drahej elektriny zo siete.',
     },
     {
       q: 'Aká je životnosť batérie a koľko kapacity stratí za 10 rokov?',
-      a: 'Kvalitné LiFePO4 batérie garantujú minimálne 6 000 plných nabíjacích cyklov pri 90% hĺbke vybitia (DoD). V bežnom rodinnom dome batéria absolvuje približne 250 až 280 plných cyklov ročne. Po 10 rokoch každodennej prevádzky (cca 2 800 cyklov) má batéria stále viac ako 80% svojej pôvodnej nominálnej kapacity.',
+      a: 'Kvalitné LiFePO4 batérie garantujú minimálne 6 000 plných nabíjacích cyklov pri 90 % hĺbke vybitia (DoD). V bežnom rodinnom dome batéria absolvuje približne 250 až 280 plných cyklov ročne. Po 10 rokoch každodennej prevádzky (cca 2 800 cyklov) má batéria stále viac ako 80 % svojej pôvodnej nominálnej kapacity.',
     },
     {
       q: 'Dá sa na batériové úložisko získať štátna dotácia?',
@@ -149,15 +149,15 @@ export default function BaterioveUloziskaBess() {
       isSubpage={true}
     >
       {/* Breadcrumb Navigation */}
-      <nav aria-label="Breadcrumb" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2">
-        <ol className="flex items-center space-x-2 text-xs text-slate-400">
+      <nav aria-label="Breadcrumb" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-1">
+        <ol className="flex items-center space-x-2 text-xs text-slate-300">
           {breadcrumbs.map((item, index) => (
             <li key={item.href} className="flex items-center space-x-2">
-              {index > 0 && <span className="text-slate-600">/</span>}
+              {index > 0 && <span aria-hidden="true" className="text-slate-400">/</span>}
               {index === breadcrumbs.length - 1 ? (
-                <span className="text-amber-400 font-semibold">{item.name}</span>
+                <span aria-current="page" className="text-amber-400 font-semibold">{item.name}</span>
               ) : (
-                <Link href={item.href} className="hover:text-white transition-colors">
+                <Link href={item.href} className="inline-flex items-center min-h-[44px] py-1 hover:text-white transition-colors">
                   {item.name}
                 </Link>
               )}
@@ -283,7 +283,7 @@ export default function BaterioveUloziskaBess() {
       </section>
 
       {/* Storage & Wallbox Categories Section */}
-      <section id="riesenia-bess" className="py-20 bg-slate-950 ">
+      <section id="riesenia-bess" className="py-20 bg-slate-950 scroll-mt-32 sm:scroll-mt-36">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
@@ -317,7 +317,7 @@ export default function BaterioveUloziskaBess() {
 
                   <div className="flex items-center gap-4 text-xs font-semibold py-2 text-slate-300 mb-4">
                     <span className="text-amber-400 font-bold">Kapacita: {cat.capacity}</span>
-                    <span className="text-slate-500">•</span>
+                    <span className="text-slate-400" aria-hidden="true">•</span>
                     <span className="text-emerald-400 font-bold">Výkon: {cat.power}</span>
                   </div>
 
@@ -421,7 +421,7 @@ export default function BaterioveUloziskaBess() {
                     id={`bess-faq-btn-${idx}`}
                     aria-controls={`bess-faq-panel-${idx}`}
                     onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                    className="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-white hover:text-amber-400 transition-colors focus:outline-none cursor-pointer"
+                    className="w-full min-h-[48px] p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-white hover:text-amber-400 transition-colors cursor-pointer"
                     aria-expanded={isOpen}
                   >
                     <span>{faq.q}</span>
@@ -444,7 +444,7 @@ export default function BaterioveUloziskaBess() {
       </section>
 
       {/* Lead Form Consultation Section */}
-      <section id="dopyt" className="py-20 bg-slate-900">
+      <section id="dopyt" className="py-20 bg-slate-900 scroll-mt-32 sm:scroll-mt-36">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
@@ -467,8 +467,8 @@ export default function BaterioveUloziskaBess() {
                     <Phone className="w-4 h-4 text-amber-400" />
                   </div>
                   <div>
-                    <div className="text-xs text-slate-400">Technická podpora & dopyty</div>
-                    <a href={`tel:${COMPANY_DETAILS.contact.phoneClean}`} className="text-white font-bold hover:text-amber-400">
+                    <div className="text-xs text-slate-300">Technická podpora & dopyty</div>
+                    <a href={`tel:${COMPANY_DETAILS.contact.phoneClean}`} className="inline-flex items-center min-h-[44px] text-white font-bold hover:text-amber-400 whitespace-nowrap">
                       {COMPANY_DETAILS.contact.phone}
                     </a>
                   </div>
@@ -479,8 +479,8 @@ export default function BaterioveUloziskaBess() {
                     <Mail className="w-4 h-4 text-amber-400" />
                   </div>
                   <div>
-                    <div className="text-xs text-slate-400">E-mailová konzultácia</div>
-                    <a href={`mailto:${COMPANY_DETAILS.contact.email}`} className="text-white font-bold hover:text-amber-400">
+                    <div className="text-xs text-slate-300">E-mailová konzultácia</div>
+                    <a href={`mailto:${COMPANY_DETAILS.contact.email}`} className="inline-flex items-center min-h-[44px] text-white font-bold hover:text-amber-400">
                       {COMPANY_DETAILS.contact.email}
                     </a>
                   </div>

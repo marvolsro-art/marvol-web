@@ -73,8 +73,8 @@ export const PartnerLogosSection: React.FC = () => {
                     src={partner.logo}
                     alt={`Logo výrobcu ${partner.name}`}
                     className="max-h-8 sm:max-h-9 max-w-[110px] w-auto h-auto object-contain"
-                    loading="lazy"
-                    decoding="async"
+                    loading="eager"
+                    decoding="sync"
                     width={110}
                     height={36}
                   />
@@ -96,8 +96,8 @@ export const PartnerLogosSection: React.FC = () => {
                     src={partner.logo}
                     alt=""
                     className="max-h-8 sm:max-h-9 max-w-[110px] w-auto h-auto object-contain"
-                    loading="lazy"
-                    decoding="async"
+                    loading="eager"
+                    decoding="sync"
                     width={110}
                     height={36}
                   />

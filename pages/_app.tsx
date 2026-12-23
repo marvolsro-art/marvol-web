@@ -1,16 +1,125 @@
 import "@/styles/globals.css";
 import type { AppProps } from "next/app";
 import Head from "next/head";
-import Script from "next/script";
 import { useRouter } from "next/router";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { CookieConsent } from "@/components/CookieConsent";
-import { GA_TRACKING_ID, pageview } from "@/lib/gtag";
+import {
+  GA_TRACKING_ID,
+  clearAnalyticsCookies,
+  pageview,
+  readValidCookieConsent,
+  setAnalyticsDisabledFlag,
+} from "@/lib/gtag";
 import { scrollToHashElement } from "@/lib/scroll";
 import { Analytics } from "@vercel/analytics/next";
 
 export default function App({ Component, pageProps }: AppProps) {
   const router = useRouter();
+  const [consentFlags, setConsentFlags] = useState<{
+    analytics: boolean;
+    marketing: boolean;
+    preferences: boolean;
+  } | null>(null);
+
+  // Sync analytics loading strictly with valid (<= 12 months) user consent
+  useEffect(() => {
+    const syncConsent = () => {
+      const stored = readValidCookieConsent();
+      if (stored && stored.analytics) {
+        setAnalyticsDisabledFlag(false);
+        setConsentFlags({
+          analytics: true,
+          marketing: Boolean(stored.marketing),
+          preferences: Boolean(stored.preferences),
+        });
+      } else {
+        setAnalyticsDisabledFlag(true);
+        clearAnalyticsCookies({ keepMarketing: Boolean(stored?.marketing) });
+        setConsentFlags(null);
+      }
+    };
+
+    syncConsent();
+
+    window.addEventListener("marvolCookieConsentUpdated", syncConsent);
+    window.addEventListener("marvolCookieConsentRevoked", syncConsent);
+    window.addEventListener("storage", syncConsent);
+    return () => {
+      window.removeEventListener("marvolCookieConsentUpdated", syncConsent);
+      window.removeEventListener("marvolCookieConsentRevoked", syncConsent);
+      window.removeEventListener("storage", syncConsent);
+    };
+  }, []);
+
+  const allowAnalytics = Boolean(consentFlags?.analytics);
+  const adConsentValue = consentFlags?.marketing ? "granted" : "denied";
+  const prefConsentValue = consentFlags?.preferences ? "granted" : "denied";
+
+  // Mount single GA4 gtag.js + init ONLY while analytics consent is granted; tear down cleanly on revocation
+  useEffect(() => {
+    if (typeof document === "undefined" || typeof window === "undefined") return;
+
+    const removeGaScripts = () => {
+      document.getElementById("google-analytics-src")?.remove();
+      document.getElementById("google-analytics-init")?.remove();
+    };
+
+    if (!allowAnalytics) {
+      setAnalyticsDisabledFlag(true);
+      removeGaScripts();
+      return;
+    }
+
+    setAnalyticsDisabledFlag(false);
+
+    if (!document.getElementById("google-analytics-src")) {
+      const srcScript = document.createElement("script");
+      srcScript.id = "google-analytics-src";
+      srcScript.async = true;
+      srcScript.src = `https://www.googletagmanager.com/gtag/js?id=${GA_TRACKING_ID}`;
+      document.head.appendChild(srcScript);
+    }
+
+    if (!document.getElementById("google-analytics-init")) {
+      const initScript = document.createElement("script");
+      initScript.id = "google-analytics-init";
+      initScript.text = `
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        window.gtag = gtag;
+        gtag('consent', 'default', {
+          'analytics_storage': 'granted',
+          'ad_storage': '${adConsentValue}',
+          'ad_user_data': '${adConsentValue}',
+          'ad_personalization': '${adConsentValue}',
+          'functionality_storage': '${prefConsentValue}',
+          'personalization_storage': '${prefConsentValue}'
+        });
+        gtag('js', new Date());
+        gtag('config', '${GA_TRACKING_ID}', {
+          anonymize_ip: true,
+          page_path: window.location.pathname
+        });
+      `;
+      document.head.appendChild(initScript);
+    } else if (typeof window.gtag === "function") {
+      window.gtag("consent", "update", {
+        analytics_storage: "granted",
+        ad_storage: adConsentValue,
+        ad_user_data: adConsentValue,
+        ad_personalization: adConsentValue,
+        functionality_storage: prefConsentValue,
+        personalization_storage: prefConsentValue,
+      });
+    }
+
+    return () => {
+      if (!readValidCookieConsent()?.analytics) {
+        removeGaScripts();
+      }
+    };
+  }, [allowAnalytics, adConsentValue, prefConsentValue]);
 
   useEffect(() => {
     const scrollIfHashPresent = (url: string) => {
@@ -18,7 +127,6 @@ export default function App({ Component, pageProps }: AppProps) {
       if (hashIndex === -1) return;
       const hash = url.slice(hashIndex + 1);
       if (!hash) return;
-      // Wait for new page DOM to mount and layout before calculating offset
       requestAnimationFrame(() => {
         setTimeout(() => {
           scrollToHashElement(hash, "smooth");
@@ -31,7 +139,6 @@ export default function App({ Component, pageProps }: AppProps) {
       scrollIfHashPresent(url);
     };
 
-    // Handle direct initial load with a hash (e.g., /#kalkulacka)
     if (typeof window !== "undefined" && window.location.hash) {
       scrollIfHashPresent(window.location.href);
     }
@@ -48,37 +155,8 @@ export default function App({ Component, pageProps }: AppProps) {
         <meta key="viewport" name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
 
-      {/* Google Analytics 4 (gtag.js) */}
-      <Script
-        strategy="afterInteractive"
-        src={`https://www.googletagmanager.com/gtag/js?id=${GA_TRACKING_ID}`}
-      />
-      <Script
-        id="google-analytics-init"
-        strategy="afterInteractive"
-      >
-        {`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-
-          // Google Consent Mode v2 Default Settings (strict privacy opt-in)
-          gtag('consent', 'default', {
-            'analytics_storage': 'denied',
-            'ad_storage': 'denied',
-            'ad_user_data': 'denied',
-            'ad_personalization': 'denied',
-            'wait_for_update': 500
-          });
-
-          gtag('js', new Date());
-          gtag('config', '${GA_TRACKING_ID}', {
-            page_path: window.location.pathname,
-          });
-        `}
-      </Script>
-
       <Component {...pageProps} />
-      <Analytics />
+      {allowAnalytics && <Analytics />}
       <CookieConsent />
     </>
   );

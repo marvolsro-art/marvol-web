@@ -177,7 +177,7 @@ export const Hero: React.FC = () => {
                 </div>
                 <Link
                   href="/realizacie"
-                  className="text-amber-400 hover:text-amber-300 font-bold shrink-0 transition-colors"
+                  className="text-amber-400 hover:text-amber-300 font-bold shrink-0 transition-colors inline-flex items-center min-h-[44px]"
                 >
                   Všetky realizácie →
                 </Link>
