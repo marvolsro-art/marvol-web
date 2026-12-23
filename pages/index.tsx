@@ -12,7 +12,7 @@ import { WhyUsSection } from '@/components/WhyUsSection';
 import { FAQSection, HOMEPAGE_FAQS } from '@/components/FAQSection';
 import { PartnerLogosSection } from '@/components/PartnerLogosSection';
 import { ContactSection } from '@/components/ContactSection';
-import { SITE_URL } from '@/constants/company';
+import { COMPANY_DETAILS, SITE_URL } from '@/constants/company';
 
 const homepageSchema = [
   {
@@ -20,7 +20,7 @@ const homepageSchema = [
     '@type': 'WebSite',
     '@id': `${SITE_URL}/#website`,
     url: SITE_URL,
-    name: 'Marvol s.r.o.',
+    name: COMPANY_DETAILS.legalName,
     description: 'Fotovoltické elektrárne a batériové úložiská BESS pre rodinné domy aj firmy.',
     publisher: {
       '@id': `${SITE_URL}/#organization`,
@@ -96,8 +96,8 @@ const homepageSchema = [
 export default function Home() {
   return (
     <Layout
-      title="Fotovoltické elektrárne a batérie BESS | Marvol s.r.o."
-      description="Fotovoltika pre rodinné domy a firmy od projektu po revíziu OPOS. Pomôžeme vám s vybavením dotácie SIEA Zelená domácnostiam do 1 000 € (so zvýhodnením do 1 150 €) a Zelená podnikom."
+      title="Fotovoltické elektrárne a batérie BESS | Marvol s. r. o."
+      description="Fotovoltika na kľúč pre domy a firmy, batérie BESS a revízie OPOS. Pomoc s dotáciou Zelená domácnostiam do 1 000 € (so zvýhodnením do 1 150 €) a pre firmy."
       canonicalPath="/"
       schema={homepageSchema}
       isSubpage={false}

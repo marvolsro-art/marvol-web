@@ -26,7 +26,7 @@ export interface CookieDeclaration {
 export const COOKIE_DECLARATIONS: CookieDeclaration[] = [
   {
     name: 'marvol_cookie_consent',
-    provider: 'Marvol s.r.o. (marvol.sk)',
+    provider: 'Marvol s. r. o. (marvol.sk)',
     category: 'necessary',
     categoryLabel: 'Nevyhnutné',
     purpose: 'Ukladá stav a voľbu súhlasu používateľa so súbormi cookies podľa GDPR a Zákona o elektronických komunikáciách.',
@@ -35,7 +35,7 @@ export const COOKIE_DECLARATIONS: CookieDeclaration[] = [
   },
   {
     name: 'marvol_calc_state',
-    provider: 'Marvol s.r.o. (marvol.sk)',
+    provider: 'Marvol s. r. o. (marvol.sk)',
     category: 'preferences',
     categoryLabel: 'Preferenčné',
     purpose: 'Uchováva navolené parametre vo fotovoltickej kalkulačke pri prechádzaní podstránkami.',

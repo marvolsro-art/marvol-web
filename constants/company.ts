@@ -18,6 +18,10 @@ export const COMPANY_DETAILS = {
     countryCode: 'SK',
     fullAddress: 'Chotárna 3394/6, 038 61 Vrútky, Slovenská republika',
   },
+  geo: {
+    latitude: 49.0967,
+    longitude: 18.9242,
+  },
   registry: {
     court: 'Okresný súd Žilina',
     section: 'Sro',

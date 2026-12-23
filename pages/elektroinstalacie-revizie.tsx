@@ -84,7 +84,7 @@ export default function ElektroinstalacieRevizie() {
     },
     {
       q: 'Aké revízne správy potrebujem ku kolaudácii novostavby rodinného domu?',
-      a: 'Ku kolaudácii rodinného domu sú štandardne potrebné 3 východiskové revízne správy: 1. Východisková revízna správa elektrickej prípojky (od uličného stĺpa / rozvodu po elektromer), 2. Východisková revízna správa vnútornej elektroinštalácie domu vrátane rozvádzača, 3. Východisková revízna správa bleskozvodu a uzemnenia. Pokiaľ máte na dome fotovoltiku alebo batériové úložisko, je potrebná aj revízia tohto vyhradeného technického zariadenia. Všetky tieto správy pre vás vystaví tím Marvol s.r.o.',
+      a: 'Ku kolaudácii rodinného domu sú štandardne potrebné 3 východiskové revízne správy: 1. Východisková revízna správa elektrickej prípojky (od uličného stĺpa / rozvodu po elektromer), 2. Východisková revízna správa vnútornej elektroinštalácie domu vrátane rozvádzača, 3. Východisková revízna správa bleskozvodu a uzemnenia. Pokiaľ máte na dome fotovoltiku alebo batériové úložisko, je potrebná aj revízia tohto vyhradeného technického zariadenia. Všetky tieto správy pre vás vystaví tím Marvol s. r. o.',
     },
     {
       q: 'Ako často sa musia vykonávať pravidelné (periodické) revízie elektroinštalácií a bleskozvodov?',
@@ -100,7 +100,7 @@ export default function ElektroinstalacieRevizie() {
     },
     {
       q: 'Vykonávate aj opravy a odstránenie zistených chýb po neúspešnej revízii?',
-      a: 'Áno. Na rozdiel od nezávislých revízakov, ktorí vám iba odovzdajú zoznam nedostatkov, naša spoločnosť Marvol s.r.o. disponuje tímom elektroinštalatérov. Všetky zistené závady (nesprávne istenie, chýbajúce pospájanie, vysoký zemný odpor bleskozvodu) dokážeme na mieste alebo obratom odborne odstrániť a vydať kladnú revíznu správu.',
+      a: 'Áno. Na rozdiel od nezávislých revízakov, ktorí vám iba odovzdajú zoznam nedostatkov, naša spoločnosť Marvol s. r. o. disponuje tímom elektroinštalatérov. Všetky zistené závady (nesprávne istenie, chýbajúce pospájanie, vysoký zemný odpor bleskozvodu) dokážeme na mieste alebo obratom odborne odstrániť a vydať kladnú revíznu správu.',
     },
   ];
 
@@ -133,17 +133,6 @@ export default function ElektroinstalacieRevizie() {
         'Silnoprúdové a slaboprúdové rozvody, bleskozvody, výroba rozvádzačov a vydanie odbornej revíznej správy (OPOS) podľa vyhlášky č. 508/2009 Z. z.',
       provider: {
         '@id': `${SITE_URL}/#organization`,
-        '@type': 'LocalBusiness',
-        name: 'Marvol s.r.o.',
-        telephone: COMPANY_DETAILS.contact.phoneClean,
-        email: COMPANY_DETAILS.contact.email,
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: 'Chotárna 3394/6',
-          addressLocality: 'Vrútky',
-          postalCode: '038 61',
-          addressCountry: 'SK',
-        },
       },
       areaServed: {
         '@type': 'Country',
@@ -166,7 +155,7 @@ export default function ElektroinstalacieRevizie() {
 
   return (
     <Layout
-      title="Elektroinštalácie, bleskozvody a revízie | Marvol s.r.o."
+      title="Elektroinštalácie, bleskozvody a revízie | Marvol s. r. o."
       description="Profesionálne elektroinštalácie, výroba rozvádzačov, montáž bleskozvodov a certifikované revízne správy (EZ) pre domy aj firmy. Rýchlo a v súlade s normami."
       canonicalPath="/elektroinstalacie-revizie"
       schema={jsonLdSchema}
@@ -445,6 +434,9 @@ export default function ElektroinstalacieRevizie() {
                   className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden transition-colors"
                 >
                   <button
+                    type="button"
+                    id={`elektro-faq-btn-${idx}`}
+                    aria-controls={`elektro-faq-panel-${idx}`}
                     onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
                     className="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-white hover:text-amber-400 transition-colors focus:outline-none cursor-pointer"
                     aria-expanded={isOpen}
@@ -452,11 +444,15 @@ export default function ElektroinstalacieRevizie() {
                     <span>{faq.q}</span>
                     <ChevronDown className={`w-5 h-5 text-amber-400 transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180' : ''}`} />
                   </button>
-                  {isOpen && (
-                    <div className="px-5 pb-5 text-slate-300 text-sm leading-relaxed pt-2">
-                      {faq.a}
-                    </div>
-                  )}
+                  <div
+                    id={`elektro-faq-panel-${idx}`}
+                    role="region"
+                    aria-labelledby={`elektro-faq-btn-${idx}`}
+                    hidden={!isOpen}
+                    className={`${isOpen ? 'block' : 'hidden'} px-5 pb-5 text-slate-300 text-sm leading-relaxed pt-2`}
+                  >
+                    {faq.a}
+                  </div>
                 </div>
               );
             })}

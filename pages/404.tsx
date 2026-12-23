@@ -7,10 +7,10 @@ import { HomeIcon, SunIcon, PhoneIcon } from '@/components/icons';
 export default function Custom404() {
   return (
     <Layout
-      title="Stránka sa nenašla (404) | Marvol s.r.o."
-      description="Požadovaná stránka na webe Marvol s.r.o. neexistuje alebo bola presunutá. Pokračujte na domovskú stránku alebo si pozrite naše realizácie."
-      canonicalPath="/404"
+      title="Stránka sa nenašla (404) | Marvol s. r. o."
+      description="Požadovaná stránka na webe Marvol s. r. o. neexistuje alebo bola presunutá. Pokračujte na domovskú stránku alebo si pozrite naše realizácie."
       noindex={true}
+      omitSchema={true}
       isSubpage={true}
     >
       <section className="py-20 sm:py-28">

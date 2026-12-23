@@ -331,7 +331,7 @@ export const Header: React.FC = () => {
           <Link href="/" className="flex items-center gap-3 group">
             <img
               src="/logos/logo-marvol.svg"
-              alt="Marvol s.r.o. Logo"
+              alt="Marvol s. r. o. Logo"
               width={138}
               height={52}
               className="h-11 sm:h-12 w-auto max-w-[190px] object-contain group-hover:scale-105 transition-transform"
@@ -597,7 +597,7 @@ export const Header: React.FC = () => {
           <Link href="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2">
             <img
               src="/logos/logo-marvol.svg"
-              alt="Marvol s.r.o. Logo"
+              alt="Marvol s. r. o. Logo"
               width={118}
               height={45}
               className="h-9 w-auto max-w-[160px] object-contain"

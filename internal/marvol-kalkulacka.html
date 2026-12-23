@@ -1306,9 +1306,8 @@
           subsidy = customSubVal;
         } else {
           const ratePerKw = isOrko ? 575 : 500;
-          const maxKw = annualKwh >= 3500 ? 3 : 2;
-          const supportedKw = Math.min(parseFloat(kwp), maxKw);
-          subsidy = supportedKw * ratePerKw;
+          const supportedKw = Math.min(parseFloat(kwp), 2);
+          subsidy = Math.min(supportedKw * ratePerKw, sellingWithVat * 0.5);
         }
       }
 

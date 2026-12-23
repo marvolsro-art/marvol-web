@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Layout } from '@/components/Layout';
 import { LeadForm } from '@/components/LeadForm';
 import { SmartImage } from '@/components/SmartImage';
+import { RelatedServicesSection } from '@/components/RelatedServicesSection';
 import { COMPANY_DETAILS, SITE_URL } from '@/constants/company';
 import { SunIcon, BoltIcon, ShieldIcon, FileTextIcon, CheckIcon, PhoneIcon, MailIcon, BuildingOfficeIcon } from '@/components/icons';
 
@@ -11,7 +12,6 @@ export default function RevizieDotacie() {
 
   const breadcrumbs = [
     { name: 'Domov', href: '/' },
-    { name: 'Služby', href: '/#sluzby' },
     { name: 'Revízie & Dotácie SIEA', href: '/sluzby/revizie-dotacie' },
   ];
 
@@ -116,11 +116,11 @@ export default function RevizieDotacie() {
     },
     {
       q: 'Čo ak revízny technik zistí na inštalácii nedostatky?',
-      a: 'Na rozdiel od bežných externých revíznych technikov disponuje Marvol s.r.o. vlastným montážnym a servisným tímom elektrikárov. Všetky zistené závady (napr. uvoľnené svorky, nedostatočné pospájanie, opotrebovaná prepäťová ochrana) dokážeme bezodkladne priamo na mieste odstrániť a vydať bezchybnú revíznu správu.',
+      a: 'Na rozdiel od bežných externých revíznych technikov disponuje Marvol s. r. o. vlastným montážnym a servisným tímom elektrikárov. Všetky zistené závady (napr. uvoľnené svorky, nedostatočné pospájanie, opotrebovaná prepäťová ochrana) dokážeme bezodkladne priamo na mieste odstrániť a vydať bezchybnú revíznu správu.',
     },
     {
       q: 'Koľko stojí revízia fotovoltickej elektrárne?',
-      a: 'Pri inštaláciách na kľúč realizovaných spoločnosťou Marvol s.r.o. je kompletná východisková revízna správa OPOS už zahrnutá v cene diela bez akýchkoľvek skrytých doplatkov. V prípade samostatnej revízie externej elektrárne alebo periodickej prehliadky pripravíme cenovú ponuku podľa inštalovaného výkonu a počtu rozvádzačov.',
+      a: 'Pri inštaláciách na kľúč realizovaných spoločnosťou Marvol s. r. o. je kompletná východisková revízna správa OPOS už zahrnutá v cene diela bez akýchkoľvek skrytých doplatkov. V prípade samostatnej revízie externej elektrárne alebo periodickej prehliadky pripravíme cenovú ponuku podľa inštalovaného výkonu a počtu rozvádzačov.',
     },
   ];
 
@@ -138,12 +138,6 @@ export default function RevizieDotacie() {
         {
           '@type': 'ListItem',
           position: 2,
-          name: 'Služby',
-          item: `${SITE_URL}/#sluzby`,
-        },
-        {
-          '@type': 'ListItem',
-          position: 3,
           name: 'Revízie & Dotácie SIEA',
           item: `${SITE_URL}/sluzby/revizie-dotacie`,
         },
@@ -159,17 +153,6 @@ export default function RevizieDotacie() {
         'Odborné prehliadky a skúšky (OPOS) revíznym technikom (§ 24) a pomoc s vybavením štátnych dotácií SIEA Zelená domácnostiam (do 1 000 €, so zvýhodnením do 1 150 €) a Zelená podnikom.',
       provider: {
         '@id': `${SITE_URL}/#organization`,
-        '@type': 'LocalBusiness',
-        name: COMPANY_DETAILS.legalName,
-        telephone: COMPANY_DETAILS.contact.phoneClean,
-        email: COMPANY_DETAILS.contact.email,
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: COMPANY_DETAILS.seat.street,
-          addressLocality: COMPANY_DETAILS.seat.city,
-          postalCode: COMPANY_DETAILS.seat.zip,
-          addressCountry: COMPANY_DETAILS.seat.countryCode,
-        },
       },
       areaServed: {
         '@type': 'Country',
@@ -434,7 +417,7 @@ export default function RevizieDotacie() {
                 Východisková revízna správa v cene inštalácií na kľúč
               </div>
               <div className="text-slate-300 text-xs sm:text-sm">
-                Pri dodávke fotovoltiky od Marvol s.r.o. máte kompletné merania a úradnú revíznu správu potrebnú pre distribúciu automaticky v cene.
+                Pri dodávke fotovoltiky od Marvol s. r. o. máte kompletné merania a úradnú revíznu správu potrebnú pre distribúciu automaticky v cene.
               </div>
             </div>
             <a
@@ -472,6 +455,9 @@ export default function RevizieDotacie() {
                   className="bg-slate-900/60 border border-slate-800 rounded-2xl overflow-hidden transition-colors"
                 >
                   <button
+                    type="button"
+                    id={`revizie-faq-btn-${idx}`}
+                    aria-controls={`revizie-faq-panel-${idx}`}
                     onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
                     className="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-white hover:text-emerald-400 transition-colors focus:outline-none cursor-pointer"
                     aria-expanded={isOpen}
@@ -485,11 +471,15 @@ export default function RevizieDotacie() {
                       ▾
                     </span>
                   </button>
-                  {isOpen && (
-                    <div className="px-5 pb-5 text-slate-300 text-sm leading-relaxed pt-3">
-                      {faq.a}
-                    </div>
-                  )}
+                  <div
+                    id={`revizie-faq-panel-${idx}`}
+                    role="region"
+                    aria-labelledby={`revizie-faq-btn-${idx}`}
+                    hidden={!isOpen}
+                    className={`${isOpen ? 'block' : 'hidden'} px-5 pb-5 text-slate-300 text-sm leading-relaxed pt-3`}
+                  >
+                    {faq.a}
+                  </div>
                 </div>
               );
             })}
@@ -570,6 +560,29 @@ export default function RevizieDotacie() {
           </div>
         </div>
       </section>
+
+      <RelatedServicesSection
+        items={[
+          {
+            href: '/elektroinstalacie-revizie',
+            badge: 'Vyhláška 508/2009 Z. z.',
+            title: 'Elektroinštalácie & Revízie OPOS',
+            description: 'Silnoprúdové elektroinštalácie, bleskozvody, rozvádzače a revízne správy ku kolaudácii.',
+          },
+          {
+            href: '/sluzby/konzultacie-poradenstvo',
+            badge: 'Energetický audit',
+            title: 'Konzultácie a energetické poradenstvo',
+            description: 'Analýza ročnej spotreby, prepočet návratnosti investície a posúdenie nároku na dotáciu SIEA.',
+          },
+          {
+            href: '/fotovoltika-pre-domacnosti',
+            badge: 'Zelená domácnostiam',
+            title: 'Fotovoltika pre rodinné domy',
+            description: 'Fotovoltika na kľúč s východiskovou revíznou správou v cene a pomocou s vybavením dotácie.',
+          },
+        ]}
+      />
     </Layout>
   );
 }

@@ -36,7 +36,7 @@ export default function FotovoltikaPreDomacnosti() {
       a: 'Dodávané fotovoltické panely majú lineárnu garanciu výkonu 25 rokov od výrobcu. Hybridné meniče majú bežnú životnosť 12–15 rokov s možnosťou predĺženej záruky na 10 rokov. Batérie s chémiou LiFePO4 zvládnu viac ako 6 000 nabíjacích cyklov, čo pri bežnom dennom cyklovaní predstavuje životnosť 16 až 20 rokov.',
     },
     {
-      q: 'Vybaví Marvol s.r.o. celú komunikáciu s distribučnou spoločnosťou a pomôže s vybavením dotácie?',
+      q: 'Vybaví Marvol s. r. o. celú komunikáciu s distribučnou spoločnosťou a pomôže s vybavením dotácie?',
       a: 'Áno. Pripravíme žiadosť o pripojenie do distribučnej sústavy (SSD, ZSD, VSD), vypracujeme dokumentáciu skutočného vyhotovenia a vydáme revíznu správu (OPOS). Marvol vám pomôže s vybavením dotácie; registráciu a rezerváciu prostriedkov podáva domácnosť v systéme SIEA.',
     },
   ];
@@ -70,17 +70,6 @@ export default function FotovoltikaPreDomacnosti() {
         'Dodanie a montáž fotovoltických elektrární pre rodinné domy s pomocou s vybavením dotácie Zelená domácnostiam v schéme SIEA (do 1 000 €, so zvýhodnením do 1 150 €, Solidarita až do 90 %).',
       provider: {
         '@id': `${SITE_URL}/#organization`,
-        '@type': 'LocalBusiness',
-        name: 'Marvol s.r.o.',
-        telephone: COMPANY_DETAILS.contact.phoneClean,
-        email: COMPANY_DETAILS.contact.email,
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: 'Chotárna 3394/6',
-          addressLocality: 'Vrútky',
-          postalCode: '038 61',
-          addressCountry: 'SK',
-        },
       },
       areaServed: {
         '@type': 'Country',
@@ -103,7 +92,7 @@ export default function FotovoltikaPreDomacnosti() {
 
   return (
     <Layout
-      title="Fotovoltika pre rodinné domy | Dotácia SIEA | Marvol s.r.o."
+      title="Fotovoltika pre rodinné domy | Dotácia SIEA | Marvol"
       description="Fotovoltika pre rodinné domy od projektu po revíziu. Získajte štátnu dotáciu SIEA do 1 000 € (so zvýhodnením do 1 150 €) a znížte ročné účty za elektrinu."
       canonicalPath="/fotovoltika-pre-domacnosti"
       schema={jsonLdSchema}
@@ -430,6 +419,9 @@ export default function FotovoltikaPreDomacnosti() {
                   className="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden transition-colors"
                 >
                   <button
+                    type="button"
+                    id={`dom-faq-btn-${idx}`}
+                    aria-controls={`dom-faq-panel-${idx}`}
                     onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
                     className="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-white hover:text-amber-400 transition-colors focus:outline-none cursor-pointer"
                     aria-expanded={isOpen}
@@ -437,11 +429,15 @@ export default function FotovoltikaPreDomacnosti() {
                     <span>{faq.q}</span>
                     <ChevronDown className={`w-5 h-5 text-amber-400 transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180' : ''}`} />
                   </button>
-                  {isOpen && (
-                    <div className="px-5 pb-5 text-slate-300 text-sm leading-relaxed pt-2">
-                      {faq.a}
-                    </div>
-                  )}
+                  <div
+                    id={`dom-faq-panel-${idx}`}
+                    role="region"
+                    aria-labelledby={`dom-faq-btn-${idx}`}
+                    hidden={!isOpen}
+                    className={`${isOpen ? 'block' : 'hidden'} px-5 pb-5 text-slate-300 text-sm leading-relaxed pt-2`}
+                  >
+                    {faq.a}
+                  </div>
                 </div>
               );
             })}

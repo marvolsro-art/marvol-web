@@ -30,8 +30,8 @@ export default function PrivacyPolicy() {
 
   return (
     <Layout
-      title="Zásady ochrany osobných údajov (GDPR) | Marvol s.r.o."
-      description="Informácie o spracúvaní a ochrane osobných údajov podľa nariadenia GDPR a zákona č. 18/2018 Z. z. v spoločnosti Marvol s.r.o."
+      title="Zásady ochrany osobných údajov (GDPR) | Marvol s. r. o."
+      description="Informácie o spracúvaní a ochrane osobných údajov podľa nariadenia GDPR a zákona č. 18/2018 Z. z. v spoločnosti Marvol s. r. o."
       canonicalPath="/ochrana-osobnych-udajov"
       schema={jsonLdSchema}
       isSubpage={true}
@@ -215,14 +215,14 @@ export default function PrivacyPolicy() {
               <tbody className="divide-y divide-slate-800/60 text-slate-300">
                 <tr>
                   <td className="p-3 font-mono font-bold text-amber-300">marvol_cookie_consent</td>
-                  <td className="p-3">Marvol s.r.o.</td>
+                  <td className="p-3">Marvol s. r. o.</td>
                   <td className="p-3 font-semibold text-emerald-400">Nevyhnutné</td>
                   <td className="p-3">Uloženie voľby súhlasu a Consent ID pre preukázateľnosť podľa GDPR</td>
                   <td className="p-3 whitespace-nowrap">12 mesiacov</td>
                 </tr>
                 <tr>
                   <td className="p-3 font-mono font-bold text-amber-300">marvol_calc_state</td>
-                  <td className="p-3">Marvol s.r.o.</td>
+                  <td className="p-3">Marvol s. r. o.</td>
                   <td className="p-3 font-semibold text-emerald-400">Preferenčné</td>
                   <td className="p-3">Uchovanie rozpracovaných výpočtov v solárnej kalkulačke</td>
                   <td className="p-3 whitespace-nowrap">Relácia (Session)</td>

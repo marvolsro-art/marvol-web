@@ -549,7 +549,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
             htmlFor="lead-gdpr"
             className="text-xs text-slate-400 leading-snug cursor-pointer select-none"
           >
-            Súhlasím so spracovaním osobných údajov za účelom vypracovania bezplatnej cenovej ponuky spoločnosťou Marvol s.r.o. podľa{' '}
+            Súhlasím so spracovaním osobných údajov za účelom vypracovania bezplatnej cenovej ponuky spoločnosťou Marvol s. r. o. podľa{' '}
             <Link
               href="/ochrana-osobnych-udajov"
               target="_blank"

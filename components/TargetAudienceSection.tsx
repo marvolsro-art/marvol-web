@@ -164,7 +164,7 @@ export const TargetAudienceSection: React.FC = () => {
                   <ul className="space-y-2 text-sm text-slate-200">
                     <li className="flex items-start gap-2">
                       <CheckIcon className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                      <span>Kapacita od 5 kWh pre domy až po 120+ kWh pre firmy</span>
+                      <span>Kapacita od 5 kWh pre domy až po 500+ kWh pre firmy</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckIcon className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />

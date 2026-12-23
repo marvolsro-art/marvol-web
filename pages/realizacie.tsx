@@ -119,9 +119,9 @@ export default function RealizaciePage() {
       '@type': 'CollectionPage',
       '@id': `${SITE_URL}/realizacie#webpage`,
       url: `${SITE_URL}/realizacie`,
-      name: 'Realizácie fotovoltiky – rodinné domy, haly a pozemné konštrukcie | Marvol s.r.o.',
+      name: 'Realizácie fotovoltiky – domy a haly | Marvol s. r. o.',
       description:
-        'Reálne fotovoltické inštalácie spoločnosti Marvol s.r.o. na rodinných domoch, priemyselných halách a pozemných konštrukciách vrátane porovnania pred a po.',
+        'Ukážky reálnych fotovoltických inštalácií Marvol s. r. o. na rodinných domoch, priemyselných halách a pozemných konštrukciách aj s porovnaním pred a po.',
       isPartOf: {
         '@id': `${SITE_URL}/#website`,
       },
@@ -131,8 +131,8 @@ export default function RealizaciePage() {
 
   return (
     <Layout
-      title="Realizácie fotovoltiky | Rodinné domy, haly a pozemné konštrukcie | Marvol s.r.o."
-      description="Pozrite si ukážky reálnych fotovoltických inštalácií spoločnosti Marvol s.r.o. na rodinných domoch, priemyselných halách a pozemných konštrukciách vrátane porovnania pred a po."
+      title="Realizácie fotovoltiky – domy a haly | Marvol s. r. o."
+      description="Ukážky reálnych fotovoltických inštalácií Marvol s. r. o. na rodinných domoch, priemyselných halách a pozemných konštrukciách aj s porovnaním pred a po."
       canonicalPath="/realizacie"
       schema={jsonLdSchema}
       isSubpage={true}

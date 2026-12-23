@@ -350,7 +350,11 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                   </div>
                   <div>
                     <p className="font-bold text-white text-sm flex items-center gap-1.5">
-                      <span>Wallbox nabíjanie elektromobilu (+1.5 kWp)</span>
+                      <span>
+                        {propertyType === 'home'
+                          ? 'Wallbox nabíjanie elektromobilu (+1,5 kWp)'
+                          : 'Wallbox nabíjanie elektromobilu'}
+                      </span>
                       {hasEV && <CheckIcon className="w-3.5 h-3.5 text-emerald-400" />}
                     </p>
                     <p className="text-xs text-slate-400">Inteligentné nabíjanie zo slnečných prebytkov</p>
@@ -783,7 +787,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                       className="w-4 h-4 mt-0.5 accent-amber-400 rounded cursor-pointer shrink-0"
                     />
                     <label htmlFor="gdpr-calc" className="text-xs text-slate-400 leading-tight cursor-pointer select-none">
-                      Súhlasím so spracovaním osobných údajov spoločnosťou Marvol s.r.o. podľa{' '}
+                      Súhlasím so spracovaním osobných údajov spoločnosťou Marvol s. r. o. podľa{' '}
                       <Link href="/ochrana-osobnych-udajov" target="_blank" className="text-amber-400 underline hover:text-amber-300">
                         Zásad GDPR
                       </Link>{' '}

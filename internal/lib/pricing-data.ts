@@ -615,13 +615,10 @@ export function calculateQuote(inputs: QuoteInputs): QuoteCalculationResult {
       // Zelená solidarita: 900 €/kW (max 2 kW = 1 800 €)
       subsidyAmount = Math.min(installedPowerKwp, 2) * 900;
     } else {
-      // Zelená domácnostiam:
-      // Základ: 500 €/kW, ak ORKO: 575 €/kW
+      // Zelená domácnostiam (strop 2 kW: max. 1 000 €, so zvýhodnením +15 % max. 1 150 €, najviac 50 % oprávnených nákladov):
       const ratePerKw = inputs.isOrkoRegion ? 575 : 500;
-      // Podporovaný výkon štandardne max 2 kW (pri vysokej spotrebe > 3500 kWh môže byť max 3 kW)
-      const maxKw = inputs.annualConsumptionKwh >= 3500 ? 3 : 2;
-      const supportedKw = Math.min(installedPowerKwp, maxKw);
-      subsidyAmount = supportedKw * ratePerKw;
+      const supportedKw = Math.min(installedPowerKwp, 2);
+      subsidyAmount = Math.min(supportedKw * ratePerKw, sellingPriceWithVat * 0.5);
     }
   }
 

@@ -15,7 +15,7 @@ export const Footer: React.FC = () => {
               <Link href="/" className="inline-block">
                 <img
                   src="/logos/logo-marvol.svg"
-                  alt="Marvol s.r.o."
+                  alt="Marvol s. r. o."
                   width={132}
                   height={50}
                   className="h-10 sm:h-11 w-auto max-w-[190px] object-contain"

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Layout } from '@/components/Layout';
 import { LeadForm } from '@/components/LeadForm';
 import { SmartImage } from '@/components/SmartImage';
+import { RelatedServicesSection } from '@/components/RelatedServicesSection';
 import { COMPANY_DETAILS, SITE_URL } from '@/constants/company';
 import { SunIcon, BoltIcon, ShieldIcon, FileTextIcon, CheckIcon, PhoneIcon, MailIcon, BuildingOfficeIcon } from '@/components/icons';
 
@@ -11,7 +12,6 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
 
   const breadcrumbs = [
     { name: 'Domov', href: '/' },
-    { name: 'Služby', href: '/#sluzby' },
     { name: 'Protipožiarna ochrana & Bezpečné napätie', href: '/sluzby/protipoziarna-ochrana-bezpecne-napatie' },
   ];
 
@@ -142,12 +142,6 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
         {
           '@type': 'ListItem',
           position: 2,
-          name: 'Služby',
-          item: `${SITE_URL}/#sluzby`,
-        },
-        {
-          '@type': 'ListItem',
-          position: 3,
           name: 'Protipožiarna ochrana & Bezpečné napätie',
           item: `${SITE_URL}/sluzby/protipoziarna-ochrana-bezpecne-napatie`,
         },
@@ -163,17 +157,6 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
         'Požiarna bezpečnosť fotovoltiky: Rapid Shutdown, zníženie DC napätia pod 120 V, AFDD detekcia elektrického oblúka a súlad s STN 92 0203.',
       provider: {
         '@id': `${SITE_URL}/#organization`,
-        '@type': 'LocalBusiness',
-        name: COMPANY_DETAILS.legalName,
-        telephone: COMPANY_DETAILS.contact.phoneClean,
-        email: COMPANY_DETAILS.contact.email,
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: COMPANY_DETAILS.seat.street,
-          addressLocality: COMPANY_DETAILS.seat.city,
-          postalCode: COMPANY_DETAILS.seat.zip,
-          addressCountry: COMPANY_DETAILS.seat.countryCode,
-        },
       },
       areaServed: {
         '@type': 'Country',
@@ -476,6 +459,9 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
                   className="bg-slate-900/60 border border-slate-800 rounded-2xl overflow-hidden transition-colors"
                 >
                   <button
+                    type="button"
+                    id={`poziar-faq-btn-${idx}`}
+                    aria-controls={`poziar-faq-panel-${idx}`}
                     onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
                     className="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-white hover:text-rose-400 transition-colors focus:outline-none cursor-pointer"
                     aria-expanded={isOpen}
@@ -489,11 +475,15 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
                       ▾
                     </span>
                   </button>
-                  {isOpen && (
-                    <div className="px-5 pb-5 text-slate-300 text-sm leading-relaxed pt-3">
-                      {faq.a}
-                    </div>
-                  )}
+                  <div
+                    id={`poziar-faq-panel-${idx}`}
+                    role="region"
+                    aria-labelledby={`poziar-faq-btn-${idx}`}
+                    hidden={!isOpen}
+                    className={`${isOpen ? 'block' : 'hidden'} px-5 pb-5 text-slate-300 text-sm leading-relaxed pt-3`}
+                  >
+                    {faq.a}
+                  </div>
                 </div>
               );
             })}
@@ -556,7 +546,7 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
               </div>
 
               <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-400 space-y-1">
-                <div className="font-semibold text-slate-300">Bezpečnostný certifikát Marvol s.r.o.:</div>
+                <div className="font-semibold text-slate-300">Bezpečnostný certifikát Marvol s. r. o.:</div>
                 <div>Všetky nami inštalované bezpečnostné prvky a protipožiarne prestupy sú certifikované a schválené pre bezpečný zásah Hasičského a záchranného zboru SR.</div>
               </div>
             </div>
@@ -574,6 +564,29 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
           </div>
         </div>
       </section>
+
+      <RelatedServicesSection
+        items={[
+          {
+            href: '/sluzby/instalacia-montaz',
+            badge: 'Montáž § 22 / § 23',
+            title: 'Montáž a inštalácia fotovoltiky',
+            description: 'Certifikované zapojenie DC a AC rozvádzačov, prepäťových ochrán a káblových trás podľa STN.',
+          },
+          {
+            href: '/elektroinstalacie-revizie',
+            badge: 'STN EN 62305',
+            title: 'Elektroinštalácie, bleskozvody a revízie',
+            description: 'Montáž bleskozvodov, uzemňovacích sústav, výroba rozvádzačov a odborné prehliadky OPOS.',
+          },
+          {
+            href: '/sluzby/revizie-dotacie',
+            badge: 'Termovízia & OPOS',
+            title: 'Revízie fotovoltiky & Dotácie SIEA',
+            description: 'Východiskové a periodické revízie s kontrolou oteplenia spojov a dotačnou dokumentáciou.',
+          },
+        ]}
+      />
     </Layout>
   );
 }

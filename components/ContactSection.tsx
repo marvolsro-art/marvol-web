@@ -167,7 +167,7 @@ export const ContactSection: React.FC = () => {
                 </div>
                 <h3 className="text-2xl font-black text-white">Správa bola úspešne odoslaná</h3>
                 <p className="text-slate-300 text-sm">
-                  Ďakujeme za záujem o služby spoločnosti <strong>Marvol s.r.o.</strong> Náš technik vás bude kontaktovať v najbližšom pracovnom dni.
+                  Ďakujeme za záujem o služby spoločnosti <strong>Marvol s. r. o.</strong> Náš technik vás bude kontaktovať v najbližšom pracovnom dni.
                 </p>
               </div>
             ) : (
@@ -297,7 +297,7 @@ export const ContactSection: React.FC = () => {
                     className="w-4 h-4 mt-0.5 accent-amber-400 rounded cursor-pointer"
                   />
                   <label htmlFor="gdpr-contact" className="text-xs text-slate-400 leading-snug cursor-pointer">
-                    Súhlasím so spracovaním osobných údajov spoločnosťou Marvol s.r.o. podľa{' '}
+                    Súhlasím so spracovaním osobných údajov spoločnosťou Marvol s. r. o. podľa{' '}
                     <Link href="/ochrana-osobnych-udajov" target="_blank" className="text-amber-400 underline">
                       Zásad GDPR
                     </Link>{' '}

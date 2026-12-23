@@ -74,7 +74,7 @@ export const ServicesSection: React.FC = () => {
       imageAlt: 'Hybridný striedač a batériové úložisko nainštalované v technickej miestnosti',
       features: [
         'Bezpečné LiFePO4 moduly so životnosťou nad 6 000 cyklov',
-        'Škálovateľná kapacita od 5 kWh pre domy po 120+ kWh pre priemysel',
+        'Škálovateľná kapacita od 5 kWh pre domy po 500+ kWh pre priemysel',
         'Trojfázový záložný výstup (UPS / EPS) pri výpadku siete',
         'Riadenie nabíjania elektromobilu zo solárnych prebytkov',
         'Ochrana pred asymetriou a prepätím v rozvodnej sieti',
@@ -131,9 +131,11 @@ export const ServicesSection: React.FC = () => {
             return (
               <button
                 key={service.id}
+                id={`service-tab-${service.id}`}
                 type="button"
                 role="tab"
                 aria-selected={isActive}
+                aria-controls={`service-panel-${service.id}`}
                 onClick={() => setActiveTab(service.id)}
                 className={`flex items-center gap-2 px-4 sm:px-5 py-3 rounded-xl font-bold text-sm min-h-[48px] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
                   isActive
@@ -148,72 +150,82 @@ export const ServicesSection: React.FC = () => {
           })}
         </div>
 
-        {/* Active Service Showcase (smooth panel transition via key) */}
-        <div
-          key={currentService.id}
-          role="tabpanel"
-          className="bg-slate-950 rounded-2xl p-6 sm:p-8 lg:p-10 animate-fade-in-panel"
-        >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            {/* Left Info Column with plain divided list (no boxed check pills!) */}
-            <div className="lg:col-span-7 space-y-5">
-              <div className="space-y-2">
-                <h3 className="text-2xl sm:text-3xl font-black text-white">
-                  {currentService.title}
-                </h3>
-                <p className="text-amber-400 font-semibold text-base">
-                  {currentService.subtitle}
-                </p>
-              </div>
+        {/* All Service Tab Panels kept in HTML DOM (hidden via CSS when inactive) */}
+        {services.map((service) => {
+          const isActive = service.id === currentService.id;
+          return (
+            <div
+              key={service.id}
+              id={`service-panel-${service.id}`}
+              role="tabpanel"
+              aria-labelledby={`service-tab-${service.id}`}
+              hidden={!isActive}
+              className={`${
+                isActive ? 'block animate-fade-in-panel' : 'hidden'
+              } bg-slate-950 rounded-2xl p-6 sm:p-8 lg:p-10`}
+            >
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                {/* Left Info Column with plain divided list (no boxed check pills!) */}
+                <div className="lg:col-span-7 space-y-5">
+                  <div className="space-y-2">
+                    <h3 className="text-2xl sm:text-3xl font-black text-white">
+                      {service.title}
+                    </h3>
+                    <p className="text-amber-400 font-semibold text-base">
+                      {service.subtitle}
+                    </p>
+                  </div>
 
-              <p className="text-slate-300 text-base leading-relaxed">
-                {currentService.description}
-              </p>
+                  <p className="text-slate-300 text-base leading-relaxed">
+                    {service.description}
+                  </p>
 
-              {/* Plain list with subtle horizontal divider lines (explicit user requirement #6) */}
-              <ul className="divide-y divide-slate-800/80 border-t border-b border-slate-800/80 text-base text-slate-200" /* taste-skill-ignore: user requested divider list */>
-                {currentService.features.map((feature, idx) => (
-                  <li key={idx} className="py-3 flex items-start gap-3">
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0 mt-2" aria-hidden="true" />
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
+                  {/* Plain list with subtle horizontal divider lines (explicit user requirement #6) */}
+                  <ul className="divide-y divide-slate-800/80 border-t border-b border-slate-800/80 text-base text-slate-200" /* taste-skill-ignore: user requested divider list */>
+                    {service.features.map((feature, idx) => (
+                      <li key={idx} className="py-3 flex items-start gap-3">
+                        <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0 mt-2" aria-hidden="true" />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
 
-              <div className="pt-2">
-                <Link
-                  href={currentService.subpage}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 transition-colors text-sm min-h-[48px]"
-                >
-                  <span>Zistiť viac o službe</span>
-                  <span aria-hidden="true">→</span>
-                </Link>
-              </div>
-            </div>
-
-            {/* Right Column: Real Photography + Technical Standards */}
-            <div className="lg:col-span-5 space-y-4">
-              <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-slate-900">
-                <SmartImage
-                  src={currentService.image}
-                  alt={currentService.imageAlt}
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover"
-                />
-              </div>
-
-              <div className="bg-slate-900 p-5 rounded-xl space-y-2.5 text-sm">
-                <div className="flex items-center gap-2 font-bold text-white">
-                  <ShieldIcon className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Technické štandardy Marvol s.r.o.</span>
+                  <div className="pt-2">
+                    <Link
+                      href={service.subpage}
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 transition-colors text-sm min-h-[48px]"
+                    >
+                      <span>Zistiť viac o službe</span>
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  </div>
                 </div>
-                <p className="text-slate-300 leading-relaxed">
-                  Pracujeme s overenými komponentmi so zaručeným servisom. Vybavíme pripojenie do SSD, ZSD alebo VSD, pomôžeme s vybavením dotácie SIEA bez poplatku a pripravíme východiskovú revíznu správu OPOS.
-                </p>
+
+                {/* Right Column: Real Photography + Technical Standards */}
+                <div className="lg:col-span-5 space-y-4">
+                  <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-slate-900">
+                    <SmartImage
+                      src={service.image}
+                      alt={service.imageAlt}
+                      sizes="(max-width: 1024px) 100vw, 42vw"
+                      className="object-cover"
+                    />
+                  </div>
+
+                  <div className="bg-slate-900 p-5 rounded-xl space-y-2.5 text-sm">
+                    <div className="flex items-center gap-2 font-bold text-white">
+                      <ShieldIcon className="w-4 h-4 text-emerald-400 shrink-0" />
+                      <span>Technické štandardy Marvol s. r. o.</span>
+                    </div>
+                    <p className="text-slate-300 leading-relaxed">
+                      Pracujeme s overenými komponentmi so zaručeným servisom. Vybavíme pripojenie do SSD, ZSD alebo VSD, pomôžeme s vybavením dotácie SIEA bez poplatku a pripravíme východiskovú revíznu správu OPOS.
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
+          );
+        })}
       </div>
     </section>
   );

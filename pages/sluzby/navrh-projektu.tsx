@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Layout } from '@/components/Layout';
 import { LeadForm } from '@/components/LeadForm';
 import { SmartImage } from '@/components/SmartImage';
+import { RelatedServicesSection } from '@/components/RelatedServicesSection';
 import { COMPANY_DETAILS, SITE_URL } from '@/constants/company';
 import { SunIcon, BoltIcon, ShieldIcon, FileTextIcon, CheckIcon, PhoneIcon, MailIcon, BuildingOfficeIcon } from '@/components/icons';
 
@@ -11,8 +12,97 @@ export default function NavrhProjektu() {
 
   const breadcrumbs = [
     { name: 'Domov', href: '/' },
-    { name: 'Služby', href: '/#sluzby' },
     { name: 'Návrh projektu & Projektovanie', href: '/sluzby/navrh-projektu' },
+  ];
+
+  const parameterCards = [
+    {
+      id: 'analyza-oslnenia-pvsol',
+      title: 'Fotometrická 3D simulácia a analýza zatienenia',
+      badge: 'Simulácia PV*SOL',
+      badgeColor: 'border-amber-500/30 text-amber-400 bg-amber-500/10',
+      description:
+        'Pred návrhom rozloženia panelov vyhodnocujeme geometriu strechy, orientáciu k svetovým stranám a vplyv lokálneho tienenia počas roka.',
+      features: [
+        'Modelovanie strešných rovín, sklonu a azimutu podľa skutočných rozmerov objektu',
+        'Posúdenie tieňov z komínov, vikierov, atík, bleskozvodov a okolitej zelene',
+        'Rozdelenie panelov do samostatných MPPT stringov pre rovnomernú prevádzku',
+        'Posúdenie potreby výkonových optimizérov na členitých alebo čiastočne tienených strechách',
+        'Odhad očakávanej ročnej výroby a sezónneho priebehu produkcie',
+      ],
+    },
+    {
+      id: 'elektrotechnicka-dokumentacia',
+      title: 'Elektrotechnická dokumentácia a jednopólové schémy',
+      badge: 'STN 33 2000-7-712',
+      badgeColor: 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10',
+      description:
+        'Prehľadná výkresová a technická dokumentácia slúži ako presný podklad pre montážny tím, revízneho technika aj distribučnú spoločnosť.',
+      features: [
+        'Jednopólová schéma zapojenia jednosmernej (DC) aj striedavej (AC) časti elektrárne',
+        'Návrh prierezov solárnych a silových vodičov s ohľadom na dĺžku trás a úbytok napätia',
+        'Špecifikácia istiacich prvkov, prúdových chráničov a prepäťových ochrán SPD',
+        'Riešenie uzemnenia, ochranného pospájania nosnej konštrukcie a koordinácie s bleskozvodom',
+        'Návrh zapojenia záložného okruhu (EPS / Backup) a merania cez Smart Meter',
+      ],
+    },
+    {
+      id: 'pripojenie-distribucia',
+      title: 'Podklady pre pripojenie do distribučnej sústavy',
+      badge: 'SSD • ZSD • VSD',
+      badgeColor: 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10',
+      description:
+        'Dokumentáciu pripravujeme podľa aktuálnych technických podmienok regionálnych prevádzkovateľov distribučných sústav pre domy aj firmy.',
+      features: [
+        'Technické podklady pre pripojenie malého zdroja na rodinnom dome',
+        'Projektová dokumentácia pre firemné inštalácie a lokálne zdroje podľa zákona č. 309/2009 Z. z.',
+        'Návrh nastavenia sieťových ochrán striedača a riadenia činného výkonu',
+        'Riešenie obmedzenia pretokov do siete tam, kde to vyžadujú podmienky pripojenia',
+        'Návrh externého rozpadového miesta a telemetrie pri komerčných zdrojoch',
+      ],
+    },
+    {
+      id: 'dispozicia-konstrukcia',
+      title: 'Dispozícia technológie a návrh nosnej konštrukcie',
+      badge: 'Konštrukcia & Statika',
+      badgeColor: 'border-amber-500/30 text-amber-400 bg-amber-500/10',
+      description:
+        'Každý typ strešnej krytiny a technickej miestnosti vyžaduje zodpovedajúce kotvenie, bezpečné odstupy a premyslené vedenie káblových trás.',
+      features: [
+        'Výber kotviaceho systému pre škridlu, falcovaný plech, trapézový plech alebo fóliovú strechu',
+        'Návrh balastnej aerodynamickej konštrukcie pre ploché strechy bez kotvenia cez hydroizoláciu',
+        'Koordinácia statického posúdenia pri priemyselných halách a väčších strešných poliach',
+        'Určenie vhodného umiestnenia striedača, rozvádzačov a batériového úložiska BESS',
+        'Zabezpečenie servisných uličiek, odvetrania a požiarnobezpečnostných odstupov',
+      ],
+    },
+  ];
+
+  const workflowSteps = [
+    {
+      step: '1',
+      title: 'Zber podkladov a obhliadka',
+      description:
+        'Skontrolujeme vyúčtovaciu faktúru za elektrinu, rozmery a stav strechy, možnosti vedenia káblov aj existujúci domový alebo firemný rozvádzač.',
+    },
+    {
+      step: '2',
+      title: 'Technický návrh a simulácia',
+      description:
+        'Navrhneme výkon elektrárne, rozmiestnenie panelov, vhodný striedač s batériovým úložiskom a pri členitých strechách doplníme 3D model zatienenia.',
+    },
+    {
+      step: '3',
+      title: 'Schémy a žiadosť o pripojenie',
+      description:
+        'Spracujeme technickú správu, jednopólovú schému zapojenia a kompletné prílohy potrebné na podanie žiadosti u distribučnej spoločnosti.',
+    },
+    {
+      step: '4',
+      title: 'Dokumentácia skutočného stavu',
+      description:
+        'Po dokončení montáže odovzdáme dokumentáciu skutočného vyhotovenia ako podklad pre východiskovú revíziu OPOS, distribúciu a dotačnú agendu.',
+    },
   ];
 
 
@@ -54,12 +144,6 @@ export default function NavrhProjektu() {
         {
           '@type': 'ListItem',
           position: 2,
-          name: 'Služby',
-          item: `${SITE_URL}/#sluzby`,
-        },
-        {
-          '@type': 'ListItem',
-          position: 3,
           name: 'Návrh projektu & Projektovanie',
           item: `${SITE_URL}/sluzby/navrh-projektu`,
         },
@@ -72,20 +156,9 @@ export default function NavrhProjektu() {
       name: 'Návrh projektu fotovoltiky & inžiniering',
       serviceType: 'Elektrotechnické projektovanie a možnosť 3D analýzy zatienenia',
       description:
-        'Profesionálny elektrotechnický návrh fotovoltiky, možnosť 3D analýzy zatienenia a jednopólové schémy. Kompletná projektová dokumentácia pre SSD, ZSD, VSD a stavebný úrad.',
+        'Elektrotechnický návrh fotovoltiky, možnosť 3D analýzy zatienenia v PV*SOL a jednopólové schémy. Projektová dokumentácia pre SSD, ZSD, VSD a stavebný úrad.',
       provider: {
         '@id': `${SITE_URL}/#organization`,
-        '@type': 'LocalBusiness',
-        name: COMPANY_DETAILS.legalName,
-        telephone: COMPANY_DETAILS.contact.phoneClean,
-        email: COMPANY_DETAILS.contact.email,
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: COMPANY_DETAILS.seat.street,
-          addressLocality: COMPANY_DETAILS.seat.city,
-          postalCode: COMPANY_DETAILS.seat.zip,
-          addressCountry: COMPANY_DETAILS.seat.countryCode,
-        },
       },
       areaServed: {
         '@type': 'Country',
@@ -108,8 +181,8 @@ export default function NavrhProjektu() {
 
   return (
     <Layout
-      title="Návrh projektu fotovoltiky & inžiniering | Marvol s.r.o."
-      description="Profesionálny elektrotechnický návrh fotovoltiky, možnosť 3D analýzy zatienenia a jednopólové schémy. Kompletná projektová dokumentácia pre SSD, ZSD, VSD a stavebný úrad."
+      title="Návrh projektu fotovoltiky & inžiniering | Marvol s. r. o."
+      description="Elektrotechnický návrh fotovoltiky, možnosť 3D analýzy zatienenia v PV*SOL a jednopólové schémy. Projektová dokumentácia pre SSD, ZSD, VSD a stavebný úrad."
       canonicalPath="/sluzby/navrh-projektu"
       schema={jsonLdSchema}
       isSubpage={true}
@@ -157,20 +230,20 @@ export default function NavrhProjektu() {
               {/* 4 Key Metrics */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
-                  <div className="text-amber-400 font-black text-xl sm:text-2xl">98,5%</div>
-                  <div className="text-slate-400 text-xs mt-0.5">Presnosť predikcie výroby</div>
+                  <div className="text-amber-400 font-black text-xl sm:text-2xl">PV*SOL</div>
+                  <div className="text-slate-400 text-xs mt-0.5">3D simulácia zatienenia</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
                   <div className="text-emerald-400 font-black text-xl sm:text-2xl">8 760 h</div>
-                  <div className="text-slate-400 text-xs mt-0.5">Simulácia dráhy slnka</div>
+                  <div className="text-slate-400 text-xs mt-0.5">Ročná dráha slnka</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
                   <div className="text-emerald-400 font-black text-xl sm:text-2xl">0 €</div>
-                  <div className="text-slate-400 text-xs mt-0.5">Možnosť 3D konceptu</div>
+                  <div className="text-slate-400 text-xs mt-0.5">Vstupný návrh riešenia</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
-                  <div className="text-emerald-400 font-black text-xl sm:text-2xl">100%</div>
-                  <div className="text-slate-400 text-xs mt-0.5">Súlad s STN normami</div>
+                  <div className="text-emerald-400 font-black text-xl sm:text-2xl">STN</div>
+                  <div className="text-slate-400 text-xs mt-0.5">Súlad s platnými normami</div>
                 </div>
               </div>
 
@@ -218,7 +291,7 @@ export default function NavrhProjektu() {
                   <div className="absolute bottom-4 left-4 right-4 z-10 p-4 rounded-2xl bg-slate-950/85 backdrop-blur-md border border-slate-800">
                     <div className="flex items-center justify-between text-xs text-slate-300">
                       <span className="font-bold text-white text-sm">Optimalizácia &amp; možnosť 3D modelu</span>
-                      <span className="text-amber-400 font-bold">Presnosť 98,5%</span>
+                      <span className="text-amber-400 font-bold">SSD • ZSD • VSD</span>
                     </div>
                     <p className="text-xs text-slate-400 mt-1">
                       Kompletná projektová dokumentácia pre schválenie SSD, ZSD a VSD na prvé podanie.
@@ -254,6 +327,115 @@ export default function NavrhProjektu() {
 
 
 
+      {/* 4 Parameter Cards Section: Rozsah návrhu */}
+      <section id="parametre" className="py-20 bg-slate-950">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
+            <span className="text-amber-400 text-xs font-semibold px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/20">
+              Rozsah projektovej prípravy
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white">
+              Čo zahŕňa technický návrh a projekt fotovoltiky
+            </h2>
+            <p className="text-slate-400 text-sm sm:text-base">
+              Dôkladná príprava pred montážou predchádza stratám výkonu z tienenia, komplikáciám pri revízii aj vráteniu žiadosti distribučnou spoločnosťou.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {parameterCards.map((card) => (
+              <div
+                key={card.id}
+                className="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col justify-between hover:border-slate-700 transition-colors"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border ${card.badgeColor}`}>
+                      {card.badge}
+                    </span>
+                  </div>
+
+                  <h3 className="text-2xl font-black text-white tracking-tight mb-2">
+                    {card.title}
+                  </h3>
+
+                  <p className="text-slate-400 text-xs sm:text-sm leading-relaxed mb-6">
+                    {card.description}
+                  </p>
+
+                  <div className="space-y-2.5 mb-8 pt-4">
+                    <div className="text-[11px] font-semibold text-slate-400 mb-1">
+                      Súčasti spracovania:
+                    </div>
+                    {card.features.map((feat, idx) => (
+                      <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-300">
+                        <CheckIcon className="w-4 h-4 text-amber-400 shrink-0" />
+                        <span>{feat}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <a
+                    href="#dopyt"
+                    className="w-full min-h-[48px] py-3.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-center inline-flex items-center justify-center text-sm transition-colors border border-slate-700 cursor-pointer"
+                  >
+                    Konzultovať technický návrh
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4-Step Process Roadmap: Postup projektovania */}
+      <section className="py-20 bg-slate-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
+            <span className="text-amber-400 text-xs font-semibold px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/20">
+              Postup spracovania
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black text-white">
+              Ako prebieha návrh a projektovanie krok za krokom
+            </h2>
+            <p className="text-slate-400 text-sm sm:text-base">
+              Od úvodného posúdenia strechy a spotreby až po dokumentáciu pripravenú na schválenie pripojenia a montáž.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {workflowSteps.map((step) => (
+              <div key={step.step} className="bg-slate-950/60 border border-slate-800 rounded-2xl p-6 relative">
+                <div className="text-4xl font-black text-amber-400/30 mb-2">{step.step}</div>
+                <h3 className="text-lg font-bold text-white mb-2">{step.title}</h3>
+                <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
+                  {step.description}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-12 bg-amber-500/10 border border-amber-500/30 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="space-y-1">
+              <div className="text-amber-400 font-bold text-base sm:text-lg">
+                Projektová príprava pre rodinné domy aj priemyselné objekty
+              </div>
+              <div className="text-slate-300 text-xs sm:text-sm">
+                Dokumentáciu prispôsobujeme režimu pripojenia – od malého zdroja pre domácnosť až po autorizovaný projekt lokálneho zdroja pre firmu.
+              </div>
+            </div>
+            <a
+              href="#dopyt"
+              className="inline-flex items-center justify-center min-h-[48px] px-6 py-3.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm rounded-xl transition-colors shrink-0 cursor-pointer"
+            >
+              Vyžiadať návrh projektu
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* FAQ Accordion Section */}
       <section className="py-20 bg-slate-950 ">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -279,6 +461,9 @@ export default function NavrhProjektu() {
                   className="bg-slate-900/60 border border-slate-800 rounded-2xl overflow-hidden transition-colors"
                 >
                   <button
+                    type="button"
+                    id={`navrh-faq-btn-${idx}`}
+                    aria-controls={`navrh-faq-panel-${idx}`}
                     onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
                     className="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-white hover:text-amber-400 transition-colors focus:outline-none cursor-pointer"
                     aria-expanded={isOpen}
@@ -292,11 +477,15 @@ export default function NavrhProjektu() {
                       ▾
                     </span>
                   </button>
-                  {isOpen && (
-                    <div className="px-5 pb-5 text-slate-300 text-sm leading-relaxed pt-3">
-                      {faq.a}
-                    </div>
-                  )}
+                  <div
+                    id={`navrh-faq-panel-${idx}`}
+                    role="region"
+                    aria-labelledby={`navrh-faq-btn-${idx}`}
+                    hidden={!isOpen}
+                    className={`${isOpen ? 'block' : 'hidden'} px-5 pb-5 text-slate-300 text-sm leading-relaxed pt-3`}
+                  >
+                    {faq.a}
+                  </div>
                 </div>
               );
             })}
@@ -359,8 +548,8 @@ export default function NavrhProjektu() {
               </div>
 
               <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-400 space-y-1">
-                <div className="font-semibold text-slate-300">Garancia inžinierskeho servisu Marvol s.r.o.:</div>
-                <div>Garantujeme 100% súlad projektovej dokumentácie s technickými podmienkami prevádzkovateľov distribučných sústav SSD, ZSD a VSD.</div>
+                <div className="font-semibold text-slate-300">Inžiniersky servis Marvol s. r. o.:</div>
+                <div>Projektovú dokumentáciu spracúvame v súlade s platnými technickými podmienkami prevádzkovateľov distribučných sústav SSD, ZSD a VSD.</div>
               </div>
             </div>
 
@@ -377,6 +566,29 @@ export default function NavrhProjektu() {
           </div>
         </div>
       </section>
+
+      <RelatedServicesSection
+        items={[
+          {
+            href: '/sluzby/instalacia-montaz',
+            badge: 'Realizácia na kľúč',
+            title: 'Montáž a inštalácia fotovoltiky',
+            description: 'Odborná montáž nosných konštrukcií, panelov, hybridných striedačov a batériových úložísk podľa projektu.',
+          },
+          {
+            href: '/sluzby/revizie-dotacie',
+            badge: 'OPOS § 24 & SIEA',
+            title: 'Úradné revízie & Dotácie SIEA',
+            description: 'Východiskové revízne správy pre distribučnú spoločnosť a pomoc s podkladmi k dotácii Zelená domácnostiam.',
+          },
+          {
+            href: '/fotovoltika-pre-firmy',
+            badge: 'B2B inžiniering',
+            title: 'Fotovoltika pre firmy a priemysel',
+            description: 'Návrh a realizácia lokálnych fotovoltických zdrojov od 10 do 500+ kWp vrátane energetického auditu.',
+          },
+        ]}
+      />
     </Layout>
   );
 }

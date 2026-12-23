@@ -29,7 +29,7 @@ export const HOMEPAGE_FAQS: HomepageFaqItem[] = [
     a: 'On-Grid funguje len pri zapojenej verejnej sieti. Hybridný systém ukladá energiu do batérie a zálohuje dom pri výpadku. Off-Grid je ostrovný systém pre objekty bez prípojky.',
   },
   {
-    q: 'Vybaví Marvol s.r.o. zapojenie u distribučnej spoločnosti (SSD, ZSD, VSD)?',
+    q: 'Vybaví Marvol s. r. o. zapojenie u distribučnej spoločnosti (SSD, ZSD, VSD)?',
     a: 'Áno. Zabezpečíme žiadosť o pripojenie, projektovú dokumentáciu, revíznu správu § 24 aj finálne odovzdanie distribútorovi.',
   },
 ];
@@ -62,7 +62,9 @@ export const FAQSection: React.FC = () => {
               <div key={idx} data-ui="faq-item" className="bg-slate-900 rounded-xl px-5 sm:px-6">
                 <button
                   type="button"
+                  id={`homepage-faq-btn-${idx}`}
                   aria-expanded={isOpen}
+                  aria-controls={`homepage-faq-panel-${idx}`}
                   onClick={() => setOpenIdx(isOpen ? null : idx)}
                   className="w-full py-4 sm:py-5 text-left font-bold text-base text-white flex items-center justify-between gap-4 hover:text-amber-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 transition-colors cursor-pointer min-h-[48px]"
                 >
@@ -77,11 +79,15 @@ export const FAQSection: React.FC = () => {
                   </span>
                 </button>
 
-                {isOpen && (
-                  <div className="pb-5 pr-10 text-sm sm:text-base text-slate-300 leading-relaxed">
-                    {faq.a}
-                  </div>
-                )}
+                <div
+                  id={`homepage-faq-panel-${idx}`}
+                  role="region"
+                  aria-labelledby={`homepage-faq-btn-${idx}`}
+                  hidden={!isOpen}
+                  className={`${isOpen ? 'block' : 'hidden'} pb-5 pr-10 text-sm sm:text-base text-slate-300 leading-relaxed`}
+                >
+                  {faq.a}
+                </div>
               </div>
             );
           })}

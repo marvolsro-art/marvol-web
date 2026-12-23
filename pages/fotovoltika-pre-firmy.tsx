@@ -39,7 +39,7 @@ export default function FotovoltikaPreFirmy() {
     },
     {
       q: 'Aké dotácie môžu firmy čerpať z programu Zelená podnikom?',
-      a: 'Schéma Zelená podnikom (administrovaná SIEA / Ministerstvom hospodárstva SR) poskytuje podnikom nenávratný finančný príspevok (NFP) vo výške 35% až 50% oprávnených nákladov na inštaláciu fotovoltiky a priemyselných batériových úložísk. Nevyhnutnou podmienkou je vypracovanie energetického auditu akreditovaným audítorom. Marvol s.r.o. zabezpečuje energetický audit aj kompletnú žiadosť o dotáciu.',
+      a: 'Schéma Zelená podnikom (administrovaná SIEA / Ministerstvom hospodárstva SR) poskytuje podnikom nenávratný finančný príspevok (NFP) vo výške 35% až 50% oprávnených nákladov na inštaláciu fotovoltiky a priemyselných batériových úložísk. Nevyhnutnou podmienkou je vypracovanie energetického auditu akreditovaným audítorom. Marvol s. r. o. zabezpečuje energetický audit aj kompletnú žiadosť o dotáciu.',
     },
     {
       q: 'Ako fotovoltika chráni firmu pred pokutami za prekročenie rezervovanej kapacity (RK)?',
@@ -88,17 +88,6 @@ export default function FotovoltikaPreFirmy() {
         'Návrh a realizácia lokálnych fotovoltických zdrojov od 10 kWp do 500+ kWp pre výrobné haly a administratívne objekty s programom Zelená podnikom.',
       provider: {
         '@id': `${SITE_URL}/#organization`,
-        '@type': 'LocalBusiness',
-        name: 'Marvol s.r.o.',
-        telephone: COMPANY_DETAILS.contact.phoneClean,
-        email: COMPANY_DETAILS.contact.email,
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: 'Chotárna 3394/6',
-          addressLocality: 'Vrútky',
-          postalCode: '038 61',
-          addressCountry: 'SK',
-        },
       },
       areaServed: {
         '@type': 'Country',
@@ -121,7 +110,7 @@ export default function FotovoltikaPreFirmy() {
 
   return (
     <Layout
-      title="Fotovoltika pre firmy & Priemysel | Zelená podnikom | Marvol"
+      title="Fotovoltika pre firmy | Zelená podnikom | Marvol s. r. o."
       description="Priemyselná a komerčná fotovoltika od 10 do 500+ kWp. Znížte prevádzkové náklady firmy, optimalizujte spotrebu a čerpajte dotácie z programu Zelená podnikom."
       canonicalPath="/fotovoltika-pre-firmy"
       schema={jsonLdSchema}
@@ -501,6 +490,9 @@ export default function FotovoltikaPreFirmy() {
                   className="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden transition-colors"
                 >
                   <button
+                    type="button"
+                    id={`firmy-faq-btn-${idx}`}
+                    aria-controls={`firmy-faq-panel-${idx}`}
                     onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
                     className="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-white hover:text-amber-400 transition-colors focus:outline-none cursor-pointer"
                     aria-expanded={isOpen}
@@ -508,11 +500,15 @@ export default function FotovoltikaPreFirmy() {
                     <span>{faq.q}</span>
                     <ChevronDown className={`w-5 h-5 text-amber-400 transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180' : ''}`} />
                   </button>
-                  {isOpen && (
-                    <div className="px-5 pb-5 text-slate-300 text-sm leading-relaxed pt-2">
-                      {faq.a}
-                    </div>
-                  )}
+                  <div
+                    id={`firmy-faq-panel-${idx}`}
+                    role="region"
+                    aria-labelledby={`firmy-faq-btn-${idx}`}
+                    hidden={!isOpen}
+                    className={`${isOpen ? 'block' : 'hidden'} px-5 pb-5 text-slate-300 text-sm leading-relaxed pt-2`}
+                  >
+                    {faq.a}
+                  </div>
                 </div>
               );
             })}

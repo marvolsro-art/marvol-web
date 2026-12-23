@@ -24,7 +24,7 @@ export default function TermsAndConditions() {
 
   return (
     <Layout
-      title="Všeobecné obchodné podmienky | Marvol s.r.o."
+      title="Všeobecné obchodné podmienky | Marvol s. r. o."
       description="Všeobecné obchodné podmienky spoločnosti Marvol s. r. o. pre dodávku a montáž fotovoltických systémov, batériových úložísk a elektroinštalácií."
       canonicalPath="/obchodne-podmienky"
       schema={jsonLdSchema}
@@ -61,9 +61,25 @@ export default function TermsAndConditions() {
         {ARTICLES.map((article) => (
           <section key={article.title} className="space-y-4 text-sm leading-relaxed">
             <h2 className="text-xl font-bold text-white">{article.title}</h2>
-            {article.items.map((item) => (
-              <p key={item}>{item}</p>
-            ))}
+            {article.items.map((item) => {
+              const gdprPhrase = 'dokument o ochrane osobných údajov';
+              if (item.includes(gdprPhrase)) {
+                const [before, after] = item.split(gdprPhrase);
+                return (
+                  <p key={item}>
+                    {before}
+                    <Link
+                      href="/ochrana-osobnych-udajov"
+                      className="text-amber-400 underline hover:text-amber-300 font-semibold transition-colors"
+                    >
+                      {gdprPhrase}
+                    </Link>
+                    {after}
+                  </p>
+                );
+              }
+              return <p key={item}>{item}</p>;
+            })}
           </section>
         ))}
 

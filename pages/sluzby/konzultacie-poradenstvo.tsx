@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Layout } from '@/components/Layout';
 import { LeadForm } from '@/components/LeadForm';
 import { SmartImage } from '@/components/SmartImage';
+import { RelatedServicesSection } from '@/components/RelatedServicesSection';
 import { COMPANY_DETAILS, SITE_URL } from '@/constants/company';
 import { SunIcon, BoltIcon, ShieldIcon, FileTextIcon, CheckIcon, PhoneIcon, MailIcon, BuildingOfficeIcon } from '@/components/icons';
 
@@ -11,7 +12,6 @@ export default function KonzultaciePoradenstvo() {
 
   const breadcrumbs = [
     { name: 'Domov', href: '/' },
-    { name: 'Služby', href: '/#sluzby' },
     { name: 'Konzultácie a energetické poradenstvo', href: '/sluzby/konzultacie-poradenstvo' },
   ];
 
@@ -108,7 +108,7 @@ export default function KonzultaciePoradenstvo() {
   const faqs = [
     {
       q: 'Je vstupná konzultácia a vypracovanie kalkulácie skutočne nezáväzné?',
-      a: 'Áno, vstupná analýza vašej spotreby, kalkulácia úspor, overenie dotačného nároku aj vypracovanie technicko-ekonomického návrhu sú v Marvol s.r.o. 100% bezplatné a úplne nezáväzné. Rozhodnutie o realizácii je plne na vás.',
+      a: 'Áno, vstupná analýza vašej spotreby, kalkulácia úspor, overenie dotačného nároku aj vypracovanie technicko-ekonomického návrhu sú v Marvol s. r. o. 100% bezplatné a úplne nezáväzné. Rozhodnutie o realizácii je plne na vás.',
     },
     {
       q: 'Aké podklady potrebujem pripraviť na konzultáciu?',
@@ -142,12 +142,6 @@ export default function KonzultaciePoradenstvo() {
         {
           '@type': 'ListItem',
           position: 2,
-          name: 'Služby',
-          item: `${SITE_URL}/#sluzby`,
-        },
-        {
-          '@type': 'ListItem',
-          position: 3,
           name: 'Konzultácie a energetické poradenstvo',
           item: `${SITE_URL}/sluzby/konzultacie-poradenstvo`,
         },
@@ -160,20 +154,9 @@ export default function KonzultaciePoradenstvo() {
       name: 'Energetické poradenstvo & Konzultácie fotovoltiky',
       serviceType: 'Energetické audity, analýza spotreby a dotácie SIEA',
       description:
-        'Energetické konzultácie, analýza spotreby, výpočet návratnosti a dotačné poradenstvo SIEA. Prehľadný prepočet úspor s Marvol s.r.o.',
+        'Energetické konzultácie, analýza spotreby, výpočet návratnosti a dotačné poradenstvo SIEA. Prehľadný prepočet úspor s Marvol s. r. o.',
       provider: {
         '@id': `${SITE_URL}/#organization`,
-        '@type': 'LocalBusiness',
-        name: COMPANY_DETAILS.legalName,
-        telephone: COMPANY_DETAILS.contact.phoneClean,
-        email: COMPANY_DETAILS.contact.email,
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: COMPANY_DETAILS.seat.street,
-          addressLocality: COMPANY_DETAILS.seat.city,
-          postalCode: COMPANY_DETAILS.seat.zip,
-          addressCountry: COMPANY_DETAILS.seat.countryCode,
-        },
       },
       areaServed: {
         '@type': 'Country',
@@ -476,6 +459,9 @@ export default function KonzultaciePoradenstvo() {
                   className="bg-slate-900/60 border border-slate-800 rounded-2xl overflow-hidden transition-colors"
                 >
                   <button
+                    type="button"
+                    id={`konzultacie-faq-btn-${idx}`}
+                    aria-controls={`konzultacie-faq-panel-${idx}`}
                     onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
                     className="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-white hover:text-emerald-400 transition-colors focus:outline-none cursor-pointer"
                     aria-expanded={isOpen}
@@ -489,11 +475,15 @@ export default function KonzultaciePoradenstvo() {
                       ▾
                     </span>
                   </button>
-                  {isOpen && (
-                    <div className="px-5 pb-5 text-slate-300 text-sm leading-relaxed pt-3">
-                      {faq.a}
-                    </div>
-                  )}
+                  <div
+                    id={`konzultacie-faq-panel-${idx}`}
+                    role="region"
+                    aria-labelledby={`konzultacie-faq-btn-${idx}`}
+                    hidden={!isOpen}
+                    className={`${isOpen ? 'block' : 'hidden'} px-5 pb-5 text-slate-300 text-sm leading-relaxed pt-3`}
+                  >
+                    {faq.a}
+                  </div>
                 </div>
               );
             })}
@@ -574,6 +564,29 @@ export default function KonzultaciePoradenstvo() {
           </div>
         </div>
       </section>
+
+      <RelatedServicesSection
+        items={[
+          {
+            href: '/sluzby/navrh-projektu',
+            badge: 'Projektovanie',
+            title: 'Návrh projektu & 3D simulácia',
+            description: 'Elektrotechnická projektová dokumentácia, jednopólové schémy a posúdenie oslnenia strechy.',
+          },
+          {
+            href: '/sluzby/revizie-dotacie',
+            badge: 'Dotácie SIEA',
+            title: 'Revízie OPOS & Dotácie SIEA',
+            description: 'Príprava revíznej správy a technických podkladov pre Zelená domácnostiam a Zelená podnikom.',
+          },
+          {
+            href: '/bateriove-uloziska-bess',
+            badge: 'Akumulácia & EV',
+            title: 'Batériové úložiská BESS & Wallbox',
+            description: 'Porovnanie fyzického LiFePO4 úložiska s virtuálnou batériou a inteligentné nabíjanie elektromobilu.',
+          },
+        ]}
+      />
     </Layout>
   );
 }

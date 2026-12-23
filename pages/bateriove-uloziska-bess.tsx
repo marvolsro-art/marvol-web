@@ -117,20 +117,9 @@ export default function BaterioveUloziskaBess() {
       name: 'Batériové úložiská BESS a Wallbox nabíjacie stanice',
       serviceType: 'Inštalácia batériových systémov a nabíjacej infraštruktúry',
       description:
-        'Kapacitné batériové systémy LiFePO4 (od 5 kWh do 120+ kWh) s núdzovým UPS zálohovaním a inteligentným nabíjaním elektromobilov zo slnka.',
+        'Kapacitné batériové systémy LiFePO4 (od 5 kWh do 500+ kWh) s núdzovým UPS zálohovaním a inteligentným nabíjaním elektromobilov zo slnka.',
       provider: {
         '@id': `${SITE_URL}/#organization`,
-        '@type': 'LocalBusiness',
-        name: 'Marvol s.r.o.',
-        telephone: COMPANY_DETAILS.contact.phoneClean,
-        email: COMPANY_DETAILS.contact.email,
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: 'Chotárna 3394/6',
-          addressLocality: 'Vrútky',
-          postalCode: '038 61',
-          addressCountry: 'SK',
-        },
       },
       areaServed: {
         '@type': 'Country',
@@ -153,8 +142,8 @@ export default function BaterioveUloziskaBess() {
 
   return (
     <Layout
-      title="Batériové úložiská BESS & Wallbox stanice | Marvol s.r.o."
-      description="Batériové úložiská LiFePO4 (BESS) a inteligentné Wallbox nabíjačky pre elektromobily. Maximálna nezávislosť, záložné napájanie UPS a riadenie prebytkov zo slnka."
+      title="Batériové úložiská BESS & Wallbox stanice | Marvol s. r. o."
+      description="Batériové úložiská LiFePO4 (BESS) a smart Wallbox nabíjačky pre elektromobily. Vyššia sebestačnosť, záložné napájanie UPS a riadenie prebytkov zo slnka."
       canonicalPath="/bateriove-uloziska-bess"
       schema={jsonLdSchema}
       isSubpage={true}
@@ -279,7 +268,7 @@ export default function BaterioveUloziskaBess() {
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
                     <Check className="w-4 h-4 text-emerald-400 shrink-0 inline-block" />
-                    <span>Škálovateľnosť 5 až 500 kWh</span>
+                    <span>Škálovateľnosť 5 až 500+ kWh</span>
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
                     <Check className="w-4 h-4 text-emerald-400 shrink-0 inline-block" />
@@ -428,6 +417,9 @@ export default function BaterioveUloziskaBess() {
                   className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden transition-colors"
                 >
                   <button
+                    type="button"
+                    id={`bess-faq-btn-${idx}`}
+                    aria-controls={`bess-faq-panel-${idx}`}
                     onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
                     className="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-white hover:text-amber-400 transition-colors focus:outline-none cursor-pointer"
                     aria-expanded={isOpen}
@@ -435,11 +427,15 @@ export default function BaterioveUloziskaBess() {
                     <span>{faq.q}</span>
                     <ChevronDown className={`w-5 h-5 text-amber-400 transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180' : ''}`} />
                   </button>
-                  {isOpen && (
-                    <div className="px-5 pb-5 text-slate-300 text-sm leading-relaxed pt-2">
-                      {faq.a}
-                    </div>
-                  )}
+                  <div
+                    id={`bess-faq-panel-${idx}`}
+                    role="region"
+                    aria-labelledby={`bess-faq-btn-${idx}`}
+                    hidden={!isOpen}
+                    className={`${isOpen ? 'block' : 'hidden'} px-5 pb-5 text-slate-300 text-sm leading-relaxed pt-2`}
+                  >
+                    {faq.a}
+                  </div>
                 </div>
               );
             })}

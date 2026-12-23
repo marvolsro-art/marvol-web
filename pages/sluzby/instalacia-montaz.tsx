@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Layout } from '@/components/Layout';
 import { LeadForm } from '@/components/LeadForm';
 import { SmartImage } from '@/components/SmartImage';
+import { RelatedServicesSection } from '@/components/RelatedServicesSection';
 import { COMPANY_DETAILS, SITE_URL } from '@/constants/company';
 import { SunIcon, BoltIcon, ShieldIcon, FileTextIcon, CheckIcon, PhoneIcon, MailIcon, BuildingOfficeIcon } from '@/components/icons';
 
@@ -11,7 +12,6 @@ export default function InstalaciaMontaz() {
 
   const breadcrumbs = [
     { name: 'Domov', href: '/' },
-    { name: 'Služby', href: '/#sluzby' },
     { name: 'Montáž a inštalácia na kľúč', href: '/sluzby/instalacia-montaz' },
   ];
 
@@ -142,13 +142,7 @@ export default function InstalaciaMontaz() {
         {
           '@type': 'ListItem',
           position: 2,
-          name: 'Služby',
-          item: `${SITE_URL}/#sluzby`,
-        },
-        {
-          '@type': 'ListItem',
-          position: 3,
-          name: 'Montáž a inštalácia',
+          name: 'Montáž a inštalácia na kľúč',
           item: `${SITE_URL}/sluzby/instalacia-montaz`,
         },
       ],
@@ -160,20 +154,9 @@ export default function InstalaciaMontaz() {
       name: 'Montáž a inštalácia fotovoltiky',
       serviceType: 'Inštalácia fotovoltických panelov, meničov a batérií',
       description:
-        'Montáž fotovoltiky, hybridných striedačov a batérií elektrikármi (§ 22, § 23). Hliníkové konštrukcie, čisté elektropráce a záruka.',
+        'Odborná montáž fotovoltiky, hybridných striedačov a batérií certifikovanými elektrikármi (§ 22, § 23). Hliníkové konštrukcie, čisté elektropráce a záruka.',
       provider: {
         '@id': `${SITE_URL}/#organization`,
-        '@type': 'LocalBusiness',
-        name: COMPANY_DETAILS.legalName,
-        telephone: COMPANY_DETAILS.contact.phoneClean,
-        email: COMPANY_DETAILS.contact.email,
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: COMPANY_DETAILS.seat.street,
-          addressLocality: COMPANY_DETAILS.seat.city,
-          postalCode: COMPANY_DETAILS.seat.zip,
-          addressCountry: COMPANY_DETAILS.seat.countryCode,
-        },
       },
       areaServed: {
         '@type': 'Country',
@@ -196,8 +179,8 @@ export default function InstalaciaMontaz() {
 
   return (
     <Layout
-      title="Montáž a inštalácia fotovoltiky na kľúč | Marvol s.r.o."
-      description="Profesionálna montáž fotovoltiky, hybridných striedačov a batérií certifikovanými montérmi (§ 22, § 23). Hliníkové konštrukcie, bezchybné elektropráce a záruka."
+      title="Montáž a inštalácia fotovoltiky na kľúč | Marvol s. r. o."
+      description="Odborná montáž fotovoltiky, hybridných striedačov a batérií certifikovanými elektrikármi (§ 22, § 23). Hliníkové konštrukcie, čisté elektropráce a záruka."
       canonicalPath="/sluzby/instalacia-montaz"
       schema={jsonLdSchema}
       isSubpage={true}
@@ -476,6 +459,9 @@ export default function InstalaciaMontaz() {
                   className="bg-slate-900/60 border border-slate-800 rounded-2xl overflow-hidden transition-colors"
                 >
                   <button
+                    type="button"
+                    id={`montaz-faq-btn-${idx}`}
+                    aria-controls={`montaz-faq-panel-${idx}`}
                     onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
                     className="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-white hover:text-amber-400 transition-colors focus:outline-none cursor-pointer"
                     aria-expanded={isOpen}
@@ -489,11 +475,15 @@ export default function InstalaciaMontaz() {
                       ▾
                     </span>
                   </button>
-                  {isOpen && (
-                    <div className="px-5 pb-5 text-slate-300 text-sm leading-relaxed pt-3">
-                      {faq.a}
-                    </div>
-                  )}
+                  <div
+                    id={`montaz-faq-panel-${idx}`}
+                    role="region"
+                    aria-labelledby={`montaz-faq-btn-${idx}`}
+                    hidden={!isOpen}
+                    className={`${isOpen ? 'block' : 'hidden'} px-5 pb-5 text-slate-300 text-sm leading-relaxed pt-3`}
+                  >
+                    {faq.a}
+                  </div>
                 </div>
               );
             })}
@@ -516,7 +506,7 @@ export default function InstalaciaMontaz() {
               </h2>
 
               <p className="text-slate-300 text-base leading-relaxed">
-                Certifikovaní technici Marvol s.r.o. zabezpečia bezpečnú a rýchlu inštaláciu vašej fotovoltickej elektrárne. Zanecháme čistú prácu, revíznu správu a spoľahlivo zapojený systém.
+                Certifikovaní technici Marvol s. r. o. zabezpečia bezpečnú a rýchlu inštaláciu vašej fotovoltickej elektrárne. Zanecháme čistú prácu, revíznu správu a spoľahlivo zapojený systém.
               </p>
 
               <div className="space-y-4 pt-2">
@@ -566,7 +556,7 @@ export default function InstalaciaMontaz() {
                 initialService="fotovoltika-dom"
                 source="page_sluzby_instalacia_montaz"
                 title="Objednajte si profesionálnu montáž na kľúč"
-                subtitle="Certifikovaní technici Marvol s.r.o. zabezpečia bezpečnú a rýchlu inštaláciu vašej fotovoltickej elektrárne."
+                subtitle="Certifikovaní technici Marvol s. r. o. zabezpečia bezpečnú a rýchlu inštaláciu vašej fotovoltickej elektrárne."
                 showLocationField={true}
               />
             </div>
@@ -574,6 +564,29 @@ export default function InstalaciaMontaz() {
           </div>
         </div>
       </section>
+
+      <RelatedServicesSection
+        items={[
+          {
+            href: '/sluzby/navrh-projektu',
+            badge: 'Inžiniering & PV*SOL',
+            title: 'Návrh projektu fotovoltiky',
+            description: 'Jednopólové schémy zapojenia, podklady pre distribúciu a možnosť 3D simulácie zatienenia strechy.',
+          },
+          {
+            href: '/sluzby/protipoziarna-ochrana-bezpecne-napatie',
+            badge: 'STN 92 0203',
+            title: 'Protipožiarna ochrana & Rapid Shutdown',
+            description: 'Zníženie jednosmerného napätia na streche, AFDD ochrana proti oblúku a hasičské odpojovače.',
+          },
+          {
+            href: '/fotovoltika-pre-domacnosti',
+            badge: 'Dotácia SIEA',
+            title: 'Fotovoltika pre rodinné domy',
+            description: 'Kompletné fotovoltické zostavy s hybridným striedačom, revíziou OPOS a pomocou s dotáciou SIEA.',
+          },
+        ]}
+      />
     </Layout>
   );
 }

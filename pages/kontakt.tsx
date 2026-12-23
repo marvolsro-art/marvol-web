@@ -55,41 +55,11 @@ export default function KontaktPage() {
       '@type': 'ContactPage',
       '@id': `${SITE_URL}/kontakt#webpage`,
       url: `${SITE_URL}/kontakt`,
-      name: 'Kontakt a bezplatná konzultácia | Marvol s.r.o. Vrútky',
+      name: 'Kontakt a bezplatná konzultácia | Marvol s. r. o. Vrútky',
       description:
-        `Kontaktujte špecialistov na fotovoltiku Marvol s.r.o. Obhliadky po celom Slovensku zdarma. Telefón: ${COMPANY_DETAILS.contact.phone}, e-mail: ${COMPANY_DETAILS.contact.email}. Sídlo: Vrútky.`,
+        `Kontaktujte Marvol s. r. o. pre fotovoltiku a revízie. Bezplatná obhliadka po celej SR. Tel.: ${COMPANY_DETAILS.contact.phone}, e-mail: ${COMPANY_DETAILS.contact.email}, Vrútky.`,
       mainEntity: {
-        '@type': 'LocalBusiness',
         '@id': `${SITE_URL}/#organization`,
-        name: COMPANY_DETAILS.legalName,
-        alternateName: COMPANY_DETAILS.shortName,
-        telephone: COMPANY_DETAILS.contact.phoneClean,
-        email: COMPANY_DETAILS.contact.email,
-        url: SITE_URL,
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: COMPANY_DETAILS.seat.street,
-          addressLocality: COMPANY_DETAILS.seat.city,
-          postalCode: COMPANY_DETAILS.seat.zip,
-          addressCountry: COMPANY_DETAILS.seat.countryCode,
-        },
-        geo: {
-          '@type': 'GeoCoordinates',
-          latitude: 49.0967,
-          longitude: 18.9242,
-        },
-        openingHoursSpecification: [
-          {
-            '@type': 'OpeningHoursSpecification',
-            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-            opens: '08:00',
-            closes: '18:00',
-          },
-        ],
-        areaServed: {
-          '@type': 'Country',
-          name: 'Slovakia',
-        },
       },
     },
     {
@@ -110,8 +80,8 @@ export default function KontaktPage() {
 
   return (
     <Layout
-      title="Kontakt a bezplatná konzultácia | Marvol s.r.o. Vrútky"
-      description={`Kontaktujte špecialistov na fotovoltiku Marvol s.r.o. Obhliadky po celom Slovensku zdarma. Telefón: ${COMPANY_DETAILS.contact.phone}, e-mail: ${COMPANY_DETAILS.contact.email}. Sídlo: Vrútky.`}
+      title="Kontakt a bezplatná konzultácia | Marvol s. r. o. Vrútky"
+      description={`Kontaktujte Marvol s. r. o. pre fotovoltiku a revízie. Bezplatná obhliadka po celej SR. Tel.: ${COMPANY_DETAILS.contact.phone}, e-mail: ${COMPANY_DETAILS.contact.email}, Vrútky.`}
       canonicalPath="/kontakt"
       schema={jsonLdSchema}
       isSubpage={true}
@@ -388,7 +358,7 @@ export default function KontaktPage() {
                   height="320"
                   className="rounded-2xl border border-slate-800 "
                   loading="lazy"
-                  title="Sídlo spoločnosti Marvol s.r.o."
+                  title="Sídlo spoločnosti Marvol s. r. o."
                 />
               </div>
 
@@ -399,7 +369,7 @@ export default function KontaktPage() {
                   <span>Celoslovenská montážna sieť</span>
                 </div>
                 <p className="leading-relaxed text-slate-400">
-                  Naše sídlo a technologické zázemie sa nachádza vo Vrútkach, no inštalačné tímy Marvol s.r.o.
+                  Naše sídlo a technologické zázemie sa nachádza vo Vrútkach, no inštalačné tímy Marvol s. r. o.
                   realizujú montáže, revízie a bezplatné obhliadky vo všetkých krajoch SR:
                 </p>
                 <div className="grid grid-cols-2 gap-1.5 text-[11px] text-slate-300 pt-1">
@@ -489,6 +459,8 @@ export default function KontaktPage() {
                 >
                   <button
                     type="button"
+                    id={`kontakt-faq-btn-${idx}`}
+                    aria-controls={`kontakt-faq-panel-${idx}`}
                     onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
                     className="w-full min-h-[48px] p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-bold text-white hover:text-amber-400 transition-colors focus:outline-none cursor-pointer"
                     aria-expanded={isOpen}
@@ -506,11 +478,15 @@ export default function KontaktPage() {
                     </span>
                   </button>
 
-                  {isOpen && (
-                    <div className="px-5 pb-6 sm:px-6 sm:pb-6 text-sm text-slate-300 leading-relaxed  pt-4">
-                      {faq.a}
-                    </div>
-                  )}
+                  <div
+                    id={`kontakt-faq-panel-${idx}`}
+                    role="region"
+                    aria-labelledby={`kontakt-faq-btn-${idx}`}
+                    hidden={!isOpen}
+                    className={`${isOpen ? 'block' : 'hidden'} px-5 pb-6 sm:px-6 sm:pb-6 text-sm text-slate-300 leading-relaxed pt-4`}
+                  >
+                    {faq.a}
+                  </div>
                 </div>
               );
             })}
