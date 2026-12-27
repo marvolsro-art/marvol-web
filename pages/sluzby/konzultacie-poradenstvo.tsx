@@ -232,7 +232,7 @@ export default function KonzultaciePoradenstvo() {
                   <div className="text-slate-300 text-xs mt-0.5">Zníženie ročných výdavkov</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
-                  <div className="text-amber-400 font-black text-xl sm:text-2xl">6 – 9 r.</div>
+                  <div className="text-amber-400 font-black text-xl sm:text-2xl">5 – 10,5 r.</div>
                   <div className="text-slate-400 text-xs mt-0.5">Orientačná návratnosť (domy)</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">

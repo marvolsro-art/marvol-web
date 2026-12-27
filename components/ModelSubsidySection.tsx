@@ -3,13 +3,18 @@ import { AnimatedCounter, ScrollReveal } from '@/components/ScrollReveal';
 import { BoltIcon, ShieldIcon } from '@/components/icons';
 
 /**
- * Merged Model Savings + SIEA Subsidy section (replaces separate Hero model tab and full-width amber SubsidyBanner).
- * Preserves all exact calculator baseline figures:
- * - 5,1 kWp + batéria, spotreba 5,5 MWh/rok, 0,18 €/kWh
- * - Pôvodné náklady 990 €/rok -> nové 116 €/rok -> úspora 874 €/rok
- * - Modelová investícia 7 655 € po dotácii (zostava 5,1 kWp + batéria), návratnosť cca 8,8 roka (bez batérie cca 5,9 roka)
- * - Dotácia Zelená domácnostiam do 1 000 € (so zvýhodnením do 1 150 €), Zelená podnikom do 50 %, 0 € poplatok za administráciu
+ * Merged Model Savings + SIEA Subsidy section.
+ * Modelová situácia = priemerná slovenská domácnosť (Eurostat 2024: 5 764 GWh / 1,73 mil. domácností ≈ 3,3 MWh/rok).
+ * Čísla zodpovedajú lib/calculator.ts (3,1 kWp, výroba 3,32 MWh, 0,18 €/kWh, dotácia 1 000 €):
+ * - Pôvodné náklady 594 €/rok
+ * - Bez batérie: investícia po dotácii 2 255 €, úspora 447 €/rok, nové náklady 147 €/rok, návratnosť cca 5,0 roka
+ * - S batériou: investícia po dotácii 5 555 €, úspora 530 €/rok, nové náklady 64 €/rok, návratnosť cca 10,5 roka
  */
+const MODEL_VARIANTS = [
+  { id: 'bez-baterie', title: 'Bez batérie', investment: '2 255 €', savings: 447, newCost: '147 € / rok', payback: 'cca 5,0 roka' },
+  { id: 's-bateriou', title: 'S batériou', investment: '5 555 €', savings: 530, newCost: '64 € / rok', payback: 'cca 10,5 roka' },
+];
+
 export const ModelSubsidySection: React.FC = () => {
   return (
     <section
@@ -24,7 +29,7 @@ export const ModelSubsidySection: React.FC = () => {
             Modelová úspora a štátne dotácie SIEA
           </h2>
           <p className="text-slate-300 text-base leading-relaxed">
-            Reálny príklad z predvolenej zostavy v našej kalkulačke (5,1 kWp + batéria pri spotrebe 5,5 MWh/rok a sadzbe 0,18 €/kWh). Pomôžeme vám s vybavením dotácie Zelená domácnostiam bez administratívneho poplatku.
+            Priemerná slovenská domácnosť minie cca 3,3 MWh elektriny ročne. Modelová zostava 3,1 kWp pri sadzbe 0,18 €/kWh a dotácii 1 000 € – bez batérie aj s batériou. Pomôžeme vám s vybavením dotácie Zelená domácnostiam bez administratívneho poplatku.
           </p>
         </ScrollReveal>
 
@@ -40,7 +45,7 @@ export const ModelSubsidySection: React.FC = () => {
                   </div>
                   <div>
                     <h3 className="text-lg sm:text-xl font-bold text-white">Modelová zostava pre rodinný dom</h3>
-                    <p className="text-xs sm:text-sm text-slate-400">5,1 kWp + batéria • spotreba 5,5 MWh/rok</p>
+                    <p className="text-xs sm:text-sm text-slate-400">3,1 kWp • spotreba 3,3 MWh/rok • pôvodné náklady 594 € / rok</p>
                   </div>
                 </div>
                 <span className="text-xs font-bold text-emerald-400 bg-emerald-400/10 px-3 py-1.5 rounded-lg tabular-nums">
@@ -49,29 +54,27 @@ export const ModelSubsidySection: React.FC = () => {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div className="bg-slate-900 p-4 rounded-xl">
-                  <p className="text-xs text-slate-400">Pôvodné ročné náklady</p>
-                  <p className="text-xl font-bold text-slate-300 line-through mt-1 tabular-nums">990 € / rok</p>
-                </div>
-                <div className="bg-slate-900 p-4 rounded-xl">
-                  <p className="text-xs text-slate-400">Nové náklady s fotovoltikou</p>
-                  <p className="text-xl font-black text-emerald-400 mt-1 tabular-nums">116 € / rok</p>
-                </div>
+                {MODEL_VARIANTS.map((v) => (
+                  <div key={v.id} data-ui={`model-variant-${v.id}`} className="bg-amber-400/10 p-5 rounded-xl space-y-3">
+                    <h4 className="text-sm font-bold text-white">{v.title}</h4>
+                    <div>
+                      <p className="text-xs font-semibold text-amber-400">Odhadovaná ročná úspora</p>
+                      <p className="text-2xl sm:text-3xl font-black text-amber-400 mt-0.5 tabular-nums">
+                        <AnimatedCounter value={v.savings} suffix=" € / rok" />
+                      </p>
+                    </div>
+                    <div className="space-y-0.5">
+                      <p className="text-xs text-slate-300">Investícia po dotácii <strong className="text-white tabular-nums">{v.investment}</strong></p>
+                      <p className="text-xs text-slate-300 tabular-nums">Nové náklady <strong className="text-emerald-400">{v.newCost}</strong></p>
+                      <p className="text-sm font-bold text-white tabular-nums">Návratnosť {v.payback}</p>
+                    </div>
+                  </div>
+                ))}
               </div>
 
-              <div className="bg-amber-400/10 p-5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <p className="text-xs sm:text-sm font-semibold text-amber-400">Odhadovaná ročná úspora</p>
-                  <p className="text-3xl sm:text-4xl font-black text-amber-400 mt-0.5">
-                    <AnimatedCounter value={874} suffix=" € / rok" />
-                  </p>
-                </div>
-                <div className="sm:text-right space-y-0.5">
-                  <p className="text-xs text-slate-300">Modelová investícia po dotácii <strong className="text-white tabular-nums">7 655 €</strong></p>
-                  <p className="text-sm font-bold text-white tabular-nums">Návratnosť cca 8,8 roka</p>
-                  <p className="text-xs text-slate-300 tabular-nums">Bez batérie cca 5,9 roka</p>
-                </div>
-              </div>
+              <p className="text-xs text-slate-400 leading-relaxed">
+                Zdroj spotreby: Eurostat 2024 (domácnosti SR spolu 5 764 GWh, cca 1,73 mil. domácností). Modelový výpočet je orientačný, nie záväzná ponuka.
+              </p>
             </div>
 
             {/* Right: Integrated SIEA Subsidy Figures inside the same model card */}

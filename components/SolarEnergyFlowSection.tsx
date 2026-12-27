@@ -12,7 +12,7 @@ const STAGES: EnergyStage[] = [
     id: 'panels',
     label: 'Strešné panely',
     detail: 'Premieňajú denné svetlo na jednosmerný prúd (DC).',
-    metric: '5,1 kWp',
+    metric: '3,1 kWp',
   },
   {
     id: 'inverter',
@@ -30,7 +30,7 @@ const STAGES: EnergyStage[] = [
     id: 'home',
     label: 'Domácnosť',
     detail: 'Znižuje odber zo siete a ročné účty za elektrinu.',
-    metric: '874 € / rok úspora',
+    metric: '530 € / rok úspora',
   },
 ];
 
