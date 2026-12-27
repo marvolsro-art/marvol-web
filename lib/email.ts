@@ -190,6 +190,14 @@ export function buildLeadNotificationHtml(lead: LeadRecord): string {
           <td class="value">${lead.annualMwh !== undefined ? `${lead.annualMwh.toFixed(1)} MWh (${(lead.annualKwh ?? Math.round(lead.annualMwh * 1000)).toLocaleString('sk-SK')} kWh)` : '-'}</td>
         </tr>
         <tr>
+          <td class="label">Ročný účet (pred → s FVE)</td>
+          <td class="value">${lead.annualBillBefore !== undefined && lead.annualBillAfter !== undefined ? `${formatEur(lead.annualBillBefore)} → ${formatEur(lead.annualBillAfter)}` : '-'}</td>
+        </tr>
+        <tr>
+          <td class="label">Zloženie úspory (vlastná + prebytky)</td>
+          <td class="value">${lead.directSavings !== undefined && lead.surplusIncome !== undefined ? `${formatEur(lead.directSavings)} + ${formatEur(lead.surplusIncome)}` : '-'}</td>
+        </tr>
+        <tr>
           <td class="label">Odhadovaná cena pred dotáciou</td>
           <td class="value">${formatEur(lead.estimatedSystemPrice)}</td>
         </tr>
@@ -269,7 +277,8 @@ export function buildLeadNotificationPlainText(lead: LeadRecord): string {
       `- Typ objektu: ${lead.propertyType === 'business' ? 'Firma / Objekt' : 'Rodinný dom'}`,
       `- Ročná spotreba: ${lead.annualMwh !== undefined ? `${lead.annualMwh.toFixed(1)} MWh` : '-'}`,
       `- Odporúčaný výkon FVE: ${lead.recommendedKwp !== undefined ? `${lead.recommendedKwp} kWp` : '-'}`,
-      `- Odhadovaná ročná úspora: ${lead.estimatedSavings !== undefined ? `${lead.estimatedSavings} € / rok` : '-'}`,
+      `- Odhadovaná ročná úspora: ${lead.estimatedSavings !== undefined ? `${lead.estimatedSavings} € / rok` : '-'}${lead.directSavings !== undefined && lead.surplusIncome !== undefined ? ` (${lead.directSavings} € vlastná spotreba + ${lead.surplusIncome} € prebytky)` : ''}`,
+      `- Ročný účet s FVE: ${lead.annualBillAfter !== undefined ? `${lead.annualBillAfter} € / rok (pred FVE ${lead.annualBillBefore ?? '-'} €)` : '-'}`,
       `- Cena pred dotáciou: ${lead.estimatedSystemPrice !== undefined ? `${lead.estimatedSystemPrice} €` : '-'}`,
       `- Štátna dotácia SIEA: ${lead.subsidy !== undefined ? `${lead.subsidy} €` : '-'}`,
       `- Investícia po dotácii: ${lead.netPrice !== undefined ? `${lead.netPrice} €` : '-'}`,

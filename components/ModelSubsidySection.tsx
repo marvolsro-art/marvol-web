@@ -1,17 +1,53 @@
 import React from 'react';
 import { AnimatedCounter, ScrollReveal } from '@/components/ScrollReveal';
 import { BoltIcon, ShieldIcon } from '@/components/icons';
+import { calculateSolarEstimate } from '@/lib/calculator';
 
 /**
  * Merged Model Savings + SIEA Subsidy section.
  * Modelová situácia = priemerná slovenská domácnosť (Eurostat 2024: 5 764 GWh / 1,73 mil. domácností ≈ 3,3 MWh/rok).
  * Model počítame so spotrebou 3,5 MWh/rok ako rezervou.
- * Čísla zodpovedajú lib/calculator.ts (3,3 kWp, výroba 3,53 MWh, 0,18 €/kWh, dotácia 1 000 €):
- * - Pôvodné náklady 630 €/rok
- * - Bez batérie: investícia po dotácii 2 465 €, úspora 475 €/rok, nové náklady 155 €/rok, návratnosť cca 5,2 roka
- * - S batériou: investícia po dotácii 5 765 €, úspora 562 €/rok, nové náklady 68 €/rok, návratnosť cca 10,3 roka
+ * Čísla sa počítajú priamo cez lib/calculator.ts (3,3 kWp, výroba 3,53 MWh, 0,18 €/kWh, prebytky 0,08 €/kWh, dotácia 1 000 €):
+ * - Ročný účet pred FVE: 630 €/rok
+ * - Bez batérie: investícia po dotácii 2 465 €, úspora 475 €/rok (347 € vlastná spotreba + 128 € prebytky), účet s FVE 283 €/rok, návratnosť cca 5,2 roka
+ * - S batériou: investícia po dotácii 5 765 €, úspora 562 €/rok (504 € vlastná spotreba + 58 € prebytky), účet s FVE 126 €/rok, návratnosť cca 10,3 roka
  */
-const MAIN_MODEL = { investment: '2 465 €', savings: 475, newCost: '155 € / rok', payback: 'cca 5,2 roka' };
+const formatIntSk = (value: number) =>
+  Math.round(value)
+    .toString()
+    .replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+
+const MODEL_NO_BATTERY = calculateSolarEstimate({
+  propertyType: 'home',
+  annualMwh: 3.5,
+  hasBattery: false,
+  hasEV: false,
+});
+
+const MODEL_WITH_BATTERY = calculateSolarEstimate({
+  propertyType: 'home',
+  annualMwh: 3.5,
+  hasBattery: true,
+  hasEV: false,
+});
+
+const MAIN_MODEL = {
+  investment: `${formatIntSk(MODEL_NO_BATTERY.netPrice)} €`,
+  savings: MODEL_NO_BATTERY.estimatedSavings,
+  billBefore: `${formatIntSk(MODEL_NO_BATTERY.annualBillBefore)} € / rok`,
+  billAfter: `${formatIntSk(MODEL_NO_BATTERY.annualBillAfter)} € / rok`,
+  surplusIncome: `${formatIntSk(MODEL_NO_BATTERY.surplusIncome)} € / rok`,
+  payback: `cca ${MODEL_NO_BATTERY.paybackYears.replace('.', ',')} roka`,
+};
+
+const BATTERY_MODEL = {
+  investment: `${formatIntSk(MODEL_WITH_BATTERY.netPrice)} €`,
+  savings: formatIntSk(MODEL_WITH_BATTERY.estimatedSavings),
+  directSavings: formatIntSk(MODEL_WITH_BATTERY.directSavings),
+  surplusIncome: formatIntSk(MODEL_WITH_BATTERY.surplusIncome),
+  billAfter: `${formatIntSk(MODEL_WITH_BATTERY.annualBillAfter)} € / rok`,
+  payback: `cca ${MODEL_WITH_BATTERY.paybackYears.replace('.', ',')} roka`,
+};
 
 export const ModelSubsidySection: React.FC = () => {
   return (
@@ -61,14 +97,16 @@ export const ModelSubsidySection: React.FC = () => {
                 </div>
                 <div className="space-y-0.5">
                   <p className="text-sm text-slate-300">Investícia po dotácii <strong className="text-white tabular-nums">{MAIN_MODEL.investment}</strong></p>
-                  <p className="text-sm text-slate-300 tabular-nums">Pôvodné náklady <strong className="text-white">630 € / rok</strong> → nové náklady <strong className="text-emerald-400">{MAIN_MODEL.newCost}</strong></p>
+                  <p className="text-sm text-slate-300 tabular-nums">
+                    Ročný účet pred FVE <strong className="text-white">{MAIN_MODEL.billBefore}</strong> → s FVE <strong className="text-emerald-400">{MAIN_MODEL.billAfter}</strong> (+ príjem z prebytkov <strong className="text-amber-300">{MAIN_MODEL.surplusIncome}</strong>)
+                  </p>
                   <p className="text-base font-bold text-white tabular-nums">Návratnosť {MAIN_MODEL.payback}</p>
                 </div>
               </div>
 
               <div data-ui="model-variant-s-bateriou" className="bg-slate-900 p-4 rounded-xl">
                 <p className="text-sm text-slate-300 leading-relaxed">
-                  <strong className="text-white">Batéria ako doplnok:</strong> záloha pri výpadku a večerná spotreba. Investícia po dotácii 5 765 €, úspora 562 € / rok, nové náklady 68 € / rok, návratnosť cca 10,3 roka.
+                  <strong className="text-white">Batéria ako doplnok:</strong> záloha pri výpadku a večerná spotreba. Investícia po dotácii {BATTERY_MODEL.investment}, úspora {BATTERY_MODEL.savings} € / rok ({BATTERY_MODEL.directSavings} € vlastná spotreba + {BATTERY_MODEL.surplusIncome} € prebytky), účet s FVE {BATTERY_MODEL.billAfter}, návratnosť {BATTERY_MODEL.payback}.
                 </p>
               </div>
 

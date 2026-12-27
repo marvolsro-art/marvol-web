@@ -20,10 +20,14 @@ export interface SolarCalculationResult {
   annualMwh: number;
   annualKwh: number;
   monthlyEquivalent: number;
+  annualBillBefore: number;
+  annualBillAfter: number;
   recommendedKwp: number;
   producedMwh: number;
   producedKwh: number;
   selfConsumptionRate: number;
+  directSavings: number;
+  surplusIncome: number;
   estimatedSavings: number;
   estimatedSystemPrice: number;
   estimatedSubsidy: number;
@@ -56,8 +60,9 @@ export function calculateSolarEstimate(
     hasSubsidyBonus = false,
   } = input;
 
-  // 1. Ročná spotreba v kWh a ekvivalent mesačnej faktúry (MK-2.0 sadzba 0,18 € / kWh)
+  // 1. Ročná spotreba v kWh a orientačný ročný/mesačný účet pred FVE (MK-2.0 sadzba 0,18 € / kWh)
   const annualKwh = Math.round(annualMwh * 1000);
+  const annualBillBefore = Math.round(annualKwh * 0.18);
   const monthlyEquivalent = Math.round((annualKwh * 0.18) / 12);
 
   // 2. Dimenzovanie výkonu podľa ročnej spotreby (1 kWp vyrobí v SR cca 1,07 MWh / 1 070 kWh)
@@ -77,13 +82,23 @@ export function calculateSolarEstimate(
   const producedMwh = Math.round(recommendedKwp * 1.07 * 100) / 100;
   const producedKwh = Math.round(producedMwh * 1000);
 
-  // 4. Miera vlastnej spotreby a ročná finančná úspora (MK-2.0 priemerná úspora 0,18 € / kWh)
+  // 4. Miera vlastnej spotreby, priama úspora na účte a príjem z prebytkov
+  // (MK-2.0 sadzby: vlastná spotreba 0,18 € / kWh, prebytky 0,08 € / kWh)
   const selfConsumptionRate = hasBattery ? 0.8 : 0.55;
   const usableKwh = Math.min(producedKwh, annualKwh);
-  const directSavings = usableKwh * selfConsumptionRate * 0.18;
+  const rawDirectSavings = usableKwh * selfConsumptionRate * 0.18;
   const excessKwh = Math.max(0, producedKwh - usableKwh * selfConsumptionRate);
-  const virtualSavings = excessKwh * 0.08;
-  const estimatedSavings = Math.round(directSavings + virtualSavings);
+  const rawSurplusIncome = excessKwh * 0.08;
+  // Celková ročná úspora zahŕňa vlastnú spotrebu aj príjem z prebytkov.
+  // Ročný účet s fotovoltikou znižuje iba priama úspora z vlastnej spotreby
+  // (zvyšok zodpovedá nevyužitej spotrebe zo siete a fixným poplatkom, nikdy nie 0 €).
+  const estimatedSavings = Math.round(rawDirectSavings + rawSurplusIncome);
+  const directSavings = Math.round(rawDirectSavings);
+  const surplusIncome = Math.max(0, estimatedSavings - directSavings);
+  const annualBillAfter = Math.max(
+    annualBillBefore - directSavings,
+    annualBillBefore > 0 ? 1 : 0
+  );
 
   // 5. Cena systému na kľúč (oprávnené výdavky pred dotáciou)
   const estimatedSystemPrice = Math.round(
@@ -114,10 +129,14 @@ export function calculateSolarEstimate(
     annualMwh,
     annualKwh,
     monthlyEquivalent,
+    annualBillBefore,
+    annualBillAfter,
     recommendedKwp,
     producedMwh,
     producedKwh,
     selfConsumptionRate,
+    directSavings,
+    surplusIncome,
     estimatedSavings,
     estimatedSystemPrice,
     estimatedSubsidy,

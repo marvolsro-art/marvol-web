@@ -63,9 +63,12 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
   const {
     annualKwh,
     monthlyEquivalent,
+    annualBillBefore,
+    annualBillAfter,
     recommendedKwp,
     producedMwh,
-    selfConsumptionRate,
+    directSavings,
+    surplusIncome,
     estimatedSavings,
     estimatedSubsidy,
     netPrice,
@@ -418,8 +421,6 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
             {/* Interactive Live Savings & Payback Chart (balanced under controls on left column) */}
             {(() => {
               const horizonYears = 15;
-              const annualBillBefore = Math.round(annualKwh * 0.18);
-              const annualBillAfter = Math.max(annualBillBefore - estimatedSavings, 0);
               const savings15y = estimatedSavings * horizonYears;
               const netBenefit15y = savings15y - netPrice;
               const maxScale = Math.max(savings15y, netPrice, 1);
@@ -433,7 +434,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                 <div className="bg-slate-950 rounded-2xl p-4 sm:p-5 space-y-3" data-ui="calc-chart">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
                     <span className="font-bold text-white">Priebeh návratnosti za 15 rokov</span>
-                    <span className="text-emerald-400 font-bold tabular-nums">
+                    <span className={`${netBenefit15y >= 0 ? 'text-emerald-400' : 'text-amber-400'} font-bold tabular-nums`}>
                       Čistý prínos: {netBenefit15y >= 0 ? '+' : ''}{netBenefit15y.toLocaleString('sk-SK')} €
                     </span>
                   </div>
@@ -504,7 +505,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                     </div>
                     <div className="flex items-center justify-between text-slate-200 pt-1">
                       <span>Ročný účet s fotovoltikou</span>
-                      <span className="font-bold text-emerald-400 tabular-nums">{annualBillAfter.toLocaleString('sk-SK')} €</span>
+                      <span className="font-bold text-emerald-400 tabular-nums" data-testid="calc-annual-bill-after">{annualBillAfter.toLocaleString('sk-SK')} €</span>
                     </div>
                     <div className="h-2 rounded-full bg-slate-800 overflow-hidden">
                       <div
@@ -512,6 +513,13 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                         style={{ width: `${afterPct}%` }}
                       />
                     </div>
+                    <div className="flex items-center justify-between text-slate-200 pt-2 mt-1 border-t border-slate-800/80">
+                      <span>Príjem z prebytkov (0,08 €/kWh)</span>
+                      <span className="font-bold text-amber-400 tabular-nums" data-testid="calc-surplus-income">+{surplusIncome.toLocaleString('sk-SK')} € / rok</span>
+                    </div>
+                    <p className="text-xs text-slate-300 leading-snug pt-0.5">
+                      Ročný účet znižuje priama úspora z vlastnej spotreby ({directSavings.toLocaleString('sk-SK')} €); dokup zo siete a fixné poplatky zostávajú.
+                    </p>
                   </div>
                 </div>
               );
@@ -542,7 +550,9 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                 <div className="bg-slate-950 p-4 rounded-2xl">
                   <p className="text-xs text-slate-300 font-medium">Ročná úspora</p>
                   <p className="text-xl sm:text-2xl font-black text-emerald-400 mt-1 tabular-nums">{estimatedSavings.toLocaleString('sk-SK')} € / rok</p>
-                  <p className="text-[11px] text-slate-300 mt-0.5">sadzba 0,18 €/kWh • úspora {Math.round(selfConsumptionRate * 100)} %</p>
+                  <p className="text-xs text-slate-300 mt-0.5 tabular-nums leading-snug">
+                    {directSavings.toLocaleString('sk-SK')} € vlastná spotreba + {surplusIncome.toLocaleString('sk-SK')} € prebytky
+                  </p>
                 </div>
 
                 {/* 3. State Subsidy */}

@@ -71,11 +71,15 @@ export type LeadRecord = {
   annualMwh?: number;
   annualKwh?: number;
   monthlyBill?: number;
+  annualBillBefore?: number;
+  annualBillAfter?: number;
   hasBattery?: boolean;
   hasEV?: boolean;
   hasSubsidyBonus?: boolean;
   recommendedKwp?: number;
   producedMwh?: number;
+  directSavings?: number;
+  surplusIncome?: number;
   estimatedSavings?: number;
   estimatedSystemPrice?: number;
   netPrice?: number;
@@ -91,6 +95,10 @@ export type ResponseData = {
   code?: string;
   calculated?: {
     recommendedKwp: number;
+    annualBillBefore: number;
+    annualBillAfter: number;
+    directSavings: number;
+    surplusIncome: number;
     estimatedSavings: number;
     estimatedSystemPrice: number;
     subsidy: number;
@@ -461,7 +469,7 @@ export default async function handler(
     // For calculator submissions, build the summary purely from server-computed numbers
     const finalMessage =
       serverCalc && cleanSource === 'calculator_section'
-        ? `Kalkulačka úspor Marvol (serverový prepočet): Typ: ${serverCalc.propertyType === 'home' ? 'Rodinný dom' : 'Firma'}, Ročná spotreba: ${serverCalc.annualMwh.toFixed(1)} MWh (${serverCalc.annualKwh.toLocaleString('sk-SK')} kWh/rok, cca ${serverCalc.monthlyEquivalent} €/mes), Výkon: ${serverCalc.recommendedKwp} kWp (~${serverCalc.producedMwh} MWh výroba), Odhadovaná úspora: ${serverCalc.estimatedSavings} €/rok, Batéria: ${serverCalc.hasBattery ? 'Áno' : 'Nie'}, EV Wallbox: ${serverCalc.hasEV ? 'Áno' : 'Nie'}, Zvýhodnenie +15 %: ${serverCalc.hasSubsidyBonus ? 'Áno (575 €/kW)' : 'Nie (500 €/kW)'}, Štátna dotácia SIEA: ${serverCalc.estimatedSubsidy} €, Návratnosť: ${serverCalc.paybackYears} roka, Cena po dotácii: od ${serverCalc.netPrice.toLocaleString('sk-SK')} €.`
+        ? `Kalkulačka úspor Marvol (serverový prepočet): Typ: ${serverCalc.propertyType === 'home' ? 'Rodinný dom' : 'Firma'}, Ročná spotreba: ${serverCalc.annualMwh.toFixed(1)} MWh (${serverCalc.annualKwh.toLocaleString('sk-SK')} kWh/rok, cca ${serverCalc.monthlyEquivalent} €/mes), Výkon: ${serverCalc.recommendedKwp} kWp (~${serverCalc.producedMwh} MWh výroba), Odhadovaná úspora: ${serverCalc.estimatedSavings} €/rok (${serverCalc.directSavings} € vlastná spotreba + ${serverCalc.surplusIncome} € prebytky), Ročný účet: ${serverCalc.annualBillBefore} € → ${serverCalc.annualBillAfter} € s FVE, Batéria: ${serverCalc.hasBattery ? 'Áno' : 'Nie'}, EV Wallbox: ${serverCalc.hasEV ? 'Áno' : 'Nie'}, Zvýhodnenie +15 %: ${serverCalc.hasSubsidyBonus ? 'Áno (575 €/kW)' : 'Nie (500 €/kW)'}, Štátna dotácia SIEA: ${serverCalc.estimatedSubsidy} €, Návratnosť: ${serverCalc.paybackYears} roka, Cena po dotácii: od ${serverCalc.netPrice.toLocaleString('sk-SK')} €.`
         : message && typeof message === 'string'
           ? sanitizeText(message, 3000, true)
           : '';
@@ -486,11 +494,15 @@ export default async function handler(
             annualMwh: serverCalc.annualMwh,
             annualKwh: serverCalc.annualKwh,
             monthlyBill: serverCalc.monthlyEquivalent,
+            annualBillBefore: serverCalc.annualBillBefore,
+            annualBillAfter: serverCalc.annualBillAfter,
             hasBattery: serverCalc.hasBattery,
             hasEV: serverCalc.hasEV,
             hasSubsidyBonus: serverCalc.hasSubsidyBonus,
             recommendedKwp: serverCalc.recommendedKwp,
             producedMwh: serverCalc.producedMwh,
+            directSavings: serverCalc.directSavings,
+            surplusIncome: serverCalc.surplusIncome,
             estimatedSavings: serverCalc.estimatedSavings,
             estimatedSystemPrice: serverCalc.estimatedSystemPrice,
             netPrice: serverCalc.netPrice,
@@ -541,6 +553,10 @@ export default async function handler(
         ? {
             calculated: {
               recommendedKwp: serverCalc.recommendedKwp,
+              annualBillBefore: serverCalc.annualBillBefore,
+              annualBillAfter: serverCalc.annualBillAfter,
+              directSavings: serverCalc.directSavings,
+              surplusIncome: serverCalc.surplusIncome,
               estimatedSavings: serverCalc.estimatedSavings,
               estimatedSystemPrice: serverCalc.estimatedSystemPrice,
               subsidy: serverCalc.estimatedSubsidy,
