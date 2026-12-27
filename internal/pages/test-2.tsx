@@ -1266,7 +1266,7 @@ export default function MinimalistTestPage() {
                   <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-[11px] text-slate-500 pt-1 text-center">
                     <span>✓ 100% bezplatná obhliadka</span>
                     <span>✓ Dotácia do 1 000 € (so zvýhodnením do 1 150 €)</span>
-                    <span>✓ Odpoveď do 24h</span>
+                    <span>✓ Odpoveď do 48 hodín</span>
                   </div>
 
                 </form>

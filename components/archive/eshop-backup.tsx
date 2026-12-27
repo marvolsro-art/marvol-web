@@ -1588,7 +1588,7 @@ export default function EshopPage() {
                 <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
                   Váš dopyt na samostatný materiál bol úspešne zaevidovaný pod číslom{' '}
                   <strong className="text-amber-400 font-semibold">{modalSuccessLeadId}</strong>.
-                  Náš skladový dispečing preverí dostupnosť a do 24 hodín vám zašle potvrdenie
+                  Náš skladový dispečing preverí dostupnosť a do 48 hodín vám zašle potvrdenie
                   s kalkuláciou prepravy.
                 </p>
                 <button

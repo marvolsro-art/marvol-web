@@ -190,7 +190,7 @@ export const ContactSection: React.FC = () => {
                 </div>
                 <h3 className="text-2xl font-black text-white">Správa bola úspešne odoslaná</h3>
                 <p className="text-slate-300 text-sm">
-                  Ďakujeme za záujem o služby spoločnosti <strong>Marvol s. r. o.</strong> Náš technik vás bude kontaktovať v najbližšom pracovnom dni.
+                  Ďakujeme za záujem o služby spoločnosti <strong>Marvol s. r. o.</strong> Náš technik vás bude kontaktovať do 48 hodín.
                 </p>
               </div>
             ) : (

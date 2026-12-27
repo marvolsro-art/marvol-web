@@ -43,7 +43,7 @@ export const COMPANY_DETAILS = {
     whatsappUrl: 'https://wa.me/421908403042?text=Dobry%20den,%20mam%20zaujem%20o%20fotovoltiku%20od%20Marvol%20s.r.o.',
     businessHours: {
       workdays: 'Pondelok – Piatok: 08:00 – 18:00',
-      weekend: 'Víkend: dopyty spracované do 24 hodín',
+      weekend: 'Víkend: dopyty spracované do 48 hodín',
       shortDisplay: 'Po - Pia: 8:00 - 18:00',
     },
   },
