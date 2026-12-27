@@ -13,7 +13,7 @@
     {
       "title": "Článok II – Ponuka, objednávka a zmluva",
       "items": [
-        "1. Ceny a výpočty na webe a v kalkulačke úspory slúžia na orientáciu. Záväznú cenu obsahuje až cenová ponuka vypracovaná pre konkrétny objekt, spravidla po obhliadke. Ponuka platí [30] dní, ak v nej nie je uvedená iná lehota.",
+        "1. Ceny a výpočty na webe a v kalkulačke úspory slúžia na orientáciu. Záväznú cenu obsahuje až cenová ponuka vypracovaná pre konkrétny objekt, spravidla po obhliadke. Ponuka platí 30 dní.",
         "2. Zmluvný vzťah vzniká podpisom zmluvy o dielo, prípadne potvrdením objednávky zo strany Marvolu (postačuje e-mail). Objednávka je pre zákazníka záväzná od jej odoslania.",
         "3. Ak Marvol nedokáže zabezpečiť celý požadovaný rozsah, v potvrdení uvedie, čo dodať vie, a zákazník sa môže rozhodnúť, či má o čiastočné plnenie záujem."
       ]
@@ -21,10 +21,11 @@
     {
       "title": "Článok III – Cena a platenie",
       "items": [
-        "1. Rozhodujúca je cena dohodnutá v zmluve alebo potvrdenej objednávke. [Doplniť, či sú ceny uvádzané s DPH alebo bez DPH.]",
-        "2. Pred začiatkom realizácie môže Marvol vystaviť zálohovú faktúru až do [doplniť %] ceny, splatnú do [3] dní. Zvyšok ceny zákazník uhradí po odovzdaní diela na základe faktúry so splatnosťou [14] dní, ak zmluva neurčuje inak.",
-        "3. Pri omeškaní platby vzniká nárok na zákonný úrok z omeškania a Marvol môže práce prerušiť, kým zákazník splatné sumy neuhradí.",
-        "4. Dodané zariadenia zostávajú majetkom Marvolu až do úplného zaplatenia ceny."
+        "1. Rozhodujúca je cena dohodnutá v zmluve alebo potvrdenej objednávke. Všetky ceny sú uvádzané s DPH.",
+        "2. Marvol ako zhotoviteľ je oprávnený požadovať zálohu až do výšky 70 % ceny diela, splatnú do 14 dní. Objednávanie tovaru a súvisiacich služieb začína až po uhradení zálohy. Doplatok ceny zákazník uhradí do 14 dní po dokončení a odovzdaní diela na základe faktúry.",
+        "3. Pri omeškaní platby môže Marvol práce prerušiť, kým zákazník splatné sumy neuhradí. Úroky z omeškania Marvol neúčtuje.",
+        "4. Dodané zariadenia zostávajú majetkom Marvolu až do úplného zaplatenia ceny.",
+        "5. Ak sa počas realizácie ukáže potreba prác mimo rozsahu ponuky (viacpráce), vykoná ich Marvol po ich odsúhlasení objednávateľom; postačuje e-mail alebo správa. Cena diela sa navýši o cenu viacprác, ktorá sa uvedie na finálnej faktúre."
       ]
     },
     {
@@ -32,7 +33,9 @@
       "items": [
         "1. Termín realizácie určuje zmluva alebo potvrdenie objednávky. Ak zákazník neposkytne potrebnú súčinnosť alebo počasie neumožní bezpečnú prácu na streche, termín sa o túto dobu posúva.",
         "2. Zákazník umožní prístup na miesto montáže, zabezpečí súhlas vlastníka nehnuteľnosti a poskytne pravdivé údaje o streche, elektroinštalácii a odbernom mieste.",
-        "3. Ak je to súčasťou dohodnutého rozsahu, Marvol vykoná odbornú prehliadku a skúšku (revíziu) a odovzdá dokumentáciu k zariadeniu."
+        "3. Ak je to súčasťou dohodnutého rozsahu, Marvol vykoná odbornú prehliadku a skúšku (revíziu) a odovzdá dokumentáciu k zariadeniu.",
+        "4. Podpisom zmluvy alebo dohody zákazník sprístupňuje pozemok a priestory potrebné na vykonanie inštalácie a zabezpečí potrebnú súčinnosť, najmä prístup, stav strechy a rozvádzača podľa dohody.",
+        "5. Pripojenie do distribučnej siete vybavuje Marvol. Distribučná spoločnosť má na vyjadrenie 30 dní, preto sa lehoty pripojenia odvíjajú aj od jej vyjadrenia."
       ]
     },
     {
@@ -51,9 +54,10 @@
     {
       "title": "Článok VII – Záruka a reklamácie",
       "items": [
-        "1. Na zariadenia platí záruka ich výrobcov podľa ich záručných podmienok, pri spotrebiteľoch najmenej 24 mesiacov. Na montážne práce Marvol poskytuje záruku [doplniť dĺžku, napr. 24 mesiacov] od odovzdania diela.",
+        "1. Na zariadenia platí záruka ich výrobcov podľa ich záručných podmienok, pri spotrebiteľoch najmenej 24 mesiacov. Na montážne práce Marvol poskytuje záruku 24 mesiacov od odovzdania diela.",
         "2. Reklamáciu zákazník uplatní e-mailom alebo písomne na kontaktoch v článku I, s popisom vady a dokladom o realizácii. Reklamáciu spotrebiteľa Marvol vybaví do 30 dní od jej prijatia, ak sa nedohodnú inak.",
-        "3. Záruka sa netýka škôd z neodborných zásahov, nesprávneho používania, živelných udalostí a bežného opotrebenia. Počas vybavovania reklamácie záručná doba neplynie."
+        "3. Záruka sa netýka škôd z neodborných zásahov, nesprávneho používania, živelných udalostí a bežného opotrebenia. Počas vybavovania reklamácie záručná doba neplynie.",
+        "4. Servis po uplynutí záruky (opakované a revízne kontroly) poskytuje Marvol na základe samostatnej servisnej zmluvy."
       ]
     },
     {
