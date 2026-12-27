@@ -10,10 +10,7 @@ import { BoltIcon, ShieldIcon } from '@/components/icons';
  * - Bez batérie: investícia po dotácii 2 255 €, úspora 447 €/rok, nové náklady 147 €/rok, návratnosť cca 5,0 roka
  * - S batériou: investícia po dotácii 5 555 €, úspora 530 €/rok, nové náklady 64 €/rok, návratnosť cca 10,5 roka
  */
-const MODEL_VARIANTS = [
-  { id: 'bez-baterie', title: 'Bez batérie', investment: '2 255 €', savings: 447, newCost: '147 € / rok', payback: 'cca 5,0 roka' },
-  { id: 's-bateriou', title: 'S batériou', investment: '5 555 €', savings: 530, newCost: '64 € / rok', payback: 'cca 10,5 roka' },
-];
+const MAIN_MODEL = { investment: '2 255 €', savings: 447, newCost: '147 € / rok', payback: 'cca 5,0 roka' };
 
 export const ModelSubsidySection: React.FC = () => {
   return (
@@ -29,7 +26,7 @@ export const ModelSubsidySection: React.FC = () => {
             Modelová úspora a štátne dotácie SIEA
           </h2>
           <p className="text-slate-300 text-base leading-relaxed">
-            Priemerná slovenská domácnosť minie cca 3,3 MWh elektriny ročne. Modelová zostava 3,1 kWp pri sadzbe 0,18 €/kWh a dotácii 1 000 € – bez batérie aj s batériou. Pomôžeme vám s vybavením dotácie Zelená domácnostiam bez administratívneho poplatku.
+            Priemerná slovenská domácnosť minie cca 3,3 MWh elektriny ročne. Modelová zostava 3,1 kWp pri sadzbe 0,18 €/kWh a dotácii 1 000 € – hlavný model bez batérie, batéria ako voliteľný doplnok. Pomôžeme vám s vybavením dotácie Zelená domácnostiam bez administratívneho poplatku.
           </p>
         </ScrollReveal>
 
@@ -45,7 +42,7 @@ export const ModelSubsidySection: React.FC = () => {
                   </div>
                   <div>
                     <h3 className="text-lg sm:text-xl font-bold text-white">Modelová zostava pre rodinný dom</h3>
-                    <p className="text-xs sm:text-sm text-slate-400">3,1 kWp • spotreba 3,3 MWh/rok • pôvodné náklady 594 € / rok</p>
+                    <p className="text-xs sm:text-sm text-slate-400">3,1 kWp • spotreba 3,3 MWh/rok • bez batérie</p>
                   </div>
                 </div>
                 <span className="text-xs font-bold text-emerald-400 bg-emerald-400/10 px-3 py-1.5 rounded-lg tabular-nums">
@@ -53,23 +50,25 @@ export const ModelSubsidySection: React.FC = () => {
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                {MODEL_VARIANTS.map((v) => (
-                  <div key={v.id} data-ui={`model-variant-${v.id}`} className="bg-amber-400/10 p-5 rounded-xl space-y-3">
-                    <h4 className="text-sm font-bold text-white">{v.title}</h4>
-                    <div>
-                      <p className="text-xs font-semibold text-amber-400">Odhadovaná ročná úspora</p>
-                      <p className="text-2xl sm:text-3xl font-black text-amber-400 mt-0.5 tabular-nums">
-                        <AnimatedCounter value={v.savings} suffix=" € / rok" />
-                      </p>
-                    </div>
-                    <div className="space-y-0.5">
-                      <p className="text-xs text-slate-300">Investícia po dotácii <strong className="text-white tabular-nums">{v.investment}</strong></p>
-                      <p className="text-xs text-slate-300 tabular-nums">Nové náklady <strong className="text-emerald-400">{v.newCost}</strong></p>
-                      <p className="text-sm font-bold text-white tabular-nums">Návratnosť {v.payback}</p>
-                    </div>
-                  </div>
-                ))}
+              <div data-ui="model-variant-bez-baterie" className="bg-amber-400/10 p-5 sm:p-6 rounded-xl space-y-3">
+                <h4 className="text-sm font-bold text-white">Modelová zostava bez batérie</h4>
+                <div>
+                  <p className="text-xs font-semibold text-amber-400">Odhadovaná ročná úspora</p>
+                  <p className="text-3xl sm:text-4xl font-black text-amber-400 mt-0.5 tabular-nums">
+                    <AnimatedCounter value={MAIN_MODEL.savings} suffix=" € / rok" />
+                  </p>
+                </div>
+                <div className="space-y-0.5">
+                  <p className="text-sm text-slate-300">Investícia po dotácii <strong className="text-white tabular-nums">{MAIN_MODEL.investment}</strong></p>
+                  <p className="text-sm text-slate-300 tabular-nums">Pôvodné náklady <strong className="text-white">594 € / rok</strong> → nové náklady <strong className="text-emerald-400">{MAIN_MODEL.newCost}</strong></p>
+                  <p className="text-base font-bold text-white tabular-nums">Návratnosť {MAIN_MODEL.payback}</p>
+                </div>
+              </div>
+
+              <div data-ui="model-variant-s-bateriou" className="bg-slate-900 p-4 rounded-xl">
+                <p className="text-sm text-slate-300 leading-relaxed">
+                  <strong className="text-white">Batéria ako doplnok:</strong> záloha pri výpadku a večerná spotreba. Investícia 5 555 €, návratnosť cca 10,5 roka.
+                </p>
               </div>
 
               <p className="text-xs text-slate-400 leading-relaxed">

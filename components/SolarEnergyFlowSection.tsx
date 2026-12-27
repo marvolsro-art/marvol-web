@@ -22,15 +22,15 @@ const STAGES: EnergyStage[] = [
   },
   {
     id: 'battery',
-    label: 'Batéria LiFePO4',
-    detail: 'Ukladá denné prebytky na večer a zálohuje pri výpadku.',
-    metric: '80 % vlastná spotreba',
+    label: 'Batéria LiFePO4 (doplnok)',
+    detail: 'Voliteľný doplnok: ukladá prebytky na večer a zálohuje pri výpadku.',
+    metric: 'až 530 € / rok s batériou',
   },
   {
     id: 'home',
     label: 'Domácnosť',
     detail: 'Znižuje odber zo siete a ročné účty za elektrinu.',
-    metric: '530 € / rok úspora',
+    metric: '447 € / rok úspora bez batérie',
   },
 ];
 

@@ -34,7 +34,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
   const [annualMwh, setAnnualMwh] = useState<number>(
     defaultAnnualMwh || (defaultPropertyType === 'home' ? 3.3 : 35.0)
   );
-  const [hasBattery, setHasBattery] = useState<boolean>(true);
+  const [hasBattery, setHasBattery] = useState<boolean>(false);
   const [hasEV, setHasEV] = useState<boolean>(false);
   const [hasSubsidyBonus, setHasSubsidyBonus] = useState<boolean>(false);
 
