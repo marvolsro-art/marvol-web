@@ -1,6 +1,6 @@
 import React from 'react';
 import { AnimatedCounter, ScrollReveal } from '@/components/ScrollReveal';
-import { BoltIcon, ShieldIcon } from '@/components/icons';
+import { BatteryIcon, BoltIcon, ShieldIcon } from '@/components/icons';
 import { calculateSolarEstimate } from '@/lib/calculator';
 
 /**
@@ -104,7 +104,8 @@ export const ModelSubsidySection: React.FC = () => {
                 </div>
               </div>
 
-              <div data-ui="model-variant-s-bateriou" className="bg-slate-900 p-4 rounded-xl">
+              <div data-ui="model-variant-s-bateriou" className="bg-slate-900 p-4 rounded-xl flex items-start gap-3">
+                <BatteryIcon className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
                 <p className="text-sm text-slate-300 leading-relaxed">
                   <strong className="text-white">Batéria ako doplnok:</strong> záloha pri výpadku a večerná spotreba. Investícia po dotácii {BATTERY_MODEL.investment}, úspora {BATTERY_MODEL.savings} € / rok ({BATTERY_MODEL.directSavings} € vlastná spotreba + {BATTERY_MODEL.surplusIncome} € prebytky), účet s FVE {BATTERY_MODEL.billAfter}, návratnosť {BATTERY_MODEL.payback}.
                 </p>
