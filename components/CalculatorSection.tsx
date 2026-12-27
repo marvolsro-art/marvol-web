@@ -32,7 +32,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
 }) => {
   const [propertyType, setPropertyType] = useState<'home' | 'business'>(defaultPropertyType);
   const [annualMwh, setAnnualMwh] = useState<number>(
-    defaultAnnualMwh || (defaultPropertyType === 'home' ? 3.3 : 35.0)
+    defaultAnnualMwh || (defaultPropertyType === 'home' ? 3.5 : 35.0)
   );
   const [hasBattery, setHasBattery] = useState<boolean>(false);
   const [hasEV, setHasEV] = useState<boolean>(false);
@@ -53,7 +53,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
   const handlePropertyTypeChange = (newType: 'home' | 'business') => {
     setPropertyType(newType);
     if (newType === 'home' && annualMwh > 20) {
-      setAnnualMwh(3.3);
+      setAnnualMwh(3.5);
     } else if (newType === 'business' && annualMwh < 10) {
       setAnnualMwh(35.0);
     }
@@ -88,7 +88,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
 
   const presets = propertyType === 'home'
     ? [
-        { label: '3,3 MWh', value: 3.3, desc: 'Priemerná domácnosť' },
+        { label: '3,5 MWh', value: 3.5, desc: 'Priemer s rezervou' },
         { label: '5,5 MWh', value: 5.5, desc: 'Väčší dom' },
         { label: '8,0 MWh', value: 8.0, desc: 'Klíma / vykurovanie' },
         { label: '12,0 MWh', value: 12.0, desc: 'Väčšia rodina' },
@@ -271,7 +271,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
 
               <div className="flex justify-between text-xs text-slate-300 font-medium">
                 <span>{propertyType === 'home' ? '1,0 MWh' : '10 MWh'}</span>
-                <span>{propertyType === 'home' ? '3,3 MWh' : '50 MWh'}</span>
+                <span>{propertyType === 'home' ? '3,5 MWh' : '50 MWh'}</span>
                 <span>{propertyType === 'home' ? '12 MWh' : '125 MWh'}</span>
                 <span>{propertyType === 'home' ? '20 MWh+' : '250 MWh+'}</span>
               </div>

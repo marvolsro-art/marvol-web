@@ -12,7 +12,7 @@ const STAGES: EnergyStage[] = [
     id: 'panels',
     label: 'Strešné panely',
     detail: 'Premieňajú denné svetlo na jednosmerný prúd (DC).',
-    metric: '3,1 kWp',
+    metric: '3,3 kWp',
   },
   {
     id: 'inverter',
@@ -24,13 +24,13 @@ const STAGES: EnergyStage[] = [
     id: 'battery',
     label: 'Batéria LiFePO4 (doplnok)',
     detail: 'Voliteľný doplnok: ukladá prebytky na večer a zálohuje pri výpadku.',
-    metric: 'až 530 € / rok s batériou',
+    metric: 'až 562 € / rok s batériou',
   },
   {
     id: 'home',
     label: 'Domácnosť',
     detail: 'Znižuje odber zo siete a ročné účty za elektrinu.',
-    metric: '447 € / rok úspora bez batérie',
+    metric: '475 € / rok úspora bez batérie',
   },
 ];
 

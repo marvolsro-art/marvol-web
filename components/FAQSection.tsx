@@ -10,7 +10,7 @@ export interface HomepageFaqItem {
 export const HOMEPAGE_FAQS: HomepageFaqItem[] = [
   {
     q: 'Ako dlho trvá návratnosť investície do fotovoltiky?',
-    a: 'Pri modelovej zostave priemernej slovenskej domácnosti (spotreba 3,3 MWh/rok, výkon 3,1 kWp, sadzba 0,18 €/kWh, dotácia 1 000 €) je návratnosť cca 5,0 roka (investícia po dotácii 2 255 €, úspora 447 €/rok). Batéria je voliteľný doplnok pre zálohu pri výpadku a večernú spotrebu: s ňou je investícia po dotácii 5 555 €, úspora 530 €/rok a návratnosť cca 10,5 roka. Presné čísla si overíte v kalkulačke vyššie.',
+    a: 'Pri modelovej zostave priemernej slovenskej domácnosti (priemer cca 3,3 MWh/rok, model počítame s rezervou 3,5 MWh/rok, výkon 3,3 kWp, sadzba 0,18 €/kWh, dotácia 1 000 €) je návratnosť cca 5,2 roka (investícia po dotácii 2 465 €, úspora 475 €/rok). Batéria je voliteľný doplnok pre zálohu pri výpadku a večernú spotrebu: s ňou je investícia po dotácii 5 765 €, úspora 562 €/rok a návratnosť cca 10,3 roka. Presné čísla si overíte v kalkulačke vyššie.',
   },
   {
     q: 'Akú výšku dotácie môžem získať pre svoj rodinný dom?',

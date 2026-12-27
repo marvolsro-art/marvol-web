@@ -5,12 +5,13 @@ import { BoltIcon, ShieldIcon } from '@/components/icons';
 /**
  * Merged Model Savings + SIEA Subsidy section.
  * Modelová situácia = priemerná slovenská domácnosť (Eurostat 2024: 5 764 GWh / 1,73 mil. domácností ≈ 3,3 MWh/rok).
- * Čísla zodpovedajú lib/calculator.ts (3,1 kWp, výroba 3,32 MWh, 0,18 €/kWh, dotácia 1 000 €):
- * - Pôvodné náklady 594 €/rok
- * - Bez batérie: investícia po dotácii 2 255 €, úspora 447 €/rok, nové náklady 147 €/rok, návratnosť cca 5,0 roka
- * - S batériou: investícia po dotácii 5 555 €, úspora 530 €/rok, nové náklady 64 €/rok, návratnosť cca 10,5 roka
+ * Model počítame so spotrebou 3,5 MWh/rok ako rezervou.
+ * Čísla zodpovedajú lib/calculator.ts (3,3 kWp, výroba 3,53 MWh, 0,18 €/kWh, dotácia 1 000 €):
+ * - Pôvodné náklady 630 €/rok
+ * - Bez batérie: investícia po dotácii 2 465 €, úspora 475 €/rok, nové náklady 155 €/rok, návratnosť cca 5,2 roka
+ * - S batériou: investícia po dotácii 5 765 €, úspora 562 €/rok, nové náklady 68 €/rok, návratnosť cca 10,3 roka
  */
-const MAIN_MODEL = { investment: '2 255 €', savings: 447, newCost: '147 € / rok', payback: 'cca 5,0 roka' };
+const MAIN_MODEL = { investment: '2 465 €', savings: 475, newCost: '155 € / rok', payback: 'cca 5,2 roka' };
 
 export const ModelSubsidySection: React.FC = () => {
   return (
@@ -26,7 +27,7 @@ export const ModelSubsidySection: React.FC = () => {
             Modelová úspora a štátne dotácie SIEA
           </h2>
           <p className="text-slate-300 text-base leading-relaxed">
-            Priemerná slovenská domácnosť minie cca 3,3 MWh elektriny ročne. Modelová zostava 3,1 kWp pri sadzbe 0,18 €/kWh a dotácii 1 000 € – hlavný model bez batérie, batéria ako voliteľný doplnok. Pomôžeme vám s vybavením dotácie Zelená domácnostiam bez administratívneho poplatku.
+            Priemerná slovenská domácnosť minie cca 3,3 MWh elektriny ročne. Model počítame s rezervou na 3,5 MWh. Modelová zostava 3,3 kWp pri sadzbe 0,18 €/kWh a dotácii 1 000 € – hlavný model bez batérie, batéria ako voliteľný doplnok. Pomôžeme vám s vybavením dotácie Zelená domácnostiam bez administratívneho poplatku.
           </p>
         </ScrollReveal>
 
@@ -42,7 +43,7 @@ export const ModelSubsidySection: React.FC = () => {
                   </div>
                   <div>
                     <h3 className="text-lg sm:text-xl font-bold text-white">Modelová zostava pre rodinný dom</h3>
-                    <p className="text-xs sm:text-sm text-slate-400">3,1 kWp • spotreba 3,3 MWh/rok • bez batérie</p>
+                    <p className="text-xs sm:text-sm text-slate-400">3,3 kWp • spotreba 3,5 MWh/rok (s rezervou) • bez batérie</p>
                   </div>
                 </div>
                 <span className="text-xs font-bold text-emerald-400 bg-emerald-400/10 px-3 py-1.5 rounded-lg tabular-nums">
@@ -60,19 +61,19 @@ export const ModelSubsidySection: React.FC = () => {
                 </div>
                 <div className="space-y-0.5">
                   <p className="text-sm text-slate-300">Investícia po dotácii <strong className="text-white tabular-nums">{MAIN_MODEL.investment}</strong></p>
-                  <p className="text-sm text-slate-300 tabular-nums">Pôvodné náklady <strong className="text-white">594 € / rok</strong> → nové náklady <strong className="text-emerald-400">{MAIN_MODEL.newCost}</strong></p>
+                  <p className="text-sm text-slate-300 tabular-nums">Pôvodné náklady <strong className="text-white">630 € / rok</strong> → nové náklady <strong className="text-emerald-400">{MAIN_MODEL.newCost}</strong></p>
                   <p className="text-base font-bold text-white tabular-nums">Návratnosť {MAIN_MODEL.payback}</p>
                 </div>
               </div>
 
               <div data-ui="model-variant-s-bateriou" className="bg-slate-900 p-4 rounded-xl">
                 <p className="text-sm text-slate-300 leading-relaxed">
-                  <strong className="text-white">Batéria ako doplnok:</strong> záloha pri výpadku a večerná spotreba. Investícia 5 555 €, návratnosť cca 10,5 roka.
+                  <strong className="text-white">Batéria ako doplnok:</strong> záloha pri výpadku a večerná spotreba. Investícia po dotácii 5 765 €, úspora 562 € / rok, nové náklady 68 € / rok, návratnosť cca 10,3 roka.
                 </p>
               </div>
 
               <p className="text-xs text-slate-400 leading-relaxed">
-                Zdroj spotreby: Eurostat 2024 (domácnosti SR spolu 5 764 GWh, cca 1,73 mil. domácností). Modelový výpočet je orientačný, nie záväzná ponuka.
+                Zdroj priemeru 3,3 MWh: Eurostat 2024 (domácnosti SR spolu 5 764 GWh, cca 1,73 mil. domácností); modelových 3,5 MWh je zámerná rezerva. Modelový výpočet je orientačný, nie záväzná ponuka.
               </p>
             </div>
 
