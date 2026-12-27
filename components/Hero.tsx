@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { SmartImage } from '@/components/SmartImage';
 import { scrollToHashElement } from '@/lib/scroll';
+import { calculateSolarEstimate } from '@/lib/calculator';
 import {
   SunIcon,
   ShieldIcon,
@@ -12,6 +13,16 @@ import {
   BatteryIcon,
   BoltIcon,
 } from '@/components/icons';
+
+// Modelová domácnosť 3,5 MWh bez batérie – rovnaký zdroj ako ModelSubsidySection
+const HERO_MODEL = calculateSolarEstimate({
+  propertyType: 'home',
+  annualMwh: 3.5,
+  hasBattery: false,
+  hasEV: false,
+});
+const HERO_NET_PRICE = Math.round(HERO_MODEL.netPrice).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const HERO_PAYBACK = HERO_MODEL.paybackYears.replace('.', ',');
 
 export const Hero: React.FC = () => {
   const photoWrapRef = useRef<HTMLDivElement>(null);
@@ -167,7 +178,18 @@ export const Hero: React.FC = () => {
                     className="object-cover object-center"
                   />
                 </div>
-                <div className="absolute inset-0 bg-slate-950/20 pointer-events-none z-10" />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-slate-950/10 pointer-events-none z-10" />
+                <div className="absolute inset-x-0 bottom-0 z-20 p-3 sm:p-4 space-y-1.5" data-ui="hero-model-chips">
+                  <div className="flex flex-wrap gap-2">
+                    <span className="inline-flex items-center px-3 py-1.5 rounded-full bg-slate-950/90 text-amber-400 text-sm font-bold tabular-nums">
+                      {HERO_NET_PRICE} € po dotácii
+                    </span>
+                    <span className="inline-flex items-center px-3 py-1.5 rounded-full bg-slate-950/90 text-white text-sm font-bold tabular-nums">
+                      návratnosť cca {HERO_PAYBACK} roka
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-200">Model priemernej domácnosti s rezervou 3,5 MWh, bez batérie.</p>
+                </div>
               </div>
 
               <figcaption className="p-4 sm:p-5 bg-slate-900 flex items-center justify-between gap-4 text-xs sm:text-sm">

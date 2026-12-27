@@ -40,6 +40,15 @@ const MAIN_MODEL = {
   payback: `cca ${MODEL_NO_BATTERY.paybackYears.replace('.', ',')} roka`,
 };
 
+const BILL_STRIP = (() => {
+  const before = MODEL_NO_BATTERY.annualBillBefore;
+  const after = MODEL_NO_BATTERY.annualBillAfter;
+  const surplus = MODEL_NO_BATTERY.surplusIncome;
+  const afterPct = before > 0 ? Math.max(Math.round((after / before) * 100), 6) : 12;
+  const surplusPct = before > 0 && surplus > 0 ? Math.min(Math.max(Math.round((surplus / before) * 100), 3), 100 - afterPct) : 0;
+  return { before: formatIntSk(before), after: formatIntSk(after), surplus: formatIntSk(surplus), afterPct, surplusPct };
+})();
+
 const BATTERY_MODEL = {
   investment: `${formatIntSk(MODEL_WITH_BATTERY.netPrice)} €`,
   savings: formatIntSk(MODEL_WITH_BATTERY.estimatedSavings),
@@ -101,6 +110,30 @@ export const ModelSubsidySection: React.FC = () => {
                     Ročný účet pred FVE <strong className="text-white">{MAIN_MODEL.billBefore}</strong> → s FVE <strong className="text-emerald-400">{MAIN_MODEL.billAfter}</strong> (+ príjem z prebytkov <strong className="text-amber-300">{MAIN_MODEL.surplusIncome}</strong>)
                   </p>
                   <p className="text-base font-bold text-white tabular-nums">Návratnosť {MAIN_MODEL.payback}</p>
+                </div>
+              </div>
+
+              <div data-ui="model-bill-strip" className="bg-slate-900 p-4 sm:p-5 rounded-xl space-y-2.5">
+                <h4 className="text-sm font-bold text-white">Porovnanie ročného účtu</h4>
+                <div className="flex items-center justify-between gap-3 text-sm text-slate-300">
+                  <span>Účet dnes</span>
+                  <strong className="text-white tabular-nums shrink-0">{BILL_STRIP.before} € / rok</strong>
+                </div>
+                <div className="h-3 rounded-full bg-slate-500 w-full" aria-hidden="true" />
+                <div className="flex items-center justify-between gap-3 text-sm text-slate-300">
+                  <span>Účet s FVE</span>
+                  <strong className="text-amber-400 tabular-nums shrink-0">{BILL_STRIP.after} € / rok</strong>
+                </div>
+                <div className="h-3 rounded-full bg-slate-800 overflow-hidden flex" aria-hidden="true">
+                  <div className="h-full bg-amber-400" style={{ width: `${BILL_STRIP.afterPct}%` }} />
+                  {BILL_STRIP.surplusPct > 0 && <div className="h-full bg-emerald-400" style={{ width: `${BILL_STRIP.surplusPct}%` }} />}
+                </div>
+                <div className="flex items-center justify-between gap-3 text-sm text-slate-300">
+                  <span className="inline-flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-sm bg-emerald-400 shrink-0" aria-hidden="true" />
+                    Príjem z prebytkov (osobitne)
+                  </span>
+                  <strong className="text-emerald-400 tabular-nums shrink-0">{BILL_STRIP.surplus} € / rok</strong>
                 </div>
               </div>
 

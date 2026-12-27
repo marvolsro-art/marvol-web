@@ -429,6 +429,10 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
               const netLineY = 108 - Math.min((netPrice / maxScale) * 86, 86);
               const endSavingsY = 108 - Math.min((savings15y / maxScale) * 86, 86);
               const afterPct = annualBillBefore > 0 ? Math.max(Math.round((annualBillAfter / annualBillBefore) * 100), 6) : 12;
+              const surplusPct = annualBillBefore > 0 && surplusIncome > 0
+                ? Math.min(Math.max(Math.round((surplusIncome / annualBillBefore) * 100), 3), 100 - afterPct)
+                : 0;
+              const surplusHighlighted = hasEV || hasBattery;
 
               return (
                 <div className="bg-slate-950 rounded-2xl p-4 sm:p-5 space-y-3" data-ui="calc-chart">
@@ -505,17 +509,29 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                     </div>
                     <div className="flex items-center justify-between text-slate-200 pt-1">
                       <span>Ročný účet s fotovoltikou</span>
-                      <span className="font-bold text-emerald-400 tabular-nums" data-testid="calc-annual-bill-after">{annualBillAfter.toLocaleString('sk-SK')} €</span>
+                      <span className="font-bold text-amber-400 tabular-nums" data-testid="calc-annual-bill-after">{annualBillAfter.toLocaleString('sk-SK')} €</span>
                     </div>
-                    <div className="h-2 rounded-full bg-slate-800 overflow-hidden">
+                    <div className="h-2 rounded-full bg-slate-800 overflow-hidden flex" data-ui="calc-bill-strip">
                       <div
-                        className="h-full bg-emerald-400 rounded-full transition-[width] duration-300 ease-out"
+                        className="h-full bg-amber-400 transition-[width] duration-300 ease-out"
                         style={{ width: `${afterPct}%` }}
                       />
+                      {surplusPct > 0 && (
+                        <div
+                          className="h-full bg-emerald-400 transition-[width] duration-300 ease-out"
+                          style={{ width: `${surplusPct}%` }}
+                        />
+                      )}
                     </div>
-                    <div className="flex items-center justify-between text-slate-200 pt-2 mt-1 border-t border-slate-800/80">
-                      <span>Príjem z prebytkov (0,08 €/kWh)</span>
-                      <span className="font-bold text-amber-400 tabular-nums" data-testid="calc-surplus-income">+{surplusIncome.toLocaleString('sk-SK')} € / rok</span>
+                    <div
+                      className={`flex items-center justify-between gap-3 text-slate-200 pt-2 mt-1 border-t border-slate-800/80 ${surplusHighlighted ? 'rounded-lg bg-emerald-400/10 px-3 py-2' : ''}`}
+                      data-ui="calc-surplus-row"
+                    >
+                      <span className="inline-flex items-center gap-2">
+                        <span className="w-2.5 h-2.5 rounded-sm bg-emerald-400 shrink-0" aria-hidden="true" />
+                        Príjem z prebytkov (0,08 €/kWh)
+                      </span>
+                      <span className="font-bold text-emerald-400 tabular-nums shrink-0" data-testid="calc-surplus-income">+{surplusIncome.toLocaleString('sk-SK')} € / rok</span>
                     </div>
                     <p className="text-xs text-slate-300 leading-snug pt-0.5">
                       Ročný účet znižuje priama úspora z vlastnej spotreby ({directSavings.toLocaleString('sk-SK')} €); dokup zo siete a fixné poplatky zostávajú.
