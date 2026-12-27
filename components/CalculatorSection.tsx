@@ -203,6 +203,14 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
           </p>
         </div>
 
+        {/* Krátke vysvetlenie dotácie pri kalkulačke */}
+        <div className="max-w-3xl mx-auto mb-8 sm:mb-10 bg-slate-900 rounded-2xl p-5 sm:p-6 text-sm sm:text-base text-slate-300 leading-relaxed">
+          <p className="font-bold text-white mb-1.5">Ako funguje dotácia <span className="text-emerald-400">Zelená domácnostiam</span></p>
+          <p>
+            Pomôžeme vám s vybavením dotácie. Žiadosť podáva domácnosť, o príspevku rozhoduje a vypláca ho SIEA. Schválenie nemožno sľúbiť. Príspevok je do 1 000 €, so zvýhodnením do 1 150 €.
+          </p>
+        </div>
+
         {/* Main Calculator Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
@@ -598,6 +606,9 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                   <p className="text-sm font-semibold text-amber-400">Odhad investície po štátnej dotácii pre zvolenú konfiguráciu</p>
                   <p className="text-2xl font-black text-white mt-0.5 tabular-nums" data-testid="calc-netprice-value">cca {netPrice.toLocaleString('sk-SK')} €</p>
                   <p className="text-[13px] text-slate-300 mt-0.5">Vrátane montáže, hybridného striedača, revízie a pomoci s vybavením dotácie SIEA</p>
+                  <p className="text-[13px] text-slate-300 mt-2" data-testid="calc-estimate-disclaimer">
+                    Ide o odhad, presná cena po obhliadke. V odhade nie sú zahrnuté špecifiká strechy a rozvádzača ani iné úpravy zistené až na mieste.
+                  </p>
                 </div>
               </div>
             </div>

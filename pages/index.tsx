@@ -1,14 +1,10 @@
 import React from 'react';
 import { Layout } from '@/components/Layout';
 import { Hero } from '@/components/Hero';
-import { ModelSubsidySection } from '@/components/ModelSubsidySection';
-import { TargetAudienceSection } from '@/components/TargetAudienceSection';
-import { SolarEnergyFlowSection } from '@/components/SolarEnergyFlowSection';
 import { ServicesSection } from '@/components/ServicesSection';
 import { CalculatorSection } from '@/components/CalculatorSection';
 import { ReferencesSection } from '@/components/ReferencesSection';
 import { ProcessSection } from '@/components/ProcessSection';
-import { WhyUsSection } from '@/components/WhyUsSection';
 import { FAQSection, HOMEPAGE_FAQS } from '@/components/FAQSection';
 import { PartnerLogosSection } from '@/components/PartnerLogosSection';
 import { ContactSection } from '@/components/ContactSection';
@@ -103,14 +99,10 @@ export default function Home() {
       isSubpage={false}
     >
       <Hero />
-      <ModelSubsidySection />
-      <TargetAudienceSection />
-      <SolarEnergyFlowSection />
+      <ReferencesSection />
       <ServicesSection />
       <CalculatorSection />
-      <ReferencesSection />
       <ProcessSection />
-      <WhyUsSection />
       <FAQSection />
       <PartnerLogosSection />
       <ContactSection />
