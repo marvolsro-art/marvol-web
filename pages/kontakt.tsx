@@ -6,6 +6,7 @@ import { LeadForm } from '@/components/LeadForm';
 import { SmartImage } from '@/components/SmartImage';
 import { COMPANY_DETAILS, SITE_URL } from '@/constants/company';
 import { SunIcon, BoltIcon, ShieldIcon, FileTextIcon, CheckIcon, PhoneIcon, MailIcon, MapPinIcon, BuildingOfficeIcon } from '@/components/icons';
+import { highlightZelenaDomacnostiam } from '@/lib/highlightSubsidy';
 
 export default function KontaktPage() {
   const router = useRouter();
@@ -470,7 +471,7 @@ export default function KontaktPage() {
                   >
                     <span className="text-base sm:text-lg flex items-center gap-3">
                       <span className="text-amber-400 text-sm">{idx + 1}.</span>
-                      <span>{faq.q}</span>
+                      <span>{highlightZelenaDomacnostiam(faq.q)}</span>
                     </span>
                     <span
                       className={`w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0 text-slate-300 transition-transform duration-200 ${
@@ -488,7 +489,7 @@ export default function KontaktPage() {
                     hidden={!isOpen}
                     className={`${isOpen ? 'block' : 'hidden'} px-5 pb-6 sm:px-6 sm:pb-6 text-sm text-slate-300 leading-relaxed pt-4`}
                   >
-                    {faq.a}
+                    {highlightZelenaDomacnostiam(faq.a)}
                   </div>
                 </div>
               );

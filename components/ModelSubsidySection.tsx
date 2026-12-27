@@ -63,7 +63,7 @@ export const ModelSubsidySection: React.FC = () => {
             Modelová úspora a štátne dotácie SIEA
           </h2>
           <p className="text-slate-300 text-base leading-relaxed">
-            Priemerná slovenská domácnosť minie cca 3,3 MWh elektriny ročne. Model počítame s rezervou na 3,5 MWh. Modelová zostava 3,3 kWp pri sadzbe 0,18 €/kWh a dotácii 1 000 € – hlavný model bez batérie, batéria ako voliteľný doplnok. Pomôžeme vám s vybavením dotácie Zelená domácnostiam bez administratívneho poplatku.
+            Priemerná slovenská domácnosť minie cca 3,3 MWh elektriny ročne. Model počítame s rezervou na 3,5 MWh. Modelová zostava 3,3 kWp pri sadzbe 0,18 €/kWh a dotácii 1 000 € – hlavný model bez batérie, batéria ako voliteľný doplnok. Pomôžeme vám s vybavením dotácie <span className="text-emerald-400">Zelená domácnostiam</span> bez administratívneho poplatku.
           </p>
         </ScrollReveal>
 
@@ -123,12 +123,12 @@ export const ModelSubsidySection: React.FC = () => {
               </div>
 
               <p className="text-base text-slate-300 leading-relaxed">
-                Pomôžeme vám s vybavením dotácie Zelená domácnostiam. Pripravíme technické podklady, revíznu správu a doklady k žiadosti. Registráciu, rezerváciu prostriedkov aj úplnú žiadosť podáva domácnosť; príspevok SIEA vypláca priamo na jej účet.
+                Pomôžeme vám s vybavením dotácie <span className="text-emerald-400">Zelená domácnostiam</span>. Pripravíme technické podklady, revíznu správu a doklady k žiadosti. Registráciu, rezerváciu prostriedkov aj úplnú žiadosť podáva domácnosť; príspevok SIEA vypláca priamo na jej účet.
               </p>
 
               <dl className="space-y-2.5 text-sm">
                 <div className="bg-slate-950 rounded-lg px-4 py-3 flex items-baseline justify-between gap-4">
-                  <dt className="text-slate-300">Zelená domácnostiam</dt>
+                  <dt className="text-slate-300"><span className="text-emerald-400">Zelená domácnostiam</span></dt>
                   <dd className="text-right">
                     <span className="block font-black text-amber-400 text-base tabular-nums">do 1 000 €</span>
                     <span className="block text-xs text-slate-400 tabular-nums">so zvýhodnením do 1 150 €</span>

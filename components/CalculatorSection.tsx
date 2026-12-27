@@ -199,7 +199,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
             Vypočítajte si výkon, úsporu a štátnu dotáciu
           </h2>
           <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-            Nastavte svoju ročnú spotrebu a zistite orientačnú úsporu, návratnosť aj výšku príspevku SIEA (do 1 000 €, so zvýhodnením do 1 150 € z programu Zelená domácnostiam, resp. Zelená podnikom).
+            Nastavte svoju ročnú spotrebu a zistite orientačnú úsporu, návratnosť aj výšku príspevku SIEA (do 1 000 €, so zvýhodnením do 1 150 € z programu <span className="text-emerald-400">Zelená domácnostiam</span>, resp. Zelená podnikom).
           </p>
         </div>
 

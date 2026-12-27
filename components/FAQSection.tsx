@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { COMPANY_DETAILS } from '@/constants/company';
 import { ScrollReveal } from '@/components/ScrollReveal';
+import { highlightZelenaDomacnostiam } from '@/lib/highlightSubsidy';
 
 export interface HomepageFaqItem {
   q: string;
@@ -68,7 +69,7 @@ export const FAQSection: React.FC = () => {
                   onClick={() => setOpenIdx(isOpen ? null : idx)}
                   className="w-full py-4 sm:py-5 text-left font-bold text-base text-white flex items-center justify-between gap-4 hover:text-amber-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 transition-colors cursor-pointer min-h-[48px]"
                 >
-                  <span>{faq.q}</span>
+                  <span>{highlightZelenaDomacnostiam(faq.q)}</span>
                   <span
                     aria-hidden="true"
                     className={`w-7 h-7 rounded-full bg-slate-900 flex items-center justify-center text-amber-400 text-sm font-bold shrink-0 transition-transform duration-200 ${
@@ -86,7 +87,7 @@ export const FAQSection: React.FC = () => {
                   hidden={!isOpen}
                   className={`${isOpen ? 'block' : 'hidden'} pb-5 pr-10 text-sm sm:text-base text-slate-300 leading-relaxed`}
                 >
-                  {faq.a}
+                  {highlightZelenaDomacnostiam(faq.a)}
                 </div>
               </div>
             );

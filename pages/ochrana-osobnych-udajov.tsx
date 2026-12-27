@@ -79,7 +79,7 @@ export default function PrivacyPolicy() {
           <ul className="list-disc pl-5 space-y-1">
             <li>Vypracovania nezáväznej cenovej ponuky a výpočtu návratnosti fotovoltického systému.</li>
             <li>Dohodnutia obhliadky nehnuteľnosti technickým poradcom.</li>
-            <li>Prípravy projektovej dokumentácie a pomoci s vybavením štátnych dotácií (Zelená domácnostiam & Zelená podnikom).</li>
+            <li>Prípravy projektovej dokumentácie a pomoci s vybavením štátnych dotácií (<span className="text-emerald-400">Zelená domácnostiam</span> &amp; Zelená podnikom).</li>
             <li>Plnenia zmluvných povinností v prípade realizácie diela.</li>
           </ul>
           <p>

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Layout } from '@/components/Layout';
 import { SITE_URL } from '@/constants/company';
+import { highlightZelenaDomacnostiam } from '@/lib/highlightSubsidy';
 import vop from '@/lib/vop.json';
 
 const TITLE = vop.title;
@@ -67,18 +68,18 @@ export default function TermsAndConditions() {
                 const [before, after] = item.split(gdprPhrase);
                 return (
                   <p key={item}>
-                    {before}
+                    {highlightZelenaDomacnostiam(before)}
                     <Link
                       href="/ochrana-osobnych-udajov"
                       className="text-amber-400 underline hover:text-amber-300 font-semibold transition-colors"
                     >
                       {gdprPhrase}
                     </Link>
-                    {after}
+                    {highlightZelenaDomacnostiam(after)}
                   </p>
                 );
               }
-              return <p key={item}>{item}</p>;
+              return <p key={item}>{highlightZelenaDomacnostiam(item)}</p>;
             })}
           </section>
         ))}

@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { highlightZelenaDomacnostiam } from '@/lib/highlightSubsidy';
 
 export interface RelatedServiceLink {
   href: string;
@@ -37,13 +38,13 @@ export const RelatedServicesSection: React.FC<RelatedServicesSectionProps> = ({ 
             >
               <div className="space-y-2.5">
                 <span className="text-[11px] font-bold px-2.5 py-1 rounded-full border border-amber-500/30 text-amber-400 bg-amber-500/10 inline-block">
-                  {item.badge}
+                  {highlightZelenaDomacnostiam(item.badge)}
                 </span>
                 <h3 className="text-lg font-black text-white group-hover:text-amber-400 transition-colors">
-                  {item.title}
+                  {highlightZelenaDomacnostiam(item.title)}
                 </h3>
                 <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
-                  {item.description}
+                  {highlightZelenaDomacnostiam(item.description)}
                 </p>
               </div>
               <span className="text-sm font-bold text-amber-400 group-hover:text-amber-300 inline-flex items-center gap-1.5">

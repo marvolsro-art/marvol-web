@@ -6,6 +6,7 @@ import { SmartImage } from '@/components/SmartImage';
 import { RelatedServicesSection } from '@/components/RelatedServicesSection';
 import { COMPANY_DETAILS, SITE_URL } from '@/constants/company';
 import { SunIcon, BoltIcon, ShieldIcon, FileTextIcon, CheckIcon, PhoneIcon, MailIcon, BuildingOfficeIcon } from '@/components/icons';
+import { highlightZelenaDomacnostiam } from '@/lib/highlightSubsidy';
 
 export default function KonzultaciePoradenstvo() {
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
@@ -222,7 +223,7 @@ export default function KonzultaciePoradenstvo() {
               </h1>
 
               <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-                Neplaťte za elektrinu viac, ako musíte. Posúdime váš profil spotreby, navrhneme optimálny výkon fotovoltiky, vypočítame reálnu návratnosť a <strong className="text-white">pomôžeme vám s vybavením dotácie Zelená domácnostiam (do 1 000 €, so zvýhodnením do 1 150 €, Solidarita až 90 %)</strong>.
+                Neplaťte za elektrinu viac, ako musíte. Posúdime váš profil spotreby, navrhneme optimálny výkon fotovoltiky, vypočítame reálnu návratnosť a <strong className="text-white">pomôžeme vám s vybavením dotácie <span className="text-emerald-400">Zelená domácnostiam</span> (do 1 000 €, so zvýhodnením do 1 150 €, Solidarita až 90 %)</strong>.
               </p>
 
               {/* 4 Key Metrics */}
@@ -349,16 +350,16 @@ export default function KonzultaciePoradenstvo() {
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <span className={`text-[11px] font-bold font-semibold px-2.5 py-1 rounded-full border ${card.badgeColor}`}>
-                      {card.badge}
+                      {highlightZelenaDomacnostiam(card.badge)}
                     </span>
                   </div>
 
                   <h3 className="text-2xl font-black text-white tracking-tight mb-2">
-                    {card.title}
+                    {highlightZelenaDomacnostiam(card.title)}
                   </h3>
 
                   <p className="text-slate-400 text-xs sm:text-sm leading-relaxed mb-6">
-                    {card.description}
+                    {highlightZelenaDomacnostiam(card.description)}
                   </p>
 
                   <div className="space-y-2.5 mb-8  pt-4">
@@ -368,7 +369,7 @@ export default function KonzultaciePoradenstvo() {
                     {card.features.map((feat, idx) => (
                       <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-300">
                         <CheckIcon className="w-4 h-4 text-emerald-400 shrink-0" />
-                        <span>{feat}</span>
+                        <span>{highlightZelenaDomacnostiam(feat)}</span>
                       </div>
                     ))}
                   </div>
@@ -467,7 +468,7 @@ export default function KonzultaciePoradenstvo() {
                     className="w-full min-h-[48px] p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-white hover:text-emerald-400 transition-colors cursor-pointer"
                     aria-expanded={isOpen}
                   >
-                    <span>{faq.q}</span>
+                    <span>{highlightZelenaDomacnostiam(faq.q)}</span>
                     <span
                       className={`text-xl text-emerald-400 transition-transform duration-200 shrink-0 ${
                         isOpen ? 'rotate-180' : ''
@@ -483,7 +484,7 @@ export default function KonzultaciePoradenstvo() {
                     hidden={!isOpen}
                     className={`${isOpen ? 'block' : 'hidden'} px-5 pb-5 text-slate-300 text-sm leading-relaxed pt-3`}
                   >
-                    {faq.a}
+                    {highlightZelenaDomacnostiam(faq.a)}
                   </div>
                 </div>
               );

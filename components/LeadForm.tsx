@@ -594,7 +594,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
           </span>
           <span className="flex items-center gap-1.5">
             <CheckIcon className="w-3.5 h-3.5 text-emerald-400 shrink-0" strokeWidth={2.5} />
-            <span>Dotácie Zelená domácnostiam</span>
+            <span>Dotácie <span className="text-emerald-400">Zelená domácnostiam</span></span>
           </span>
           <span className="flex items-center gap-1.5">
             <CheckIcon className="w-3.5 h-3.5 text-emerald-400 shrink-0" strokeWidth={2.5} />

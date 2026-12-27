@@ -5,6 +5,7 @@ import { LeadForm } from '@/components/LeadForm';
 import { SmartImage } from '@/components/SmartImage';
 import { COMPANY_DETAILS, SITE_URL } from '@/constants/company';
 import { Check, Sun, Bolt, Battery, Phone, Mail, BuildingOffice, ChevronDown } from '@/components/icons';
+import { highlightZelenaDomacnostiam } from '@/lib/highlightSubsidy';
 
 export default function FotovoltikaPreDomacnosti() {
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
@@ -126,7 +127,7 @@ export default function FotovoltikaPreDomacnosti() {
               {/* Subsidy Badge */}
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs sm:text-sm font-bold tracking-wide">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 " />
-                <span>Štátna dotácia Zelená domácnostiam do 1 000 € (so zvýhodnením do 1 150 €)</span>
+                <span>Štátna dotácia <span className="text-emerald-400">Zelená domácnostiam</span> do 1 000 € (so zvýhodnením do 1 150 €)</span>
               </div>
 
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1]">
@@ -134,7 +135,7 @@ export default function FotovoltikaPreDomacnosti() {
               </h1>
 
               <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-                Znížte účty za elektrinu až o <strong className="text-white">80 %</strong>, zabezpečte si energetickú sebestačnosť pri výpadkoch a využite štátnu podporu Zelená domácnostiam. Zabezpečíme obhliadku, projekt, montáž, revíziu, zapojenie do distribučnej siete aj pomoc s vybavením dotácie.
+                Znížte účty za elektrinu až o <strong className="text-white">80 %</strong>, zabezpečte si energetickú sebestačnosť pri výpadkoch a využite štátnu podporu <span className="text-emerald-400">Zelená domácnostiam</span>. Zabezpečíme obhliadku, projekt, montáž, revíziu, zapojenie do distribučnej siete aj pomoc s vybavením dotácie.
               </p>
 
               {/* Quick Trust Pillars */}
@@ -331,13 +332,13 @@ export default function FotovoltikaPreDomacnosti() {
           
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
             <span className="text-emerald-400 text-xs font-bold px-3 py-1 rounded-full bg-emerald-400/10 border border-emerald-400/20">
-              Pomôžeme vám s vybavením dotácie Zelená domácnostiam
+              Pomôžeme vám s vybavením dotácie <span className="text-emerald-400">Zelená domácnostiam</span>
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-white">
               Ako prebieha inštalácia a pomoc s vybavením dotácie?
             </h2>
             <p className="text-slate-400 text-sm sm:text-base">
-              Pomôžeme vám s vybavením dotácie Zelená domácnostiam. Pripravíme technické podklady, revíznu správu a doklady k žiadosti. Registráciu, rezerváciu prostriedkov aj úplnú žiadosť podáva domácnosť; príspevok SIEA vypláca priamo na jej účet.
+              Pomôžeme vám s vybavením dotácie <span className="text-emerald-400">Zelená domácnostiam</span>. Pripravíme technické podklady, revíznu správu a doklady k žiadosti. Registráciu, rezerváciu prostriedkov aj úplnú žiadosť podáva domácnosť; príspevok SIEA vypláca priamo na jej účet.
             </p>
           </div>
 
@@ -426,7 +427,7 @@ export default function FotovoltikaPreDomacnosti() {
                     className="w-full min-h-[48px] p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-white hover:text-amber-400 transition-colors cursor-pointer"
                     aria-expanded={isOpen}
                   >
-                    <span>{faq.q}</span>
+                    <span>{highlightZelenaDomacnostiam(faq.q)}</span>
                     <ChevronDown className={`w-5 h-5 text-amber-400 transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180' : ''}`} />
                   </button>
                   <div
@@ -436,7 +437,7 @@ export default function FotovoltikaPreDomacnosti() {
                     hidden={!isOpen}
                     className={`${isOpen ? 'block' : 'hidden'} px-5 pb-5 text-slate-300 text-sm leading-relaxed pt-2`}
                   >
-                    {faq.a}
+                    {highlightZelenaDomacnostiam(faq.a)}
                   </div>
                 </div>
               );

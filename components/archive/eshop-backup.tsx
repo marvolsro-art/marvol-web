@@ -4,6 +4,7 @@ import { Layout } from '@/components/Layout';
 import { LeadForm } from '@/components/LeadForm';
 import { COMPANY_DETAILS } from '@/constants/company';
 import { SunIcon, BoltIcon, BatteryIcon, CarIcon, WrenchIcon, ShieldIcon, CheckIcon, CurrencyEuroIcon, BuildingOfficeIcon, CartIcon } from '@/components/icons';
+import { highlightZelenaDomacnostiam } from '@/lib/highlightSubsidy';
 
 // =============================================================================
 // TYPES & DATA STRUCTURES
@@ -1267,7 +1268,7 @@ export default function EshopPage() {
               <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
                 Nezabezpečujeme len dodanie hardvéru – preberáme 100% zodpovednosť za projektovú
                 dokumentáciu, statické posúdenie, odbornú inštaláciu certifikovanými technikmi Marvol s.r.o.,
-                úradnú revíziu OPOS a kompletné vybavenie dotácie SIEA Zelená domácnostiam bez byrokracie.
+                úradnú revíziu OPOS a kompletné vybavenie dotácie SIEA <span className="text-emerald-400">Zelená domácnostiam</span> bez byrokracie.
               </p>
 
               {/* Dynamic Turnkey Pre-fill Highlight Banner */}
@@ -1546,14 +1547,14 @@ export default function EshopPage() {
                     onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
                     className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-white hover:text-amber-400 transition-colors"
                   >
-                    <span>{faq.q}</span>
+                    <span>{highlightZelenaDomacnostiam(faq.q)}</span>
                     <span className="text-amber-400 text-lg shrink-0">
                       {isOpen ? '−' : '+'}
                     </span>
                   </button>
                   {isOpen && (
                     <div className="px-4 sm:px-5 pb-5 text-xs sm:text-sm text-slate-300 leading-relaxed  pt-3">
-                      {faq.a}
+                      {highlightZelenaDomacnostiam(faq.a)}
                     </div>
                   )}
                 </div>

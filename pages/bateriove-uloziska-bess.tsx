@@ -5,6 +5,7 @@ import { LeadForm } from '@/components/LeadForm';
 import { SmartImage } from '@/components/SmartImage';
 import { COMPANY_DETAILS, SITE_URL } from '@/constants/company';
 import { Check, Shield, Bolt, Car, Phone, Mail, ChevronDown } from '@/components/icons';
+import { highlightZelenaDomacnostiam } from '@/lib/highlightSubsidy';
 
 export default function BaterioveUloziskaBess() {
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
@@ -424,7 +425,7 @@ export default function BaterioveUloziskaBess() {
                     className="w-full min-h-[48px] p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-white hover:text-amber-400 transition-colors cursor-pointer"
                     aria-expanded={isOpen}
                   >
-                    <span>{faq.q}</span>
+                    <span>{highlightZelenaDomacnostiam(faq.q)}</span>
                     <ChevronDown className={`w-5 h-5 text-amber-400 transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180' : ''}`} />
                   </button>
                   <div
@@ -434,7 +435,7 @@ export default function BaterioveUloziskaBess() {
                     hidden={!isOpen}
                     className={`${isOpen ? 'block' : 'hidden'} px-5 pb-5 text-slate-300 text-sm leading-relaxed pt-2`}
                   >
-                    {faq.a}
+                    {highlightZelenaDomacnostiam(faq.a)}
                   </div>
                 </div>
               );

@@ -8,13 +8,13 @@ export const SubsidyBanner: React.FC = () => {
           
           <div className="text-left max-w-3xl space-y-3">
             <p className="text-sm font-bold text-slate-950">
-              Pomôžeme vám s vybavením dotácie Zelená domácnostiam
+              Pomôžeme vám s vybavením dotácie <span className="text-emerald-900">Zelená domácnostiam</span>
             </p>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-950 leading-tight">
-              Pomôžeme vám s dotáciami Zelená domácnostiam &amp; podnikom
+              Pomôžeme vám s dotáciami <span className="text-emerald-900">Zelená domácnostiam</span> &amp; podnikom
             </h2>
             <p className="text-slate-950/90 font-medium text-base leading-relaxed">
-              Pomôžeme vám s vybavením dotácie Zelená domácnostiam. Pripravíme technické podklady, revíznu správu a doklady k žiadosti. Registráciu, rezerváciu prostriedkov aj úplnú žiadosť podáva domácnosť; príspevok SIEA vypláca priamo na jej účet.
+              Pomôžeme vám s vybavením dotácie <span className="text-emerald-900">Zelená domácnostiam</span>. Pripravíme technické podklady, revíznu správu a doklady k žiadosti. Registráciu, rezerváciu prostriedkov aj úplnú žiadosť podáva domácnosť; príspevok SIEA vypláca priamo na jej účet.
             </p>
 
             {/* Factual 3-Figure Strip with clean tone-step surfaces */}

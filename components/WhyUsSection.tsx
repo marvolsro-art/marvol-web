@@ -1,5 +1,6 @@
 import React from 'react';
 import { ScrollReveal } from '@/components/ScrollReveal';
+import { highlightZelenaDomacnostiam } from '@/lib/highlightSubsidy';
 
 export const WhyUsSection: React.FC = () => {
   const pillars = [
@@ -69,7 +70,7 @@ export const WhyUsSection: React.FC = () => {
 
                 <div className="pt-1">
                   <span className="text-sm font-semibold text-emerald-400">
-                    {pillar.tag}
+                    {highlightZelenaDomacnostiam(pillar.tag)}
                   </span>
                 </div>
               </div>
