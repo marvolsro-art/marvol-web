@@ -10,7 +10,7 @@ export interface HomepageFaqItem {
 export const HOMEPAGE_FAQS: HomepageFaqItem[] = [
   {
     q: 'Ako dlho trvá návratnosť investície do fotovoltiky?',
-    a: 'Pri modelovej zostave 5,1 kWp (spotreba 5,5 MWh/rok, sadzba 0,18 €/kWh, dotácia 1 000 €) je návratnosť cca 5,9 roka bez batérie a 8,8 roka s batériou (investícia od 7 655 €, úspora 874 €/rok). Presné čísla si overíte v kalkulačke vyššie.',
+    a: 'Pri modelovej zostave 5,1 kWp (spotreba 5,5 MWh/rok, sadzba 0,18 €/kWh, dotácia 1 000 €) je návratnosť cca 5,9 roka bez batérie a 8,8 roka s batériou (modelová investícia 7 655 € s batériou, úspora 874 €/rok). Presné čísla si overíte v kalkulačke vyššie.',
   },
   {
     q: 'Akú výšku dotácie môžem získať pre svoj rodinný dom?',

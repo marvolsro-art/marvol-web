@@ -7,7 +7,7 @@ import { BoltIcon, ShieldIcon } from '@/components/icons';
  * Preserves all exact calculator baseline figures:
  * - 5,1 kWp + batéria, spotreba 5,5 MWh/rok, 0,18 €/kWh
  * - Pôvodné náklady 990 €/rok -> nové 116 €/rok -> úspora 874 €/rok
- * - Investícia od 7 655 € po dotácii, návratnosť cca 8,8 roka (bez batérie cca 5,9 roka)
+ * - Modelová investícia 7 655 € po dotácii (zostava 5,1 kWp + batéria), návratnosť cca 8,8 roka (bez batérie cca 5,9 roka)
  * - Dotácia Zelená domácnostiam do 1 000 € (so zvýhodnením do 1 150 €), Zelená podnikom do 50 %, 0 € poplatok za administráciu
  */
 export const ModelSubsidySection: React.FC = () => {
@@ -67,7 +67,7 @@ export const ModelSubsidySection: React.FC = () => {
                   </p>
                 </div>
                 <div className="sm:text-right space-y-0.5">
-                  <p className="text-xs text-slate-300">Investícia po dotácii od <strong className="text-white tabular-nums">7 655 €</strong></p>
+                  <p className="text-xs text-slate-300">Modelová investícia po dotácii <strong className="text-white tabular-nums">7 655 €</strong></p>
                   <p className="text-sm font-bold text-white tabular-nums">Návratnosť cca 8,8 roka</p>
                   <p className="text-xs text-slate-300 tabular-nums">Bez batérie cca 5,9 roka</p>
                 </div>
