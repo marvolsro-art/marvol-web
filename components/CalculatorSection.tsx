@@ -222,11 +222,11 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                   onClick={() => handlePropertyTypeChange('home')}
                   className={`min-h-[48px] py-3.5 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2.5 border transition-colors cursor-pointer active:scale-[0.98] ${
                     propertyType === 'home'
-                      ? 'bg-amber-400 text-slate-950 border-amber-400 font-black'
-                      : 'bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-700'
+                      ? 'bg-amber-400/15 text-white border-amber-400 font-black'
+                      : 'bg-slate-950 text-slate-300 border-slate-800 hover:border-amber-400/40 hover:text-white'
                   }`}
                 >
-                  <HomeIcon className={`w-4 h-4 ${propertyType === 'home' ? 'text-slate-950' : 'text-amber-400'}`} />
+                  <HomeIcon className="w-4 h-4 text-amber-400" />
                   <span>Rodinný dom</span>
                 </button>
                 <button
@@ -235,11 +235,11 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                   onClick={() => handlePropertyTypeChange('business')}
                   className={`min-h-[48px] py-3.5 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2.5 border transition-colors cursor-pointer active:scale-[0.98] ${
                     propertyType === 'business'
-                      ? 'bg-amber-400 text-slate-950 border-amber-400 font-black'
-                      : 'bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-700'
+                      ? 'bg-orange-400/15 text-white border-orange-400 font-black'
+                      : 'bg-slate-950 text-slate-300 border-slate-800 hover:border-orange-400/40 hover:text-white'
                   }`}
                 >
-                  <BuildingOfficeIcon className={`w-4 h-4 ${propertyType === 'business' ? 'text-slate-950' : 'text-amber-400'}`} />
+                  <BuildingOfficeIcon className="w-4 h-4 text-orange-400" />
                   <span>Firma / Objekt</span>
                 </button>
               </div>
@@ -329,23 +329,23 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                 onClick={() => setHasBattery(!hasBattery)}
                 className={`w-full min-h-[56px] p-4 rounded-2xl border text-left transition-colors duration-200 flex items-center justify-between cursor-pointer active:scale-[0.99] ${
                   hasBattery
-                    ? 'border-amber-400/40 bg-amber-400/10'
-                    : 'border-slate-800 bg-slate-950/60 hover:border-slate-700'
+                    ? 'border-emerald-400/50 bg-emerald-400/10'
+                    : 'border-slate-800 bg-slate-950/60 hover:border-emerald-400/40'
                 }`}
               >
                 <div className="flex items-center gap-3.5">
-                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${hasBattery ? 'bg-amber-400/20 text-amber-400' : 'bg-slate-900 text-slate-400'}`}>
-                    <BatteryIcon className="w-5 h-5 text-amber-400 shrink-0" />
+                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${hasBattery ? 'bg-emerald-400/20 text-emerald-400' : 'bg-slate-900 text-slate-400'}`}>
+                    <BatteryIcon className="w-5 h-5 text-emerald-400 shrink-0" />
                   </div>
                   <div>
                     <p className="font-bold text-white text-sm flex items-center gap-1.5">
                       <span>Batériové úložisko LiFePO4 (BESS)</span>
-                      {hasBattery && <CheckIcon className="w-3.5 h-3.5 text-amber-400" />}
+                      {hasBattery && <CheckIcon className="w-3.5 h-3.5 text-emerald-400" />}
                     </p>
                     <p className="text-xs text-slate-300">Uloženie prebytkov na noc a záloha UPS pri výpadku</p>
                   </div>
                 </div>
-                <div className={`w-5 h-5 rounded border flex items-center justify-center shrink-0 ${hasBattery ? 'bg-amber-400 border-amber-400 text-slate-950 font-bold' : 'border-slate-700 bg-slate-900'}`}>
+                <div className={`w-5 h-5 rounded border flex items-center justify-center shrink-0 ${hasBattery ? 'bg-emerald-400 border-emerald-400 text-slate-950 font-bold' : 'border-slate-700 bg-slate-900'}`}>
                   {hasBattery && <CheckIcon className="w-3.5 h-3.5 text-slate-950" />}
                 </div>
               </button>
@@ -358,13 +358,13 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                 onClick={() => setHasEV(!hasEV)}
                 className={`w-full min-h-[56px] p-4 rounded-2xl border text-left transition-colors duration-200 flex items-center justify-between cursor-pointer active:scale-[0.99] ${
                   hasEV
-                    ? 'border-emerald-400/40 bg-emerald-400/10'
-                    : 'border-slate-800 bg-slate-950/60 hover:border-slate-700'
+                    ? 'border-teal-400/50 bg-teal-400/10'
+                    : 'border-slate-800 bg-slate-950/60 hover:border-teal-400/40'
                 }`}
               >
                 <div className="flex items-center gap-3.5">
-                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${hasEV ? 'bg-emerald-400/20 text-emerald-400' : 'bg-slate-900 text-slate-400'}`}>
-                    <CarIcon className="w-5 h-5 text-emerald-400 shrink-0" />
+                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${hasEV ? 'bg-teal-400/20 text-teal-400' : 'bg-slate-900 text-slate-400'}`}>
+                    <CarIcon className="w-5 h-5 text-teal-400 shrink-0" />
                   </div>
                   <div>
                     <p className="font-bold text-white text-sm flex items-center gap-1.5">
@@ -373,12 +373,12 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                           ? 'Wallbox nabíjanie elektromobilu (+1,5 kWp)'
                           : 'Wallbox nabíjanie elektromobilu'}
                       </span>
-                      {hasEV && <CheckIcon className="w-3.5 h-3.5 text-emerald-400" />}
+                      {hasEV && <CheckIcon className="w-3.5 h-3.5 text-teal-400" />}
                     </p>
                     <p className="text-xs text-slate-300">Inteligentné nabíjanie zo slnečných prebytkov</p>
                   </div>
                 </div>
-                <div className={`w-5 h-5 rounded border flex items-center justify-center shrink-0 ${hasEV ? 'bg-emerald-400 border-emerald-400 text-slate-950 font-bold' : 'border-slate-700 bg-slate-900'}`}>
+                <div className={`w-5 h-5 rounded border flex items-center justify-center shrink-0 ${hasEV ? 'bg-teal-400 border-teal-400 text-slate-950 font-bold' : 'border-slate-700 bg-slate-900'}`}>
                   {hasEV && <CheckIcon className="w-3.5 h-3.5 text-slate-950" />}
                 </div>
               </button>
@@ -590,7 +590,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
             <div className="pt-2">
               <div className="text-sm font-medium text-slate-300 mb-3 flex items-center justify-between">
                 <span>Konfigurácia obsahuje</span>
-                <span className="text-amber-400 font-semibold text-xs">
+                <span className={`${hasBattery ? 'text-emerald-400' : 'text-amber-400'} font-semibold text-xs`}>
                   {hasBattery ? 'Hybridná zostava s batériou' : 'On-Grid fotovoltická zostava'}
                 </span>
               </div>
@@ -630,8 +630,8 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
 
                 {/* 3. LiFePO4 Battery */}
                 {hasBattery ? (
-                  <div className="p-2.5 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center gap-2.5">
-                    <div className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-amber-400/20">
+                  <div className="p-2.5 rounded-xl bg-emerald-400/10 border border-emerald-400/30 flex items-center gap-2.5">
+                    <div className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-emerald-400/20">
                       <SmartImage
                         src="/realizacie/bess-baterie.jpg"
                         alt="Batériové moduly LiFePO4 úložiska"
@@ -640,7 +640,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                       />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-xs font-bold text-amber-300 truncate">LiFePO4 Batéria</div>
+                      <div className="text-xs font-bold text-emerald-300 truncate">LiFePO4 Batéria</div>
                       <div className="text-[10px] text-slate-400 truncate">6 000+ cyklov</div>
                     </div>
                   </div>
@@ -658,8 +658,8 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
 
                 {/* 4. EV Wallbox (if active) */}
                 {hasEV && (
-                  <div className="p-2.5 rounded-xl bg-emerald-400/10 border border-emerald-400/30 flex items-center gap-2.5">
-                    <div className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-emerald-400/20">
+                  <div className="p-2.5 rounded-xl bg-teal-400/10 border border-teal-400/30 flex items-center gap-2.5">
+                    <div className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-teal-400/20">
                       <SmartImage
                         src="/realizacie/detail-zapojenie.jpg"
                         alt="Zapojenie rozvádzača pre nabíjanie elektromobilu"
@@ -668,7 +668,7 @@ export const CalculatorSection: React.FC<CalculatorSectionProps> = ({
                       />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-xs font-bold text-emerald-300 truncate">Smart EV Wallbox</div>
+                      <div className="text-xs font-bold text-teal-300 truncate">Smart EV Wallbox</div>
                       <div className="text-[10px] text-slate-400 truncate">11/22 kW nabíjanie</div>
                     </div>
                   </div>

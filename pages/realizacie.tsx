@@ -4,7 +4,8 @@ import { Layout } from '@/components/Layout';
 import { SmartImage } from '@/components/SmartImage';
 import { BeforeAfterSlider } from '@/components/BeforeAfterSlider';
 import { SITE_URL, COMPANY_DETAILS } from '@/constants/company';
-import { HomeIcon, BuildingOfficeIcon, SunIcon, PhoneIcon } from '@/components/icons';
+import { HomeIcon, BuildingOfficeIcon, SunIcon, PhoneIcon, BatteryIcon, BoltIcon } from '@/components/icons';
+import { SERVICE_COLOR_STYLES } from '@/lib/serviceColors';
 
 type FilterCategory = 'vsetko' | 'domy' | 'haly' | 'pozemne';
 
@@ -144,7 +145,7 @@ export default function RealizaciePage() {
             <li key={item.href} className="flex items-center space-x-2">
               {index > 0 && <span aria-hidden="true" className="text-slate-400">/</span>}
               {index === breadcrumbs.length - 1 ? (
-                <span aria-current="page" className="text-amber-400 font-semibold">{item.name}</span>
+                <span aria-current="page" className="text-slate-200 font-semibold">{item.name}</span>
               ) : (
                 <Link href={item.href} className="inline-flex items-center min-h-[44px] py-1 hover:text-white transition-colors">
                   {item.name}
@@ -165,7 +166,7 @@ export default function RealizaciePage() {
             </span>
 
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1]">
-              Naše <span className="text-amber-400">realizácie</span>
+              Naše realizácie
             </h1>
 
             <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
@@ -223,21 +224,26 @@ export default function RealizaciePage() {
             >
               {FILTERS.map((f) => {
                 const isActive = activeFilter === f.id;
+                const styles = f.id === 'haly' ? SERVICE_COLOR_STYLES.orange : SERVICE_COLOR_STYLES.amber;
                 return (
                   <button
                     key={f.id}
                     type="button"
                     aria-pressed={isActive}
                     onClick={() => setActiveFilter(f.id)}
-                    className={`px-2.5 sm:px-3 xl:px-3.5 py-2.5 rounded-xl text-xs xl:text-[13px] font-semibold transition-colors min-h-[46px] inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
-                      isActive
-                        ? 'bg-amber-400 text-slate-950 border border-amber-400 font-bold'
-                        : 'bg-slate-950 text-slate-200 border border-slate-800 hover:border-slate-700 hover:text-white'
+                    className={`px-2.5 sm:px-3 xl:px-3.5 py-2.5 rounded-xl border text-xs xl:text-[13px] font-semibold transition-colors min-h-[46px] inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
+                      f.id === 'vsetko'
+                        ? isActive
+                          ? 'bg-amber-400 text-slate-950 border-amber-400 font-bold'
+                          : 'bg-slate-950 text-slate-200 border-slate-800 hover:border-slate-700 hover:text-white'
+                        : isActive
+                        ? `${styles.tabActive} font-bold`
+                        : styles.tabInactive
                     }`}
                   >
-                    {f.id === 'domy' && <HomeIcon className="w-3.5 h-3.5 shrink-0" />}
-                    {f.id === 'haly' && <BuildingOfficeIcon className="w-3.5 h-3.5 shrink-0" />}
-                    {f.id === 'pozemne' && <SunIcon className="w-3.5 h-3.5 shrink-0" />}
+                    {f.id === 'domy' && <HomeIcon className="w-3.5 h-3.5 text-amber-400 shrink-0" />}
+                    {f.id === 'haly' && <BuildingOfficeIcon className="w-3.5 h-3.5 text-orange-400 shrink-0" />}
+                    {f.id === 'pozemne' && <SunIcon className="w-3.5 h-3.5 text-amber-400 shrink-0" />}
                     <span>{f.label}</span>
                   </button>
                 );
@@ -250,26 +256,37 @@ export default function RealizaciePage() {
             key={activeFilter}
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 animate-fade-in-panel"
           >
-            {filteredItems.map((item) => (
-              <article
-                key={item.id}
-                className="bg-slate-950/90 border border-slate-800/80 rounded-2xl p-4 flex flex-col space-y-3 hover:border-slate-700 transition-colors group"
-              >
-                <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-slate-900">
-                  <SmartImage
-                    src={item.image}
-                    alt={item.alt}
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div className="px-1 pt-0.5">
-                  <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-amber-400 transition-colors">
-                    {item.typeLabel}
-                  </h3>
-                </div>
-              </article>
-            ))}
+            {filteredItems.map((item) => {
+              const isIndustrial = item.category === 'haly';
+              const styles = isIndustrial ? SERVICE_COLOR_STYLES.orange : SERVICE_COLOR_STYLES.amber;
+              const ItemIcon =
+                item.category === 'haly'
+                  ? BuildingOfficeIcon
+                  : item.category === 'domy'
+                  ? HomeIcon
+                  : SunIcon;
+              return (
+                <article
+                  key={item.id}
+                  className={`bg-slate-950/90 border ${styles.cardBorder} rounded-2xl p-4 flex flex-col space-y-3 transition-colors group`}
+                >
+                  <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-slate-900">
+                    <SmartImage
+                      src={item.image}
+                      alt={item.alt}
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="px-1 pt-0.5">
+                    <h3 className={`text-base sm:text-lg font-bold text-white ${styles.groupHoverText} transition-colors inline-flex items-center gap-2`}>
+                      <ItemIcon className={`w-4 h-4 ${styles.icon} shrink-0`} />
+                      <span>{item.typeLabel}</span>
+                    </h3>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -279,18 +296,34 @@ export default function RealizaciePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <h2 className="text-lg font-bold text-white">Súvisiace služby a riešenia</h2>
-            <div className="flex flex-wrap gap-4 text-sm font-semibold">
-              <Link href="/fotovoltika-pre-domacnosti" className="text-amber-400 hover:text-amber-300 transition-colors">
-                Fotovoltika pre domácnosti →
+            <div className="flex flex-wrap gap-3 text-sm font-semibold">
+              <Link
+                href="/fotovoltika-pre-domacnosti"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 border border-amber-400/20 hover:border-amber-400/50 text-slate-200 hover:text-amber-300 transition-colors"
+              >
+                <HomeIcon className="w-4 h-4 text-amber-400 shrink-0" />
+                <span>Fotovoltika pre domácnosti →</span>
               </Link>
-              <Link href="/fotovoltika-pre-firmy" className="text-amber-400 hover:text-amber-300 transition-colors">
-                Fotovoltika pre firmy →
+              <Link
+                href="/fotovoltika-pre-firmy"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 border border-orange-400/20 hover:border-orange-400/50 text-slate-200 hover:text-orange-300 transition-colors"
+              >
+                <BuildingOfficeIcon className="w-4 h-4 text-orange-400 shrink-0" />
+                <span>Fotovoltika pre firmy →</span>
               </Link>
-              <Link href="/bateriove-uloziska-bess" className="text-emerald-400 hover:text-emerald-300 transition-colors">
-                Batériové úložiská BESS →
+              <Link
+                href="/bateriove-uloziska-bess"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 border border-emerald-400/20 hover:border-emerald-400/50 text-slate-200 hover:text-emerald-300 transition-colors"
+              >
+                <BatteryIcon className="w-4 h-4 text-emerald-400 shrink-0" />
+                <span>Batériové úložiská BESS →</span>
               </Link>
-              <Link href="/elektroinstalacie-revizie" className="text-amber-400 hover:text-amber-300 transition-colors">
-                Elektroinštalácie &amp; Revízie →
+              <Link
+                href="/elektroinstalacie-revizie"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 border border-sky-400/20 hover:border-sky-400/50 text-slate-200 hover:text-sky-300 transition-colors"
+              >
+                <BoltIcon className="w-4 h-4 text-sky-400 shrink-0" />
+                <span>Elektroinštalácie &amp; Revízie →</span>
               </Link>
             </div>
           </div>

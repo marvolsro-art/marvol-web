@@ -19,7 +19,7 @@ export default function ElektroinstalacieRevizie() {
       id: 'silnoprud',
       title: 'Silnoprúdové elektroinštalácie',
       badge: 'Domy & Priemysel',
-      badgeColor: 'border-amber-500/30 text-amber-400 bg-amber-500/10',
+      badgeColor: 'border-sky-400/30 text-sky-300 bg-sky-400/10',
       description: 'Komplexné silnoprúdové rozvody pre novostavby rodinných domov, rekonštrukcie bytov, polyfunkčné objekty, výrobné haly a priemyselné areály.',
       features: [
         'Káblové trasy, rozvody zásuviek, svetelných okruhov a spotrebičov',
@@ -34,7 +34,7 @@ export default function ElektroinstalacieRevizie() {
       id: 'rozvadzace',
       title: 'Výroba a montáž rozvádzačov',
       badge: 'Certifikovaná výroba',
-      badgeColor: 'border-amber-500/30 text-amber-400 bg-amber-500/10',
+      badgeColor: 'border-sky-400/30 text-sky-300 bg-sky-400/10',
       description: 'Návrh, kusová certifikovaná výroba a zapojenie domových, priemyselných a špecializovaných fotovoltických DC/AC rozvádzačov podľa projektu.',
       features: [
         'Kusové overenie, typové skúšky a vystavenie vyhlásenia o zhode (CE)',
@@ -49,7 +49,7 @@ export default function ElektroinstalacieRevizie() {
       id: 'bleskozvody',
       title: 'Bleskozvody a uzemňovacie sústavy',
       badge: 'STN EN 62305',
-      badgeColor: 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10',
+      badgeColor: 'border-sky-400/30 text-sky-300 bg-sky-400/10',
       description: 'Ochrana objektov pred priamym úderom blesku a prepätím. Realizácia klasických i aktívnych bleskozvodov s precíznym meraním zemného odporu.',
       features: [
         'Návrh vonkajšieho systému ochrany pred bleskom (LPS triedy I až IV)',
@@ -64,7 +64,7 @@ export default function ElektroinstalacieRevizie() {
       id: 'opos-revizie',
       title: 'Odborné prehliadky a skúšky (OPOS)',
       badge: 'Vyhláška 508/2009 Z. z.',
-      badgeColor: 'border-amber-500/30 text-amber-400 bg-amber-500/10',
+      badgeColor: 'border-sky-400/30 text-sky-300 bg-sky-400/10',
       description: 'Oficiálne úradné revízne správy od certifikovaných revíznych technikov (§ 24) pre stavebné úrady, distribúciu (SSD/ZSD/VSD), poisťovne a inšpektorát práce.',
       features: [
         'Východiskové revízie potrebné ku kolaudácii rodinných domov a hál',
@@ -168,7 +168,7 @@ export default function ElektroinstalacieRevizie() {
             <li key={item.href} className="flex items-center space-x-2">
               {index > 0 && <span aria-hidden="true" className="text-slate-400">/</span>}
               {index === breadcrumbs.length - 1 ? (
-                <span aria-current="page" className="text-amber-400 font-semibold">{item.name}</span>
+                <span aria-current="page" className="text-slate-200 font-semibold">{item.name}</span>
               ) : (
                 <Link href={item.href} className="inline-flex items-center min-h-[44px] py-1 hover:text-white transition-colors">
                   {item.name}
@@ -187,14 +187,14 @@ export default function ElektroinstalacieRevizie() {
             
             <div className="lg:col-span-7 space-y-6">
               {/* Decree Badge */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs sm:text-sm font-bold tracking-wide">
-                <span className="w-2 h-2 rounded-full bg-amber-400 " />
-                <span>Vyhláška MPSVR SR č. 508/2009 Z. z. & STN normy</span>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-400/10 border border-sky-400/30 text-sky-300 text-xs sm:text-sm font-bold tracking-wide">
+                <Bolt className="w-4 h-4 text-sky-400 shrink-0" />
+                <span>Vyhláška MPSVR SR č. 508/2009 Z. z. &amp; STN normy</span>
               </div>
 
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1]">
                 Elektroinštalácie, bleskozvody <br className="hidden sm:block" />
-                <span className="text-amber-400">& úradné revízie OPOS</span>
+                &amp; úradné revízie OPOS
               </h1>
 
               <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
@@ -204,15 +204,15 @@ export default function ElektroinstalacieRevizie() {
               {/* Quick Spec Metrics */}
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 ">
-                  <div className="text-amber-400 font-black text-xl sm:text-2xl">§ 24</div>
+                  <div className="text-white font-black text-xl sm:text-2xl">§ 24</div>
                   <div className="text-slate-400 text-xs mt-0.5">Revízny technik el. zar.</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 ">
-                  <div className="text-amber-400 font-black text-xl sm:text-2xl">CE & Atest</div>
+                  <div className="text-white font-black text-xl sm:text-2xl">CE & Atest</div>
                   <div className="text-slate-400 text-xs mt-0.5">Výroba rozvádzačov na kľúč</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 col-span-2 sm:col-span-1">
-                  <div className="text-emerald-400 font-black text-xl sm:text-2xl">100 % Platnosť</div>
+                  <div className="text-white font-black text-xl sm:text-2xl">100 % Platnosť</div>
                   <div className="text-slate-300 text-xs mt-0.5">Pre kolaudáciu a úrady</div>
                 </div>
               </div>
@@ -236,7 +236,7 @@ export default function ElektroinstalacieRevizie() {
 
             {/* Visual Value Card with Illustrative Photo */}
             <div className="lg:col-span-5">
-              <div className="relative group rounded-3xl overflow-hidden border border-slate-800 bg-slate-900">
+              <div className="relative group rounded-3xl overflow-hidden border border-sky-400/25 bg-slate-900">
                 <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/3] overflow-hidden">
                   <SmartImage
                     src="/realizacie/detail-rozvadzac.jpg"
@@ -248,12 +248,12 @@ export default function ElektroinstalacieRevizie() {
                   <div className="absolute inset-0 bg-slate-950/20 z-10 pointer-events-none" />
                   
                   {/* Status Badges */}
-                  <div className="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-full bg-slate-950/90 border border-amber-500/40 text-amber-400 font-semibold text-xs flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-amber-400 " />
+                  <div className="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-full bg-slate-950/90 border border-sky-400/40 text-sky-300 font-semibold text-xs flex items-center gap-1.5">
+                    <Bolt className="w-3.5 h-3.5 text-sky-400 shrink-0" />
                     <span>Zapojenie rozvádzača podľa STN</span>
                   </div>
                   
-                  <div className="absolute top-4 right-4 z-10 px-3 py-1 bg-amber-400 text-slate-950 font-bold text-xs rounded-full">
+                  <div className="absolute top-4 right-4 z-10 px-3 py-1 bg-slate-950/90 border border-sky-400/40 text-sky-300 font-bold text-xs rounded-full">
                     § 24 OPOS
                   </div>
 
@@ -261,7 +261,7 @@ export default function ElektroinstalacieRevizie() {
                   <div className="absolute bottom-4 left-4 right-4 z-10 p-4 rounded-2xl bg-slate-950/95 border border-slate-800">
                     <div className="flex items-center justify-between text-xs text-slate-300">
                       <span className="font-bold text-white text-sm">Rozvádzače &amp; revízne merania</span>
-                      <span className="text-amber-400 font-bold">100 % Kolaudácia</span>
+                      <span className="text-sky-300 font-bold">100 % Kolaudácia</span>
                     </div>
                     <p className="text-xs text-slate-400 mt-1">
                       Precízne zapojenie podľa STN noriem, kalibrované merania a okamžité odstránenie závad.
@@ -272,19 +272,19 @@ export default function ElektroinstalacieRevizie() {
                 {/* Quick Quality Matrix */}
                 <div className="p-4 sm:p-5 grid grid-cols-2 gap-3 bg-slate-900 text-xs">
                   <div className="flex items-center gap-2 text-slate-300">
-                    <Check className="w-4 h-4 text-amber-400 shrink-0 inline-block" />
+                    <Check className="w-4 h-4 text-sky-400 shrink-0 inline-block" />
                     <span>Východiskové aj periodické správy</span>
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
-                    <Check className="w-4 h-4 text-amber-400 shrink-0 inline-block" />
+                    <Check className="w-4 h-4 text-sky-400 shrink-0 inline-block" />
                     <span>Meranie bleskozvodov a zemnenia</span>
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
-                    <Check className="w-4 h-4 text-amber-400 shrink-0 inline-block" />
+                    <Check className="w-4 h-4 text-sky-400 shrink-0 inline-block" />
                     <span>Termovízna kontrola spojov FLIR</span>
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
-                    <Check className="w-4 h-4 text-amber-400 shrink-0 inline-block" />
+                    <Check className="w-4 h-4 text-sky-400 shrink-0 inline-block" />
                     <span>Platnosť pre SSD, ZSD aj VSD</span>
                   </div>
                 </div>
@@ -300,8 +300,9 @@ export default function ElektroinstalacieRevizie() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-            <span className="text-amber-400 text-xs font-bold px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/20">
-              Komplexné portfólio
+            <span className="text-sky-300 text-xs font-bold px-3 py-1 rounded-full bg-sky-400/10 border border-sky-400/30 inline-flex items-center gap-1.5">
+              <Bolt className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+              <span>Komplexné portfólio</span>
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white">
               Elektromontážne práce a revízne služby
@@ -315,12 +316,13 @@ export default function ElektroinstalacieRevizie() {
             {serviceCategories.map((service) => (
               <div
                 key={service.id}
-                className="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col justify-between hover:border-slate-700 transition-colors"
+                className="bg-slate-900/60 border border-sky-400/20 rounded-2xl p-6 sm:p-8 flex flex-col justify-between hover:border-sky-400/50 transition-colors"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className={`text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border ${service.badgeColor}`}>
-                      {service.badge}
+                    <span className={`text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border inline-flex items-center gap-1.5 ${service.badgeColor}`}>
+                      <Bolt className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+                      <span>{service.badge}</span>
                     </span>
                   </div>
 
@@ -338,7 +340,7 @@ export default function ElektroinstalacieRevizie() {
                     </div>
                     {service.features.map((feat, idx) => (
                       <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-300">
-                        <Check className="w-4 h-4 text-amber-400 shrink-0 inline-block" />
+                        <Check className="w-4 h-4 text-sky-400 shrink-0 inline-block" />
                         <span>{feat}</span>
                       </div>
                     ))}
@@ -348,7 +350,7 @@ export default function ElektroinstalacieRevizie() {
                 <div>
                   <a
                     href="#dopyt"
-                    className="w-full min-h-[48px] py-3.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-center flex items-center justify-center text-sm transition-colors border border-slate-700 cursor-pointer"
+                    className="w-full min-h-[48px] py-3.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-center flex items-center justify-center text-sm transition-colors cursor-pointer"
                   >
                     Dopytovať túto službu
                   </a>
@@ -364,8 +366,9 @@ export default function ElektroinstalacieRevizie() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-            <span className="text-amber-400 text-xs font-bold px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/20">
-              Právne garancie
+            <span className="text-sky-300 text-xs font-bold px-3 py-1 rounded-full bg-sky-400/10 border border-sky-400/30 inline-flex items-center gap-1.5">
+              <Bolt className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+              <span>Právne garancie</span>
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-white">
               Legislatíva & Bezpečnostné normy STN
@@ -376,9 +379,9 @@ export default function ElektroinstalacieRevizie() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-slate-950 border border-slate-800 rounded-2xl p-6 space-y-3">
-              <div className="w-12 h-12 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400">
-                <FileText className="w-6 h-6 text-amber-400" />
+            <div className="bg-slate-950 border border-sky-400/20 hover:border-sky-400/50 transition-colors rounded-2xl p-6 space-y-3">
+              <div className="w-12 h-12 rounded-xl bg-sky-400/10 border border-sky-400/25 flex items-center justify-center text-sky-400">
+                <FileText className="w-6 h-6 text-sky-400" />
               </div>
               <h3 className="text-xl font-bold text-white">Vyhláška č. 508/2009 Z. z.</h3>
               <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
@@ -386,9 +389,9 @@ export default function ElektroinstalacieRevizie() {
               </p>
             </div>
 
-            <div className="bg-slate-950 border border-slate-800 rounded-2xl p-6 space-y-3">
-              <div className="w-12 h-12 rounded-xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400">
-                <Bolt className="w-6 h-6 text-amber-400" />
+            <div className="bg-slate-950 border border-sky-400/20 hover:border-sky-400/50 transition-colors rounded-2xl p-6 space-y-3">
+              <div className="w-12 h-12 rounded-xl bg-sky-400/10 border border-sky-400/25 flex items-center justify-center text-sky-400">
+                <Bolt className="w-6 h-6 text-sky-400" />
               </div>
               <h3 className="text-xl font-bold text-white">Súbor noriem STN 33 2000</h3>
               <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
@@ -396,9 +399,9 @@ export default function ElektroinstalacieRevizie() {
               </p>
             </div>
 
-            <div className="bg-slate-950 border border-slate-800 rounded-2xl p-6 space-y-3">
-              <div className="w-12 h-12 rounded-xl bg-emerald-400/10 border border-emerald-400/20 flex items-center justify-center text-emerald-400">
-                <Shield className="w-6 h-6 text-emerald-400" />
+            <div className="bg-slate-950 border border-sky-400/20 hover:border-sky-400/50 transition-colors rounded-2xl p-6 space-y-3">
+              <div className="w-12 h-12 rounded-xl bg-sky-400/10 border border-sky-400/25 flex items-center justify-center text-sky-400">
+                <Shield className="w-6 h-6 text-sky-400" />
               </div>
               <h3 className="text-xl font-bold text-white">Norma STN EN 62305</h3>
               <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
@@ -414,8 +417,9 @@ export default function ElektroinstalacieRevizie() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center mb-16 space-y-4">
-            <span className="text-amber-400 text-xs font-bold px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/20">
-              Často kladené otázky
+            <span className="text-sky-300 text-xs font-bold px-3 py-1 rounded-full bg-sky-400/10 border border-sky-400/30 inline-flex items-center gap-1.5">
+              <Bolt className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+              <span>Často kladené otázky</span>
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-white">
               Všetko o elektroinštaláciách a revíznych správach
@@ -431,18 +435,18 @@ export default function ElektroinstalacieRevizie() {
               return (
                 <div
                   key={idx}
-                  className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden transition-colors"
+                  className="bg-slate-900 border border-slate-800 hover:border-sky-400/40 rounded-2xl overflow-hidden transition-colors"
                 >
                   <button
                     type="button"
                     id={`elektro-faq-btn-${idx}`}
                     aria-controls={`elektro-faq-panel-${idx}`}
                     onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                    className="w-full min-h-[48px] p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-white hover:text-amber-400 transition-colors cursor-pointer"
+                    className="w-full min-h-[48px] p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-white hover:text-sky-300 transition-colors cursor-pointer"
                     aria-expanded={isOpen}
                   >
                     <span>{faq.q}</span>
-                    <ChevronDown className={`w-5 h-5 text-amber-400 transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180' : ''}`} />
+                    <ChevronDown className={`w-5 h-5 text-sky-400 transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180' : ''}`} />
                   </button>
                   <div
                     id={`elektro-faq-panel-${idx}`}
@@ -466,8 +470,9 @@ export default function ElektroinstalacieRevizie() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
             <div className="lg:col-span-6 space-y-6">
-              <span className="text-amber-400 text-xs font-bold px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/20">
-                Objednávka elektro prác & revízií
+              <span className="text-sky-300 text-xs font-bold px-3 py-1 rounded-full bg-sky-400/10 border border-sky-400/30 inline-flex items-center gap-1.5">
+                <Bolt className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+                <span>Objednávka elektro prác &amp; revízií</span>
               </span>
 
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
@@ -480,32 +485,32 @@ export default function ElektroinstalacieRevizie() {
 
               <div className="space-y-4 pt-2">
                 <div className="flex items-center gap-3 text-slate-300 text-sm">
-                  <div className="w-8 h-8 rounded-full bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400 shrink-0">
-                    <Phone className="w-4 h-4 text-amber-400" />
+                  <div className="w-8 h-8 rounded-full bg-sky-400/10 border border-sky-400/30 flex items-center justify-center text-sky-400 shrink-0">
+                    <Phone className="w-4 h-4 text-sky-400" />
                   </div>
                   <div>
                     <div className="text-xs text-slate-300">Priamy kontakt na technika</div>
-                    <a href={`tel:${COMPANY_DETAILS.contact.phoneClean}`} className="inline-flex items-center min-h-[44px] text-white font-bold hover:text-amber-400 whitespace-nowrap">
+                    <a href={`tel:${COMPANY_DETAILS.contact.phoneClean}`} className="inline-flex items-center min-h-[44px] text-white font-bold hover:text-sky-300 whitespace-nowrap">
                       {COMPANY_DETAILS.contact.phone}
                     </a>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3 text-slate-300 text-sm">
-                  <div className="w-8 h-8 rounded-full bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400 shrink-0">
-                    <Mail className="w-4 h-4 text-amber-400" />
+                  <div className="w-8 h-8 rounded-full bg-sky-400/10 border border-sky-400/30 flex items-center justify-center text-sky-400 shrink-0">
+                    <Mail className="w-4 h-4 text-sky-400" />
                   </div>
                   <div>
                     <div className="text-xs text-slate-300">E-mail pre projektovú dokumentáciu</div>
-                    <a href={`mailto:${COMPANY_DETAILS.contact.email}`} className="inline-flex items-center min-h-[44px] text-white font-bold hover:text-amber-400">
+                    <a href={`mailto:${COMPANY_DETAILS.contact.email}`} className="inline-flex items-center min-h-[44px] text-white font-bold hover:text-sky-300">
                       {COMPANY_DETAILS.contact.email}
                     </a>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3 text-slate-300 text-sm">
-                  <div className="w-8 h-8 rounded-full bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400 shrink-0">
-                    <Clipboard className="w-4 h-4 text-amber-400" />
+                  <div className="w-8 h-8 rounded-full bg-sky-400/10 border border-sky-400/30 flex items-center justify-center text-sky-400 shrink-0">
+                    <Clipboard className="w-4 h-4 text-sky-400" />
                   </div>
                   <div>
                     <div className="text-xs text-slate-400">Odborná spôsobilosť</div>
@@ -517,11 +522,13 @@ export default function ElektroinstalacieRevizie() {
                   <Link href="/realizacie" className="text-amber-400 hover:text-amber-300 transition-colors">
                     Pozrieť naše realizácie →
                   </Link>
-                  <Link href="/sluzby/protipoziarna-ochrana-bezpecne-napatie" className="text-emerald-400 hover:text-emerald-300 transition-colors">
-                    Protipožiarna ochrana &amp; DC →
+                  <Link href="/sluzby/protipoziarna-ochrana-bezpecne-napatie" className="inline-flex items-center gap-1.5 text-slate-200 hover:text-sky-300 transition-colors">
+                    <Shield className="w-4 h-4 text-sky-400 shrink-0" />
+                    <span>Protipožiarna ochrana &amp; DC →</span>
                   </Link>
-                  <Link href="/sluzby/revizie-dotacie" className="text-slate-300 hover:text-white transition-colors">
-                    Revízie &amp; dotácie SIEA →
+                  <Link href="/sluzby/revizie-dotacie" className="inline-flex items-center gap-1.5 text-slate-200 hover:text-sky-300 transition-colors">
+                    <FileText className="w-4 h-4 text-sky-400 shrink-0" />
+                    <span>Revízie &amp; dotácie SIEA →</span>
                   </Link>
                 </div>
               </div>

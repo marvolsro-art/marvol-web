@@ -57,7 +57,7 @@ export const WhyUsSection: React.FC = () => {
             <ScrollReveal key={pillar.metric} delay={idx * 60}>
               <div className="bg-slate-950 p-6 sm:p-7 rounded-2xl flex flex-col justify-between h-full space-y-5 transition-colors hover:bg-slate-950/90">
                 <div className="space-y-3">
-                  <div className="text-2xl sm:text-3xl font-black text-amber-400 tabular-nums">
+                  <div className="text-2xl sm:text-3xl font-black text-white tabular-nums">
                     {pillar.metric}
                   </div>
                   <h3 className="text-lg sm:text-xl font-bold text-white">
@@ -69,7 +69,7 @@ export const WhyUsSection: React.FC = () => {
                 </div>
 
                 <div className="pt-1">
-                  <span className="text-sm font-semibold text-emerald-400">
+                  <span className="text-sm font-semibold text-slate-300">
                     {highlightZelenaDomacnostiam(pillar.tag)}
                   </span>
                 </div>

@@ -1,7 +1,22 @@
 import React from 'react';
 import Link from 'next/link';
 import { COMPANY_DETAILS } from '@/constants/company';
-import { PhoneIcon, MailIcon, MapPinIcon, CheckIcon, LockClosedIcon, CookieIcon } from '@/components/icons';
+import {
+  PhoneIcon,
+  MailIcon,
+  MapPinIcon,
+  CheckIcon,
+  LockClosedIcon,
+  CookieIcon,
+  HomeIcon,
+  BuildingOfficeIcon,
+  BatteryIcon,
+  FileTextIcon,
+  WrenchIcon,
+  SunIcon,
+  ShieldIcon,
+  BoltIcon,
+} from '@/components/icons';
 
 export const Footer: React.FC = () => {
   return (
@@ -62,27 +77,30 @@ export const Footer: React.FC = () => {
             <h2 className="text-xs font-bold uppercase text-white">Fotovoltika</h2>
             <ul className="space-y-0.5 text-xs text-slate-300">
               <li>
-                <Link href="/fotovoltika-pre-domacnosti" className="inline-flex items-center min-h-[44px] sm:min-h-[36px] py-1 hover:text-amber-400 transition-colors">
-                  Fotovoltika pre rodinné domy
+                <Link href="/fotovoltika-pre-domacnosti" className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[36px] py-1 hover:text-amber-300 transition-colors">
+                  <HomeIcon className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                  <span>Fotovoltika pre rodinné domy</span>
                 </Link>
               </li>
               <li>
-                <Link href="/fotovoltika-pre-firmy" className="inline-flex items-center min-h-[44px] sm:min-h-[36px] py-1 hover:text-amber-400 transition-colors">
-                  Komerčná fotovoltika pre firmy
+                <Link href="/fotovoltika-pre-firmy" className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[36px] py-1 hover:text-orange-300 transition-colors">
+                  <BuildingOfficeIcon className="w-3.5 h-3.5 text-orange-400 shrink-0" />
+                  <span>Komerčná fotovoltika pre firmy</span>
                 </Link>
               </li>
               <li>
-                <Link href="/bateriove-uloziska-bess" className="inline-flex items-center min-h-[44px] sm:min-h-[36px] py-1 hover:text-amber-400 transition-colors">
-                  Batériové úložiská BESS &amp; Wallbox
+                <Link href="/bateriove-uloziska-bess" className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[36px] py-1 hover:text-emerald-300 transition-colors">
+                  <BatteryIcon className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <span>Batériové úložiská BESS &amp; Wallbox</span>
                 </Link>
               </li>
               <li>
-                <Link href="/realizacie" className="inline-flex items-center min-h-[44px] sm:min-h-[36px] py-1 hover:text-amber-400 transition-colors">
+                <Link href="/realizacie" className="inline-flex items-center min-h-[44px] sm:min-h-[36px] py-1 hover:text-amber-300 transition-colors">
                   Realizácie
                 </Link>
               </li>
               <li>
-                <Link href="/#kalkulacka" className="inline-flex items-center min-h-[44px] sm:min-h-[36px] py-1 hover:text-amber-400 transition-colors">
+                <Link href="/#kalkulacka" className="inline-flex items-center min-h-[44px] sm:min-h-[36px] py-1 hover:text-amber-300 transition-colors">
                   Kalkulačka úspory
                 </Link>
               </li>
@@ -94,33 +112,39 @@ export const Footer: React.FC = () => {
             <h2 className="text-xs font-bold uppercase text-white">Odborné služby</h2>
             <ul className="space-y-0.5 text-xs text-slate-300">
               <li>
-                <Link href="/sluzby/navrh-projektu" className="inline-flex items-center min-h-[44px] sm:min-h-[36px] py-1 hover:text-amber-400 transition-colors">
-                  Návrh projektu &amp; Projektovanie
+                <Link href="/sluzby/navrh-projektu" className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[36px] py-1 hover:text-violet-300 transition-colors">
+                  <FileTextIcon className="w-3.5 h-3.5 text-violet-400 shrink-0" />
+                  <span>Návrh projektu &amp; Projektovanie</span>
                 </Link>
               </li>
               <li>
-                <Link href="/sluzby/instalacia-montaz" className="inline-flex items-center min-h-[44px] sm:min-h-[36px] py-1 hover:text-amber-400 transition-colors">
-                  Montáž a inštalácia na kľúč
+                <Link href="/sluzby/instalacia-montaz" className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[36px] py-1 hover:text-amber-300 transition-colors">
+                  <WrenchIcon className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                  <span>Montáž a inštalácia na kľúč</span>
                 </Link>
               </li>
               <li>
-                <Link href="/sluzby/konzultacie-poradenstvo" className="inline-flex items-center min-h-[44px] sm:min-h-[36px] py-1 hover:text-amber-400 transition-colors">
-                  Konzultácie &amp; Energetický audit
+                <Link href="/sluzby/konzultacie-poradenstvo" className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[36px] py-1 hover:text-violet-300 transition-colors">
+                  <SunIcon className="w-3.5 h-3.5 text-violet-400 shrink-0" />
+                  <span>Konzultácie &amp; Energetický audit</span>
                 </Link>
               </li>
               <li>
-                <Link href="/sluzby/protipoziarna-ochrana-bezpecne-napatie" className="inline-flex items-center min-h-[44px] sm:min-h-[36px] py-1 hover:text-amber-400 transition-colors">
-                  Protipožiarna ochrana &amp; Safe DC
+                <Link href="/sluzby/protipoziarna-ochrana-bezpecne-napatie" className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[36px] py-1 hover:text-sky-300 transition-colors">
+                  <ShieldIcon className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+                  <span>Protipožiarna ochrana &amp; Safe DC</span>
                 </Link>
               </li>
               <li>
-                <Link href="/sluzby/revizie-dotacie" className="inline-flex items-center min-h-[44px] sm:min-h-[36px] py-1 hover:text-amber-400 transition-colors">
-                  Revízie &amp; Dotácie SIEA
+                <Link href="/sluzby/revizie-dotacie" className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[36px] py-1 hover:text-sky-300 transition-colors">
+                  <FileTextIcon className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+                  <span>Revízie &amp; Dotácie SIEA</span>
                 </Link>
               </li>
               <li>
-                <Link href="/elektroinstalacie-revizie" className="inline-flex items-center min-h-[44px] sm:min-h-[36px] py-1 hover:text-amber-400 transition-colors">
-                  Elektroinštalácie &amp; Revízie
+                <Link href="/elektroinstalacie-revizie" className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[36px] py-1 hover:text-sky-300 transition-colors">
+                  <BoltIcon className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+                  <span>Elektroinštalácie &amp; Revízie</span>
                 </Link>
               </li>
             </ul>
@@ -195,11 +219,11 @@ export const Footer: React.FC = () => {
                   <span>Nastavenia cookies</span>
                 </button>
               </li>
-              <li className="pt-2 text-[11px] text-emerald-400 font-semibold flex items-center gap-1">
+              <li className="pt-2 text-[11px] text-slate-300 font-semibold flex items-center gap-1">
                 <CheckIcon className="w-3 h-3 text-emerald-400 shrink-0" />
                 <span>Fotovoltika, BESS a elektroinštalácie</span>
               </li>
-              <li className="text-[11px] text-emerald-400 font-semibold flex items-center gap-1">
+              <li className="text-[11px] text-slate-300 font-semibold flex items-center gap-1">
                 <CheckIcon className="w-3 h-3 text-emerald-400 shrink-0" />
                 <span>Pomoc s vybavením dotácií <span className="text-emerald-400">Zelená domácnostiam</span> &amp; Zelená podnikom</span>
               </li>

@@ -9,9 +9,11 @@ import {
   BoltIcon,
   ShieldIcon,
 } from '@/components/icons';
+import { SERVICE_COLOR_STYLES, type ServiceColor } from '@/lib/serviceColors';
 
 interface ServiceItem {
   id: string;
+  color: ServiceColor;
   icon: React.ComponentType<{ className?: string }>;
   title: string;
   subtitle: string;
@@ -28,6 +30,7 @@ export const ServicesSection: React.FC = () => {
   const services: ServiceItem[] = [
     {
       id: 'fotovoltika-dom',
+      color: 'amber',
       icon: SunIcon,
       title: 'Fotovoltika pre rodinné domy',
       subtitle: 'Výroba vlastnej elektriny zo strechy s pomocou s vybavením dotácie SIEA',
@@ -46,6 +49,7 @@ export const ServicesSection: React.FC = () => {
     },
     {
       id: 'fotovoltika-firma',
+      color: 'orange',
       icon: BuildingOfficeIcon,
       title: 'Fotovoltika pre firmy & priemysel',
       subtitle: 'Zníženie energetických nákladov pre haly, areály a administratívu',
@@ -64,6 +68,7 @@ export const ServicesSection: React.FC = () => {
     },
     {
       id: 'baterie',
+      color: 'emerald',
       icon: BatteryIcon,
       title: 'Batériové úložiská BESS & Wallbox',
       subtitle: 'Vyššia sebestačnosť, záložné napájanie UPS a nabíjanie vozidla',
@@ -82,6 +87,7 @@ export const ServicesSection: React.FC = () => {
     },
     {
       id: 'elektro',
+      color: 'sky',
       icon: BoltIcon,
       title: 'Elektroinštalácie & Revízie OPOS',
       subtitle: 'Silnoprúdové montáže, výroba rozvádzačov a úradné revízie',
@@ -128,6 +134,7 @@ export const ServicesSection: React.FC = () => {
           {services.map((service) => {
             const TabIcon = service.icon;
             const isActive = activeTab === service.id;
+            const styles = SERVICE_COLOR_STYLES[service.color];
             return (
               <button
                 key={service.id}
@@ -137,13 +144,11 @@ export const ServicesSection: React.FC = () => {
                 aria-selected={isActive}
                 aria-controls={`service-panel-${service.id}`}
                 onClick={() => setActiveTab(service.id)}
-                className={`flex items-center gap-2 px-4 sm:px-5 py-3 rounded-xl font-bold text-sm min-h-[48px] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
-                  isActive
-                    ? 'bg-amber-400 text-slate-950'
-                    : 'bg-slate-950 text-slate-300 hover:bg-slate-800 hover:text-white'
+                className={`flex items-center gap-2 px-4 sm:px-5 py-3 rounded-xl border font-bold text-sm min-h-[48px] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
+                  isActive ? styles.tabActive : styles.tabInactive
                 }`}
               >
-                <TabIcon className={`w-4 h-4 shrink-0 ${isActive ? 'text-slate-950' : 'text-amber-400'}`} />
+                <TabIcon className={`w-4 h-4 shrink-0 ${styles.icon}`} />
                 <span>{service.title}</span>
               </button>
             );
@@ -153,6 +158,8 @@ export const ServicesSection: React.FC = () => {
         {/* All Service Tab Panels kept in HTML DOM (hidden via CSS when inactive) */}
         {services.map((service) => {
           const isActive = service.id === currentService.id;
+          const PanelIcon = service.icon;
+          const styles = SERVICE_COLOR_STYLES[service.color];
           return (
             <div
               key={service.id}
@@ -162,16 +169,21 @@ export const ServicesSection: React.FC = () => {
               hidden={!isActive}
               className={`${
                 isActive ? 'block animate-fade-in-panel' : 'hidden'
-              } bg-slate-950 rounded-2xl p-6 sm:p-8 lg:p-10`}
+              } bg-slate-950 border ${styles.panelBorder} rounded-2xl p-6 sm:p-8 lg:p-10`}
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
                 {/* Left Info Column with plain divided list (no boxed check pills!) */}
                 <div className="lg:col-span-7 space-y-5">
                   <div className="space-y-2">
-                    <h3 className="text-2xl sm:text-3xl font-black text-white">
-                      {service.title}
-                    </h3>
-                    <p className="text-amber-400 font-semibold text-base">
+                    <div className="flex items-center gap-3">
+                      <div className={`w-10 h-10 rounded-xl border ${styles.iconBox} flex items-center justify-center shrink-0`}>
+                        <PanelIcon className={`w-5 h-5 ${styles.icon}`} />
+                      </div>
+                      <h3 className="text-2xl sm:text-3xl font-black text-white">
+                        {service.title}
+                      </h3>
+                    </div>
+                    <p className="text-slate-200 font-semibold text-base">
                       {service.subtitle}
                     </p>
                   </div>
@@ -182,12 +194,15 @@ export const ServicesSection: React.FC = () => {
 
                   {/* Plain list with subtle horizontal divider lines (explicit user requirement #6) */}
                   <ul className="divide-y divide-slate-800/80 border-t border-b border-slate-800/80 text-base text-slate-200" /* taste-skill-ignore: user requested divider list */>
-                    {service.features.map((feature, idx) => (
-                      <li key={idx} className="py-3 flex items-start gap-3">
-                        <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0 mt-2" aria-hidden="true" />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
+                    {service.features.map((feature, idx) => {
+                      const isWallboxFeature = service.id === 'baterie' && feature.toLowerCase().includes('elektromobil');
+                      return (
+                        <li key={idx} className="py-3 flex items-start gap-3">
+                          <span className={`w-1.5 h-1.5 rounded-full ${isWallboxFeature ? 'bg-teal-400' : styles.dot} shrink-0 mt-2`} aria-hidden="true" />
+                          <span>{feature}</span>
+                        </li>
+                      );
+                    })}
                   </ul>
 
                   <div className="pt-2">

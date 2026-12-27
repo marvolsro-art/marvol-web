@@ -9,6 +9,7 @@ import {
   ShieldIcon,
   CheckIcon,
 } from '@/components/icons';
+import { getServiceMetaByHref, SERVICE_COLOR_STYLES } from '@/lib/serviceColors';
 
 interface ProcessStep {
   step: number;
@@ -168,11 +169,13 @@ export const ProcessSection: React.FC = () => {
           {STEPS.map((step) => {
             const StepIcon = step.icon;
             const reached = step.step <= activeStep;
+            const { color } = getServiceMetaByHref(step.subpage);
+            const styles = SERVICE_COLOR_STYLES[color];
             return (
               <li
                 key={step.step}
                 onMouseEnter={() => setActiveStep(step.step)}
-                className={`rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-4 transition-colors group ${
+                className={`rounded-2xl border ${styles.cardBorder} p-4 sm:p-5 flex flex-col justify-between space-y-4 transition-colors group ${
                   reached ? 'bg-slate-900' : 'bg-slate-900/60'
                 }`}
               >
@@ -188,13 +191,13 @@ export const ProcessSection: React.FC = () => {
 
                   <div className="flex items-center gap-2.5">
                     <div
-                      className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
-                        reached ? 'bg-amber-400/15 text-amber-400' : 'bg-slate-800 text-slate-400'
+                      className={`w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 transition-colors ${
+                        reached ? styles.iconBox : 'bg-slate-800 border-slate-700 text-slate-400'
                       }`}
                     >
                       <StepIcon className="w-4 h-4" />
                     </div>
-                    <h3 className="text-base font-bold text-white group-hover:text-amber-400 transition-colors leading-snug">
+                    <h3 className={`text-base font-bold text-white ${styles.groupHoverText} transition-colors leading-snug`}>
                       {step.title}
                     </h3>
                   </div>

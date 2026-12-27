@@ -5,7 +5,7 @@ import { LeadForm } from '@/components/LeadForm';
 import { SmartImage } from '@/components/SmartImage';
 import { RelatedServicesSection } from '@/components/RelatedServicesSection';
 import { COMPANY_DETAILS, SITE_URL } from '@/constants/company';
-import { SunIcon, BoltIcon, ShieldIcon, FileTextIcon, CheckIcon, PhoneIcon, MailIcon, BuildingOfficeIcon } from '@/components/icons';
+import { SunIcon, BoltIcon, ShieldIcon, FileTextIcon, CheckIcon, PhoneIcon, MailIcon, BuildingOfficeIcon, WrenchIcon, BatteryIcon } from '@/components/icons';
 
 export default function InstalaciaMontaz() {
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
@@ -20,7 +20,10 @@ export default function InstalaciaMontaz() {
       id: 'stresne-konstrukcie',
       title: 'Konštrukcie na všetky typy striech bez zatekania',
       badge: 'Nerez A2 & Al 6060 T6',
-      badgeColor: 'border-amber-500/30 text-amber-400 bg-amber-500/10',
+      badgeColor: 'border-amber-400/30 text-amber-300 bg-amber-400/10',
+      cardBorder: 'border-amber-400/20 hover:border-amber-400/50',
+      iconColor: 'text-amber-400',
+      icon: WrenchIcon,
       description:
         'Robustné montážne systémy z eloxovaného hliníka a nerezovej ocele triedy A2/A4. Montujeme bezpečne na každú strešnú krytinu s plnou zárukou proti zatekaniu.',
       features: [
@@ -35,7 +38,10 @@ export default function InstalaciaMontaz() {
       id: 'elektromontaz-normy',
       title: 'Certifikované elektroinštalačné práce (§ 22 / § 23)',
       badge: 'Vyhláška 508/2009 Z. z.',
-      badgeColor: 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10',
+      badgeColor: 'border-sky-400/30 text-sky-300 bg-sky-400/10',
+      cardBorder: 'border-sky-400/20 hover:border-sky-400/50',
+      iconColor: 'text-sky-400',
+      icon: BoltIcon,
       description:
         'Odborné zapojenie DC a AC elektrických rozvodov certifikovanými elektrotechnikmi. Dbáme na najvyššiu kvalitu spojov, bezpečnosť a protipožiarny štandard.',
       features: [
@@ -50,7 +56,10 @@ export default function InstalaciaMontaz() {
       id: 'striedace-baterie-bess',
       title: 'Inštalácia hybridných striedačov a batérií (BESS)',
       badge: 'Záložné napájanie UPS',
-      badgeColor: 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10',
+      badgeColor: 'border-emerald-400/30 text-emerald-300 bg-emerald-400/10',
+      cardBorder: 'border-emerald-400/20 hover:border-emerald-400/50',
+      iconColor: 'text-emerald-400',
+      icon: BatteryIcon,
       description:
         'Montáž a konfigurácia trojfázových striedačov a bezpečných LiFePO4 batériových modulov vrátane zapojenia záložného okruhu (EPS) pri výpadku siete.',
       features: [
@@ -65,7 +74,10 @@ export default function InstalaciaMontaz() {
       id: 'ozivenie-diagnostika',
       title: 'Oživenie, diagnostika a odovzdanie',
       badge: 'Protokol o spustení',
-      badgeColor: 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10',
+      badgeColor: 'border-amber-400/30 text-amber-300 bg-amber-400/10',
+      cardBorder: 'border-amber-400/20 hover:border-amber-400/50',
+      iconColor: 'text-amber-400',
+      icon: WrenchIcon,
       description:
         'Komplexné meranie elektrických parametrov každého stringu, testovanie ochrán, spárovanie mobilnej aplikácie a detailné zaškolenie majiteľa.',
       features: [
@@ -192,7 +204,7 @@ export default function InstalaciaMontaz() {
             <li key={item.href} className="flex items-center space-x-2">
               {index > 0 && <span aria-hidden="true" className="text-slate-400">/</span>}
               {index === breadcrumbs.length - 1 ? (
-                <span aria-current="page" className="text-amber-400 font-semibold">{item.name}</span>
+                <span aria-current="page" className="text-slate-200 font-semibold">{item.name}</span>
               ) : (
                 <Link href={item.href} className="inline-flex items-center min-h-[44px] py-1 hover:text-white transition-colors">
                   {item.name}
@@ -211,14 +223,14 @@ export default function InstalaciaMontaz() {
             
             <div className="lg:col-span-7 space-y-6">
               {/* Badge Pill */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs sm:text-sm font-bold tracking-wide">
-                <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-                <BoltIcon className="w-4 h-4 text-amber-400 shrink-0" /><span>Certifikovaní elektrikári § 22 a § 23</span>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs sm:text-sm font-bold tracking-wide">
+                <WrenchIcon className="w-4 h-4 text-amber-400 shrink-0" />
+                <span>Certifikovaní elektrikári § 22 a § 23</span>
               </div>
 
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1]">
                 Profesionálna montáž fotovoltiky <br className="hidden sm:block" />
-                <span className="text-amber-400">a elektroinštalácia na kľúč</span>
+                a elektroinštalácia na kľúč
               </h1>
 
               <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
@@ -228,19 +240,19 @@ export default function InstalaciaMontaz() {
               {/* 4 Key Metrics */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
-                  <div className="text-amber-400 font-black text-xl sm:text-2xl">1 – 2 dni</div>
+                  <div className="text-white font-black text-xl sm:text-2xl">1 – 2 dni</div>
                   <div className="text-slate-400 text-xs mt-0.5">Doba montáže rodinného domu</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
-                  <div className="text-emerald-400 font-black text-xl sm:text-2xl">100 %</div>
+                  <div className="text-white font-black text-xl sm:text-2xl">100 %</div>
                   <div className="text-slate-300 text-xs mt-0.5">Certifikované náradie Stäubli</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
-                  <div className="text-emerald-400 font-black text-xl sm:text-2xl">IP65 / 66</div>
+                  <div className="text-white font-black text-xl sm:text-2xl">IP65 / 66</div>
                   <div className="text-slate-400 text-xs mt-0.5">Odolnosť rozvádzačov</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
-                  <div className="text-emerald-400 font-black text-xl sm:text-2xl">10 rokov</div>
+                  <div className="text-white font-black text-xl sm:text-2xl">10 rokov</div>
                   <div className="text-slate-400 text-xs mt-0.5">Záruka na montážne práce</div>
                 </div>
               </div>
@@ -265,7 +277,7 @@ export default function InstalaciaMontaz() {
 
             {/* Hero Feature Card with Illustrative Photo */}
             <div className="lg:col-span-5">
-              <div className="relative group rounded-3xl overflow-hidden border border-slate-700/60  bg-slate-900/90 backdrop-blur-xl">
+              <div className="relative group rounded-3xl overflow-hidden border border-amber-400/25 bg-slate-900/90 backdrop-blur-xl">
                 <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/3] overflow-hidden">
                   <SmartImage
                     src="/realizacie/detail-montaz-plechova-strecha.jpg"
@@ -277,12 +289,12 @@ export default function InstalaciaMontaz() {
                   <div className="absolute inset-0 bg-slate-950/40 z-10 pointer-events-none" />
                   
                   {/* Status Badges */}
-                  <div className="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-full bg-slate-950/85 backdrop-blur-md border border-amber-500/40 text-amber-400 font-semibold text-xs flex items-center gap-1.5 ">
-                    <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+                  <div className="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-full bg-slate-950/90 border border-amber-400/40 text-amber-300 font-semibold text-xs flex items-center gap-1.5">
+                    <WrenchIcon className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                     <span>Odborná montáž FVE</span>
                   </div>
                   
-                  <div className="absolute top-4 right-4 z-10 px-3 py-1 bg-amber-500 text-slate-950 font-black text-xs font-semibold rounded-full ">
+                  <div className="absolute top-4 right-4 z-10 px-3 py-1 bg-slate-950/90 border border-amber-400/40 text-amber-300 font-bold text-xs rounded-full">
                     1–2 Dni Na Kľúč
                   </div>
 
@@ -329,8 +341,9 @@ export default function InstalaciaMontaz() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-            <span className="text-amber-400 text-xs font-semibold px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/20">
-              Technologické postupy
+            <span className="text-amber-300 text-xs font-semibold px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 inline-flex items-center gap-1.5">
+              <WrenchIcon className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+              <span>Technologické postupy</span>
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white">
               Montážne a elektroinštalačné práce podľa STN
@@ -341,49 +354,53 @@ export default function InstalaciaMontaz() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {parameterCards.map((card) => (
-              <div
-                key={card.id}
-                className="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col justify-between hover:border-slate-700 transition-colors"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className={`text-[11px] font-bold font-semibold px-2.5 py-1 rounded-full border ${card.badgeColor}`}>
-                      {card.badge}
-                    </span>
-                  </div>
-
-                  <h3 className="text-2xl font-black text-white tracking-tight mb-2">
-                    {card.title}
-                  </h3>
-
-                  <p className="text-slate-400 text-xs sm:text-sm leading-relaxed mb-6">
-                    {card.description}
-                  </p>
-
-                  <div className="space-y-2.5 mb-8  pt-4">
-                    <div className="text-[11px] font-bold font-semibold text-slate-400 mb-1">
-                      Kľúčové technické parametre:
+            {parameterCards.map((card) => {
+              const CardIcon = card.icon;
+              return (
+                <div
+                  key={card.id}
+                  className={`bg-slate-900/60 border ${card.cardBorder} rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-colors`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border inline-flex items-center gap-1.5 ${card.badgeColor}`}>
+                        <CardIcon className={`w-3.5 h-3.5 ${card.iconColor} shrink-0`} />
+                        <span>{card.badge}</span>
+                      </span>
                     </div>
-                    {card.features.map((feat, idx) => (
-                      <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-300">
-                        <CheckIcon className="w-4 h-4 text-amber-400 shrink-0" />
-                        <span>{feat}</span>
+
+                    <h3 className="text-2xl font-black text-white tracking-tight mb-2">
+                      {card.title}
+                    </h3>
+
+                    <p className="text-slate-400 text-xs sm:text-sm leading-relaxed mb-6">
+                      {card.description}
+                    </p>
+
+                    <div className="space-y-2.5 mb-8 pt-4">
+                      <div className="text-[11px] font-semibold text-slate-400 mb-1">
+                        Kľúčové technické parametre:
                       </div>
-                    ))}
+                      {card.features.map((feat, idx) => (
+                        <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-300">
+                          <CheckIcon className={`w-4 h-4 ${card.iconColor} shrink-0`} />
+                          <span>{feat}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <a
+                      href="#dopyt"
+                      className="w-full min-h-[48px] py-3.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-center inline-flex items-center justify-center text-sm transition-colors cursor-pointer"
+                    >
+                      Dopytovať montáž
+                    </a>
                   </div>
                 </div>
-
-                <div>
-                  <a
-                    href="#dopyt"
-                    className="w-full min-h-[44px] min-h-[48px] py-3.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-center inline-flex items-center justify-center text-sm transition-colors border border-slate-700 cursor-pointer"
-                  >
-                    Dopytovať montáž
-                  </a>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
         </div>
@@ -393,8 +410,9 @@ export default function InstalaciaMontaz() {
       <section className="py-20 bg-slate-900 ">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-            <span className="text-amber-400 text-xs font-semibold px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/20">
-              Priebeh realizácie
+            <span className="text-amber-300 text-xs font-semibold px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 inline-flex items-center gap-1.5">
+              <WrenchIcon className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+              <span>Priebeh realizácie</span>
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-white">
               Ako prebieha inštalácia fotovoltiky krok za krokom
@@ -406,8 +424,8 @@ export default function InstalaciaMontaz() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {workflowSteps.map((step) => (
-              <div key={step.step} className="bg-slate-950/60 border border-slate-800 rounded-2xl p-6 relative">
-                <div className="text-4xl font-black text-amber-400 mb-2">{step.step}</div>
+              <div key={step.step} className="bg-slate-950/60 border border-amber-400/20 hover:border-amber-400/45 transition-colors rounded-2xl p-6 relative">
+                <div className="text-4xl font-black text-white mb-2">{step.step}</div>
                 <h3 className="text-lg font-bold text-white mb-2">{step.title}</h3>
                 <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
                   {step.description}
@@ -416,9 +434,9 @@ export default function InstalaciaMontaz() {
             ))}
           </div>
 
-          <div className="mt-12 bg-amber-500/10 border border-amber-500/30 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="mt-12 bg-amber-400/10 border border-amber-400/30 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="space-y-1">
-              <div className="text-amber-400 font-bold text-base sm:text-lg">
+              <div className="text-amber-300 font-bold text-base sm:text-lg">
                 10-ročná záruka na montážne a konštrukčné práce
               </div>
               <div className="text-slate-300 text-xs sm:text-sm">
@@ -427,7 +445,7 @@ export default function InstalaciaMontaz() {
             </div>
             <a
               href="#dopyt"
-              className="inline-flex items-center justify-center min-h-[44px] min-h-[48px] px-6 py-3.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm rounded-xl transition-colors shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center min-h-[48px] px-6 py-3.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm rounded-xl transition-colors shrink-0 cursor-pointer"
             >
               Objednať montáž na kľúč
             </a>
@@ -440,8 +458,9 @@ export default function InstalaciaMontaz() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center mb-16 space-y-4">
-            <span className="text-amber-400 text-xs font-semibold px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/20">
-              Často kladené otázky
+            <span className="text-amber-300 text-xs font-semibold px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 inline-flex items-center gap-1.5">
+              <WrenchIcon className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+              <span>Často kladené otázky</span>
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-white">
               Všetko o montáži a inštalácii fotovoltiky
@@ -457,14 +476,14 @@ export default function InstalaciaMontaz() {
               return (
                 <div
                   key={idx}
-                  className="bg-slate-900/60 border border-slate-800 rounded-2xl overflow-hidden transition-colors"
+                  className="bg-slate-900/60 border border-slate-800 hover:border-amber-400/40 rounded-2xl overflow-hidden transition-colors"
                 >
                   <button
                     type="button"
                     id={`montaz-faq-btn-${idx}`}
                     aria-controls={`montaz-faq-panel-${idx}`}
                     onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                    className="w-full min-h-[48px] p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-white hover:text-amber-400 transition-colors cursor-pointer"
+                    className="w-full min-h-[48px] p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-white hover:text-amber-300 transition-colors cursor-pointer"
                     aria-expanded={isOpen}
                   >
                     <span>{faq.q}</span>
@@ -498,8 +517,9 @@ export default function InstalaciaMontaz() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
             <div className="lg:col-span-6 space-y-6">
-              <span className="text-amber-400 text-xs font-semibold px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/20">
-                Montáž na kľúč
+              <span className="text-amber-300 text-xs font-semibold px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 inline-flex items-center gap-1.5">
+                <WrenchIcon className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                <span>Montáž na kľúč</span>
               </span>
 
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">

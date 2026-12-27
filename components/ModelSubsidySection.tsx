@@ -90,8 +90,8 @@ export const ModelSubsidySection: React.FC = () => {
               <div data-ui="model-variant-bez-baterie" className="bg-amber-400/10 p-5 sm:p-6 rounded-xl space-y-3">
                 <h4 className="text-sm font-bold text-white">Modelová zostava bez batérie</h4>
                 <div>
-                  <p className="text-xs font-semibold text-amber-400">Odhadovaná ročná úspora</p>
-                  <p className="text-3xl sm:text-4xl font-black text-amber-400 mt-0.5 tabular-nums">
+                  <p className="text-xs font-semibold text-emerald-400">Odhadovaná ročná úspora</p>
+                  <p className="text-3xl sm:text-4xl font-black text-emerald-400 mt-0.5 tabular-nums">
                     <AnimatedCounter value={MAIN_MODEL.savings} suffix=" € / rok" />
                   </p>
                 </div>
@@ -104,10 +104,10 @@ export const ModelSubsidySection: React.FC = () => {
                 </div>
               </div>
 
-              <div data-ui="model-variant-s-bateriou" className="bg-slate-900 p-4 rounded-xl flex items-start gap-3">
+              <div data-ui="model-variant-s-bateriou" className="bg-slate-900 border border-emerald-400/20 p-4 rounded-xl flex items-start gap-3">
                 <BatteryIcon className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
                 <p className="text-sm text-slate-300 leading-relaxed">
-                  <strong className="text-white">Batéria ako doplnok:</strong> záloha pri výpadku a večerná spotreba. Investícia po dotácii {BATTERY_MODEL.investment}, úspora {BATTERY_MODEL.savings} € / rok ({BATTERY_MODEL.directSavings} € vlastná spotreba + {BATTERY_MODEL.surplusIncome} € prebytky), účet s FVE {BATTERY_MODEL.billAfter}, návratnosť {BATTERY_MODEL.payback}.
+                  <strong className="text-white">Batéria ako doplnok:</strong> záloha pri výpadku a večerná spotreba. Investícia po dotácii {BATTERY_MODEL.investment}, <span className="text-emerald-400 font-semibold">úspora {BATTERY_MODEL.savings} € / rok</span> ({BATTERY_MODEL.directSavings} € vlastná spotreba + {BATTERY_MODEL.surplusIncome} € prebytky), účet s FVE {BATTERY_MODEL.billAfter}, návratnosť {BATTERY_MODEL.payback}.
                 </p>
               </div>
 
@@ -131,13 +131,13 @@ export const ModelSubsidySection: React.FC = () => {
                 <div className="bg-slate-950 rounded-lg px-4 py-3 flex items-baseline justify-between gap-4">
                   <dt className="text-slate-300"><span className="text-emerald-400">Zelená domácnostiam</span></dt>
                   <dd className="text-right">
-                    <span className="block font-black text-amber-400 text-base tabular-nums">do 1 000 €</span>
+                    <span className="block font-black text-emerald-400 text-base tabular-nums">do 1 000 €</span>
                     <span className="block text-xs text-slate-400 tabular-nums">so zvýhodnením do 1 150 €</span>
                   </dd>
                 </div>
                 <div className="bg-slate-950 rounded-lg px-4 py-3 flex items-baseline justify-between gap-4">
                   <dt className="text-slate-300">Zelená podnikom (B2B)</dt>
-                  <dd className="font-black text-emerald-400 text-base tabular-nums">do 50 %</dd>
+                  <dd className="font-black text-white text-base tabular-nums">do 50 %</dd>
                 </div>
                 <div className="bg-slate-950 rounded-lg px-4 py-3 flex items-baseline justify-between gap-4">
                   <dt className="text-slate-300">Vybavenie dotácie SIEA</dt>

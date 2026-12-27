@@ -115,11 +115,11 @@ export const Hero: React.FC = () => {
               </li>
             </ul>
 
-            {/* Quick Subpage Navigation Links (strictly slate / amber / emerald) */}
+            {/* Quick Subpage Navigation Links (farebný systém podľa služieb) */}
             <div className="pt-1 flex flex-wrap items-center gap-2">
               <Link
                 href="/fotovoltika-pre-domacnosti"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-white text-sm font-medium transition-colors min-h-[44px]"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-900 border border-amber-400/20 hover:border-amber-400/50 hover:bg-slate-800 text-slate-200 hover:text-amber-300 text-sm font-medium transition-colors min-h-[44px]"
               >
                 <HomeIcon className="w-4 h-4 text-amber-400 shrink-0" />
                 <span>Rodinné domy</span>
@@ -127,15 +127,15 @@ export const Hero: React.FC = () => {
 
               <Link
                 href="/fotovoltika-pre-firmy"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-white text-sm font-medium transition-colors min-h-[44px]"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-900 border border-orange-400/20 hover:border-orange-400/50 hover:bg-slate-800 text-slate-200 hover:text-orange-300 text-sm font-medium transition-colors min-h-[44px]"
               >
-                <BuildingOfficeIcon className="w-4 h-4 text-emerald-400 shrink-0" />
+                <BuildingOfficeIcon className="w-4 h-4 text-orange-400 shrink-0" />
                 <span>Firmy &amp; priemysel</span>
               </Link>
 
               <Link
                 href="/bateriove-uloziska-bess"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-white text-sm font-medium transition-colors min-h-[44px]"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-900 border border-emerald-400/20 hover:border-emerald-400/50 hover:bg-slate-800 text-slate-200 hover:text-emerald-300 text-sm font-medium transition-colors min-h-[44px]"
               >
                 <BatteryIcon className="w-4 h-4 text-emerald-400 shrink-0" />
                 <span>Batériové úložiská BESS</span>
@@ -143,9 +143,9 @@ export const Hero: React.FC = () => {
 
               <Link
                 href="/elektroinstalacie-revizie"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-white text-sm font-medium transition-colors min-h-[44px]"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-900 border border-sky-400/20 hover:border-sky-400/50 hover:bg-slate-800 text-slate-200 hover:text-sky-300 text-sm font-medium transition-colors min-h-[44px]"
               >
-                <BoltIcon className="w-4 h-4 text-amber-400 shrink-0" />
+                <BoltIcon className="w-4 h-4 text-sky-400 shrink-0" />
                 <span>Elektroinštalácie &amp; Revízie</span>
               </Link>
             </div>

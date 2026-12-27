@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { highlightZelenaDomacnostiam } from '@/lib/highlightSubsidy';
+import { getServiceMetaByHref, SERVICE_COLOR_STYLES } from '@/lib/serviceColors';
 
 export interface RelatedServiceLink {
   href: string;
@@ -30,29 +31,34 @@ export const RelatedServicesSection: React.FC<RelatedServicesSectionProps> = ({ 
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {items.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="bg-slate-900/70 border border-slate-800 hover:border-amber-400/40 rounded-2xl p-6 flex flex-col justify-between gap-4 transition-colors group"
-            >
-              <div className="space-y-2.5">
-                <span className="text-[11px] font-bold px-2.5 py-1 rounded-full border border-amber-500/30 text-amber-400 bg-amber-500/10 inline-block">
-                  {highlightZelenaDomacnostiam(item.badge)}
+          {items.map((item) => {
+            const { color, icon: ServiceIcon } = getServiceMetaByHref(item.href);
+            const styles = SERVICE_COLOR_STYLES[color];
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`bg-slate-900/70 border ${styles.cardBorder} rounded-2xl p-6 flex flex-col justify-between gap-4 transition-colors group`}
+              >
+                <div className="space-y-2.5">
+                  <span className={`text-[11px] font-bold px-2.5 py-1 rounded-full border ${styles.badge} inline-flex items-center gap-1.5`}>
+                    <ServiceIcon className={`w-3.5 h-3.5 ${styles.icon} shrink-0`} />
+                    <span>{highlightZelenaDomacnostiam(item.badge)}</span>
+                  </span>
+                  <h3 className={`text-lg font-black text-white ${styles.groupHoverText} transition-colors`}>
+                    {highlightZelenaDomacnostiam(item.title)}
+                  </h3>
+                  <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
+                    {highlightZelenaDomacnostiam(item.description)}
+                  </p>
+                </div>
+                <span className="text-sm font-bold text-amber-400 group-hover:text-amber-300 inline-flex items-center gap-1.5">
+                  <span>Prejsť na službu</span>
+                  <span aria-hidden="true">→</span>
                 </span>
-                <h3 className="text-lg font-black text-white group-hover:text-amber-400 transition-colors">
-                  {highlightZelenaDomacnostiam(item.title)}
-                </h3>
-                <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
-                  {highlightZelenaDomacnostiam(item.description)}
-                </p>
-              </div>
-              <span className="text-sm font-bold text-amber-400 group-hover:text-amber-300 inline-flex items-center gap-1.5">
-                <span>Prejsť na službu</span>
-                <span aria-hidden="true">→</span>
-              </span>
-            </Link>
-          ))}
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>

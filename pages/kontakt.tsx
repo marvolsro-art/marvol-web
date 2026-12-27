@@ -94,7 +94,7 @@ export default function KontaktPage() {
             <li key={item.href} className="flex items-center space-x-2">
               {index > 0 && <span aria-hidden="true" className="text-slate-400">/</span>}
               {index === breadcrumbs.length - 1 ? (
-                <span aria-current="page" className="text-amber-400 font-semibold">{item.name}</span>
+                <span aria-current="page" className="text-slate-200 font-semibold">{item.name}</span>
               ) : (
                 <Link href={item.href} className="inline-flex items-center min-h-[44px] py-1 hover:text-white transition-colors">
                   {item.name}
@@ -110,13 +110,13 @@ export default function KontaktPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             {/* Nationwide Coverage Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold mb-6">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true" />
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-semibold mb-6">
+              <MapPinIcon className="w-3.5 h-3.5 text-amber-400 shrink-0" />
               <span>Pôsobnosť po celom Slovensku • Bezplatná osobná obhliadka</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1.15] mb-6">
-              Kontaktujte nás &amp; <span className="text-amber-400">Získajte návrh zdarma</span>
+              Kontaktujte nás &amp; Získajte návrh zdarma
             </h1>
 
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed mb-8">
@@ -128,19 +128,19 @@ export default function KontaktPage() {
             {/* Quick Trust Highlights */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
               <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-3 text-center">
-                <span className="text-amber-400 font-bold block text-sm sm:text-base">do 48 hodín</span>
+                <span className="text-white font-bold block text-sm sm:text-base">do 48 hodín</span>
                 <span className="text-slate-300 text-xs">Odpoveď a kalkulácia</span>
               </div>
               <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-3 text-center">
-                <span className="text-emerald-400 font-bold block text-sm sm:text-base">0 €</span>
+                <span className="text-white font-bold block text-sm sm:text-base">0 €</span>
                 <span className="text-slate-300 text-xs">Obhliadka po celej SR</span>
               </div>
               <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-3 text-center">
-                <span className="text-emerald-400 font-bold block text-sm sm:text-base">SIEA Dotácia</span>
+                <span className="text-white font-bold block text-sm sm:text-base">SIEA Dotácia</span>
                 <span className="text-slate-300 text-xs">Vybavenie bez chýb</span>
               </div>
               <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-3 text-center">
-                <span className="text-emerald-400 font-bold block text-sm sm:text-base">Na kľúč</span>
+                <span className="text-white font-bold block text-sm sm:text-base">Na kľúč</span>
                 <span className="text-slate-300 text-xs">Fotovoltika, BESS a elektroinštalácie</span>
               </div>
             </div>
@@ -516,9 +516,9 @@ export default function KontaktPage() {
                 href={COMPANY_DETAILS.contact.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center min-h-[48px] px-6 py-3.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-sm transition-colors gap-2 cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center justify-center min-h-[48px] px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-bold text-sm transition-colors gap-2 cursor-pointer whitespace-nowrap"
               >
-                <span><PhoneIcon className="w-4 h-4 text-slate-950 inline" /></span>
+                <span><PhoneIcon className="w-4 h-4 text-emerald-400 inline" /></span>
                 <span>WhatsApp</span>
               </a>
             </div>

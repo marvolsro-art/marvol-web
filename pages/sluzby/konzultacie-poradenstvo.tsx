@@ -21,7 +21,7 @@ export default function KonzultaciePoradenstvo() {
       id: 'energeticky-audit',
       title: 'Energetický audit a profilácia spotreby',
       badge: '15-min diagramy IMS',
-      badgeColor: 'border-amber-500/30 text-amber-400 bg-amber-500/10',
+      badgeColor: 'border-violet-400/30 text-violet-300 bg-violet-400/10',
       description:
         'Podrobný rozbor vašich účtov za elektrinu a diagramov spotreby. Identifikujeme skryté straty a presne dimenzujeme systém bez zbytočného preplácania.',
       features: [
@@ -36,7 +36,7 @@ export default function KonzultaciePoradenstvo() {
       id: 'financny-model-roi',
       title: 'Finančný model a kalkulácia návratnosti ROI',
       badge: 'Reálna matematika úspor',
-      badgeColor: 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10',
+      badgeColor: 'border-violet-400/30 text-violet-300 bg-violet-400/10',
       description:
         'Matematicky podložená kalkulácia úspor očistená od marketingových sľubov. Počítame s reálnym vývojom cien silovej elektriny, distribúcie i degradáciou panelov.',
       features: [
@@ -51,7 +51,7 @@ export default function KonzultaciePoradenstvo() {
       id: 'dotacny-manazment-siea',
       title: 'Pomoc s vybavením dotácie SIEA',
       badge: 'Dotácia SIEA',
-      badgeColor: 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10',
+      badgeColor: 'border-violet-400/30 text-violet-300 bg-violet-400/10',
       description:
         'Pomôžeme vám s vybavením dotácie Zelená domácnostiam. Pripravíme technické podklady, revíznu správu a doklady k žiadosti. Registráciu, rezerváciu prostriedkov aj úplnú žiadosť podáva domácnosť; príspevok SIEA vypláca priamo na jej účet.',
       features: [
@@ -66,7 +66,7 @@ export default function KonzultaciePoradenstvo() {
       id: 'tarify-virtualna-bateria',
       title: 'Optimalizácia taríf, virtuálna batéria a spotové ceny',
       badge: 'Smart Management',
-      badgeColor: 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10',
+      badgeColor: 'border-violet-400/30 text-violet-300 bg-violet-400/10',
       description:
         'Strategické nastavenie zmlúv s dodávateľmi energií. Posúdime rentabilitu virtuálnej batérie verzus fyzického úložiska a možnosti obchodovania na spotovom trhu.',
       features: [
@@ -193,7 +193,7 @@ export default function KonzultaciePoradenstvo() {
             <li key={item.href} className="flex items-center space-x-2">
               {index > 0 && <span aria-hidden="true" className="text-slate-400">/</span>}
               {index === breadcrumbs.length - 1 ? (
-                <span aria-current="page" className="text-amber-400 font-semibold">{item.name}</span>
+                <span aria-current="page" className="text-slate-200 font-semibold">{item.name}</span>
               ) : (
                 <Link href={item.href} className="inline-flex items-center min-h-[44px] py-1 hover:text-white transition-colors">
                   {item.name}
@@ -212,14 +212,14 @@ export default function KonzultaciePoradenstvo() {
             
             <div className="lg:col-span-7 space-y-6">
               {/* Badge Pill */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs sm:text-sm font-bold tracking-wide">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <SunIcon className="w-4 h-4 text-emerald-400 shrink-0" /><span>Dátami podložená návratnosť investície</span>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violet-400/10 border border-violet-400/30 text-violet-300 text-xs sm:text-sm font-bold tracking-wide">
+                <SunIcon className="w-4 h-4 text-violet-400 shrink-0" />
+                <span>Dátami podložená návratnosť investície</span>
               </div>
 
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1]">
                 Energetické poradenstvo, <br className="hidden sm:block" />
-                <span className="text-emerald-400">analýza spotreby a dotácie SIEA</span>
+                analýza spotreby a dotácie SIEA
               </h1>
 
               <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
@@ -233,15 +233,15 @@ export default function KonzultaciePoradenstvo() {
                   <div className="text-slate-300 text-xs mt-0.5">Zníženie ročných výdavkov</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
-                  <div className="text-amber-400 font-black text-xl sm:text-2xl">5 – 10,5 r.</div>
+                  <div className="text-white font-black text-xl sm:text-2xl">5 – 10,5 r.</div>
                   <div className="text-slate-400 text-xs mt-0.5">Orientačná návratnosť (domy)</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
-                  <div className="text-emerald-400 font-black text-xl sm:text-2xl">SIEA Dotácia</div>
+                  <div className="text-white font-black text-xl sm:text-2xl">SIEA Dotácia</div>
                   <div className="text-slate-400 text-xs mt-0.5">Pomoc s vybavením žiadosti bez chýb</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
-                  <div className="text-emerald-400 font-black text-xl sm:text-2xl">0 €</div>
+                  <div className="text-white font-black text-xl sm:text-2xl">0 €</div>
                   <div className="text-slate-400 text-xs mt-0.5">Vstupná analýza a kalkulácia</div>
                 </div>
               </div>
@@ -250,7 +250,7 @@ export default function KonzultaciePoradenstvo() {
               <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3.5 pt-4">
                 <a
                   href="#dopyt"
-                  className="inline-flex items-center justify-center min-h-[48px] px-6 py-3.5 rounded-xl font-black text-slate-950 bg-emerald-400 hover:bg-emerald-300 text-center transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center min-h-[48px] px-6 py-3.5 rounded-xl font-black text-slate-950 bg-amber-400 hover:bg-amber-300 text-center transition-colors cursor-pointer whitespace-nowrap"
                 >
                   Dohodnúť bezplatnú konzultáciu
                 </a>
@@ -266,7 +266,7 @@ export default function KonzultaciePoradenstvo() {
 
             {/* Hero Feature Card with Illustrative Photo */}
             <div className="lg:col-span-5">
-              <div className="relative group rounded-3xl overflow-hidden border border-slate-700/60  bg-slate-900/90 backdrop-blur-xl">
+              <div className="relative group rounded-3xl overflow-hidden border border-violet-400/25 bg-slate-900/90 backdrop-blur-xl">
                 <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/3] overflow-hidden">
                   <SmartImage
                     src="/realizacie/realizacia-pozemna-1.jpg"
@@ -278,12 +278,12 @@ export default function KonzultaciePoradenstvo() {
                   <div className="absolute inset-0 bg-slate-950/40 z-10 pointer-events-none" />
                   
                   {/* Status Badges */}
-                  <div className="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-full bg-slate-950/85 backdrop-blur-md border border-emerald-500/40 text-emerald-400 font-semibold text-xs flex items-center gap-1.5 ">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <div className="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-full bg-slate-950/90 border border-violet-400/40 text-violet-300 font-semibold text-xs flex items-center gap-1.5">
+                    <SunIcon className="w-3.5 h-3.5 text-violet-400 shrink-0" />
                     <span>Energetické poradenstvo</span>
                   </div>
                   
-                  <div className="absolute top-4 right-4 z-10 px-3 py-1 bg-emerald-500 text-slate-950 font-black text-xs font-semibold rounded-full ">
+                  <div className="absolute top-4 right-4 z-10 px-3 py-1 bg-slate-950/90 border border-violet-400/40 text-violet-300 font-bold text-xs rounded-full">
                     Bezplatný Audit
                   </div>
 
@@ -291,7 +291,7 @@ export default function KonzultaciePoradenstvo() {
                   <div className="absolute bottom-4 left-4 right-4 z-10 p-4 rounded-2xl bg-slate-950/85 backdrop-blur-md border border-slate-800">
                     <div className="flex items-center justify-between text-xs text-slate-300">
                       <span className="font-bold text-white text-sm">Osobná analýza návratnosti &amp; úspor</span>
-                      <span className="text-emerald-400 font-bold">100 % Nezávislé</span>
+                      <span className="text-violet-300 font-bold">100 % Nezávislé</span>
                     </div>
                     <p className="text-xs text-slate-400 mt-1">
                       Vypracovanie modelového rozpočtu, výpočet úspory na 25 rokov a overenie nároku na dotáciu.
@@ -300,21 +300,21 @@ export default function KonzultaciePoradenstvo() {
                 </div>
 
                 {/* Quick Quality Matrix */}
-                <div className="p-4 sm:p-5 grid grid-cols-2 gap-3 bg-slate-900/90  text-xs">
+                <div className="p-4 sm:p-5 grid grid-cols-2 gap-3 bg-slate-900/90 text-xs">
                   <div className="flex items-center gap-2 text-slate-300">
-                    <CheckIcon className="w-4 h-4 text-emerald-400 shrink-0 inline" />
+                    <CheckIcon className="w-4 h-4 text-violet-400 shrink-0 inline" />
                     <span>Kalkulácia bez skrytých poplatkov</span>
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
-                    <CheckIcon className="w-4 h-4 text-emerald-400 shrink-0 inline" />
+                    <CheckIcon className="w-4 h-4 text-violet-400 shrink-0 inline" />
                     <span>Pomoc s vybavením dotácie SIEA</span>
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
-                    <CheckIcon className="w-4 h-4 text-emerald-400 shrink-0 inline" />
+                    <CheckIcon className="w-4 h-4 text-violet-400 shrink-0 inline" />
                     <span>Smart riadenie energetickej záťaže</span>
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
-                    <CheckIcon className="w-4 h-4 text-emerald-400 shrink-0 inline" />
+                    <CheckIcon className="w-4 h-4 text-violet-400 shrink-0 inline" />
                     <span>Riešenia pre rodinné domy aj firmy</span>
                   </div>
                 </div>
@@ -330,8 +330,9 @@ export default function KonzultaciePoradenstvo() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-            <span className="text-amber-400 text-xs font-semibold px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/20">
-              Analytické portfólio
+            <span className="text-violet-300 text-xs font-semibold px-3 py-1 rounded-full bg-violet-400/10 border border-violet-400/30 inline-flex items-center gap-1.5">
+              <SunIcon className="w-3.5 h-3.5 text-violet-400 shrink-0" />
+              <span>Analytické portfólio</span>
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white">
               Služby energetického poradenstva
@@ -345,12 +346,13 @@ export default function KonzultaciePoradenstvo() {
             {parameterCards.map((card) => (
               <div
                 key={card.id}
-                className="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col justify-between hover:border-slate-700 transition-colors"
+                className="bg-slate-900/60 border border-violet-400/20 hover:border-violet-400/50 rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-colors"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className={`text-[11px] font-bold font-semibold px-2.5 py-1 rounded-full border ${card.badgeColor}`}>
-                      {highlightZelenaDomacnostiam(card.badge)}
+                    <span className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border inline-flex items-center gap-1.5 ${card.badgeColor}`}>
+                      <SunIcon className="w-3.5 h-3.5 text-violet-400 shrink-0" />
+                      <span>{highlightZelenaDomacnostiam(card.badge)}</span>
                     </span>
                   </div>
 
@@ -362,23 +364,26 @@ export default function KonzultaciePoradenstvo() {
                     {highlightZelenaDomacnostiam(card.description)}
                   </p>
 
-                  <div className="space-y-2.5 mb-8  pt-4">
-                    <div className="text-[11px] font-bold font-semibold text-slate-400 mb-1">
+                  <div className="space-y-2.5 mb-8 pt-4">
+                    <div className="text-[11px] font-semibold text-slate-400 mb-1">
                       Rozsah analytických činností:
                     </div>
-                    {card.features.map((feat, idx) => (
-                      <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-300">
-                        <CheckIcon className="w-4 h-4 text-emerald-400 shrink-0" />
-                        <span>{highlightZelenaDomacnostiam(feat)}</span>
-                      </div>
-                    ))}
+                    {card.features.map((feat, idx) => {
+                      const isWallboxFeat = feat.toLowerCase().includes('elektromobil');
+                      return (
+                        <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-300">
+                          <CheckIcon className={`w-4 h-4 ${isWallboxFeat ? 'text-teal-400' : 'text-violet-400'} shrink-0`} />
+                          <span>{highlightZelenaDomacnostiam(feat)}</span>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
 
                 <div>
                   <a
                     href="#dopyt"
-                    className="w-full min-h-[44px] min-h-[48px] py-3.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-center inline-flex items-center justify-center text-sm transition-colors border border-slate-700 cursor-pointer"
+                    className="w-full min-h-[48px] py-3.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-center inline-flex items-center justify-center text-sm transition-colors cursor-pointer"
                   >
                     Konzultovať túto oblasť
                   </a>
@@ -394,8 +399,9 @@ export default function KonzultaciePoradenstvo() {
       <section className="py-20 bg-slate-900 ">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-            <span className="text-emerald-400 text-xs font-semibold px-3 py-1 rounded-full bg-emerald-400/10 border border-emerald-400/20">
-              Priebeh spolupráce
+            <span className="text-violet-300 text-xs font-semibold px-3 py-1 rounded-full bg-violet-400/10 border border-violet-400/30 inline-flex items-center gap-1.5">
+              <SunIcon className="w-3.5 h-3.5 text-violet-400 shrink-0" />
+              <span>Priebeh spolupráce</span>
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-white">
               Ako prebieha energetické poradenstvo
@@ -407,8 +413,8 @@ export default function KonzultaciePoradenstvo() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {workflowSteps.map((step) => (
-              <div key={step.step} className="bg-slate-950/60 border border-slate-800 rounded-2xl p-6 relative">
-                <div className="text-4xl font-black text-emerald-400 mb-2">{step.step}</div>
+              <div key={step.step} className="bg-slate-950/60 border border-violet-400/20 hover:border-violet-400/45 transition-colors rounded-2xl p-6 relative">
+                <div className="text-4xl font-black text-white mb-2">{step.step}</div>
                 <h3 className="text-lg font-bold text-white mb-2">{step.title}</h3>
                 <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
                   {step.description}
@@ -428,7 +434,7 @@ export default function KonzultaciePoradenstvo() {
             </div>
             <a
               href="#dopyt"
-              className="inline-flex items-center justify-center min-h-[44px] min-h-[48px] px-6 py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm rounded-xl transition-colors shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center min-h-[48px] px-6 py-3.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm rounded-xl transition-colors shrink-0 cursor-pointer"
             >
               Overiť dotáciu na váš dom
             </a>
@@ -441,8 +447,9 @@ export default function KonzultaciePoradenstvo() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center mb-16 space-y-4">
-            <span className="text-emerald-400 text-xs font-semibold px-3 py-1 rounded-full bg-emerald-400/10 border border-emerald-400/20">
-              Často kladené otázky
+            <span className="text-violet-300 text-xs font-semibold px-3 py-1 rounded-full bg-violet-400/10 border border-violet-400/30 inline-flex items-center gap-1.5">
+              <SunIcon className="w-3.5 h-3.5 text-violet-400 shrink-0" />
+              <span>Často kladené otázky</span>
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-white">
               Všetko o návratnosti, auditoch a dotáciách
@@ -458,19 +465,19 @@ export default function KonzultaciePoradenstvo() {
               return (
                 <div
                   key={idx}
-                  className="bg-slate-900/60 border border-slate-800 rounded-2xl overflow-hidden transition-colors"
+                  className="bg-slate-900/60 border border-slate-800 hover:border-violet-400/40 rounded-2xl overflow-hidden transition-colors"
                 >
                   <button
                     type="button"
                     id={`konzultacie-faq-btn-${idx}`}
                     aria-controls={`konzultacie-faq-panel-${idx}`}
                     onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                    className="w-full min-h-[48px] p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-white hover:text-emerald-400 transition-colors cursor-pointer"
+                    className="w-full min-h-[48px] p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-white hover:text-violet-300 transition-colors cursor-pointer"
                     aria-expanded={isOpen}
                   >
                     <span>{highlightZelenaDomacnostiam(faq.q)}</span>
                     <span
-                      className={`text-xl text-emerald-400 transition-transform duration-200 shrink-0 ${
+                      className={`text-xl text-violet-400 transition-transform duration-200 shrink-0 ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                     >
@@ -499,8 +506,9 @@ export default function KonzultaciePoradenstvo() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
             <div className="lg:col-span-6 space-y-6">
-              <span className="text-emerald-400 text-xs font-semibold px-3 py-1 rounded-full bg-emerald-400/10 border border-emerald-400/20">
-                Bezplatná konzultácia
+              <span className="text-violet-300 text-xs font-semibold px-3 py-1 rounded-full bg-violet-400/10 border border-violet-400/30 inline-flex items-center gap-1.5">
+                <SunIcon className="w-3.5 h-3.5 text-violet-400 shrink-0" />
+                <span>Bezplatná konzultácia</span>
               </span>
 
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
@@ -513,32 +521,32 @@ export default function KonzultaciePoradenstvo() {
 
               <div className="space-y-4 pt-2">
                 <div className="flex items-center gap-3 text-slate-300 text-sm">
-                  <div className="w-8 h-8 rounded-full bg-emerald-400/10 border border-emerald-400/30 flex items-center justify-center text-emerald-400 font-bold shrink-0">
-                    <PhoneIcon className="w-4 h-4 text-amber-400" />
+                  <div className="w-8 h-8 rounded-full bg-violet-400/10 border border-violet-400/30 flex items-center justify-center text-violet-400 font-bold shrink-0">
+                    <PhoneIcon className="w-4 h-4 text-violet-400" />
                   </div>
                   <div>
                     <div className="text-xs text-slate-400">Priamy kontakt na energetického poradcu</div>
-                    <a href={`tel:${COMPANY_DETAILS.contact.phoneClean}`} className="inline-flex items-center min-h-[48px] py-2 text-white font-bold hover:text-emerald-400 transition-colors whitespace-nowrap">
+                    <a href={`tel:${COMPANY_DETAILS.contact.phoneClean}`} className="inline-flex items-center min-h-[48px] py-2 text-white font-bold hover:text-violet-300 transition-colors whitespace-nowrap">
                       {COMPANY_DETAILS.contact.phone}
                     </a>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3 text-slate-300 text-sm">
-                  <div className="w-8 h-8 rounded-full bg-emerald-400/10 border border-emerald-400/30 flex items-center justify-center text-emerald-400 font-bold shrink-0">
-                    <MailIcon className="w-4 h-4 text-amber-400" />
+                  <div className="w-8 h-8 rounded-full bg-violet-400/10 border border-violet-400/30 flex items-center justify-center text-violet-400 font-bold shrink-0">
+                    <MailIcon className="w-4 h-4 text-violet-400" />
                   </div>
                   <div>
                     <div className="text-xs text-slate-400">E-mail pre zasielanie vyúčtovacích faktúr</div>
-                    <a href={`mailto:${COMPANY_DETAILS.contact.email}`} className="inline-flex items-center min-h-[44px] min-h-[48px] py-2 text-white font-bold hover:text-emerald-400 transition-colors">
+                    <a href={`mailto:${COMPANY_DETAILS.contact.email}`} className="inline-flex items-center min-h-[44px] min-h-[48px] py-2 text-white font-bold hover:text-violet-300 transition-colors">
                       {COMPANY_DETAILS.contact.email}
                     </a>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3 text-slate-300 text-sm">
-                  <div className="w-8 h-8 rounded-full bg-emerald-400/10 border border-emerald-400/30 flex items-center justify-center text-emerald-400 font-bold shrink-0">
-                    <BuildingOfficeIcon className="w-4 h-4 text-amber-400" />
+                  <div className="w-8 h-8 rounded-full bg-violet-400/10 border border-violet-400/30 flex items-center justify-center text-violet-400 font-bold shrink-0">
+                    <BuildingOfficeIcon className="w-4 h-4 text-violet-400" />
                   </div>
                   <div>
                     <div className="text-xs text-slate-400">Sídlo spoločnosti</div>

@@ -4,7 +4,7 @@ import { Layout } from '@/components/Layout';
 import { LeadForm } from '@/components/LeadForm';
 import { SmartImage } from '@/components/SmartImage';
 import { COMPANY_DETAILS, SITE_URL } from '@/constants/company';
-import { Check, BuildingColumns, CurrencyEuro, Bolt, BuildingOffice, Phone, Mail, ClipboardIcon as Clipboard, ChevronDown } from '@/components/icons';
+import { Check, BuildingColumns, CurrencyEuro, Bolt, BuildingOffice, Phone, Mail, ClipboardIcon as Clipboard, ChevronDown, Battery, FileText } from '@/components/icons';
 
 export default function FotovoltikaPreFirmy() {
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
@@ -123,7 +123,7 @@ export default function FotovoltikaPreFirmy() {
             <li key={item.href} className="flex items-center space-x-2">
               {index > 0 && <span aria-hidden="true" className="text-slate-400">/</span>}
               {index === breadcrumbs.length - 1 ? (
-                <span aria-current="page" className="text-amber-400 font-semibold">{item.name}</span>
+                <span aria-current="page" className="text-slate-200 font-semibold">{item.name}</span>
               ) : (
                 <Link href={item.href} className="inline-flex items-center min-h-[44px] py-1 hover:text-white transition-colors">
                   {item.name}
@@ -142,14 +142,14 @@ export default function FotovoltikaPreFirmy() {
             
             <div className="lg:col-span-7 space-y-6">
               {/* B2B Subsidy Pill */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs sm:text-sm font-bold tracking-wide">
-                <span className="w-2 h-2 rounded-full bg-amber-400 " />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-400/10 border border-orange-400/30 text-orange-300 text-xs sm:text-sm font-bold tracking-wide">
+                <BuildingOffice className="w-4 h-4 text-orange-400 shrink-0" />
                 <span>Program Zelená podnikom: Dotácia 35 % – 50 % oprávnených nákladov</span>
               </div>
 
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1]">
                 Fotovoltika pre firmy <br className="hidden sm:block" />
-                <span className="text-amber-400">od 10 kWp do 500+ kWp</span>
+                od 10 kWp do 500+ kWp
               </h1>
 
               <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
@@ -159,7 +159,7 @@ export default function FotovoltikaPreFirmy() {
               {/* B2B Key Metrics */}
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 ">
-                  <div className="text-amber-400 font-black text-xl sm:text-2xl">Do 500 kWp</div>
+                  <div className="text-white font-black text-xl sm:text-2xl">Do 500 kWp</div>
                   <div className="text-slate-400 text-xs mt-0.5">Lokálny zdroj OZE</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 ">
@@ -167,7 +167,7 @@ export default function FotovoltikaPreFirmy() {
                   <div className="text-slate-400 text-xs mt-0.5">Typická návratnosť FVE</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5  col-span-2 sm:col-span-1">
-                  <div className="text-amber-400 font-black text-xl sm:text-2xl">ESG & CO₂</div>
+                  <div className="text-white font-black text-xl sm:text-2xl">ESG & CO₂</div>
                   <div className="text-slate-400 text-xs mt-0.5">Zelený audit & certifikácia</div>
                 </div>
               </div>
@@ -191,7 +191,7 @@ export default function FotovoltikaPreFirmy() {
 
             {/* Visual Value Card with Illustrative Photo */}
             <div className="lg:col-span-5">
-              <div className="relative group rounded-3xl overflow-hidden border border-slate-800 bg-slate-900">
+              <div className="relative group rounded-3xl overflow-hidden border border-orange-400/25 bg-slate-900">
                 <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/3] overflow-hidden">
                   <SmartImage
                     src="/realizacie/realizacia-hala-dron-2.jpg"
@@ -203,12 +203,12 @@ export default function FotovoltikaPreFirmy() {
                   <div className="absolute inset-0 bg-slate-950/20 z-10 pointer-events-none" />
                   
                   {/* Status Badges */}
-                  <div className="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-full bg-slate-950/90 border border-amber-500/40 text-amber-400 font-semibold text-xs flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-amber-400 " />
+                  <div className="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-full bg-slate-950/90 border border-orange-400/40 text-orange-300 font-semibold text-xs flex items-center gap-1.5">
+                    <BuildingOffice className="w-3.5 h-3.5 text-orange-400 shrink-0" />
                     <span>Priemyselná FVE inštalácia</span>
                   </div>
                   
-                  <div className="absolute top-4 right-4 z-10 px-3 py-1 bg-amber-500 text-slate-950 font-bold text-xs rounded-full">
+                  <div className="absolute top-4 right-4 z-10 px-3 py-1 bg-slate-950/90 border border-orange-400/40 text-orange-300 font-bold text-xs rounded-full">
                     Lokálny Zdroj
                   </div>
 
@@ -216,7 +216,7 @@ export default function FotovoltikaPreFirmy() {
                   <div className="absolute bottom-4 left-4 right-4 z-10 p-4 rounded-2xl bg-slate-950/95 border border-slate-800">
                     <div className="flex items-center justify-between text-xs text-slate-300">
                       <span className="font-bold text-white text-sm">Ploché strechy výrobných & logistických hál</span>
-                      <span className="text-amber-400 font-bold">Režim Lokálneho zdroja</span>
+                      <span className="text-orange-300 font-bold">Režim Lokálneho zdroja</span>
                     </div>
                     <p className="text-xs text-slate-400 mt-1">
                       Staticky overené bezpenetračné uloženie s aerodynamickým odľahčením konštrukcie.
@@ -227,19 +227,19 @@ export default function FotovoltikaPreFirmy() {
                 {/* Quick Quality Matrix */}
                 <div className="p-4 sm:p-5 grid grid-cols-2 gap-3 bg-slate-900 text-xs">
                   <div className="flex items-center gap-2 text-slate-300">
-                    <Check className="w-4 h-4 text-amber-400 shrink-0 inline-block" />
+                    <Check className="w-4 h-4 text-orange-400 shrink-0 inline-block" />
                     <span>Návratnosť od 3 rokov</span>
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
-                    <Check className="w-4 h-4 text-amber-400 shrink-0 inline-block" />
+                    <Check className="w-4 h-4 text-orange-400 shrink-0 inline-block" />
                     <span>Dotácia Zelená podnikom</span>
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
-                    <Check className="w-4 h-4 text-amber-400 shrink-0 inline-block" />
+                    <Check className="w-4 h-4 text-orange-400 shrink-0 inline-block" />
                     <span>VN/NN inžiniering</span>
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
-                    <Check className="w-4 h-4 text-amber-400 shrink-0 inline-block" />
+                    <Check className="w-4 h-4 text-orange-400 shrink-0 inline-block" />
                     <span>Dispečerský dohľad 24/7</span>
                   </div>
                 </div>
@@ -255,8 +255,9 @@ export default function FotovoltikaPreFirmy() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-            <span className="text-amber-400 text-xs font-bold px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/20">
-              Legislatíva & Dotácie
+            <span className="text-orange-300 text-xs font-bold px-3 py-1 rounded-full bg-orange-400/10 border border-orange-400/30 inline-flex items-center gap-1.5">
+              <BuildingOffice className="w-3.5 h-3.5 text-orange-400 shrink-0" />
+              <span>Legislatíva &amp; Dotácie</span>
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-white">
               Maximálny profit: Lokálny zdroj & Zelená podnikom
@@ -268,9 +269,9 @@ export default function FotovoltikaPreFirmy() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* Lokálny Zdroj Card */}
-            <div className="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
-                <BuildingColumns className="w-6 h-6 text-amber-400" />
+            <div className="bg-slate-900/70 border border-orange-400/20 hover:border-orange-400/50 transition-colors rounded-2xl p-6 sm:p-8 space-y-4">
+              <div className="w-12 h-12 rounded-xl bg-orange-400/10 border border-orange-400/30 flex items-center justify-center text-orange-400">
+                <BuildingColumns className="w-6 h-6 text-orange-400" />
               </div>
               <h3 className="text-2xl font-black text-white">Zákon č. 309/2009 Z. z. – Lokálny zdroj</h3>
               <p className="text-slate-300 text-sm leading-relaxed">
@@ -279,22 +280,22 @@ export default function FotovoltikaPreFirmy() {
               
               <div className="space-y-3 pt-2 text-xs sm:text-sm text-slate-300">
                 <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-amber-400 shrink-0 inline-block" />
+                  <Check className="w-4 h-4 text-orange-400 shrink-0 inline-block" />
                   <span><strong>Priama spotreba na mieste:</strong> Vyrobenú elektrinu okamžite spotrebúvate vo výrobe, čím priamo nahrádzate drahú nakupovanú energiu zo siete.</span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-amber-400 shrink-0 inline-block" />
+                  <Check className="w-4 h-4 text-orange-400 shrink-0 inline-block" />
                   <span><strong>Zjednodušený proces pripojenia:</strong> Prednostné schvaľovanie v distribučných spoločnostiach SSD, ZSD a VSD.</span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <Check className="w-4 h-4 text-amber-400 shrink-0 inline-block" />
+                  <Check className="w-4 h-4 text-orange-400 shrink-0 inline-block" />
                   <span><strong>Bezplatný prenos prebytkov:</strong> Možnosť legálnej dodávky nespotrebovanej energie do siete alebo akumulácie do batériového úložiska.</span>
                 </div>
               </div>
             </div>
 
             {/* Zelená podnikom Card */}
-            <div className="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-4">
+            <div className="bg-slate-900/70 border border-orange-400/20 hover:border-orange-400/50 transition-colors rounded-2xl p-6 sm:p-8 space-y-4">
               <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
                 <CurrencyEuro className="w-6 h-6 text-emerald-400" />
               </div>
@@ -327,8 +328,9 @@ export default function FotovoltikaPreFirmy() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-            <span className="text-amber-400 text-xs font-bold px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/20">
-              Skutočné výsledky
+            <span className="text-orange-300 text-xs font-bold px-3 py-1 rounded-full bg-orange-400/10 border border-orange-400/30 inline-flex items-center gap-1.5">
+              <BuildingOffice className="w-3.5 h-3.5 text-orange-400 shrink-0" />
+              <span>Skutočné výsledky</span>
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-white">
               Prípadové štúdie priemyselných inštalácií
@@ -342,7 +344,7 @@ export default function FotovoltikaPreFirmy() {
             {caseStudies.map((study, idx) => (
               <div
                 key={idx}
-                className="bg-slate-950/80 border border-slate-800/60 rounded-2xl p-4 flex flex-col space-y-3 hover:border-slate-700 transition-colors group"
+                className="bg-slate-950/80 border border-orange-400/20 rounded-2xl p-4 flex flex-col space-y-3 hover:border-orange-400/50 transition-colors group"
               >
                 <div className="relative aspect-video rounded-xl overflow-hidden bg-slate-900">
                   <SmartImage
@@ -353,8 +355,9 @@ export default function FotovoltikaPreFirmy() {
                   />
                 </div>
 
-                <div>
-                  <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-amber-400 transition-colors">
+                <div className="flex items-center gap-2">
+                  <BuildingOffice className="w-4 h-4 text-orange-400 shrink-0" />
+                  <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-orange-300 transition-colors">
                     {study.category}
                   </h3>
                 </div>
@@ -363,7 +366,7 @@ export default function FotovoltikaPreFirmy() {
           </div>
 
           {/* Industrial Inverter & Switchboard Showcase */}
-          <div className="mt-14 rounded-3xl overflow-hidden border border-slate-800 bg-slate-900/60 p-6 sm:p-8">
+          <div className="mt-14 rounded-3xl overflow-hidden border border-orange-400/20 bg-slate-900/60 p-6 sm:p-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7 relative group rounded-2xl overflow-hidden border border-slate-800">
                 <div className="aspect-[16/9] overflow-hidden relative">
@@ -373,13 +376,14 @@ export default function FotovoltikaPreFirmy() {
                     sizes="(max-width: 1024px) 100vw, 58vw"
                     className="object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-slate-950/90 border border-amber-500/40 text-amber-400 font-medium text-xs">
-                    Priemyselná rozvodňa FVE
+                  <div className="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-slate-950/90 border border-orange-400/40 text-orange-300 font-medium text-xs inline-flex items-center gap-1.5">
+                    <BuildingOffice className="w-3.5 h-3.5 text-orange-400 shrink-0" />
+                    <span>Priemyselná rozvodňa FVE</span>
                   </div>
                 </div>
               </div>
               <div className="lg:col-span-5 space-y-4">
-                <span className="text-amber-400 text-xs font-bold px-2.5 py-1 rounded bg-amber-400/10 border border-amber-400/20">
+                <span className="text-orange-300 text-xs font-bold px-2.5 py-1 rounded bg-orange-400/10 border border-orange-400/30">
                   Priemyselná spoľahlivosť
                 </span>
                 <h3 className="text-2xl font-black text-white">
@@ -410,8 +414,9 @@ export default function FotovoltikaPreFirmy() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-            <span className="text-amber-400 text-xs font-bold px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/20">
-              Firemný proces
+            <span className="text-orange-300 text-xs font-bold px-3 py-1 rounded-full bg-orange-400/10 border border-orange-400/30 inline-flex items-center gap-1.5">
+              <BuildingOffice className="w-3.5 h-3.5 text-orange-400 shrink-0" />
+              <span>Firemný proces</span>
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-white">
               Od 15-minútovej analýzy po spustenie s minimálnou odstávkou
@@ -422,40 +427,40 @@ export default function FotovoltikaPreFirmy() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
-            <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-2">
-              <div className="text-3xl font-black text-amber-400">1</div>
+            <div className="bg-slate-900/60 border border-orange-400/20 hover:border-orange-400/45 transition-colors rounded-2xl p-5 space-y-2">
+              <div className="text-3xl font-black text-white">1</div>
               <h3 className="text-base font-bold text-white">Analýza diagramu</h3>
               <p className="text-slate-300 text-xs leading-relaxed">
                 Preskúmame vaše 15-minútové odberové maximá a navrhneme presný výkon bez zbytočných prebytkov.
               </p>
             </div>
 
-            <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-2">
-              <div className="text-3xl font-black text-amber-400">2</div>
+            <div className="bg-slate-900/60 border border-orange-400/20 hover:border-orange-400/45 transition-colors rounded-2xl p-5 space-y-2">
+              <div className="text-3xl font-black text-white">2</div>
               <h3 className="text-base font-bold text-white">Statika &amp; Projekt</h3>
               <p className="text-slate-300 text-xs leading-relaxed">
                 Statické posúdenie strechy, požiarna ochrana (rapid shutdown) a projekt pre distribučnú spoločnosť.
               </p>
             </div>
 
-            <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-2">
-              <div className="text-3xl font-black text-amber-400">3</div>
+            <div className="bg-slate-900/60 border border-orange-400/20 hover:border-orange-400/45 transition-colors rounded-2xl p-5 space-y-2">
+              <div className="text-3xl font-black text-white">3</div>
               <h3 className="text-base font-bold text-white">Audit &amp; Dotácia</h3>
               <p className="text-slate-300 text-xs leading-relaxed">
                 Vypracovanie energetického auditu a podanie kompletnej žiadosti o grant Zelená podnikom.
               </p>
             </div>
 
-            <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-2">
-              <div className="text-3xl font-black text-amber-400">4</div>
+            <div className="bg-slate-900/60 border border-orange-400/20 hover:border-orange-400/45 transition-colors rounded-2xl p-5 space-y-2">
+              <div className="text-3xl font-black text-white">4</div>
               <h3 className="text-base font-bold text-white">Koordinovaná inštalácia</h3>
               <p className="text-slate-300 text-xs leading-relaxed">
                 Montáž balastných či trapézových systémov za chodu prevádzky a prepájanie VN/NN rozvádzačov počas dohodnutej technologickej odstávky.
               </p>
             </div>
 
-            <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-2">
-              <div className="text-3xl font-black text-amber-400">5</div>
+            <div className="bg-slate-900/60 border border-orange-400/20 hover:border-orange-400/45 transition-colors rounded-2xl p-5 space-y-2">
+              <div className="text-3xl font-black text-white">5</div>
               <h3 className="text-base font-bold text-white">Revízia &amp; Servis</h3>
               <p className="text-slate-300 text-xs leading-relaxed">
                 Oficiálna revízna správa OPOS, kolaudácia, zapojenie do dispečingu a 24/7 monitoring s rýchlym servisom.
@@ -470,8 +475,9 @@ export default function FotovoltikaPreFirmy() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center mb-16 space-y-4">
-            <span className="text-amber-400 text-xs font-bold px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/20">
-              B2B Otázky a Odpovede
+            <span className="text-orange-300 text-xs font-bold px-3 py-1 rounded-full bg-orange-400/10 border border-orange-400/30 inline-flex items-center gap-1.5">
+              <BuildingOffice className="w-3.5 h-3.5 text-orange-400 shrink-0" />
+              <span>B2B Otázky a Odpovede</span>
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-white">
               Najčastejšie otázky firiem k fotovoltike
@@ -487,18 +493,18 @@ export default function FotovoltikaPreFirmy() {
               return (
                 <div
                   key={idx}
-                  className="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden transition-colors"
+                  className="bg-slate-950 border border-slate-800 hover:border-orange-400/40 rounded-2xl overflow-hidden transition-colors"
                 >
                   <button
                     type="button"
                     id={`firmy-faq-btn-${idx}`}
                     aria-controls={`firmy-faq-panel-${idx}`}
                     onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                    className="w-full min-h-[48px] p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-white hover:text-amber-400 transition-colors cursor-pointer"
+                    className="w-full min-h-[48px] p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-white hover:text-orange-300 transition-colors cursor-pointer"
                     aria-expanded={isOpen}
                   >
                     <span>{faq.q}</span>
-                    <ChevronDown className={`w-5 h-5 text-amber-400 transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180' : ''}`} />
+                    <ChevronDown className={`w-5 h-5 text-orange-400 transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180' : ''}`} />
                   </button>
                   <div
                     id={`firmy-faq-panel-${idx}`}
@@ -522,8 +528,9 @@ export default function FotovoltikaPreFirmy() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
             <div className="lg:col-span-6 space-y-6">
-              <span className="text-amber-400 text-xs font-bold px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/20">
-                B2B Konzultácia & Audit
+              <span className="text-orange-300 text-xs font-bold px-3 py-1 rounded-full bg-orange-400/10 border border-orange-400/30 inline-flex items-center gap-1.5">
+                <BuildingOffice className="w-3.5 h-3.5 text-orange-400 shrink-0" />
+                <span>B2B Konzultácia &amp; Audit</span>
               </span>
 
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
@@ -536,32 +543,32 @@ export default function FotovoltikaPreFirmy() {
 
               <div className="space-y-4 pt-2">
                 <div className="flex items-center gap-3 text-slate-300 text-sm">
-                  <div className="w-8 h-8 rounded-full bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400 shrink-0">
-                    <Phone className="w-4 h-4 text-amber-400" />
+                  <div className="w-8 h-8 rounded-full bg-orange-400/10 border border-orange-400/30 flex items-center justify-center text-orange-400 shrink-0">
+                    <Phone className="w-4 h-4 text-orange-400" />
                   </div>
                   <div>
                     <div className="text-xs text-slate-300">Priama B2B infolinka</div>
-                    <a href={`tel:${COMPANY_DETAILS.contact.phoneClean}`} className="inline-flex items-center min-h-[44px] text-white font-bold hover:text-amber-400 whitespace-nowrap">
+                    <a href={`tel:${COMPANY_DETAILS.contact.phoneClean}`} className="inline-flex items-center min-h-[44px] text-white font-bold hover:text-orange-300 whitespace-nowrap">
                       {COMPANY_DETAILS.contact.phone}
                     </a>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3 text-slate-300 text-sm">
-                  <div className="w-8 h-8 rounded-full bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400 shrink-0">
-                    <Mail className="w-4 h-4 text-amber-400" />
+                  <div className="w-8 h-8 rounded-full bg-orange-400/10 border border-orange-400/30 flex items-center justify-center text-orange-400 shrink-0">
+                    <Mail className="w-4 h-4 text-orange-400" />
                   </div>
                   <div>
                     <div className="text-xs text-slate-300">Komerčné dopyty & projekty</div>
-                    <a href={`mailto:${COMPANY_DETAILS.contact.email}`} className="inline-flex items-center min-h-[44px] text-white font-bold hover:text-amber-400">
+                    <a href={`mailto:${COMPANY_DETAILS.contact.email}`} className="inline-flex items-center min-h-[44px] text-white font-bold hover:text-orange-300">
                       {COMPANY_DETAILS.contact.email}
                     </a>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3 text-slate-300 text-sm">
-                  <div className="w-8 h-8 rounded-full bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400 shrink-0">
-                    <Clipboard className="w-4 h-4 text-amber-400" />
+                  <div className="w-8 h-8 rounded-full bg-orange-400/10 border border-orange-400/30 flex items-center justify-center text-orange-400 shrink-0">
+                    <Clipboard className="w-4 h-4 text-orange-400" />
                   </div>
                   <div>
                     <div className="text-xs text-slate-400">Právna forma & IČO</div>
@@ -570,14 +577,17 @@ export default function FotovoltikaPreFirmy() {
                 </div>
 
                 <div className="pt-3 border-t border-slate-800/80 flex flex-wrap gap-4 text-xs sm:text-sm font-semibold">
-                  <Link href="/realizacie" className="text-amber-400 hover:text-amber-300 transition-colors">
-                    Realizácie na priemyselných halách →
+                  <Link href="/realizacie" className="inline-flex items-center gap-1.5 text-slate-200 hover:text-orange-300 transition-colors">
+                    <BuildingOffice className="w-4 h-4 text-orange-400 shrink-0" />
+                    <span>Realizácie na priemyselných halách →</span>
                   </Link>
-                  <Link href="/bateriove-uloziska-bess" className="text-emerald-400 hover:text-emerald-300 transition-colors">
-                    Priemyselné batérie BESS →
+                  <Link href="/bateriove-uloziska-bess" className="inline-flex items-center gap-1.5 text-slate-200 hover:text-emerald-300 transition-colors">
+                    <Battery className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <span>Priemyselné batérie BESS →</span>
                   </Link>
-                  <Link href="/sluzby/navrh-projektu" className="text-slate-300 hover:text-white transition-colors">
-                    Projektovanie &amp; PVSOL →
+                  <Link href="/sluzby/navrh-projektu" className="inline-flex items-center gap-1.5 text-slate-200 hover:text-violet-300 transition-colors">
+                    <FileText className="w-4 h-4 text-violet-400 shrink-0" />
+                    <span>Projektovanie &amp; PVSOL →</span>
                   </Link>
                 </div>
               </div>

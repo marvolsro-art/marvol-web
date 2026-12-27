@@ -4,13 +4,14 @@ import { useRouter } from 'next/router';
 import { COMPANY_DETAILS } from '@/constants/company';
 import { SunIcon, WrenchIcon, BoltIcon, MapPinIcon } from '@/components/icons';
 import { scrollToHashElement } from '@/lib/scroll';
+import { SERVICE_COLOR_STYLES, type ServiceColor } from '@/lib/serviceColors';
 
 export interface NavDropdownItem {
   title: string;
   subtitle: string;
   href: string;
   badge?: string;
-  badgeColor?: 'emerald' | 'sky' | 'amber' | 'purple';
+  badgeColor?: ServiceColor;
   icon: 'home' | 'building' | 'battery' | 'blueprint' | 'wrench' | 'chat' | 'shield' | 'document';
 }
 
@@ -20,7 +21,7 @@ export const FOTOVOLTIKA_ITEMS: NavDropdownItem[] = [
     subtitle: 'Rodinné domy, úspora až 80 % a dotácia do 1 000 € (so zvýhodnením do 1 150 €)',
     href: '/fotovoltika-pre-domacnosti',
     badge: 'Dotácia SIEA',
-    badgeColor: 'emerald',
+    badgeColor: 'amber',
     icon: 'home',
   },
   {
@@ -28,7 +29,7 @@ export const FOTOVOLTIKA_ITEMS: NavDropdownItem[] = [
     subtitle: 'Komerčné FVE, ochrana pred cenami energií a Zelená podnikom',
     href: '/fotovoltika-pre-firmy',
     badge: 'B2B riešenia',
-    badgeColor: 'sky',
+    badgeColor: 'orange',
     icon: 'building',
   },
   {
@@ -36,7 +37,7 @@ export const FOTOVOLTIKA_ITEMS: NavDropdownItem[] = [
     subtitle: 'LiFePO4 úložiská, záložný zdroj UPS a solárne nabíjanie EV',
     href: '/bateriove-uloziska-bess',
     badge: 'Sebestačnosť',
-    badgeColor: 'purple',
+    badgeColor: 'emerald',
     icon: 'battery',
   },
 ];
@@ -47,7 +48,7 @@ export const SLUZBY_ITEMS: NavDropdownItem[] = [
     subtitle: 'Autorizovaný projekt, návratnosť a možnosť 3D analýzy',
     href: '/sluzby/navrh-projektu',
     badge: 'Inžiniering',
-    badgeColor: 'sky',
+    badgeColor: 'violet',
     icon: 'blueprint',
   },
   {
@@ -63,7 +64,7 @@ export const SLUZBY_ITEMS: NavDropdownItem[] = [
     subtitle: 'Posúdenie spotreby, optimalizácia taríf a audit',
     href: '/sluzby/konzultacie-poradenstvo',
     badge: 'Bezplatne',
-    badgeColor: 'emerald',
+    badgeColor: 'violet',
     icon: 'chat',
   },
   {
@@ -71,7 +72,7 @@ export const SLUZBY_ITEMS: NavDropdownItem[] = [
     subtitle: 'Rapid Shutdown, AFDD ochrana, bezpečné DC < 120 V a STN normy',
     href: '/sluzby/protipoziarna-ochrana-bezpecne-napatie',
     badge: 'Bezpečnosť STN',
-    badgeColor: 'purple',
+    badgeColor: 'sky',
     icon: 'shield',
   },
   {
@@ -79,7 +80,7 @@ export const SLUZBY_ITEMS: NavDropdownItem[] = [
     subtitle: 'Úradné správy § 24, termovízia Fluke a dotácie',
     href: '/sluzby/revizie-dotacie',
     badge: 'Úradné revízie',
-    badgeColor: 'emerald',
+    badgeColor: 'sky',
     icon: 'document',
   },
 ];
@@ -284,67 +285,63 @@ export const Header: React.FC = () => {
   };
 
   // Helper for badge styles
-  const getBadgeClasses = (color?: string) => {
-    switch (color) {
-      case 'emerald':
-      case 'sky':
-        return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
-      case 'amber':
-      case 'purple':
-        return 'bg-amber-500/10 text-amber-400 border-amber-500/20';
-      default:
-        return 'bg-slate-700/50 text-slate-300 border-slate-600/30';
+  const getBadgeClasses = (color?: ServiceColor) => {
+    if (!color) {
+      return 'bg-slate-700/50 text-slate-300 border-slate-600/30';
     }
+    return SERVICE_COLOR_STYLES[color].badge;
   };
 
-  // Render SVG icons with 24x24 viewBox
-  const renderIcon = (icon: NavDropdownItem['icon']) => {
+  // Render SVG icons with 24x24 viewBox using each service's dedicated color
+  const renderIcon = (icon: NavDropdownItem['icon'], className = 'w-5 h-5') => {
     switch (icon) {
       case 'home':
         return (
-          <svg className="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <svg className={`${className} text-amber-400 shrink-0`} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
           </svg>
         );
       case 'building':
         return (
-          <svg className="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <svg className={`${className} text-orange-400 shrink-0`} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
           </svg>
         );
       case 'battery':
         return (
-          <svg className="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+          <svg className={`${className} text-emerald-400 shrink-0`} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="6" width="17" height="12" rx="2.5" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} />
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M22 10.5v3" />
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 9.5l-2.5 3h3.5l-1 3" />
           </svg>
         );
       case 'blueprint':
         return (
-          <svg className="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <svg className={`${className} text-violet-400 shrink-0`} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
           </svg>
         );
       case 'wrench':
         return (
-          <svg className="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <svg className={`${className} text-amber-400 shrink-0`} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
           </svg>
         );
       case 'chat':
         return (
-          <svg className="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <svg className={`${className} text-violet-400 shrink-0`} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
           </svg>
         );
       case 'shield':
         return (
-          <svg className="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <svg className={`${className} text-sky-400 shrink-0`} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
           </svg>
         );
       case 'document':
         return (
-          <svg className="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <svg className={`${className} text-sky-400 shrink-0`} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
           </svg>
         );
@@ -455,38 +452,41 @@ export const Header: React.FC = () => {
                 aria-orientation="vertical"
               >
                 <div className="bg-slate-900/95 backdrop-blur-xl border border-slate-800 rounded-2xl p-2.5 shadow-2xl shadow-black/80 space-y-1"> {/* taste-skill-ignore: flyout menu overlay */}
-                  {FOTOVOLTIKA_ITEMS.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => setActiveDropdown(null)}
-                      className="group flex items-start gap-3.5 p-3 rounded-xl hover:bg-slate-800/80 transition-all duration-150"
-                      role="menuitem"
-                    >
-                      <div className="w-10 h-10 rounded-xl bg-slate-800/90 border border-slate-700/60 flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:border-amber-400/40 group-hover:bg-slate-800 transition-all">
-                        {renderIcon(item.icon)}
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-sm font-bold text-white group-hover:text-amber-400 transition-colors">
-                            {item.title}
-                          </span>
-                          {item.badge && (
-                            <span
-                              className={`text-[10px] font-bold px-2 py-0.5 rounded-full border whitespace-nowrap ${getBadgeClasses(
-                                item.badgeColor
-                              )}`}
-                            >
-                              {item.badge}
-                            </span>
-                          )}
+                  {FOTOVOLTIKA_ITEMS.map((item) => {
+                    const colorStyles = SERVICE_COLOR_STYLES[item.badgeColor || 'amber'];
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setActiveDropdown(null)}
+                        className="group flex items-start gap-3.5 p-3 rounded-xl border border-transparent hover:bg-slate-800/80 transition-all duration-150"
+                        role="menuitem"
+                      >
+                        <div className={`w-10 h-10 rounded-xl bg-slate-800/90 border border-slate-700/60 flex items-center justify-center shrink-0 group-hover:scale-105 ${colorStyles.groupHoverBorder} group-hover:bg-slate-800 transition-all`}>
+                          {renderIcon(item.icon)}
                         </div>
-                        <p className="text-xs text-slate-300 leading-snug mt-0.5 group-hover:text-slate-200">
-                          {item.subtitle}
-                        </p>
-                      </div>
-                    </Link>
-                  ))}
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className={`text-sm font-bold text-white ${colorStyles.groupHoverText} transition-colors`}>
+                              {item.title}
+                            </span>
+                            {item.badge && (
+                              <span
+                                className={`text-[10px] font-bold px-2 py-0.5 rounded-full border whitespace-nowrap ${getBadgeClasses(
+                                  item.badgeColor
+                                )}`}
+                              >
+                                {item.badge}
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-xs text-slate-300 leading-snug mt-0.5 group-hover:text-slate-200">
+                            {item.subtitle}
+                          </p>
+                        </div>
+                      </Link>
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -533,48 +533,52 @@ export const Header: React.FC = () => {
                 aria-orientation="vertical"
               >
                 <div className="bg-slate-900/95 backdrop-blur-xl border border-slate-800 rounded-2xl p-2.5 shadow-2xl shadow-black/80 space-y-1"> {/* taste-skill-ignore: flyout menu overlay */}
-                  {SLUZBY_ITEMS.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => setActiveDropdown(null)}
-                      className="group flex items-start gap-3.5 p-3 rounded-xl hover:bg-slate-800/80 transition-all duration-150"
-                      role="menuitem"
-                    >
-                      <div className="w-10 h-10 rounded-xl bg-slate-800/90 border border-slate-700/60 flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:border-amber-400/40 group-hover:bg-slate-800 transition-all">
-                        {renderIcon(item.icon)}
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-sm font-bold text-white group-hover:text-amber-400 transition-colors">
-                            {item.title}
-                          </span>
-                          {item.badge && (
-                            <span
-                              className={`text-[10px] font-bold px-2 py-0.5 rounded-full border whitespace-nowrap ${getBadgeClasses(
-                                item.badgeColor
-                              )}`}
-                            >
-                              {item.badge}
-                            </span>
-                          )}
+                  {SLUZBY_ITEMS.map((item) => {
+                    const colorStyles = SERVICE_COLOR_STYLES[item.badgeColor || 'amber'];
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setActiveDropdown(null)}
+                        className="group flex items-start gap-3.5 p-3 rounded-xl border border-transparent hover:bg-slate-800/80 transition-all duration-150"
+                        role="menuitem"
+                      >
+                        <div className={`w-10 h-10 rounded-xl bg-slate-800/90 border border-slate-700/60 flex items-center justify-center shrink-0 group-hover:scale-105 ${colorStyles.groupHoverBorder} group-hover:bg-slate-800 transition-all`}>
+                          {renderIcon(item.icon)}
                         </div>
-                        <p className="text-xs text-slate-300 leading-snug mt-0.5 group-hover:text-slate-200">
-                          {item.subtitle}
-                        </p>
-                      </div>
-                    </Link>
-                  ))}
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className={`text-sm font-bold text-white ${colorStyles.groupHoverText} transition-colors`}>
+                              {item.title}
+                            </span>
+                            {item.badge && (
+                              <span
+                                className={`text-[10px] font-bold px-2 py-0.5 rounded-full border whitespace-nowrap ${getBadgeClasses(
+                                  item.badgeColor
+                                )}`}
+                              >
+                                {item.badge}
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-xs text-slate-300 leading-snug mt-0.5 group-hover:text-slate-200">
+                            {item.subtitle}
+                          </p>
+                        </div>
+                      </Link>
+                    );
+                  })}
 
                   <div className="mt-2 pt-2 border-t border-slate-800/80 px-3 flex items-center justify-between text-[11px] text-slate-300"> {/* taste-skill-ignore: flyout menu divider */}
                     <span>Certifikované inštalácie:</span>
                     <Link
                       href="/elektroinstalacie-revizie"
                       onClick={() => setActiveDropdown(null)}
-                      className="hover:text-amber-400 transition-colors font-medium text-slate-200 py-1"
+                      className="inline-flex items-center gap-1.5 hover:text-sky-300 transition-colors font-medium text-slate-200 py-1"
                       role="menuitem"
                     >
-                      Elektroinštalácie &amp; Revízie →
+                      <BoltIcon className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+                      <span>Elektroinštalácie &amp; Revízie →</span>
                     </Link>
                   </div>
                 </div>
@@ -731,7 +735,10 @@ export const Header: React.FC = () => {
                     className="block p-3 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 transition-colors min-h-[44px]"
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <span className="font-semibold text-white leading-snug">{item.title}</span>
+                      <span className="font-semibold text-white leading-snug inline-flex items-center gap-2">
+                        {renderIcon(item.icon, 'w-4 h-4')}
+                        <span>{item.title}</span>
+                      </span>
                       {item.badge && (
                         <span
                           className={`text-[10px] font-bold px-2 py-0.5 rounded-full border whitespace-nowrap shrink-0 ${getBadgeClasses(
@@ -783,7 +790,10 @@ export const Header: React.FC = () => {
                     className="block p-3 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 transition-colors min-h-[44px]"
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <span className="font-semibold text-white leading-snug">{item.title}</span>
+                      <span className="font-semibold text-white leading-snug inline-flex items-center gap-2">
+                        {renderIcon(item.icon, 'w-4 h-4')}
+                        <span>{item.title}</span>
+                      </span>
                       {item.badge && (
                         <span
                           className={`text-[10px] font-bold px-2 py-0.5 rounded-full border whitespace-nowrap shrink-0 ${getBadgeClasses(
@@ -801,9 +811,10 @@ export const Header: React.FC = () => {
                   <Link
                     href="/elektroinstalacie-revizie"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="hover:text-amber-400 transition-colors py-2 min-h-[44px] inline-flex items-center text-slate-200 font-medium"
+                    className="hover:text-sky-300 transition-colors py-2 min-h-[44px] inline-flex items-center gap-1.5 text-slate-200 font-medium"
                   >
-                    Elektroinštalácie &amp; Revízie OPOS →
+                    <BoltIcon className="w-4 h-4 text-sky-400 shrink-0" />
+                    <span>Elektroinštalácie &amp; Revízie OPOS →</span>
                   </Link>
                 </div>
               </div>

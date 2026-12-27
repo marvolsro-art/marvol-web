@@ -8,6 +8,7 @@ import {
   BuildingOfficeIcon,
   SunIcon,
 } from '@/components/icons';
+import { SERVICE_COLOR_STYLES } from '@/lib/serviceColors';
 
 interface ReferenceProject {
   type: 'domacnost' | 'hala' | 'pozemna';
@@ -87,10 +88,10 @@ export const ReferencesSection: React.FC = () => {
               type="button"
               aria-pressed={filter === 'all'}
               onClick={() => setFilter('all')}
-              className={`px-2.5 sm:px-3 xl:px-3.5 py-2.5 rounded-xl text-xs xl:text-[13px] font-semibold transition-colors min-h-[46px] inline-flex items-center justify-center whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
+              className={`px-2.5 sm:px-3 xl:px-3.5 py-2.5 rounded-xl border text-xs xl:text-[13px] font-semibold transition-colors min-h-[46px] inline-flex items-center justify-center whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
                 filter === 'all'
-                  ? 'bg-amber-400 text-slate-950 font-bold'
-                  : 'bg-slate-950 text-slate-300 hover:bg-slate-800 hover:text-white'
+                  ? 'bg-amber-400 text-slate-950 border-amber-400 font-bold'
+                  : 'bg-slate-950 text-slate-300 border-slate-800 hover:bg-slate-800 hover:text-white'
               }`}
             >
               Všetko
@@ -99,39 +100,39 @@ export const ReferencesSection: React.FC = () => {
               type="button"
               aria-pressed={filter === 'domacnost'}
               onClick={() => setFilter('domacnost')}
-              className={`px-2.5 sm:px-3 xl:px-3.5 py-2.5 rounded-xl text-xs xl:text-[13px] font-semibold transition-colors min-h-[46px] inline-flex items-center gap-1.5 justify-center whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
+              className={`px-2.5 sm:px-3 xl:px-3.5 py-2.5 rounded-xl border text-xs xl:text-[13px] font-semibold transition-colors min-h-[46px] inline-flex items-center gap-1.5 justify-center whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
                 filter === 'domacnost'
-                  ? 'bg-amber-400 text-slate-950 font-bold'
-                  : 'bg-slate-950 text-slate-300 hover:bg-slate-800 hover:text-white'
+                  ? `${SERVICE_COLOR_STYLES.amber.tabActive} font-bold`
+                  : SERVICE_COLOR_STYLES.amber.tabInactive
               }`}
             >
-              <HomeIcon className="w-3.5 h-3.5 shrink-0" />
+              <HomeIcon className="w-3.5 h-3.5 text-amber-400 shrink-0" />
               <span>Rodinné domy</span>
             </button>
             <button
               type="button"
               aria-pressed={filter === 'hala'}
               onClick={() => setFilter('hala')}
-              className={`px-2.5 sm:px-3 xl:px-3.5 py-2.5 rounded-xl text-xs xl:text-[13px] font-semibold transition-colors min-h-[46px] inline-flex items-center gap-1.5 justify-center whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
+              className={`px-2.5 sm:px-3 xl:px-3.5 py-2.5 rounded-xl border text-xs xl:text-[13px] font-semibold transition-colors min-h-[46px] inline-flex items-center gap-1.5 justify-center whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
                 filter === 'hala'
-                  ? 'bg-amber-400 text-slate-950 font-bold'
-                  : 'bg-slate-950 text-slate-300 hover:bg-slate-800 hover:text-white'
+                  ? `${SERVICE_COLOR_STYLES.orange.tabActive} font-bold`
+                  : SERVICE_COLOR_STYLES.orange.tabInactive
               }`}
             >
-              <BuildingOfficeIcon className="w-3.5 h-3.5 shrink-0" />
+              <BuildingOfficeIcon className="w-3.5 h-3.5 text-orange-400 shrink-0" />
               <span>Priemyselné haly</span>
             </button>
             <button
               type="button"
               aria-pressed={filter === 'pozemna'}
               onClick={() => setFilter('pozemna')}
-              className={`px-2.5 sm:px-3 xl:px-3.5 py-2.5 rounded-xl text-xs xl:text-[13px] font-semibold transition-colors min-h-[46px] inline-flex items-center gap-1.5 justify-center whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
+              className={`px-2.5 sm:px-3 xl:px-3.5 py-2.5 rounded-xl border text-xs xl:text-[13px] font-semibold transition-colors min-h-[46px] inline-flex items-center gap-1.5 justify-center whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
                 filter === 'pozemna'
-                  ? 'bg-amber-400 text-slate-950 font-bold'
-                  : 'bg-slate-950 text-slate-300 hover:bg-slate-800 hover:text-white'
+                  ? `${SERVICE_COLOR_STYLES.amber.tabActive} font-bold`
+                  : SERVICE_COLOR_STYLES.amber.tabInactive
               }`}
             >
-              <SunIcon className="w-3.5 h-3.5 shrink-0" />
+              <SunIcon className="w-3.5 h-3.5 text-amber-400 shrink-0" />
               <span>Pozemné konštrukcie</span>
             </button>
           </div>
@@ -142,31 +143,42 @@ export const ReferencesSection: React.FC = () => {
           key={filter}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-fade-in-panel"
         >
-          {filteredProjects.map((project) => (
-            <Link
-              key={project.image}
-              href="/realizacie"
-              className="bg-slate-950 rounded-2xl p-3.5 flex flex-col space-y-3 hover:bg-slate-950/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 transition-colors group"
-            >
-              <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-slate-900">
-                <SmartImage
-                  src={project.image}
-                  alt={project.alt}
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
+          {filteredProjects.map((project) => {
+            const isIndustrial = project.type === 'hala';
+            const styles = isIndustrial ? SERVICE_COLOR_STYLES.orange : SERVICE_COLOR_STYLES.amber;
+            const CategoryIcon =
+              project.type === 'hala'
+                ? BuildingOfficeIcon
+                : project.type === 'domacnost'
+                ? HomeIcon
+                : SunIcon;
+            return (
+              <Link
+                key={project.image}
+                href="/realizacie"
+                className={`bg-slate-950 border ${styles.cardBorder} rounded-2xl p-3.5 flex flex-col space-y-3 hover:bg-slate-950/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 transition-colors group`}
+              >
+                <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-slate-900">
+                  <SmartImage
+                    src={project.image}
+                    alt={project.alt}
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
 
-              <div className="flex items-center justify-between gap-2 px-1">
-                <h3 className="text-base font-bold text-white group-hover:text-amber-400 transition-colors">
-                  {project.category}
-                </h3>
-                <span className="text-xs font-semibold text-amber-400">
-                  Zobraziť →
-                </span>
-              </div>
-            </Link>
-          ))}
+                <div className="flex items-center justify-between gap-2 px-1">
+                  <h3 className={`text-base font-bold text-white ${styles.groupHoverText} transition-colors inline-flex items-center gap-2`}>
+                    <CategoryIcon className={`w-4 h-4 ${styles.icon} shrink-0`} />
+                    <span>{project.category}</span>
+                  </h3>
+                  <span className="text-xs font-semibold text-amber-400">
+                    Zobraziť →
+                  </span>
+                </div>
+              </Link>
+            );
+          })}
         </div>
 
         {/* Compact Before/After Comparison Showcase */}

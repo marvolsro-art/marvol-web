@@ -327,13 +327,13 @@ export const LeadForm: React.FC<LeadFormProps> = ({
               </span>
             )}
             {prefillData.hasBattery && (
-              <span className="inline-flex items-center gap-1 text-amber-300">
-                <BatteryIcon className="w-3.5 h-3.5 text-amber-400" /> Batéria
+              <span className="inline-flex items-center gap-1 text-emerald-300">
+                <BatteryIcon className="w-3.5 h-3.5 text-emerald-400" /> Batéria
               </span>
             )}
             {prefillData.hasEV && (
-              <span className="inline-flex items-center gap-1 text-emerald-300">
-                <CarIcon className="w-3.5 h-3.5 text-emerald-400" /> Wallbox
+              <span className="inline-flex items-center gap-1 text-teal-300">
+                <CarIcon className="w-3.5 h-3.5 text-teal-400" /> Wallbox
               </span>
             )}
             {prefillData.estimatedSavings && (
