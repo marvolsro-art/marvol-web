@@ -21,6 +21,24 @@ const PAGES_WITH_DOPYT_ANCHOR = new Set<string>([
 export const MobileStickyBar: React.FC = () => {
   const router = useRouter();
   const [cookieBannerOpen, setCookieBannerOpen] = useState<boolean>(false);
+  const isHomePage = router.pathname === '/';
+  // Na domovskej stránke sa lišta zobrazí až po odscrollovaní hero sekcie (žiadna duplicita CTA)
+  const [pastHero, setPastHero] = useState<boolean>(!isHomePage);
+
+  useEffect(() => {
+    if (!isHomePage) {
+      setPastHero(true);
+      return;
+    }
+    const onScroll = () => {
+      const hero = document.getElementById('fotovoltika');
+      const limit = hero ? hero.getBoundingClientRect().bottom : window.innerHeight * 0.9 - window.scrollY;
+      setPastHero(limit < 0);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [isHomePage]);
 
   useEffect(() => {
     const syncVisibility = (e?: Event) => {
@@ -50,7 +68,7 @@ export const MobileStickyBar: React.FC = () => {
     };
   }, []);
 
-  if (cookieBannerOpen) {
+  if (cookieBannerOpen || !pastHero) {
     return null;
   }
 

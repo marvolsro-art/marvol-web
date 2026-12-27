@@ -56,30 +56,31 @@ export const Hero: React.FC = () => {
   return (
     <section
       id="fotovoltika"
-      className="relative pt-32 pb-12 sm:pt-36 sm:pb-16 lg:pt-40 lg:pb-20 bg-slate-950 overflow-hidden text-white"
+      className="relative pt-28 pb-10 sm:pt-36 sm:pb-16 lg:pt-40 lg:pb-20 bg-slate-950 overflow-hidden text-white"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-12 items-center">
           {/* Left Column: Main Copy, Primary CTA & Single-Row Trust Line */}
-          <div className="lg:col-span-7 space-y-6 text-left">
+          <div className="contents lg:block lg:col-span-7 lg:space-y-6 text-left">
             {/* Eyebrow Pill #1 (1 of max 3 on homepage) */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 text-amber-400 text-sm font-semibold">
+            <div className="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 text-amber-400 text-sm font-semibold">
               <SunIcon className="w-4 h-4 text-amber-400 shrink-0" />
               <span>Fotovoltika, batérie BESS a elektroinštalácie po celom Slovensku</span>
             </div>
 
             {/* Main Headline (max 2 lines) */}
-            <h1 className="text-3xl sm:text-5xl xl:text-[54px] font-black tracking-tight leading-[1.08] text-white">
+            <h1 className="order-1 lg:order-none text-[1.75rem] sm:text-5xl xl:text-[54px] font-black tracking-tight leading-[1.08] text-white">
               Fotovoltické elektrárne pre domy aj firmy
             </h1>
 
             {/* Shortened Customer-Benefit-First Perex */}
-            <p className="text-base sm:text-lg text-slate-300 font-normal leading-relaxed max-w-xl">
-              Znížte účty za elektrinu vlastnou výrobou zo strechy a zálohou v batérii. Navrhneme, namontujeme vlastnými ľuďmi a pripojíme systém vrátane revízie OPOS aj pomoci s vybavením dotácie SIEA.
+            <p className="order-6 lg:order-none text-base sm:text-lg text-slate-300 font-normal leading-relaxed max-w-xl">
+              <span className="sm:hidden">Vlastná výroba zo strechy a záloha v batérii. Montáž vlastnými ľuďmi, revízia aj dotácia SIEA.</span>
+              <span className="hidden sm:inline">Znížte účty za elektrinu vlastnou výrobou zo strechy a zálohou v batérii. Navrhneme, namontujeme vlastnými ľuďmi a pripojíme systém vrátane revízie OPOS aj pomoci s vybavením dotácie SIEA.</span>
             </p>
 
             {/* Primary CTA (#1 of 4 homepage calculator/inquiry CTAs) + Realizácie link */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+            <div className="order-3 lg:order-none flex flex-col sm:flex-row items-stretch sm:items-center gap-1 sm:gap-3.5 pt-1">
               <a
                 href="#kalkulacka"
                 onClick={(e) => {
@@ -104,14 +105,14 @@ export const Hero: React.FC = () => {
 
               <Link
                 href="/realizacie"
-                className="px-7 py-3.5 sm:py-4 rounded-xl font-semibold text-slate-200 bg-slate-900 hover:bg-slate-800 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 transition-colors text-center flex items-center justify-center gap-2 min-h-[48px] tap-target-48"
+                className="px-2 sm:px-7 py-2 sm:py-4 sm:rounded-xl font-semibold text-amber-400 underline underline-offset-4 sm:no-underline sm:text-slate-200 sm:bg-slate-900 hover:text-amber-300 sm:hover:bg-slate-800 sm:hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 transition-colors text-center flex items-center justify-center gap-2 min-h-[48px] tap-target-48"
               >
                 <span>Naše realizácie</span>
               </Link>
             </div>
 
             {/* Single-Row Trust Strip under Buttons (replaces 3 boxed trust cards) */}
-            <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-sm text-slate-200">
+            <ul className="order-4 lg:order-none flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1.5 pt-1 text-xs sm:text-sm text-slate-200">
               <li className="inline-flex items-center gap-1.5">
                 <CurrencyEuroIcon className="w-4 h-4 text-amber-400 shrink-0" />
                 <span>Dotácia do 1 000 € / 1 150 €</span>
@@ -127,7 +128,7 @@ export const Hero: React.FC = () => {
             </ul>
 
             {/* Quick Subpage Navigation Links (farebný systém podľa služieb) */}
-            <div className="pt-1 flex flex-wrap items-center gap-2">
+            <div className="order-5 lg:order-none pt-1 flex flex-wrap items-center gap-2">
               <Link
                 href="/fotovoltika-pre-domacnosti"
                 className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-900 border border-amber-400/20 hover:border-amber-400/50 hover:bg-slate-800 text-slate-200 hover:text-amber-300 text-sm font-medium transition-colors min-h-[44px]"
@@ -163,7 +164,7 @@ export const Hero: React.FC = () => {
           </div>
 
           {/* Right Column: Real Installation Photograph directly visible on initial load */}
-          <div className="lg:col-span-5">
+          <div className="order-2 lg:order-none lg:col-span-5">
             <figure className="relative rounded-2xl overflow-hidden bg-slate-900">
               <div className="relative aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/4.2] w-full overflow-hidden bg-slate-900">
                 <div
@@ -171,8 +172,8 @@ export const Hero: React.FC = () => {
                   className="absolute inset-0 will-change-transform motion-reduce:transform-none"
                 >
                   <SmartImage
-                    src="/realizacie/hero-hala-zapad-slnka.jpg"
-                    alt="Fotovoltické panely na plochej streche priemyselnej haly pri západe slnka"
+                    src="/realizacie/realizacia-dom-zapad-slnka.jpg"
+                    alt="Rodinný dom s fotovoltickými panelmi na škridlovej streche v svetle zapadajúceho slnka"
                     sizes="(max-width: 1024px) 100vw, 44vw"
                     priority={true}
                     className="object-cover object-center"
@@ -192,9 +193,9 @@ export const Hero: React.FC = () => {
                 </div>
               </div>
 
-              <figcaption className="p-4 sm:p-5 bg-slate-900 flex items-center justify-between gap-4 text-xs sm:text-sm">
+              <figcaption className="hidden sm:flex p-4 sm:p-5 bg-slate-900 flex items-center justify-between gap-4 text-xs sm:text-sm">
                 <div>
-                  <span className="block font-bold text-white">Priemyselná hala – plochá strecha</span>
+                  <span className="block font-bold text-white">Rodinný dom – škridlová strecha</span>
                   <span className="text-xs text-slate-400">Reálna inštalácia spoločnosti Marvol</span>
                 </div>
                 <Link
