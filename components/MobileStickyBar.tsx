@@ -1,38 +1,102 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { COMPANY_DETAILS } from '@/constants/company';
+import { readValidCookieConsent } from '@/lib/gtag';
+import { scrollToHashElement } from '@/lib/scroll';
+
+const PAGES_WITH_DOPYT_ANCHOR = new Set<string>([
+  '/kontakt',
+  '/fotovoltika-pre-domacnosti',
+  '/fotovoltika-pre-firmy',
+  '/bateriove-uloziska-bess',
+  '/elektroinstalacie-revizie',
+  '/sluzby/navrh-projektu',
+  '/sluzby/instalacia-montaz',
+  '/sluzby/konzultacie-poradenstvo',
+  '/sluzby/protipoziarna-ochrana-bezpecne-napatie',
+  '/sluzby/revizie-dotacie',
+]);
 
 export const MobileStickyBar: React.FC = () => {
   const router = useRouter();
+  const [cookieBannerOpen, setCookieBannerOpen] = useState<boolean>(false);
+  const isHomePage = router.pathname === '/';
+  // Na domovskej stránke sa lišta zobrazí až po odscrollovaní hero sekcie (žiadna duplicita CTA)
+  const [pastHero, setPastHero] = useState<boolean>(!isHomePage);
 
-  // If on minimalist test-2 page, it already renders its own custom configurator bar
-  if (router.pathname === '/test-2') {
+  useEffect(() => {
+    if (!isHomePage) {
+      setPastHero(true);
+      return;
+    }
+    const onScroll = () => {
+      const hero = document.getElementById('fotovoltika');
+      const limit = hero ? hero.getBoundingClientRect().bottom : window.innerHeight * 0.9 - window.scrollY;
+      setPastHero(limit < 0);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [isHomePage]);
+
+  useEffect(() => {
+    const syncVisibility = (e?: Event) => {
+      if (e && 'detail' in e) {
+        const detail = (e as CustomEvent<{ open?: boolean }>).detail;
+        if (typeof detail?.open === 'boolean') {
+          setCookieBannerOpen(detail.open);
+          return;
+        }
+      }
+      if (document.documentElement.dataset.cookieBannerOpen === 'true') {
+        setCookieBannerOpen(true);
+        return;
+      }
+      if (document.documentElement.dataset.cookieBannerOpen === 'false') {
+        setCookieBannerOpen(false);
+        return;
+      }
+      // Initial mount before CookieConsent effect completes
+      setCookieBannerOpen(readValidCookieConsent() === null);
+    };
+
+    syncVisibility();
+    window.addEventListener('marvolCookieBannerVisibility', syncVisibility);
+    return () => {
+      window.removeEventListener('marvolCookieBannerVisibility', syncVisibility);
+    };
+  }, []);
+
+  if (cookieBannerOpen || !pastHero) {
     return null;
   }
 
-  // Determine the primary CTA button label and target based on active page
-  let ctaHref = '#dopyt';
-  let ctaLabel = 'Získať návrh';
+  // Determine the primary CTA button label and target based on active page (never link to a missing anchor)
+  const isHome = router.pathname === '/';
+  const hasDopytAnchor = PAGES_WITH_DOPYT_ANCHOR.has(router.pathname);
 
-  if (router.pathname === '/') {
+  let ctaHref = '/#kalkulacka';
+  let ctaLabel = 'Kalkulačka úspory';
+
+  if (isHome) {
     ctaHref = '#kalkulacka';
     ctaLabel = 'Kalkulačka úspory';
-  } else if (router.pathname === '/eshop') {
-    ctaHref = '#katalog';
-    ctaLabel = 'Katalóg dielov';
   } else if (router.pathname === '/kontakt') {
     ctaHref = '#dopyt';
     ctaLabel = 'Odoslať dopyt';
+  } else if (hasDopytAnchor) {
+    ctaHref = '#dopyt';
+    ctaLabel = 'Získať návrh';
   }
 
   const handleCtaClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (ctaHref.startsWith('#')) {
       const id = ctaHref.slice(1);
-      const element = document.getElementById(id);
-      if (element) {
+      const scrolled = scrollToHashElement(id, 'smooth');
+      if (scrolled) {
         e.preventDefault();
-        element.scrollIntoView({ behavior: 'smooth' });
+        window.history.replaceState(null, '', `#${id}`);
       }
     }
   };
@@ -54,6 +118,7 @@ export const MobileStickyBar: React.FC = () => {
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
+          aria-hidden="true"
         >
           <path
             strokeLinecap="round"
@@ -66,13 +131,22 @@ export const MobileStickyBar: React.FC = () => {
       </a>
 
       {/* 2. Action / Calculator / Inquiry Button */}
-      <Link
-        href={ctaHref}
-        onClick={handleCtaClick}
-        className="flex-[1.3] py-3 px-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 active:scale-95 transition-transform min-h-[48px] text-center"
-      >
-        <span className="truncate">{ctaLabel}</span>
-      </Link>
+      {ctaHref.startsWith('#') ? (
+        <a
+          href={ctaHref}
+          onClick={handleCtaClick}
+          className="flex-[1.3] py-3 px-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 active:scale-95 transition-transform min-h-[48px] text-center"
+        >
+          <span className="truncate">{ctaLabel}</span>
+        </a>
+      ) : (
+        <Link
+          href={ctaHref}
+          className="flex-[1.3] py-3 px-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 active:scale-95 transition-transform min-h-[48px] text-center"
+        >
+          <span className="truncate">{ctaLabel}</span>
+        </Link>
+      )}
     </aside>
   );
 };

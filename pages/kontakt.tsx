@@ -3,8 +3,10 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { Layout } from '@/components/Layout';
 import { LeadForm } from '@/components/LeadForm';
-import { COMPANY_DETAILS } from '@/constants/company';
+import { SmartImage } from '@/components/SmartImage';
+import { COMPANY_DETAILS, SITE_URL } from '@/constants/company';
 import { SunIcon, BoltIcon, ShieldIcon, FileTextIcon, CheckIcon, PhoneIcon, MailIcon, MapPinIcon, BuildingOfficeIcon } from '@/components/icons';
+import { highlightZelenaDomacnostiam } from '@/lib/highlightSubsidy';
 
 export default function KontaktPage() {
   const router = useRouter();
@@ -18,15 +20,15 @@ export default function KontaktPage() {
   const faqs = [
     {
       q: 'Je technická obhliadka nehnuteľnosti a vypracovanie cenovej ponuky skutočne zadarmo?',
-      a: 'Áno, 100% zadarmo a bez akýchkoľvek skrytých poplatkov či záväzkov. Náš certifikovaný technik príde priamo k vám, zameria strechu a navrhne optimálne riešenie pre vašu spotrebu po celom území Slovenska. Neúčtujeme si žiadne cestovné náklady na obhliadku ani poplatok za projektovú štúdiu.',
+      a: 'Áno, obhliadka aj vypracovanie cenovej ponuky sú bezplatné a nezáväzné. Náš technik zameria strechu a navrhne vhodné riešenie pre vašu spotrebu po celom území Slovenska bez poplatkov za obhliadku.',
     },
     {
       q: 'Ako rýchlo od odoslania kontaktného formulára dostanem odpoveď a kalkuláciu?',
-      a: 'Váš dopyt spracovávame prioritne najneskôr do 24 hodín (počas pracovných dní spravidla do 2 hodín). Špecialista vás bude telefonicky kontaktovať, preberie vaše energetické potreby a dohodne termín osobnej obhliadky alebo zašle orientačný technický návrh s kalkuláciou úspor.',
+      a: 'Váš dopyt spracujeme najneskôr do 48 hodín. Špecialista vás bude telefonicky kontaktovať, preberie vaše požiadavky a dohodne termín obhliadky alebo zašle orientačný technický návrh.',
     },
     {
-      q: 'Pomôžete nám s vybavením štátnej dotácie SIEA na kľúč?',
-      a: 'Celú administratívu dotácie (Zelená domácnostiam do 1 150 € pri fotovoltike, resp. Zelená solidarita do 90 % a Zelená podnikom pre firmy do 50 %) vyriešime za vás na kľúč. Sme registrovaný oprávnený zhotoviteľ SIEA – dotáciu vám odpočítame priamo z realizačnej faktúry za dielo.',
+      q: 'Pomôžete nám s vybavením štátnej dotácie SIEA?',
+      a: 'Pomôžeme vám s vybavením dotácie Zelená domácnostiam (do 1 000 €, so zvýhodnením do 1 150 € pri fotovoltike, resp. Zelená solidarita do 90 % a Zelená podnikom pre firmy do 50 %). Marvol pripraví podklady k žiadosti, technickú dokumentáciu a revíznu správu; registráciu, rezerváciu prostriedkov aj úplnú žiadosť podáva domácnosť v systéme SIEA a príspevok SIEA vypláca priamo na jej účet.',
     },
   ];
 
@@ -39,56 +41,26 @@ export default function KontaktPage() {
           '@type': 'ListItem',
           position: 1,
           name: 'Domov',
-          item: 'https://marvol.sk',
+          item: SITE_URL,
         },
         {
           '@type': 'ListItem',
           position: 2,
           name: 'Kontakt',
-          item: 'https://marvol.sk/kontakt',
+          item: `${SITE_URL}/kontakt`,
         },
       ],
     },
     {
       '@context': 'https://schema.org',
       '@type': 'ContactPage',
-      '@id': 'https://marvol.sk/kontakt#webpage',
-      url: 'https://marvol.sk/kontakt',
-      name: 'Kontakt a bezplatná konzultácia | Marvol s.r.o. Vrútky',
+      '@id': `${SITE_URL}/kontakt#webpage`,
+      url: `${SITE_URL}/kontakt`,
+      name: 'Kontakt a bezplatná konzultácia | Marvol s. r. o. Vrútky',
       description:
-        `Kontaktujte špecialistov na fotovoltiku Marvol s.r.o. Obhliadky po celom Slovensku zdarma. Telefón: ${COMPANY_DETAILS.contact.phone}, e-mail: ${COMPANY_DETAILS.contact.email}. Sídlo: Vrútky.`,
+        `Kontaktujte Marvol s. r. o. pre fotovoltiku a revízie. Bezplatná obhliadka po celej SR. Tel.: ${COMPANY_DETAILS.contact.phone}, e-mail: ${COMPANY_DETAILS.contact.email}, Vrútky.`,
       mainEntity: {
-        '@type': 'LocalBusiness',
-        '@id': 'https://marvol.sk/#organization',
-        name: COMPANY_DETAILS.legalName,
-        alternateName: COMPANY_DETAILS.shortName,
-        telephone: COMPANY_DETAILS.contact.phoneClean,
-        email: COMPANY_DETAILS.contact.email,
-        url: 'https://marvol.sk',
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: COMPANY_DETAILS.seat.street,
-          addressLocality: COMPANY_DETAILS.seat.city,
-          postalCode: COMPANY_DETAILS.seat.zip,
-          addressCountry: COMPANY_DETAILS.seat.countryCode,
-        },
-        geo: {
-          '@type': 'GeoCoordinates',
-          latitude: 49.0967,
-          longitude: 18.9242,
-        },
-        openingHoursSpecification: [
-          {
-            '@type': 'OpeningHoursSpecification',
-            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-            opens: '08:00',
-            closes: '18:00',
-          },
-        ],
-        areaServed: {
-          '@type': 'Country',
-          name: 'Slovakia',
-        },
+        '@id': `${SITE_URL}/#organization`,
       },
     },
     {
@@ -109,22 +81,22 @@ export default function KontaktPage() {
 
   return (
     <Layout
-      title="Kontakt a bezplatná konzultácia | Marvol s.r.o. Vrútky"
-      description={`Kontaktujte špecialistov na fotovoltiku Marvol s.r.o. Obhliadky po celom Slovensku zdarma. Telefón: ${COMPANY_DETAILS.contact.phone}, e-mail: ${COMPANY_DETAILS.contact.email}. Sídlo: Vrútky.`}
+      title="Kontakt a bezplatná konzultácia | Marvol s. r. o. Vrútky"
+      description={`Kontaktujte Marvol s. r. o. pre fotovoltiku a revízie. Bezplatná obhliadka po celej SR. Tel.: ${COMPANY_DETAILS.contact.phone}, e-mail: ${COMPANY_DETAILS.contact.email}, Vrútky.`}
       canonicalPath="/kontakt"
       schema={jsonLdSchema}
       isSubpage={true}
     >
       {/* Breadcrumb Navigation */}
-      <nav aria-label="Breadcrumb" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2">
-        <ol className="flex items-center space-x-2 text-xs text-slate-400">
+      <nav aria-label="Breadcrumb" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-1">
+        <ol className="flex items-center space-x-2 text-xs text-slate-300">
           {breadcrumbs.map((item, index) => (
             <li key={item.href} className="flex items-center space-x-2">
-              {index > 0 && <span className="text-slate-600">/</span>}
+              {index > 0 && <span aria-hidden="true" className="text-slate-400">/</span>}
               {index === breadcrumbs.length - 1 ? (
-                <span className="text-amber-400 font-semibold">{item.name}</span>
+                <span aria-current="page" className="text-slate-200 font-semibold">{item.name}</span>
               ) : (
-                <Link href={item.href} className="hover:text-white transition-colors">
+                <Link href={item.href} className="inline-flex items-center min-h-[44px] py-1 hover:text-white transition-colors">
                   {item.name}
                 </Link>
               )}
@@ -138,13 +110,13 @@ export default function KontaktPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             {/* Nationwide Coverage Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold font-semibold mb-6">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-semibold mb-6">
+              <MapPinIcon className="w-3.5 h-3.5 text-amber-400 shrink-0" />
               <span>Pôsobnosť po celom Slovensku • Bezplatná osobná obhliadka</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1.15] mb-6">
-              Kontaktujte nás &amp; <span className="text-amber-400">Získajte návrh zdarma</span>
+              Kontaktujte nás &amp; Získajte návrh zdarma
             </h1>
 
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed mb-8">
@@ -156,53 +128,57 @@ export default function KontaktPage() {
             {/* Quick Trust Highlights */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
               <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-3 text-center">
-                <span className="text-amber-400 font-bold block text-sm sm:text-base">do 24 hodín</span>
-                <span className="text-slate-400 text-xs">Odpoveď a kalkulácia</span>
+                <span className="text-white font-bold block text-sm sm:text-base">do 48 hodín</span>
+                <span className="text-slate-300 text-xs">Odpoveď a kalkulácia</span>
               </div>
               <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-3 text-center">
-                <span className="text-emerald-400 font-bold block text-sm sm:text-base">0 €</span>
-                <span className="text-slate-400 text-xs">Obhliadka po celej SR</span>
+                <span className="text-white font-bold block text-sm sm:text-base">0 €</span>
+                <span className="text-slate-300 text-xs">Obhliadka po celej SR</span>
               </div>
               <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-3 text-center">
-                <span className="text-sky-400 font-bold block text-sm sm:text-base">SIEA Dotácia</span>
-                <span className="text-slate-400 text-xs">Vybavenie na kľúč</span>
+                <span className="text-white font-bold block text-sm sm:text-base">SIEA Dotácia</span>
+                <span className="text-slate-300 text-xs">Vybavenie bez chýb</span>
               </div>
               <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-3 text-center">
-                <span className="text-emerald-400 font-bold block text-sm sm:text-base">100% Záruka</span>
-                <span className="text-slate-400 text-xs">Oprávnený zhotoviteľ</span>
+                <span className="text-white font-bold block text-sm sm:text-base">Na kľúč</span>
+                <span className="text-slate-300 text-xs">Fotovoltika, BESS a elektroinštalácie</span>
               </div>
             </div>
+          </div>
 
-            {/* Office & Showroom Visual Banner */}
-            <div className="mt-10 rounded-3xl overflow-hidden border border-slate-800 bg-slate-900/60  relative group">
-              <div className="relative aspect-[21/9] sm:aspect-[24/9] min-h-[220px] overflow-hidden">
-                <img
-                  src="/images/kontakt/hero.jpg"
-                  alt="Zákaznícke centrum a showroom technológií Marvol"
-                  className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
-                  loading="eager"
-                />
-                <div className="absolute inset-0 bg-slate-950/40" />
-                
-                <div className="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-slate-950/85 backdrop-blur-md border border-amber-500/40 text-amber-400 font-semibold text-xs flex items-center gap-1.5 ">
-                  <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-                  <span>Zákaznícke centrum a showroom</span>
+          {/* Real Technical Installations Visual Banner — full width of max-w-7xl container */}
+          <div
+            data-ui="kontakt-hero-banner"
+            className="mt-10 w-full rounded-3xl overflow-hidden border border-slate-800 bg-slate-900/60 relative group"
+          >
+            <div className="relative aspect-[21/9] sm:aspect-[24/9] min-h-[220px] overflow-hidden">
+              <SmartImage
+                src="/realizacie/detail-striedace-rozvadzace.jpg"
+                alt="Nainštalované striedače a rozvádzače z technickej realizácie spoločnosti Marvol"
+                sizes="(max-width: 1280px) 100vw, 1216px"
+                priority={true}
+                className="object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
+              />
+              <div className="absolute inset-0 bg-slate-950/50 z-10 pointer-events-none" />
+
+              <div className="absolute top-4 left-4 z-10 px-3.5 py-1.5 rounded-full bg-slate-950/85 backdrop-blur-md border border-amber-500/40 text-amber-400 font-semibold text-xs flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" aria-hidden="true" />
+                <span>Technické zázemie &amp; realizácie Marvol</span>
+              </div>
+
+              <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div className="space-y-1">
+                  <h2 className="text-lg sm:text-xl font-black text-white">
+                    Odborná konzultácia a bezplatná obhliadka u vás
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-200 max-w-xl">
+                    Prekonzultujte technické parametre vášho projektu s našimi technikmi a dohodnite si obhliadku priamo na mieste realizácie.
+                  </p>
                 </div>
-
-                <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                  <div className="space-y-1">
-                    <h3 className="text-lg sm:text-xl font-black text-white">
-                      Radi vás privítame na osobnej konzultácii
-                    </h3>
-                    <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
-                      Prekonzultujte technické parametre vášho projektu, pozrite si ukážky technológií a dohodnite bezplatnú obhliadku.
-                    </p>
-                  </div>
-                  <div className="shrink-0 flex items-center gap-2">
-                    <span className="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-black text-xs ">
-                      {COMPANY_DETAILS.seat.city}
-                    </span>
-                  </div>
+                <div className="shrink-0 flex items-center gap-2">
+                  <span className="px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-black text-xs">
+                    {COMPANY_DETAILS.seat.city}
+                  </span>
                 </div>
               </div>
             </div>
@@ -213,7 +189,7 @@ export default function KontaktPage() {
       {/* Main 2-Column Responsive Layout */}
       <section className="pb-16 lg:pb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             
             {/* Column 1: Direct Channels, Statutory Info & Interactive Map (5 cols) */}
             <div className="lg:col-span-5 space-y-6">
@@ -238,7 +214,7 @@ export default function KontaktPage() {
                     </div>
                     <a
                       href={`tel:${COMPANY_DETAILS.contact.phoneClean}`}
-                      className="text-lg sm:text-xl font-black text-white hover:text-amber-400 transition-colors inline-flex items-center min-h-[48px] py-2 gap-2"
+                      className="text-lg sm:text-xl font-black text-white hover:text-amber-400 transition-colors inline-flex items-center min-h-[48px] py-2 gap-2 whitespace-nowrap"
                     >
                       <span className="text-amber-400"><PhoneIcon className="w-4 h-4 text-amber-400 inline" /></span>
                       <span>{COMPANY_DETAILS.contact.phone}</span>
@@ -351,13 +327,13 @@ export default function KontaktPage() {
                   <div className="flex justify-between py-1.5 ">
                     <span className="text-slate-400">Registrácia:</span>
                     <span className="text-right text-[11px] max-w-[220px]">
-                      Mestský súd Žilina (pôvodne Okresný súd Žilina), oddiel: Sro, vložka č. 74765/L
+                      {COMPANY_DETAILS.registry.court}, oddiel: {COMPANY_DETAILS.registry.section}, vložka č. {COMPANY_DETAILS.registry.insertNumber}
                     </span>
                   </div>
                   <div className="flex justify-between py-1.5">
-                    <span className="text-slate-400">Dotačný štatút:</span>
+                    <span className="text-slate-400">Zameranie:</span>
                     <span className="text-right font-semibold text-emerald-400">
-                      SIEA oprávnený zhotoviteľ
+                      Fotovoltika, BESS a elektroinštalácie
                     </span>
                   </div>
                 </div>
@@ -386,18 +362,18 @@ export default function KontaktPage() {
                   height="320"
                   className="rounded-2xl border border-slate-800 "
                   loading="lazy"
-                  title="Sídlo spoločnosti Marvol s.r.o."
+                  title="Sídlo spoločnosti Marvol s. r. o."
                 />
               </div>
 
               {/* Nationwide coverage card */}
               <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 text-xs text-slate-300 space-y-2">
                 <div className="flex items-center gap-2 text-white font-bold text-sm">
-                  <span className="text-amber-400"></span>
+                  <MapPinIcon className="w-4 h-4 text-amber-400 shrink-0" />
                   <span>Celoslovenská montážna sieť</span>
                 </div>
                 <p className="leading-relaxed text-slate-400">
-                  Naše sídlo a technologické zázemie sa nachádza vo Vrútkach, no inštalačné tímy Marvol s.r.o.
+                  Naše sídlo a technologické zázemie sa nachádza vo Vrútkach, no inštalačné tímy Marvol s. r. o.
                   realizujú montáže, revízie a bezplatné obhliadky vo všetkých krajoch SR:
                 </p>
                 <div className="grid grid-cols-2 gap-1.5 text-[11px] text-slate-300 pt-1">
@@ -417,40 +393,40 @@ export default function KontaktPage() {
 
             </div>
 
-            {/* Column 2: LeadForm Integration (7 cols) */}
-            <div id="dopyt" className="lg:col-span-7 space-y-6 scroll-mt-24">
-              <div className="sticky top-28">
+            {/* Column 2: LeadForm Integration (7 cols — stretches to grid row height so inner sticky stays pinned below fixed header) */}
+            <div id="dopyt" className="lg:col-span-7 scroll-mt-36">
+              <div data-ui="kontakt-sticky-form" className="lg:sticky lg:top-[calc(var(--header-height,112px)+1.25rem)] space-y-6">
                 <LeadForm
                   initialService={queryService}
                   source="page_kontakt"
                   showLocationField={true}
                   title="Formulár nezáväzného dopytu & obhliadky"
-                  subtitle="Vyplňte kontaktné údaje a lokalitu realizácie. Technik vás bude kontaktovať do 24 hodín s bezplatnou ponukou."
+                  subtitle="Vyplňte kontaktné údaje a lokalitu realizácie. Technik vás bude kontaktovať do 48 hodín s bezplatnou ponukou."
                 />
 
                 {/* Trust guarantee banner below form */}
-                <div className="mt-6 bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 space-y-3">
-                  <div className="text-xs font-bold font-semibold text-slate-300 flex items-center gap-2">
+                <div className="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 space-y-3">
+                  <div className="text-xs font-bold text-slate-300 flex items-center gap-2">
                     <span className="text-amber-400"><ShieldIcon className="w-4 h-4 text-amber-400 inline" /></span>
                     <span>Čo garantujeme pri každom dopyte:</span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                     <div className="p-3 bg-slate-950/60 border border-slate-800 rounded-xl">
                       <span className="text-amber-400 font-bold block mb-1">1. Bezplatná štúdia</span>
-                      <p className="text-slate-400 text-[11px]">
+                      <p className="text-slate-300 text-[11px]">
                         Presný prepočet ročnej výroby energie a návratnosti investície.
                       </p>
                     </div>
                     <div className="p-3 bg-slate-950/60 border border-slate-800 rounded-xl">
-                      <span className="text-emerald-400 font-bold block mb-1">2. Garancia dotácie</span>
-                      <p className="text-slate-400 text-[11px]">
-                        Kompletná administratíva SIEA a zmluvná garancia vybavenia dotácie.
+                      <span className="text-emerald-400 font-bold block mb-1">2. Pomoc s vybavením dotácie bez chýb</span>
+                      <p className="text-slate-300 text-[11px]">
+                        Skontrolujeme oprávnenosť zariadenia, technickú dokumentáciu a revíziu, aby žiadosť spĺňala podmienky SIEA. O schválení a poradí rezervácie rozhoduje SIEA.
                       </p>
                     </div>
                     <div className="p-3 bg-slate-950/60 border border-slate-800 rounded-xl">
-                      <span className="text-sky-400 font-bold block mb-1">3. Žiadny nátlak</span>
-                      <p className="text-slate-400 text-[11px]">
-                        Návrh a konzultácia sú 100% nezáväzné. Rozhodnutie je plne na vás.
+                      <span className="text-emerald-400 font-bold block mb-1">3. Žiadny nátlak</span>
+                      <p className="text-slate-300 text-[11px]">
+                        Návrh a konzultácia sú 100 % nezáväzné. Rozhodnutie je plne na vás.
                       </p>
                     </div>
                   </div>
@@ -487,13 +463,15 @@ export default function KontaktPage() {
                 >
                   <button
                     type="button"
+                    id={`kontakt-faq-btn-${idx}`}
+                    aria-controls={`kontakt-faq-panel-${idx}`}
                     onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                    className="w-full min-h-[48px] p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-bold text-white hover:text-amber-400 transition-colors focus:outline-none cursor-pointer"
+                    className="w-full min-h-[48px] p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-bold text-white hover:text-amber-400 transition-colors cursor-pointer"
                     aria-expanded={isOpen}
                   >
                     <span className="text-base sm:text-lg flex items-center gap-3">
                       <span className="text-amber-400 text-sm">{idx + 1}.</span>
-                      <span>{faq.q}</span>
+                      <span>{highlightZelenaDomacnostiam(faq.q)}</span>
                     </span>
                     <span
                       className={`w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0 text-slate-300 transition-transform duration-200 ${
@@ -504,11 +482,15 @@ export default function KontaktPage() {
                     </span>
                   </button>
 
-                  {isOpen && (
-                    <div className="px-5 pb-6 sm:px-6 sm:pb-6 text-sm text-slate-300 leading-relaxed  pt-4">
-                      {faq.a}
-                    </div>
-                  )}
+                  <div
+                    id={`kontakt-faq-panel-${idx}`}
+                    role="region"
+                    aria-labelledby={`kontakt-faq-btn-${idx}`}
+                    hidden={!isOpen}
+                    className={`${isOpen ? 'block' : 'hidden'} px-5 pb-6 sm:px-6 sm:pb-6 text-sm text-slate-300 leading-relaxed pt-4`}
+                  >
+                    {highlightZelenaDomacnostiam(faq.a)}
+                  </div>
                 </div>
               );
             })}
@@ -525,7 +507,7 @@ export default function KontaktPage() {
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <a
                 href={`tel:${COMPANY_DETAILS.contact.phoneClean}`}
-                className="inline-flex items-center justify-center min-h-[48px] px-6 py-3.5 rounded-xl bg-amber-400 text-slate-950 font-bold text-sm hover:bg-amber-300 transition-colors gap-2 cursor-pointer"
+                className="inline-flex items-center justify-center min-h-[48px] px-6 py-3.5 rounded-xl bg-amber-400 text-slate-950 font-bold text-sm hover:bg-amber-300 transition-colors gap-2 cursor-pointer whitespace-nowrap"
               >
                 <span><PhoneIcon className="w-4 h-4 text-slate-950 inline" /></span>
                 <span>{COMPANY_DETAILS.contact.phone}</span>
@@ -534,9 +516,9 @@ export default function KontaktPage() {
                 href={COMPANY_DETAILS.contact.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center min-h-[48px] px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-colors gap-2 cursor-pointer"
+                className="inline-flex items-center justify-center min-h-[48px] px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-bold text-sm transition-colors gap-2 cursor-pointer whitespace-nowrap"
               >
-                <span><PhoneIcon className="w-4 h-4 text-white inline" /></span>
+                <span><PhoneIcon className="w-4 h-4 text-emerald-400 inline" /></span>
                 <span>WhatsApp</span>
               </a>
             </div>

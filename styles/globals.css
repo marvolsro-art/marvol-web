@@ -4,8 +4,8 @@
   --background: #020617; /* Slate-950 dark surface baseline */
   --foreground: #f8fafc; /* Slate-50 high contrast text */
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-  --primary: #0284c7;
-  --primary-hover: #0369a1;
+  --primary: #f59e0b;
+  --primary-hover: #d97706;
   --solar-amber: #f59e0b;
   --solar-amber-dark: #d97706;
   --eco-green: #10b981;
@@ -17,13 +17,13 @@
   --color-solar-amber-dark: #d97706;
   --color-eco-green: #10b981;
   --color-eco-green-dark: #059669;
-  --color-primary: #0284c7;
-  --color-primary-hover: #0369a1;
+  --color-primary: #f59e0b;
+  --color-primary-hover: #d97706;
 }
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100vw;
 }
 
@@ -31,8 +31,22 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100vw;
+}
+
+/* Shimmer animation for branded image loading skeletons */
+@keyframes marvol-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-marvol-shimmer {
+  animation: marvol-shimmer 1.6s ease-in-out infinite;
 }
 
 /* Mobile input iOS Safari auto-zoom prevention: enforces >= 16px font-size on mobile viewports */
@@ -47,6 +61,39 @@ body {
   textarea {
     font-size: 16px !important;
   }
+}
+
+/* Ensure anchor jumps always clear the fixed header */
+[id] {
+  scroll-margin-top: calc(var(--header-height, 124px) + 1rem);
+}
+
+/* Hide mobile sticky bar whenever the cookie consent banner is open */
+[data-cookie-banner-open="true"] [data-ui="mobile-sticky-bar"] {
+  display: none !important;
+}
+
+/* WCAG AA accessible placeholder contrast (>= 7.5:1 on slate-950, >= 6.6:1 on slate-900) */
+input::placeholder,
+textarea::placeholder {
+  color: #94a3b8;
+  opacity: 1;
+}
+
+/* Global visible keyboard focus indicator (WCAG 2.4.7 & 2.4.11) */
+a:focus-visible,
+button:focus-visible,
+input:not(.marvol-range):focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[role="button"]:focus-visible,
+[role="tab"]:focus-visible,
+[role="switch"]:focus-visible,
+[role="menuitem"]:focus-visible,
+[tabindex]:not([tabindex="-1"]):not([role="slider"]):focus-visible {
+  outline: 2px solid #fbbf24 !important;
+  outline-offset: 2px;
 }
 
 /* Touch manipulation: removes 300ms tap delay on mobile devices */
@@ -68,7 +115,7 @@ textarea,
 /* Subtle background grid pattern for hero and visual sections (unboxed surfaces) */
 .bg-hero-pattern {
   background-color: #020617;
-  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='10' cy='10' r='1' fill='rgba(245,158,11,0.08)'/%3E%3Ccircle cx='30' cy='30' r='1' fill='rgba(2,132,199,0.08)'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='10' cy='10' r='1' fill='rgba(245,158,11,0.08)'/%3E%3Ccircle cx='30' cy='30' r='1' fill='rgba(16,185,129,0.08)'/%3E%3C/svg%3E");
   background-size: 40px 40px;
 }
 
@@ -84,7 +131,41 @@ textarea,
   border-radius: 5px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #0284c7;
+  background: #f59e0b;
+}
+
+/* Smooth tab & filter panel transition (prefers-reduced-motion safe) */
+@keyframes fade-in-panel {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-fade-in-panel {
+  animation: fade-in-panel 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-panel,
+  .animate-marvol-shimmer {
+    animation: none !important;
+    transform: none !important;
+  }
+  .animate-marquee,
+  .animate-marquee-reverse {
+    animation: none !important;
+    transform: none !important;
+    width: 100% !important;
+    display: block !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 /* Continuous logo marquee ticker (GPU accelerated with translate3d) */
@@ -134,4 +215,166 @@ textarea,
 .content-auto {
   content-visibility: auto;
   contain-intrinsic-size: 1px 800px;
+}
+
+/* Cross-browser range slider styling (WebKit/Blink + Firefox) */
+@layer components {
+  .marvol-range {
+    --range-progress: 0%;
+    --range-track-height: 0.5rem;
+    --range-thumb-size: 1.5rem;
+    --range-track-bg: #334155;
+    --range-track-ring: rgba(148, 163, 184, 0.38);
+    --range-fill-start: #f59e0b;
+    --range-fill-end: #fbbf24;
+    --range-thumb-bg: #fbbf24;
+    --range-thumb-hover: #fcd34d;
+    --range-thumb-border: #f8fafc;
+    --range-thumb-core: #020617;
+
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    height: 2.75rem;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  @media (pointer: coarse) {
+    .marvol-range {
+      --range-thumb-size: 1.75rem;
+      height: 3rem;
+    }
+  }
+
+  .marvol-range:focus {
+    outline: none;
+  }
+
+  .marvol-range::-moz-focus-outer {
+    border: 0;
+  }
+
+  /* WebKit / Blink Track */
+  .marvol-range::-webkit-slider-runnable-track {
+    width: 100%;
+    height: var(--range-track-height);
+    border-radius: 9999px;
+    background: linear-gradient(
+      to right,
+      var(--range-fill-start) 0%,
+      var(--range-fill-end) var(--range-progress),
+      var(--range-track-bg) var(--range-progress),
+      var(--range-track-bg) 100%
+    );
+    box-shadow:
+      inset 0 1px 2px rgba(2, 6, 23, 0.45),
+      inset 0 0 0 1px var(--range-track-ring);
+  }
+
+  /* WebKit / Blink Thumb */
+  .marvol-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    box-sizing: border-box;
+    width: var(--range-thumb-size);
+    height: var(--range-thumb-size);
+    margin-top: calc((var(--range-track-height) - var(--range-thumb-size)) / 2);
+    border-radius: 9999px;
+    background: var(--range-thumb-bg);
+    border: 2.5px solid var(--range-thumb-border);
+    box-shadow:
+      0 0 0 1px rgba(2, 6, 23, 0.55),
+      0 3px 10px rgba(2, 6, 23, 0.5),
+      0 0 12px rgba(245, 158, 11, 0.28);
+    cursor: grab;
+    transition: transform 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .marvol-range:hover::-webkit-slider-thumb {
+    background: var(--range-thumb-hover);
+    transform: scale(1.08);
+  }
+
+  .marvol-range:active::-webkit-slider-thumb {
+    cursor: grabbing;
+    transform: scale(1.04);
+  }
+
+  .marvol-range:focus-visible::-webkit-slider-thumb {
+    box-shadow:
+      0 0 0 3px var(--range-thumb-core),
+      0 0 0 6px var(--range-thumb-bg),
+      0 4px 12px rgba(2, 6, 23, 0.6);
+  }
+
+  /* Firefox Track */
+  .marvol-range::-moz-range-track {
+    width: 100%;
+    height: var(--range-track-height);
+    border: 0;
+    border-radius: 9999px;
+    background: linear-gradient(
+      to right,
+      var(--range-fill-start) 0%,
+      var(--range-fill-end) var(--range-progress),
+      var(--range-track-bg) var(--range-progress),
+      var(--range-track-bg) 100%
+    );
+    box-shadow:
+      inset 0 1px 2px rgba(2, 6, 23, 0.45),
+      inset 0 0 0 1px var(--range-track-ring);
+  }
+
+  /* Firefox Filled Progress */
+  .marvol-range::-moz-range-progress {
+    height: var(--range-track-height);
+    border-radius: 9999px;
+    background: linear-gradient(
+      90deg,
+      var(--range-fill-start) 0%,
+      var(--range-fill-end) 100%
+    );
+  }
+
+  /* Firefox Thumb */
+  .marvol-range::-moz-range-thumb {
+    box-sizing: border-box;
+    width: var(--range-thumb-size);
+    height: var(--range-thumb-size);
+    border-radius: 9999px;
+    background: var(--range-thumb-bg);
+    border: 2.5px solid var(--range-thumb-border);
+    box-shadow:
+      0 0 0 1px rgba(2, 6, 23, 0.55),
+      0 3px 10px rgba(2, 6, 23, 0.5),
+      0 0 12px rgba(245, 158, 11, 0.28);
+    cursor: grab;
+    transition: transform 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .marvol-range:hover::-moz-range-thumb {
+    background: var(--range-thumb-hover);
+    transform: scale(1.08);
+  }
+
+  .marvol-range:active::-moz-range-thumb {
+    cursor: grabbing;
+    transform: scale(1.04);
+  }
+
+  .marvol-range:focus-visible::-moz-range-thumb {
+    box-shadow:
+      0 0 0 3px var(--range-thumb-core),
+      0 0 0 6px var(--range-thumb-bg),
+      0 4px 12px rgba(2, 6, 23, 0.6);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marvol-range::-webkit-slider-thumb,
+    .marvol-range::-moz-range-thumb {
+      transition: none;
+    }
+  }
 }

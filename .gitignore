@@ -137,12 +137,12 @@ dist
 # Vite logs files
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
- # Next.js and project-specific ignores
- .vercel
- /build
- next-env.d.ts
- *.pem
+# Next.js and project-specific ignores
 .vercel
+.netlify
+/build
+next-env.d.ts
+*.pem
 
 # Misc
 .DS_Store

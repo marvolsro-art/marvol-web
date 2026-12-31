@@ -4,9 +4,12 @@
  * Single source of truth across header, footer, contact page, and JSON-LD schema.
  */
 
+export const SITE_URL = 'https://www.marvol.sk';
+
 export const COMPANY_DETAILS = {
   legalName: 'Marvol s. r. o.',
   shortName: 'Marvol',
+  siteUrl: SITE_URL,
   seat: {
     street: 'Chotárna 3394/6',
     city: 'Vrútky',
@@ -15,11 +18,15 @@ export const COMPANY_DETAILS = {
     countryCode: 'SK',
     fullAddress: 'Chotárna 3394/6, 038 61 Vrútky, Slovenská republika',
   },
+  geo: {
+    latitude: 49.0967,
+    longitude: 18.9242,
+  },
   registry: {
-    court: 'Mestský súd Žilina (pôvodne Okresný súd Žilina)',
+    court: 'Okresný súd Žilina',
     section: 'Sro',
-    insertNumber: '74765/L',
-    legalNotice: 'Zapísaná v Obchodnom registri Okresného súdu Žilina, oddiel: Sro, vložka č. 74765/L',
+    insertNumber: '74807/L',
+    legalNotice: 'Zapísaná v Obchodnom registri Okresného súdu Žilina, oddiel: Sro, vložka č. 74807/L',
   },
   tax: {
     ico: '53 060 091',
@@ -36,7 +43,7 @@ export const COMPANY_DETAILS = {
     whatsappUrl: 'https://wa.me/421908403042?text=Dobry%20den,%20mam%20zaujem%20o%20fotovoltiku%20od%20Marvol%20s.r.o.',
     businessHours: {
       workdays: 'Pondelok – Piatok: 08:00 – 18:00',
-      weekend: 'Víkend: dopyty spracované do 24 hodín',
+      weekend: 'Víkend: dopyty spracované do 48 hodín',
       shortDisplay: 'Po - Pia: 8:00 - 18:00',
     },
   },
@@ -44,11 +51,11 @@ export const COMPANY_DETAILS = {
     zelenaDomacnostiam: true,
     zelenaPodnikom: true,
     zelenaSolidarita: true,
-    maxPvSubsidy: '1 150 €',
+    maxPvSubsidy: '1 000 € (so zvýhodnením do 1 150 €)',
     maxSolidaritySubsidy: 'až do 90 %',
     maxBusinessSubsidy: 'až do 50 %',
-    maxHomeSubsidy: '1 150 €',
-    pvRatePerKw: '575 € / kW',
+    maxHomeSubsidy: '1 000 € (so zvýhodnením do 1 150 €)',
+    pvRatePerKw: '500 € / kW (so zvýhodnením 575 € / kW)',
     providerName: 'SIEA (Slovenská inovačná a energetická agentúra)',
     mechanism: 'Priama rezervácia finančných prostriedkov a vyplatenie na účet',
   },

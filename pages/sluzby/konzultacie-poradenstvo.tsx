@@ -2,15 +2,17 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { Layout } from '@/components/Layout';
 import { LeadForm } from '@/components/LeadForm';
-import { COMPANY_DETAILS } from '@/constants/company';
+import { SmartImage } from '@/components/SmartImage';
+import { RelatedServicesSection } from '@/components/RelatedServicesSection';
+import { COMPANY_DETAILS, SITE_URL } from '@/constants/company';
 import { SunIcon, BoltIcon, ShieldIcon, FileTextIcon, CheckIcon, PhoneIcon, MailIcon, BuildingOfficeIcon } from '@/components/icons';
+import { highlightZelenaDomacnostiam } from '@/lib/highlightSubsidy';
 
 export default function KonzultaciePoradenstvo() {
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
 
   const breadcrumbs = [
     { name: 'Domov', href: '/' },
-    { name: 'Služby', href: '/#sluzby' },
     { name: 'Konzultácie a energetické poradenstvo', href: '/sluzby/konzultacie-poradenstvo' },
   ];
 
@@ -19,7 +21,7 @@ export default function KonzultaciePoradenstvo() {
       id: 'energeticky-audit',
       title: 'Energetický audit a profilácia spotreby',
       badge: '15-min diagramy IMS',
-      badgeColor: 'border-amber-500/30 text-amber-400 bg-amber-500/10',
+      badgeColor: 'border-violet-400/30 text-violet-300 bg-violet-400/10',
       description:
         'Podrobný rozbor vašich účtov za elektrinu a diagramov spotreby. Identifikujeme skryté straty a presne dimenzujeme systém bez zbytočného preplácania.',
       features: [
@@ -34,37 +36,37 @@ export default function KonzultaciePoradenstvo() {
       id: 'financny-model-roi',
       title: 'Finančný model a kalkulácia návratnosti ROI',
       badge: 'Reálna matematika úspor',
-      badgeColor: 'border-sky-500/30 text-sky-400 bg-sky-500/10',
+      badgeColor: 'border-violet-400/30 text-violet-300 bg-violet-400/10',
       description:
         'Matematicky podložená kalkulácia úspor očistená od marketingových sľubov. Počítame s reálnym vývojom cien silovej elektriny, distribúcie i degradáciou panelov.',
       features: [
         'Transparentný prepočet ročnej finančnej úspory v eurách s uvážením rastu cien energií',
         'Výpočet doby návratnosti (Payback Period) a čistej súčasnej hodnoty projektu (NPV)',
         'Porovnanie ekonomiky čisto fotovoltického systému vs. hybridného systému s batériou',
-        'Započítanie ročnej degradácie fotovoltických panelov (iba 0,4% ročne pri N-Type TOPCon)',
-        'Výpočet mernej ceny vyrobenej elektriny (LCOE) počas garantovanej 30-ročnej životnosti',
+        'Započítanie ročnej degradácie fotovoltických panelov (iba 0,4 % ročne pri Tier 1 paneloch)',
+        'Výpočet mernej ceny vyrobenej elektriny (LCOE) počas garantovanej 25-ročnej životnosti',
       ],
     },
     {
       id: 'dotacny-manazment-siea',
-      title: 'Kompletný dotačný manažment SIEA na kľúč',
+      title: 'Pomoc s vybavením dotácie SIEA',
       badge: 'Dotácia SIEA',
-      badgeColor: 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10',
+      badgeColor: 'border-violet-400/30 text-violet-300 bg-violet-400/10',
       description:
-        'Oficiálny zhotoviteľ v programe Zelená domácnostiam a Zelená podnikom. Získajte maximálny štátny príspevok odpočítaný priamo z faktúry bez zbytočnej byrokracie.',
+        'Pomôžeme vám s vybavením dotácie Zelená domácnostiam. Pripravíme technické podklady, revíznu správu a doklady k žiadosti. Registráciu, rezerváciu prostriedkov aj úplnú žiadosť podáva domácnosť; príspevok SIEA vypláca priamo na jej účet.',
       features: [
         'Bezplatné preverenie splnenia dotačných podmienok na liste vlastníctva nehnuteľnosti',
-        'Výber optimálneho programu (Zelená domácnostiam, Zelená solidarita až 90%, Zelená podnikom)',
-        'Kompletná registrácia a garancia online rezervácie dotácie v portáli SIEA',
-        'Odpočítanie dotácie priamo z realizačnej faktúry (nečakáte mesiace na peniaze od štátu)',
-        '100% garancia správnosti dotačných podkladov a dokumentácie bez rizika prepadnutia',
+        'Výber optimálneho programu (Zelená domácnostiam, Zelená solidarita až 90 %, Zelená podnikom)',
+        'Kontrola oprávnenosti zariadenia, technickej dokumentácie a revíznej správy podľa podmienok SIEA',
+        'Usmernenie pre registráciu, rezerváciu prostriedkov a podanie žiadosti domácnosťou v systéme SIEA',
+        'Pomoc s vybavením dotácie bez chýb – o schválení a poradí rezervácie rozhoduje SIEA',
       ],
     },
     {
       id: 'tarify-virtualna-bateria',
       title: 'Optimalizácia taríf, virtuálna batéria a spotové ceny',
       badge: 'Smart Management',
-      badgeColor: 'border-sky-500/30 text-sky-400 bg-sky-500/10',
+      badgeColor: 'border-violet-400/30 text-violet-300 bg-violet-400/10',
       description:
         'Strategické nastavenie zmlúv s dodávateľmi energií. Posúdime rentabilitu virtuálnej batérie verzus fyzického úložiska a možnosti obchodovania na spotovom trhu.',
       features: [
@@ -88,7 +90,7 @@ export default function KonzultaciePoradenstvo() {
       step: '2',
       title: 'Spracovanie energetického prepočtu',
       description:
-        'Naši inžinieri namodelujú hodinový profil výroby a spotreby, vypočítajú mieru sebestačnosti a presnú ekonomickú návratnosť v horizonte 15 až 30 rokov.',
+        'Naši inžinieri namodelujú hodinový profil výroby a spotreby, vypočítajú mieru sebestačnosti a presnú ekonomickú návratnosť v horizonte 15 až 25 rokov.',
     },
     {
       step: '3',
@@ -107,7 +109,7 @@ export default function KonzultaciePoradenstvo() {
   const faqs = [
     {
       q: 'Je vstupná konzultácia a vypracovanie kalkulácie skutočne nezáväzné?',
-      a: 'Áno, vstupná analýza vašej spotreby, kalkulácia úspor, overenie dotačného nároku aj vypracovanie technicko-ekonomického návrhu sú v Marvol s.r.o. 100% bezplatné a úplne nezáväzné. Rozhodnutie o realizácii je plne na vás.',
+      a: 'Áno, vstupná analýza vašej spotreby, kalkulácia úspor, overenie dotačného nároku aj vypracovanie technicko-ekonomického návrhu sú v Marvol s. r. o. 100 % bezplatné a úplne nezáväzné. Rozhodnutie o realizácii je plne na vás.',
     },
     {
       q: 'Aké podklady potrebujem pripraviť na konzultáciu?',
@@ -115,11 +117,11 @@ export default function KonzultaciePoradenstvo() {
     },
     {
       q: 'Oplatí sa mi viac fyzická batéria alebo virtuálna batéria?',
-      a: 'Virtuálna batéria vyzerá lákavo z dôvodu nízkej počiatočnej investície, avšak pri spätnom odbere zaplatíte distribučné poplatky a poplatky za systémové služby (cca 50 až 60% ceny elektriny) a navyše nefunguje pri výpadku prúdu. Fyzická LiFePO4 batéria uchováva 100% energie úplne zadarmo a funguje ako plnohodnotné UPS zálohovanie pri výpadku distribučnej siete.',
+      a: 'Virtuálna batéria vyzerá lákavo z dôvodu nízkej počiatočnej investície, avšak pri spätnom odbere zaplatíte vysoké distribučné a sieťové poplatky (cca 50 až 60 % ceny elektriny) a navyše nefunguje pri výpadku prúdu. Fyzická LiFePO4 batéria uchováva 100 % energie úplne zadarmo a funguje ako plnohodnotné UPS zálohovanie pri výpadku distribučnej siete.',
     },
     {
       q: 'Aké podmienky musím splniť pre získanie dotácie Zelená domácnostiam?',
-      a: 'Nehnuteľnosť musí byť na liste vlastníctva evidovaná ako rodinný dom a nesmie byť vo vlastníctve právnickej osoby ani využívaná na komerčné účely v prevažujúcej miere. Celý proces preverenia splnenia podmienok aj samotnú administratívu vybavíme kompletne za vás.',
+      a: 'Nehnuteľnosť musí byť na liste vlastníctva evidovaná ako rodinný dom a nesmie byť vo vlastníctve právnickej osoby ani využívaná na komerčné účely v prevažujúcej miere. Marvol vám pomôže s vybavením dotácie; registráciu a rezerváciu prostriedkov podáva domácnosť v systéme SIEA.',
     },
     {
       q: 'Poskytujete konzultácie aj pre bytové domy a firmy?',
@@ -136,43 +138,26 @@ export default function KonzultaciePoradenstvo() {
           '@type': 'ListItem',
           position: 1,
           name: 'Domov',
-          item: 'https://marvol.sk',
+          item: SITE_URL,
         },
         {
           '@type': 'ListItem',
           position: 2,
-          name: 'Služby',
-          item: 'https://marvol.sk/#sluzby',
-        },
-        {
-          '@type': 'ListItem',
-          position: 3,
           name: 'Konzultácie a energetické poradenstvo',
-          item: 'https://marvol.sk/sluzby/konzultacie-poradenstvo',
+          item: `${SITE_URL}/sluzby/konzultacie-poradenstvo`,
         },
       ],
     },
     {
       '@context': 'https://schema.org',
       '@type': 'Service',
-      '@id': 'https://marvol.sk/sluzby/konzultacie-poradenstvo#service',
+      '@id': `${SITE_URL}/sluzby/konzultacie-poradenstvo#service`,
       name: 'Energetické poradenstvo & Konzultácie fotovoltiky',
       serviceType: 'Energetické audity, analýza spotreby a dotácie SIEA',
       description:
-        'Nezávislé energetické konzultácie, analýza spotreby, audit návratnosti ROI a dotačné poradenstvo SIEA. Maximalizujte úspory a minimalizujte náklady s Marvol s.r.o.',
+        'Energetické konzultácie, analýza spotreby, výpočet návratnosti a dotačné poradenstvo SIEA. Prehľadný prepočet úspor s Marvol s. r. o.',
       provider: {
-        '@id': 'https://marvol.sk/#organization',
-        '@type': 'LocalBusiness',
-        name: COMPANY_DETAILS.legalName,
-        telephone: COMPANY_DETAILS.contact.phoneClean,
-        email: COMPANY_DETAILS.contact.email,
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: COMPANY_DETAILS.seat.street,
-          addressLocality: COMPANY_DETAILS.seat.city,
-          postalCode: COMPANY_DETAILS.seat.zip,
-          addressCountry: COMPANY_DETAILS.seat.countryCode,
-        },
+        '@id': `${SITE_URL}/#organization`,
       },
       areaServed: {
         '@type': 'Country',
@@ -202,15 +187,15 @@ export default function KonzultaciePoradenstvo() {
       isSubpage={true}
     >
       {/* Breadcrumb Navigation */}
-      <nav aria-label="Breadcrumb" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2">
-        <ol className="flex items-center space-x-2 text-xs text-slate-400">
+      <nav aria-label="Breadcrumb" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-1">
+        <ol className="flex items-center space-x-2 text-xs text-slate-300">
           {breadcrumbs.map((item, index) => (
             <li key={item.href} className="flex items-center space-x-2">
-              {index > 0 && <span className="text-slate-600">/</span>}
+              {index > 0 && <span aria-hidden="true" className="text-slate-400">/</span>}
               {index === breadcrumbs.length - 1 ? (
-                <span className="text-amber-400 font-semibold">{item.name}</span>
+                <span aria-current="page" className="text-slate-200 font-semibold">{item.name}</span>
               ) : (
-                <Link href={item.href} className="hover:text-white transition-colors">
+                <Link href={item.href} className="inline-flex items-center min-h-[44px] py-1 hover:text-white transition-colors">
                   {item.name}
                 </Link>
               )}
@@ -227,84 +212,86 @@ export default function KonzultaciePoradenstvo() {
             
             <div className="lg:col-span-7 space-y-6">
               {/* Badge Pill */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs sm:text-sm font-bold tracking-wide">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <SunIcon className="w-4 h-4 text-emerald-400 shrink-0" /><span>Dátami podložená návratnosť investície</span>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violet-400/10 border border-violet-400/30 text-violet-300 text-xs sm:text-sm font-bold tracking-wide">
+                <SunIcon className="w-4 h-4 text-violet-400 shrink-0" />
+                <span>Dátami podložená návratnosť investície</span>
               </div>
 
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1]">
                 Energetické poradenstvo, <br className="hidden sm:block" />
-                <span className="text-emerald-400">analýza spotreby a dotácie SIEA</span>
+                analýza spotreby a dotácie SIEA
               </h1>
 
               <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-                Neplaťte za elektrinu viac, ako musíte. Posúdime váš profil spotreby, navrhneme optimálny výkon fotovoltiky, vypočítame reálnu návratnosť a <strong className="text-white">zabezpečíme štátnu dotáciu Zelená domácnostiam (FV do 1 150 €, TČ do 4 600 €, Solidarita až 90 %)</strong> bez zbytočnej byrokracie.
+                Neplaťte za elektrinu viac, ako musíte. Posúdime váš profil spotreby, navrhneme optimálny výkon fotovoltiky, vypočítame reálnu návratnosť a <strong className="text-white">pomôžeme vám s vybavením dotácie <span className="text-emerald-400">Zelená domácnostiam</span> (do 1 000 €, so zvýhodnením do 1 150 €, Solidarita až 90 %)</strong>.
               </p>
 
               {/* 4 Key Metrics */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
-                  <div className="text-emerald-400 font-black text-xl sm:text-2xl">Až 80%</div>
-                  <div className="text-slate-400 text-xs mt-0.5">Zníženie ročných výdavkov</div>
+                  <div className="text-emerald-400 font-black text-xl sm:text-2xl">Až 80 %</div>
+                  <div className="text-slate-300 text-xs mt-0.5">Zníženie ročných výdavkov</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
-                  <div className="text-amber-400 font-black text-xl sm:text-2xl">4 – 6 r.</div>
-                  <div className="text-slate-400 text-xs mt-0.5">Reálna návratnosť ROI</div>
+                  <div className="text-white font-black text-xl sm:text-2xl">5 – 10,5 r.</div>
+                  <div className="text-slate-400 text-xs mt-0.5">Orientačná návratnosť (domy)</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
-                  <div className="text-sky-400 font-black text-xl sm:text-2xl">SIEA Dotácia</div>
-                  <div className="text-slate-400 text-xs mt-0.5">Priamy odpočet z faktúry</div>
+                  <div className="text-white font-black text-xl sm:text-2xl">SIEA Dotácia</div>
+                  <div className="text-slate-400 text-xs mt-0.5">Pomoc s vybavením žiadosti bez chýb</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
-                  <div className="text-sky-400 font-black text-xl sm:text-2xl">0 €</div>
+                  <div className="text-white font-black text-xl sm:text-2xl">0 €</div>
                   <div className="text-slate-400 text-xs mt-0.5">Vstupná analýza a kalkulácia</div>
                 </div>
               </div>
 
               {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row gap-4 pt-4">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3.5 pt-4">
                 <a
                   href="#dopyt"
-                  className="inline-flex items-center justify-center min-h-[44px] min-h-[48px] px-7 py-3.5 rounded-xl font-black text-slate-950 bg-emerald-400 hover:bg-emerald-300 text-center transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center min-h-[48px] px-6 py-3.5 rounded-xl font-black text-slate-950 bg-amber-400 hover:bg-amber-300 text-center transition-colors cursor-pointer whitespace-nowrap"
                 >
                   Dohodnúť bezplatnú konzultáciu
                 </a>
                 <a
                   href={`tel:${COMPANY_DETAILS.contact.phoneClean}`}
-                  className="inline-flex items-center justify-center min-h-[44px] min-h-[48px] px-7 py-3.5 rounded-xl font-bold text-white bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-center transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[48px] px-6 py-3.5 rounded-xl font-bold text-white bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-center transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  Zavolajte poradcovi: {COMPANY_DETAILS.contact.phone}
+                  <span>Zavolajte poradcovi:</span>
+                  <span className="whitespace-nowrap">{COMPANY_DETAILS.contact.phone}</span>
                 </a>
               </div>
             </div>
 
             {/* Hero Feature Card with Illustrative Photo */}
             <div className="lg:col-span-5">
-              <div className="relative group rounded-3xl overflow-hidden border border-slate-700/60  bg-slate-900/90 backdrop-blur-xl">
+              <div className="relative group rounded-3xl overflow-hidden border border-violet-400/25 bg-slate-900/90 backdrop-blur-xl">
                 <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/3] overflow-hidden">
-                  <img
-                    src="/images/sluzby/poradenstvo.jpg"
-                    alt="Osobné energetické poradenstvo a ROI analýza Marvol"
-                    className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
-                    loading="eager"
+                  <SmartImage
+                    src="/realizacie/realizacia-pozemna-1.jpg"
+                    alt="Fotovoltické panely osadené na pozemnej konštrukcii v teréne"
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    priority={true}
+                    className="object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-slate-950/40" />
+                  <div className="absolute inset-0 bg-slate-950/40 z-10 pointer-events-none" />
                   
                   {/* Status Badges */}
-                  <div className="absolute top-4 left-4 px-3 py-1.5 rounded-full bg-slate-950/85 backdrop-blur-md border border-emerald-500/40 text-emerald-400 font-semibold text-xs flex items-center gap-1.5 ">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <div className="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-full bg-slate-950/90 border border-violet-400/40 text-violet-300 font-semibold text-xs flex items-center gap-1.5">
+                    <SunIcon className="w-3.5 h-3.5 text-violet-400 shrink-0" />
                     <span>Energetické poradenstvo</span>
                   </div>
                   
-                  <div className="absolute top-4 right-4 px-3 py-1 bg-emerald-500 text-slate-950 font-black text-xs font-semibold rounded-full ">
+                  <div className="absolute top-4 right-4 z-10 px-3 py-1 bg-slate-950/90 border border-violet-400/40 text-violet-300 font-bold text-xs rounded-full">
                     Bezplatný Audit
                   </div>
 
                   {/* Bottom Image Overlay Details */}
-                  <div className="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-slate-950/85 backdrop-blur-md border border-slate-800">
+                  <div className="absolute bottom-4 left-4 right-4 z-10 p-4 rounded-2xl bg-slate-950/85 backdrop-blur-md border border-slate-800">
                     <div className="flex items-center justify-between text-xs text-slate-300">
                       <span className="font-bold text-white text-sm">Osobná analýza návratnosti &amp; úspor</span>
-                      <span className="text-emerald-400 font-bold">100% Nezávislé</span>
+                      <span className="text-violet-300 font-bold">100 % Nezávislé</span>
                     </div>
                     <p className="text-xs text-slate-400 mt-1">
                       Vypracovanie modelového rozpočtu, výpočet úspory na 25 rokov a overenie nároku na dotáciu.
@@ -313,21 +300,21 @@ export default function KonzultaciePoradenstvo() {
                 </div>
 
                 {/* Quick Quality Matrix */}
-                <div className="p-4 sm:p-5 grid grid-cols-2 gap-3 bg-slate-900/90  text-xs">
+                <div className="p-4 sm:p-5 grid grid-cols-2 gap-3 bg-slate-900/90 text-xs">
                   <div className="flex items-center gap-2 text-slate-300">
-                    <CheckIcon className="w-4 h-4 text-emerald-400 shrink-0 inline" />
+                    <CheckIcon className="w-4 h-4 text-violet-400 shrink-0 inline" />
                     <span>Kalkulácia bez skrytých poplatkov</span>
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
-                    <CheckIcon className="w-4 h-4 text-emerald-400 shrink-0 inline" />
-                    <span>Odpočet dotácie priamo z faktúry</span>
+                    <CheckIcon className="w-4 h-4 text-violet-400 shrink-0 inline" />
+                    <span>Pomoc s vybavením dotácie SIEA</span>
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
-                    <CheckIcon className="w-4 h-4 text-emerald-400 shrink-0 inline" />
+                    <CheckIcon className="w-4 h-4 text-violet-400 shrink-0 inline" />
                     <span>Smart riadenie energetickej záťaže</span>
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
-                    <CheckIcon className="w-4 h-4 text-emerald-400 shrink-0 inline" />
+                    <CheckIcon className="w-4 h-4 text-violet-400 shrink-0 inline" />
                     <span>Riešenia pre rodinné domy aj firmy</span>
                   </div>
                 </div>
@@ -339,12 +326,13 @@ export default function KonzultaciePoradenstvo() {
       </section>
 
       {/* 4 Parameter Cards Section */}
-      <section id="parametre" className="py-20 bg-slate-950 ">
+      <section id="parametre" className="py-20 bg-slate-950 scroll-mt-32 sm:scroll-mt-36">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-            <span className="text-amber-400 text-xs font-semibold px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/20">
-              Analytické portfólio
+            <span className="text-violet-300 text-xs font-semibold px-3 py-1 rounded-full bg-violet-400/10 border border-violet-400/30 inline-flex items-center gap-1.5">
+              <SunIcon className="w-3.5 h-3.5 text-violet-400 shrink-0" />
+              <span>Analytické portfólio</span>
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white">
               Služby energetického poradenstva
@@ -358,40 +346,44 @@ export default function KonzultaciePoradenstvo() {
             {parameterCards.map((card) => (
               <div
                 key={card.id}
-                className="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col justify-between hover:border-slate-700 transition-colors"
+                className="bg-slate-900/60 border border-violet-400/20 hover:border-violet-400/50 rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-colors"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className={`text-[11px] font-bold font-semibold px-2.5 py-1 rounded-full border ${card.badgeColor}`}>
-                      {card.badge}
+                    <span className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border inline-flex items-center gap-1.5 ${card.badgeColor}`}>
+                      <SunIcon className="w-3.5 h-3.5 text-violet-400 shrink-0" />
+                      <span>{highlightZelenaDomacnostiam(card.badge)}</span>
                     </span>
                   </div>
 
                   <h3 className="text-2xl font-black text-white tracking-tight mb-2">
-                    {card.title}
+                    {highlightZelenaDomacnostiam(card.title)}
                   </h3>
 
                   <p className="text-slate-400 text-xs sm:text-sm leading-relaxed mb-6">
-                    {card.description}
+                    {highlightZelenaDomacnostiam(card.description)}
                   </p>
 
-                  <div className="space-y-2.5 mb-8  pt-4">
-                    <div className="text-[11px] font-bold font-semibold text-slate-400 mb-1">
+                  <div className="space-y-2.5 mb-8 pt-4">
+                    <div className="text-[11px] font-semibold text-slate-400 mb-1">
                       Rozsah analytických činností:
                     </div>
-                    {card.features.map((feat, idx) => (
-                      <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-300">
-                        <CheckIcon className="w-4 h-4 text-emerald-400 shrink-0" />
-                        <span>{feat}</span>
-                      </div>
-                    ))}
+                    {card.features.map((feat, idx) => {
+                      const isWallboxFeat = feat.toLowerCase().includes('elektromobil');
+                      return (
+                        <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-300">
+                          <CheckIcon className={`w-4 h-4 ${isWallboxFeat ? 'text-teal-400' : 'text-violet-400'} shrink-0`} />
+                          <span>{highlightZelenaDomacnostiam(feat)}</span>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
 
                 <div>
                   <a
                     href="#dopyt"
-                    className="w-full min-h-[44px] min-h-[48px] py-3.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-center inline-flex items-center justify-center text-sm transition-colors border border-slate-700 cursor-pointer"
+                    className="w-full min-h-[48px] py-3.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-center inline-flex items-center justify-center text-sm transition-colors cursor-pointer"
                   >
                     Konzultovať túto oblasť
                   </a>
@@ -407,8 +399,9 @@ export default function KonzultaciePoradenstvo() {
       <section className="py-20 bg-slate-900 ">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-            <span className="text-emerald-400 text-xs font-semibold px-3 py-1 rounded-full bg-emerald-400/10 border border-emerald-400/20">
-              Priebeh spolupráce
+            <span className="text-violet-300 text-xs font-semibold px-3 py-1 rounded-full bg-violet-400/10 border border-violet-400/30 inline-flex items-center gap-1.5">
+              <SunIcon className="w-3.5 h-3.5 text-violet-400 shrink-0" />
+              <span>Priebeh spolupráce</span>
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-white">
               Ako prebieha energetické poradenstvo
@@ -420,10 +413,10 @@ export default function KonzultaciePoradenstvo() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {workflowSteps.map((step) => (
-              <div key={step.step} className="bg-slate-950/60 border border-slate-800 rounded-2xl p-6 relative">
-                <div className="text-4xl font-black text-emerald-400/30 mb-2">{step.step}</div>
-                <h4 className="text-lg font-bold text-white mb-2">{step.title}</h4>
-                <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
+              <div key={step.step} className="bg-slate-950/60 border border-violet-400/20 hover:border-violet-400/45 transition-colors rounded-2xl p-6 relative">
+                <div className="text-4xl font-black text-white mb-2">{step.step}</div>
+                <h3 className="text-lg font-bold text-white mb-2">{step.title}</h3>
+                <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
                   {step.description}
                 </p>
               </div>
@@ -433,15 +426,15 @@ export default function KonzultaciePoradenstvo() {
           <div className="mt-12 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="space-y-1">
               <div className="text-emerald-400 font-bold text-base sm:text-lg">
-                100% garancia odpočítania dotácie priamo z faktúry
+                Pomoc s vybavením dotácie bez chýb
               </div>
               <div className="text-slate-300 text-xs sm:text-sm">
-                Ako oprávnený zhotoviteľ SIEA garantujeme uplatnenie dotácie Zelená domácnostiam s priamou elektronickou rezerváciou bez rizika zamietnutia.
+                Skontrolujeme oprávnenosť zariadenia, technickú dokumentáciu a revíziu, aby žiadosť spĺňala podmienky SIEA. O schválení a poradí rezervácie rozhoduje SIEA.
               </div>
             </div>
             <a
               href="#dopyt"
-              className="inline-flex items-center justify-center min-h-[44px] min-h-[48px] px-6 py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm rounded-xl transition-colors shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center min-h-[48px] px-6 py-3.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm rounded-xl transition-colors shrink-0 cursor-pointer"
             >
               Overiť dotáciu na váš dom
             </a>
@@ -454,8 +447,9 @@ export default function KonzultaciePoradenstvo() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center mb-16 space-y-4">
-            <span className="text-emerald-400 text-xs font-semibold px-3 py-1 rounded-full bg-emerald-400/10 border border-emerald-400/20">
-              Často kladené otázky
+            <span className="text-violet-300 text-xs font-semibold px-3 py-1 rounded-full bg-violet-400/10 border border-violet-400/30 inline-flex items-center gap-1.5">
+              <SunIcon className="w-3.5 h-3.5 text-violet-400 shrink-0" />
+              <span>Často kladené otázky</span>
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-white">
               Všetko o návratnosti, auditoch a dotáciách
@@ -471,27 +465,34 @@ export default function KonzultaciePoradenstvo() {
               return (
                 <div
                   key={idx}
-                  className="bg-slate-900/60 border border-slate-800 rounded-2xl overflow-hidden transition-colors"
+                  className="bg-slate-900/60 border border-slate-800 hover:border-violet-400/40 rounded-2xl overflow-hidden transition-colors"
                 >
                   <button
+                    type="button"
+                    id={`konzultacie-faq-btn-${idx}`}
+                    aria-controls={`konzultacie-faq-panel-${idx}`}
                     onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                    className="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-white hover:text-emerald-400 transition-colors focus:outline-none cursor-pointer"
+                    className="w-full min-h-[48px] p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-white hover:text-violet-300 transition-colors cursor-pointer"
                     aria-expanded={isOpen}
                   >
-                    <span>{faq.q}</span>
+                    <span>{highlightZelenaDomacnostiam(faq.q)}</span>
                     <span
-                      className={`text-xl text-emerald-400 transition-transform duration-200 shrink-0 ${
+                      className={`text-xl text-violet-400 transition-transform duration-200 shrink-0 ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                     >
                       ▾
                     </span>
                   </button>
-                  {isOpen && (
-                    <div className="px-5 pb-5 text-slate-300 text-sm leading-relaxed pt-3">
-                      {faq.a}
-                    </div>
-                  )}
+                  <div
+                    id={`konzultacie-faq-panel-${idx}`}
+                    role="region"
+                    aria-labelledby={`konzultacie-faq-btn-${idx}`}
+                    hidden={!isOpen}
+                    className={`${isOpen ? 'block' : 'hidden'} px-5 pb-5 text-slate-300 text-sm leading-relaxed pt-3`}
+                  >
+                    {highlightZelenaDomacnostiam(faq.a)}
+                  </div>
                 </div>
               );
             })}
@@ -500,13 +501,14 @@ export default function KonzultaciePoradenstvo() {
       </section>
 
       {/* Lead Form Consultation Section */}
-      <section id="dopyt" className="py-20 bg-slate-900">
+      <section id="dopyt" className="py-20 bg-slate-900 scroll-mt-32 sm:scroll-mt-36">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
             <div className="lg:col-span-6 space-y-6">
-              <span className="text-emerald-400 text-xs font-semibold px-3 py-1 rounded-full bg-emerald-400/10 border border-emerald-400/20">
-                Bezplatná konzultácia
+              <span className="text-violet-300 text-xs font-semibold px-3 py-1 rounded-full bg-violet-400/10 border border-violet-400/30 inline-flex items-center gap-1.5">
+                <SunIcon className="w-3.5 h-3.5 text-violet-400 shrink-0" />
+                <span>Bezplatná konzultácia</span>
               </span>
 
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
@@ -519,32 +521,32 @@ export default function KonzultaciePoradenstvo() {
 
               <div className="space-y-4 pt-2">
                 <div className="flex items-center gap-3 text-slate-300 text-sm">
-                  <div className="w-8 h-8 rounded-full bg-emerald-400/10 border border-emerald-400/30 flex items-center justify-center text-emerald-400 font-bold shrink-0">
-                    <PhoneIcon className="w-4 h-4 text-amber-400" />
+                  <div className="w-8 h-8 rounded-full bg-violet-400/10 border border-violet-400/30 flex items-center justify-center text-violet-400 font-bold shrink-0">
+                    <PhoneIcon className="w-4 h-4 text-violet-400" />
                   </div>
                   <div>
                     <div className="text-xs text-slate-400">Priamy kontakt na energetického poradcu</div>
-                    <a href={`tel:${COMPANY_DETAILS.contact.phoneClean}`} className="inline-flex items-center min-h-[44px] min-h-[48px] py-2 text-white font-bold hover:text-emerald-400 transition-colors">
+                    <a href={`tel:${COMPANY_DETAILS.contact.phoneClean}`} className="inline-flex items-center min-h-[48px] py-2 text-white font-bold hover:text-violet-300 transition-colors whitespace-nowrap">
                       {COMPANY_DETAILS.contact.phone}
                     </a>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3 text-slate-300 text-sm">
-                  <div className="w-8 h-8 rounded-full bg-emerald-400/10 border border-emerald-400/30 flex items-center justify-center text-emerald-400 font-bold shrink-0">
-                    <MailIcon className="w-4 h-4 text-amber-400" />
+                  <div className="w-8 h-8 rounded-full bg-violet-400/10 border border-violet-400/30 flex items-center justify-center text-violet-400 font-bold shrink-0">
+                    <MailIcon className="w-4 h-4 text-violet-400" />
                   </div>
                   <div>
                     <div className="text-xs text-slate-400">E-mail pre zasielanie vyúčtovacích faktúr</div>
-                    <a href={`mailto:${COMPANY_DETAILS.contact.email}`} className="inline-flex items-center min-h-[44px] min-h-[48px] py-2 text-white font-bold hover:text-emerald-400 transition-colors">
+                    <a href={`mailto:${COMPANY_DETAILS.contact.email}`} className="inline-flex items-center min-h-[44px] min-h-[48px] py-2 text-white font-bold hover:text-violet-300 transition-colors">
                       {COMPANY_DETAILS.contact.email}
                     </a>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3 text-slate-300 text-sm">
-                  <div className="w-8 h-8 rounded-full bg-emerald-400/10 border border-emerald-400/30 flex items-center justify-center text-emerald-400 font-bold shrink-0">
-                    <BuildingOfficeIcon className="w-4 h-4 text-amber-400" />
+                  <div className="w-8 h-8 rounded-full bg-violet-400/10 border border-violet-400/30 flex items-center justify-center text-violet-400 font-bold shrink-0">
+                    <BuildingOfficeIcon className="w-4 h-4 text-violet-400" />
                   </div>
                   <div>
                     <div className="text-xs text-slate-400">Sídlo spoločnosti</div>
@@ -572,6 +574,29 @@ export default function KonzultaciePoradenstvo() {
           </div>
         </div>
       </section>
+
+      <RelatedServicesSection
+        items={[
+          {
+            href: '/sluzby/navrh-projektu',
+            badge: 'Projektovanie',
+            title: 'Návrh projektu & 3D simulácia',
+            description: 'Elektrotechnická projektová dokumentácia, jednopólové schémy a posúdenie oslnenia strechy.',
+          },
+          {
+            href: '/sluzby/revizie-dotacie',
+            badge: 'Dotácie SIEA',
+            title: 'Revízie OPOS & Dotácie SIEA',
+            description: 'Príprava revíznej správy a technických podkladov pre Zelená domácnostiam a Zelená podnikom.',
+          },
+          {
+            href: '/bateriove-uloziska-bess',
+            badge: 'Akumulácia & EV',
+            title: 'Batériové úložiská BESS & Wallbox',
+            description: 'Porovnanie fyzického LiFePO4 úložiska s virtuálnou batériou a inteligentné nabíjanie elektromobilu.',
+          },
+        ]}
+      />
     </Layout>
   );
 }

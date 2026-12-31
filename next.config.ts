@@ -45,9 +45,26 @@ const securityHeaders = [
   },
 ];
 
+const isPreviewBuild =
+  process.env.VERCEL_ENV === 'preview' ||
+  process.env.CONTEXT === 'deploy-preview' ||
+  process.env.CONTEXT === 'branch-deploy';
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  env: {
+    NEXT_PUBLIC_IS_PREVIEW: isPreviewBuild ? 'true' : 'false',
+  },
+  async redirects() {
+    return [
+      {
+        source: '/referencie',
+        destination: '/realizacie',
+        statusCode: 301,
+      },
+    ];
+  },
   async headers() {
     return [
       {

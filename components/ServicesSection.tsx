@@ -1,24 +1,26 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { SmartImage } from '@/components/SmartImage';
+import { ScrollReveal } from '@/components/ScrollReveal';
 import {
   SunIcon,
   BuildingOfficeIcon,
   BatteryIcon,
   BoltIcon,
-  CheckIcon,
   ShieldIcon,
 } from '@/components/icons';
+import { SERVICE_COLOR_STYLES, type ServiceColor } from '@/lib/serviceColors';
 
 interface ServiceItem {
   id: string;
+  color: ServiceColor;
   icon: React.ComponentType<{ className?: string }>;
   title: string;
-  shortTitle: string;
   subtitle: string;
   description: string;
   subpage: string;
   image: string;
-  badge?: string;
+  imageAlt: string;
   features: string[];
 }
 
@@ -28,215 +30,217 @@ export const ServicesSection: React.FC = () => {
   const services: ServiceItem[] = [
     {
       id: 'fotovoltika-dom',
+      color: 'amber',
       icon: SunIcon,
       title: 'Fotovoltika pre rodinné domy',
-      shortTitle: 'Fotovoltiku pre domy',
-      subtitle: 'Kompletná výroba vlastnej čistej elektriny zo slnka s dotáciou SIEA',
-      description: 'Zabezpečujeme kompletný proces od bezplatnej obhliadky a výpočtu návratnosti, cez projektovú dokumentáciu, inžiniering až po samotnú montáž a oživenie systému.',
+      subtitle: 'Výroba vlastnej elektriny zo strechy s pomocou s vybavením dotácie SIEA',
+      description:
+        'Zabezpečíme celý postup od bezplatnej obhliadky a výpočtu návratnosti, cez projektovú dokumentáciu a pripojenie až po montáž a uvedenie systému do prevádzky.',
       subpage: '/fotovoltika-pre-domacnosti',
-      image: '/images/fotovoltika-domacnosti/hero.jpg',
-      badge: 'Zelená domácnostiam',
+      image: '/realizacie/realizacia-dom-zapad-slnka.jpg',
+      imageAlt: 'Fotovoltické panely na streche rodinného domu pri západe slnka',
       features: [
-        'Hybridné systémy s batériovým úložiskom',
-        'On-Grid systémy pripojené do distribučnej siete',
-        'Prémiové monokryštalické panely Tier 1 (JA Solar, Canadian Solar)',
-        'Špičkové asymetrické hybridné striedače Deye a Huawei',
-        'Kompletná administratíva a schválenie distribúcie (SSD, ZSD, VSD)',
-        'Mobilná aplikácia na monitoring výroby a spotreby v reálnom čase',
+        'Hybridné systémy s batériovým úložiskom alebo On-Grid zapojenie',
+        'Monokryštalické fotovoltické panely a trojfázové striedače',
+        'Žiadosť o pripojenie do distribučnej siete (SSD, ZSD, VSD)',
+        'Pomoc s vybavením dotácie SIEA a príprava revíznej správy bez poplatku',
+        'Mobilná aplikácia na sledovanie výroby a spotreby v reálnom čase',
       ],
     },
     {
       id: 'fotovoltika-firma',
+      color: 'orange',
       icon: BuildingOfficeIcon,
       title: 'Fotovoltika pre firmy & priemysel',
-      shortTitle: 'Fotovoltiku pre firmy',
-      subtitle: 'Optimalizácia energetických nákladov pre haly, areály a administratívu',
-      description: 'Znižujte fixné náklady vašej prevádzky a chráňte podnikanie pred fluktuáciou trhových cien elektriny pomocou vlastného lokálneho zdroja.',
+      subtitle: 'Zníženie energetických nákladov pre haly, areály a administratívu',
+      description:
+        'Znižujte prevádzkové náklady haly alebo kancelárií a obmedzte vplyv výkyvov cien elektriny pomocou vlastného lokálneho zdroja.',
       subpage: '/fotovoltika-pre-firmy',
-      image: '/images/fotovoltika-firmy/hero.jpg',
-      badge: 'Zelená podnikom',
+      image: '/realizacie/realizacia-hala-dron-1.jpg',
+      imageAlt: 'Letecký záber fotovoltickej elektrárne na streche priemyselnej haly',
       features: [
         'Lokálne fotovoltické zdroje od 10 kWp do 500+ kWp',
-        'Aktívne vyrovnávanie odberových špičiek (Peak shaving)',
-        '3D PVSOL analýza oslnenia a podrobný energetický audit',
+        'Vyrovnávanie odberových špičiek (Peak shaving)',
+        'Energetický audit a 3D PVSOL analýza oslnenia strechy',
         'Priemyselné striedače s telemetriou a SCADA integráciou',
-        'Možnosť financovania a vybavenie dotácie Zelená podnikom',
-        'Garantovaná návratnosť investície v horizonte 3 až 5 rokov',
+        'Podpora pri žiadosti o dotáciu Zelená podnikom (návratnosť zvyčajne 3 až 5 rokov)',
       ],
     },
     {
       id: 'baterie',
+      color: 'emerald',
       icon: BatteryIcon,
       title: 'Batériové úložiská BESS & Wallbox',
-      shortTitle: 'Batériové úložiská',
-      subtitle: 'Maximálna sebestačnosť, UPS zálohovanie a nabíjanie vozidla zo slnka',
-      description: 'Ukladajte vyrobené prebytky energie na večer a noc. Batériové úložiská BESS v kombinácii s inteligentnými wallboxmi umožňujú nabíjať elektromobil čistou energiou bez čerpania zo siete.',
+      subtitle: 'Vyššia sebestačnosť, záložné napájanie UPS a nabíjanie vozidla',
+      description:
+        'Ukladajte denné prebytky elektriny na večer a noc. Batériové úložiská BESS v kombinácii s wallboxom umožňujú nabíjať elektromobil priamo zo strechy.',
       subpage: '/bateriove-uloziska-bess',
-      image: '/images/bateriove-uloziska/hero.jpg',
-      badge: 'LiFePO4 Technológia',
+      image: '/realizacie/bess-striedac.jpg',
+      imageAlt: 'Hybridný striedač a batériové úložisko nainštalované v technickej miestnosti',
       features: [
-        'Bezpečné LiFePO4 moduly s garantovanou životnosťou 6 000+ cyklov',
-        'Kapacita škálovateľná od 5 kWh (domy) po 120+ kWh (priemysel)',
-        'Trojfázový záložný zdroj (UPS / Emergency Power) pri výpadku siete',
-        'Inteligentné riadenie nabíjania elektromobilu zo solárnych prebytkov',
-        'Ochrana pred asymetriou a prepätím rozvodnej siete',
-        'Mobilný prehľad tokov energie s prediktívnym plánovaním',
+        'Bezpečné LiFePO4 moduly so životnosťou nad 6 000 cyklov',
+        'Škálovateľná kapacita od 5 kWh pre domy po 500+ kWh pre priemysel',
+        'Trojfázový záložný výstup (UPS / EPS) pri výpadku siete',
+        'Riadenie nabíjania elektromobilu zo solárnych prebytkov',
+        'Ochrana pred asymetriou a prepätím v rozvodnej sieti',
       ],
     },
     {
       id: 'elektro',
+      color: 'sky',
       icon: BoltIcon,
       title: 'Elektroinštalácie & Revízie OPOS',
-      shortTitle: 'Elektroinštalácie',
-      subtitle: 'Certifikované silnoprúdové montáže, výroba rozvádzačov a revízne správy',
-      description: 'Vykonávame silnoprúdové a slaboprúdové elektroinštalácie, zákazkovú výrobu certifikovaných rozvádzačov, montáž bleskozvodov a úradné revízie pre rodinné domy aj priemyselné objekty.',
+      subtitle: 'Silnoprúdové montáže, výroba rozvádzačov a úradné revízie',
+      description:
+        'Vykonávame silnoprúdové aj slaboprúdové elektroinštalácie, výrobu rozvádzačov podľa projektovej dokumentácie, montáž bleskozvodov a odborné prehliadky (OPOS).',
       subpage: '/elektroinstalacie-revizie',
-      image: '/images/elektroinstalacie/hero.jpg',
-      badge: 'Odborná spôsobilosť § 24',
+      image: '/realizacie/detail-rozvadzac.jpg',
+      imageAlt: 'Detail zapojenia elektrického rozvádzača s istiacimi prvkami',
       features: [
-        'Kompletné elektroinštalácie novostavieb a rekonštrukcií podľa noriem STN',
-        'Výroba a zapojenie certifikovaných DC/AC fotovoltických rozvádzačov',
-        'Montáž certifikovanej prepäťovej ochrany a certifikovaných bleskozvodov',
-        'Odborné prehliadky a skúšky (OPOS) potrebné pre kolaudáciu a poisťovňu',
-        'Inštalácia DC hasičských odpínačov Rapid Shutdown pre požiarnu bezpečnosť',
-        'Záručný a autorizovaný pozáručný servis elektroinštalácií',
+        'Elektroinštalácie novostavieb a rekonštrukcií podľa noriem STN',
+        'Výroba a zapojenie DC/AC fotovoltických rozvádzačov',
+        'Montáž prepäťovej ochrany a bleskozvodov',
+        'Odborné prehliadky a skúšky (OPOS) pre kolaudáciu a poisťovňu',
+        'Inštalácia DC odpínačov Rapid Shutdown pre požiarnu bezpečnosť',
       ],
     },
   ];
 
   const currentService = services.find((s) => s.id === activeTab) || services[0];
-  const CurrentIcon = currentService.icon;
 
   return (
-    <section id="sluzby" className="py-24 bg-slate-950 text-white relative">
+    <section
+      id="sluzby"
+      aria-labelledby="sluzby-heading"
+      className="py-14 sm:py-18 bg-slate-900 text-white relative"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Title */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <span className="text-sm font-semibold text-amber-400 px-3 py-1 rounded-full bg-amber-400/10">
-            Komplexné portfólio na kľúč
-          </span>
-          <h2 className="text-3xl sm:text-5xl font-black text-white">
-            Naše fotovoltické a energetické služby
+        {/* Left-Aligned Header without eyebrow pill (Requirements 6, 7, 9) */}
+        <ScrollReveal className="max-w-2xl mb-10 space-y-3 text-left">
+          <h2 id="sluzby-heading" className="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+            Čo všetko urobíme za vás
           </h2>
-          <p className="text-slate-400 text-base sm:text-lg">
-            Postaráme sa o celú realizáciu od návrhu až po revíziu a dlhodobý monitoring.
+          <p className="text-slate-300 text-base leading-relaxed">
+            Postaráme sa o celý postup od obhliadky a projektu po revíziu OPOS a dlhodobý dohľad nad výrobou.
           </p>
-        </div>
+        </ScrollReveal>
 
-        {/* Tab Navigation Buttons */}
-        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12">
+        {/* Tab Navigation Buttons (left-aligned to match heading) */}
+        <div
+          role="tablist"
+          aria-label="Kategórie služieb Marvol"
+          className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-8"
+        >
           {services.map((service) => {
             const TabIcon = service.icon;
             const isActive = activeTab === service.id;
+            const styles = SERVICE_COLOR_STYLES[service.color];
             return (
               <button
                 key={service.id}
+                id={`service-tab-${service.id}`}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                aria-controls={`service-panel-${service.id}`}
                 onClick={() => setActiveTab(service.id)}
-                className={`flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-sm min-h-[44px] min-h-[48px] transition-colors cursor-pointer ${
-                  isActive
-                    ? 'bg-amber-400 text-slate-950'
-                    : 'bg-slate-900 text-slate-300 hover:bg-slate-800 hover:text-white'
+                className={`flex items-center gap-2 px-4 sm:px-5 py-3 rounded-xl border font-bold text-sm min-h-[48px] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
+                  isActive ? styles.tabActive : styles.tabInactive
                 }`}
               >
-                <TabIcon className={`w-5 h-5 ${isActive ? 'text-slate-950' : 'text-amber-400'}`} />
+                <TabIcon className={`w-4 h-4 shrink-0 ${styles.icon}`} />
                 <span>{service.title}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Active Service Showcase Card */}
-        <div className="bg-slate-900 rounded-3xl p-6 sm:p-10 relative overflow-hidden">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            
-            {/* Left Info Column */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-xl bg-amber-400/10 text-amber-400 flex items-center justify-center shrink-0">
-                  <CurrentIcon className="w-6 h-6 text-amber-400" />
-                </div>
-                <div>
-                  {currentService.badge && (
-                    <span className="text-xs font-semibold text-amber-300 bg-amber-400/10 px-2.5 py-0.5 rounded-md inline-block mb-1">
-                      {currentService.badge}
-                    </span>
-                  )}
-                  <h3 className="text-2xl sm:text-3xl font-black text-white">
-                    {currentService.title}
-                  </h3>
-                </div>
-              </div>
-
-              <p className="text-amber-400 font-semibold text-lg">
-                {currentService.subtitle}
-              </p>
-
-              <p className="text-slate-300 text-base leading-relaxed">
-                {currentService.description}
-              </p>
-
-              <div className="space-y-3 pt-2">
-                <h4 className="text-xs font-bold text-slate-400">
-                  Hlavné vlastnosti a výhody:
-                </h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {currentService.features.map((feature, idx) => (
-                    <div key={idx} className="flex items-start gap-2.5 bg-slate-950/70 p-3 rounded-xl text-xs sm:text-sm text-slate-200">
-                      <CheckIcon className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                      <span>{feature}</span>
+        {/* All Service Tab Panels kept in HTML DOM (hidden via CSS when inactive) */}
+        {services.map((service) => {
+          const isActive = service.id === currentService.id;
+          const PanelIcon = service.icon;
+          const styles = SERVICE_COLOR_STYLES[service.color];
+          return (
+            <div
+              key={service.id}
+              id={`service-panel-${service.id}`}
+              role="tabpanel"
+              aria-labelledby={`service-tab-${service.id}`}
+              hidden={!isActive}
+              className={`${
+                isActive ? 'block animate-fade-in-panel' : 'hidden'
+              } bg-slate-950 border ${styles.panelBorder} rounded-2xl p-6 sm:p-8 lg:p-10`}
+            >
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                {/* Left Info Column with plain divided list (no boxed check pills!) */}
+                <div className="lg:col-span-7 space-y-5">
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-3">
+                      <div className={`w-10 h-10 rounded-xl border ${styles.iconBox} flex items-center justify-center shrink-0`}>
+                        <PanelIcon className={`w-5 h-5 ${styles.icon}`} />
+                      </div>
+                      <h3 className="text-2xl sm:text-3xl font-black text-white">
+                        {service.title}
+                      </h3>
                     </div>
-                  ))}
-                </div>
-              </div>
+                    <p className="text-slate-200 font-semibold text-base">
+                      {service.subtitle}
+                    </p>
+                  </div>
 
-              <div className="pt-4 flex flex-col sm:flex-row gap-4">
-                <Link
-                  href={currentService.subpage}
-                  className="px-6 py-3.5 rounded-xl font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 transition-colors text-center text-sm min-h-[44px] min-h-[48px] flex items-center justify-center cursor-pointer"
-                >
-                  Zistiť viac o službe →
-                </Link>
-                <a
-                  href="#kalkulacka"
-                  className="px-6 py-3.5 rounded-xl font-semibold text-slate-200 bg-slate-800 hover:bg-slate-700 transition-colors text-center text-sm min-h-[44px] min-h-[48px] flex items-center justify-center cursor-pointer"
-                >
-                  Nezáväzná kalkulácia
-                </a>
+                  <p className="text-slate-300 text-base leading-relaxed">
+                    {service.description}
+                  </p>
+
+                  {/* Plain list with subtle horizontal divider lines (explicit user requirement #6) */}
+                  <ul className="divide-y divide-slate-800/80 border-t border-b border-slate-800/80 text-base text-slate-200" /* taste-skill-ignore: user requested divider list */>
+                    {service.features.map((feature, idx) => {
+                      const isWallboxFeature = service.id === 'baterie' && feature.toLowerCase().includes('elektromobil');
+                      return (
+                        <li key={idx} className="py-3 flex items-start gap-3">
+                          <span className={`w-1.5 h-1.5 rounded-full ${isWallboxFeature ? 'bg-teal-400' : styles.dot} shrink-0 mt-2`} aria-hidden="true" />
+                          <span>{feature}</span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+
+                  <div className="pt-2">
+                    <Link
+                      href={service.subpage}
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 transition-colors text-sm min-h-[48px]"
+                    >
+                      <span>Zistiť viac o službe</span>
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Right Column: Real Photography + Technical Standards */}
+                <div className="lg:col-span-5 space-y-4">
+                  <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-slate-900">
+                    <SmartImage
+                      src={service.image}
+                      alt={service.imageAlt}
+                      sizes="(max-width: 1024px) 100vw, 42vw"
+                      className="object-cover"
+                    />
+                  </div>
+
+                  <div className="bg-slate-900 p-5 rounded-xl space-y-2.5 text-sm">
+                    <div className="flex items-center gap-2 font-bold text-white">
+                      <ShieldIcon className="w-4 h-4 text-emerald-400 shrink-0" />
+                      <span>Technické štandardy Marvol s. r. o.</span>
+                    </div>
+                    <p className="text-slate-300 leading-relaxed">
+                      Pracujeme s overenými komponentmi so zaručeným servisom. Vybavíme pripojenie do SSD, ZSD alebo VSD, pomôžeme s vybavením dotácie SIEA bez poplatku a pripravíme východiskovú revíznu správu OPOS.
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
-
-            {/* Right Graphic Panel with Authentic 16:9 Photography */}
-            <div className="lg:col-span-5 space-y-4">
-              <div className="relative aspect-video rounded-2xl overflow-hidden bg-slate-950">
-                <img
-                  src={currentService.image}
-                  alt={currentService.title}
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                />
-                <div className="absolute bottom-3 left-3 right-3 p-3 bg-slate-950/85 rounded-xl text-xs text-slate-200 flex items-center justify-between">
-                  <span className="font-semibold text-white">{currentService.title}</span>
-                  <span className="text-emerald-400 font-bold">100% Realizácia na kľúč</span>
-                </div>
-              </div>
-
-              <div className="bg-slate-950/80 p-5 rounded-2xl space-y-3 text-xs sm:text-sm">
-                <div className="flex items-center gap-2 font-bold text-white">
-                  <ShieldIcon className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span>Garantované štandardy Marvol s.r.o.</span>
-                </div>
-                <div className="space-y-2 text-xs text-slate-300">
-                  <p><strong className="text-white">Tier 1 komponenty:</strong> Používame výhradne overené značky (JA Solar, Canadian Solar, Deye, Huawei).</p>
-                  <p><strong className="text-white">Distribúcia & Dotácie:</strong> Žiadosti na SSD, ZSD a VSD aj SIEA vybavíme za vás bez poplatku.</p>
-                  <p><strong className="text-white">Odborná revízia:</strong> Certifikovaný revízny technik vystaví platnú správu OPOS pre kolaudáciu.</p>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
+          );
+        })}
       </div>
     </section>
   );

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import type { LeadRequestBody } from '@/pages/api/lead';
+import { COMPANY_DETAILS } from '@/constants/company';
 import {
   CheckIcon,
   ClockIcon,
@@ -14,7 +15,6 @@ export type ServiceType =
   | 'fotovoltika-dom'
   | 'fotovoltika-firma'
   | 'baterie'
-  | 'cerpadlo'
   | 'elektro'
   | 'vseobecny-kontakt';
 
@@ -47,7 +47,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
   initialMessage,
   source = 'lead_form',
   title = 'Nezáväzný dopyt & konzultácia',
-  subtitle = 'Vyplňte krátky formulár a pripravíme vám bezplatný technický návrh na mieru.',
+  subtitle = 'Vyplňte krátky formulár a pripravíme vám bezplatný technický návrh s rozpočtom.',
   compact = false,
   showLocationField = false,
   prefillData,
@@ -129,7 +129,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
 
     const trimmedPhone = formData.phone.trim();
     if (!PHONE_REGEX.test(trimmedPhone)) {
-      setErrorMsg('Prosím, zadajte platné telefónne číslo (napr. +421 908 403 042).');
+      setErrorMsg('Prosím, zadajte platné telefónne číslo (napr. +421 900 123 456).');
       return;
     }
 
@@ -161,21 +161,25 @@ export const LeadForm: React.FC<LeadFormProps> = ({
           message: formData.message.trim() || undefined,
           source: prefillData?.source || source,
           b_url: bUrl,
-          // Prefill calculator telemetry
+          // Prefill calculator inputs (derived values are recalculated authoritatively on server)
           propertyType: prefillData?.propertyType,
+          annualMwh: prefillData?.annualMwh,
+          annualKwh: prefillData?.annualKwh,
           monthlyBill: prefillData?.monthlyBill,
           hasBattery: prefillData?.hasBattery,
           hasEV: prefillData?.hasEV,
-          recommendedKwp: prefillData?.recommendedKwp,
-          estimatedSavings: prefillData?.estimatedSavings,
-          netPrice: prefillData?.netPrice,
-          subsidy: prefillData?.subsidy,
+          hasSubsidyBonus: prefillData?.hasSubsidyBonus,
         }),
       });
 
-      const data = await response.json();
+      let data: { success?: boolean; emailSent?: boolean; leadId?: string; message?: string } = {};
+      try {
+        data = await response.json();
+      } catch {
+        data = {};
+      }
 
-      if (response.ok && data.success) {
+      if (response.ok && data.success && data.emailSent !== false) {
         const id = data.leadId || `LEAD-${Date.now()}`;
         setSuccessLeadId(id);
         if (onSuccess) {
@@ -183,12 +187,14 @@ export const LeadForm: React.FC<LeadFormProps> = ({
         }
       } else {
         setErrorMsg(
-          data.message || 'Nepodarilo sa odoslať dopyt. Skontrolujte prosím zadané údaje a skúste to znova.'
+          data.message ||
+            `Nepodarilo sa elektronicky odoslať dopyt. Zavolajte nám prosím na ${COMPANY_DETAILS.contact.phone} alebo napíšte na ${COMPANY_DETAILS.contact.email}.`
         );
       }
-    } catch (err) {
-      console.error('Lead submission network error:', err);
-      setErrorMsg('Došlo k chybe spojenia so serverom. Skontrolujte internetové pripojenie alebo nás kontaktujte telefonicky.');
+    } catch {
+      setErrorMsg(
+        `Došlo k chybe spojenia so serverom. Zavolajte nám prosím priamo na ${COMPANY_DETAILS.contact.phone} alebo napíšte na ${COMPANY_DETAILS.contact.email}.`
+      );
     } finally {
       setSubmitting(false);
     }
@@ -234,13 +240,13 @@ export const LeadForm: React.FC<LeadFormProps> = ({
             <span>Čo sa bude diať teraz?</span>
           </div>
           <p>
-            1. Náš certifikovaný špecialista vás bude kontaktovať najneskôr do 24 hodín.
+            1. Náš certifikovaný špecialista vás bude kontaktovať najneskôr do 48 hodín.
           </p>
           <p>
             2. Prejdeme si vaše požiadavky a navrhneme bezplatnú technickú obhliadku.
           </p>
           <p>
-            3. Vypracujeme nezáväzný 3D návrh a kalkuláciu štátnej dotácie.
+            3. Vypracujeme nezáväzný technický návrh s možnosťou 3D vizualizácie a kalkuláciu štátnej dotácie.
           </p>
         </div>
         <button
@@ -317,17 +323,17 @@ export const LeadForm: React.FC<LeadFormProps> = ({
             {prefillData.recommendedKwp && (
               <span>
                 Výkon:{' '}
-                <strong className="text-slate-200">{prefillData.recommendedKwp} kWp</strong>
+                <strong className="text-slate-200">{prefillData.recommendedKwp.toLocaleString('sk-SK')} kWp</strong>
               </span>
             )}
             {prefillData.hasBattery && (
-              <span className="inline-flex items-center gap-1 text-amber-300">
-                <BatteryIcon className="w-3.5 h-3.5 text-amber-400" /> Batéria
+              <span className="inline-flex items-center gap-1 text-emerald-300">
+                <BatteryIcon className="w-3.5 h-3.5 text-emerald-400" /> Batéria
               </span>
             )}
             {prefillData.hasEV && (
-              <span className="inline-flex items-center gap-1 text-sky-300">
-                <CarIcon className="w-3.5 h-3.5 text-sky-400" /> Wallbox
+              <span className="inline-flex items-center gap-1 text-teal-300">
+                <CarIcon className="w-3.5 h-3.5 text-teal-400" /> Wallbox
               </span>
             )}
             {prefillData.estimatedSavings && (
@@ -346,10 +352,20 @@ export const LeadForm: React.FC<LeadFormProps> = ({
       {errorMsg && (
         <div
           role="alert"
-          className="mb-5 bg-rose-500/10 border border-rose-500/30 p-3.5 rounded-xl text-xs sm:text-sm text-rose-300 flex items-start gap-2.5"
+          className="mb-5 bg-rose-500/10 border border-rose-500/30 p-3.5 rounded-xl text-xs sm:text-sm text-rose-200 space-y-2"
         >
-          <AlertCircleIcon className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
-          <span className="leading-snug">{errorMsg}</span>
+          <div className="flex items-start gap-2.5">
+            <AlertCircleIcon className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
+            <span className="leading-snug">{errorMsg}</span>
+          </div>
+          <div className="pl-7 flex flex-wrap gap-x-4 gap-y-1 text-xs text-rose-100 font-semibold">
+            <a href={`tel:${COMPANY_DETAILS.contact.phoneClean}`} className="underline hover:text-amber-300">
+              {COMPANY_DETAILS.contact.phone}
+            </a>
+            <a href={`mailto:${COMPANY_DETAILS.contact.email}`} className="underline hover:text-amber-300">
+              {COMPANY_DETAILS.contact.email}
+            </a>
+          </div>
         </div>
       )}
 
@@ -377,7 +393,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
           <div>
             <label
               htmlFor="lead-name"
-              className="block text-sm font-medium text-slate-300 mb-1.5"
+              className="block text-sm font-medium text-slate-200 mb-1.5"
             >
               Meno a priezvisko <span className="text-amber-400">*</span>
             </label>
@@ -391,14 +407,14 @@ export const LeadForm: React.FC<LeadFormProps> = ({
               onChange={(e) =>
                 setFormData({ ...formData, name: e.target.value })
               }
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-base sm:text-sm text-white placeholder-slate-600 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-colors"
+              className="w-full min-h-[48px] bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-base sm:text-sm text-white placeholder-slate-400 focus:border-amber-400 transition-colors"
             />
           </div>
 
           <div>
             <label
               htmlFor="lead-phone"
-              className="block text-sm font-medium text-slate-300 mb-1.5"
+              className="block text-sm font-medium text-slate-200 mb-1.5"
             >
               Telefónne číslo <span className="text-amber-400">*</span>
             </label>
@@ -407,12 +423,12 @@ export const LeadForm: React.FC<LeadFormProps> = ({
               type="tel"
               required
               autoComplete="tel"
-              placeholder="+421 908 403 042"
+              placeholder="+421 900 123 456"
               value={formData.phone}
               onChange={(e) =>
                 setFormData({ ...formData, phone: e.target.value })
               }
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-base sm:text-sm text-white placeholder-slate-600 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-colors"
+              className="w-full min-h-[48px] bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-base sm:text-sm text-white placeholder-slate-400 focus:border-amber-400 transition-colors"
             />
           </div>
         </div>
@@ -422,9 +438,9 @@ export const LeadForm: React.FC<LeadFormProps> = ({
           <div>
             <label
               htmlFor="lead-email"
-              className="block text-sm font-medium text-slate-300 mb-1.5"
+              className="block text-sm font-medium text-slate-200 mb-1.5"
             >
-              E-mailová adresa <span className="text-xs text-slate-500 font-normal">(nepovinné)</span>
+              E-mailová adresa <span className="text-xs text-slate-300 font-normal">(nepovinné)</span>
             </label>
             <input
               id="lead-email"
@@ -435,7 +451,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
               onChange={(e) =>
                 setFormData({ ...formData, email: e.target.value })
               }
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-base sm:text-sm text-white placeholder-slate-600 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-colors"
+              className="w-full min-h-[48px] bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-base sm:text-sm text-white placeholder-slate-400 focus:border-amber-400 transition-colors"
             />
           </div>
 
@@ -443,9 +459,9 @@ export const LeadForm: React.FC<LeadFormProps> = ({
             <div>
               <label
                 htmlFor="lead-city"
-                className="block text-sm font-medium text-slate-300 mb-1.5"
+                className="block text-sm font-medium text-slate-200 mb-1.5"
               >
-                Obec / Mesto realizácie <span className="text-xs text-slate-500 font-normal">(nepovinné)</span>
+                Obec / Mesto realizácie <span className="text-xs text-slate-300 font-normal">(nepovinné)</span>
               </label>
               <input
                 id="lead-city"
@@ -456,7 +472,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
                 onChange={(e) =>
                   setFormData({ ...formData, city: e.target.value })
                 }
-                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-base sm:text-sm text-white placeholder-slate-600 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-colors"
+                className="w-full min-h-[48px] bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-base sm:text-sm text-white placeholder-slate-400 focus:border-amber-400 transition-colors"
               />
             </div>
           )}
@@ -466,7 +482,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
         <div>
           <label
             htmlFor="lead-service"
-            className="block text-sm font-medium text-slate-300 mb-1.5"
+            className="block text-sm font-medium text-slate-200 mb-1.5"
           >
             Požadované riešenie / služba <span className="text-amber-400">*</span>
           </label>
@@ -478,7 +494,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
               onChange={(e) =>
                 setFormData({ ...formData, service: e.target.value })
               }
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-base sm:text-sm text-white focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-colors appearance-none pr-10 cursor-pointer"
+              className="w-full min-h-[48px] bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-base sm:text-sm text-white focus:border-amber-400 transition-colors appearance-none pr-10 cursor-pointer"
             >
               {SERVICE_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -490,7 +506,7 @@ export const LeadForm: React.FC<LeadFormProps> = ({
                 <option value={formData.service}>{formData.service}</option>
               )}
             </select>
-            <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-400">
+            <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-300" aria-hidden="true">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
               </svg>
@@ -502,9 +518,9 @@ export const LeadForm: React.FC<LeadFormProps> = ({
         <div>
           <label
             htmlFor="lead-message"
-            className="block text-sm font-medium text-slate-300 mb-1.5"
+            className="block text-sm font-medium text-slate-200 mb-1.5"
           >
-            Doplňujúce informácie alebo otázka <span className="text-xs text-slate-500 font-normal">(nepovinné)</span>
+            Doplňujúce informácie alebo otázka <span className="text-xs text-slate-300 font-normal">(nepovinné)</span>
           </label>
           <textarea
             id="lead-message"
@@ -514,25 +530,25 @@ export const LeadForm: React.FC<LeadFormProps> = ({
             onChange={(e) =>
               setFormData({ ...formData, message: e.target.value })
             }
-            className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-base sm:text-sm text-white placeholder-slate-600 focus:outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-400 transition-colors resize-none"
+            className="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-base sm:text-sm text-white placeholder-slate-400 focus:border-amber-400 transition-colors resize-none"
           />
         </div>
 
         {/* Row 5: GDPR Consent Checkbox */}
-        <div className="flex items-start gap-3 pt-1">
+        <div className="flex items-start gap-3 pt-1 min-h-[44px]">
           <input
             id="lead-gdpr"
             type="checkbox"
             required
             checked={gdprConsent}
             onChange={(e) => setGdprConsent(e.target.checked)}
-            className="w-4 h-4 mt-0.5 rounded border-slate-700 bg-slate-950 text-amber-500 focus:ring-amber-400 focus:ring-offset-slate-900 cursor-pointer shrink-0"
+            className="w-5 h-5 mt-0.5 rounded border-slate-600 bg-slate-950 text-amber-400 accent-amber-400 cursor-pointer shrink-0"
           />
           <label
             htmlFor="lead-gdpr"
-            className="text-xs text-slate-400 leading-snug cursor-pointer select-none"
+            className="text-xs text-slate-300 leading-snug cursor-pointer select-none"
           >
-            Súhlasím so spracovaním osobných údajov za účelom vypracovania bezplatnej cenovej ponuky spoločnosťou Marvol s.r.o. podľa{' '}
+            Súhlasím so spracovaním osobných údajov za účelom vypracovania bezplatnej cenovej ponuky spoločnosťou Marvol s. r. o. podľa{' '}
             <Link
               href="/ochrana-osobnych-udajov"
               target="_blank"
@@ -578,11 +594,11 @@ export const LeadForm: React.FC<LeadFormProps> = ({
           </span>
           <span className="flex items-center gap-1.5">
             <CheckIcon className="w-3.5 h-3.5 text-emerald-400 shrink-0" strokeWidth={2.5} />
-            <span>Dotácie Zelená domácnostiam</span>
+            <span>Dotácie <span className="text-emerald-400">Zelená domácnostiam</span></span>
           </span>
           <span className="flex items-center gap-1.5">
             <CheckIcon className="w-3.5 h-3.5 text-emerald-400 shrink-0" strokeWidth={2.5} />
-            <span>Odpoveď do 24h</span>
+            <span>Odpoveď do 48 hodín</span>
           </span>
         </div>
       </div>

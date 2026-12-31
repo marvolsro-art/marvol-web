@@ -2,23 +2,22 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
 export function middleware(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+  const response = NextResponse.next();
 
-  // Allow root, static assets, Next.js internals, API routes, and public files
-  if (
-    pathname === '/' ||
-    pathname.startsWith('/_next') ||
-    pathname.startsWith('/api') ||
-    pathname.startsWith('/logos') ||
-    pathname.startsWith('/images') ||
-    pathname.startsWith('/favicon') ||
-    pathname.includes('.')
-  ) {
-    return NextResponse.next();
+  // Prevent search engines from indexing preview / staging deployments while keeping production indexable
+  const host = (request.headers.get('host') || '').toLowerCase();
+  const isPreviewHost =
+    process.env.VERCEL_ENV === 'preview' ||
+    process.env.CONTEXT === 'deploy-preview' ||
+    process.env.CONTEXT === 'branch-deploy' ||
+    host.endsWith('.vercel.app') ||
+    host.endsWith('.netlify.app');
+
+  if (isPreviewHost) {
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow');
   }
 
-  // Redirect all other paths to / during maintenance mode
-  return NextResponse.redirect(new URL('/', request.url));
+  return response;
 }
 
 export const config = {

@@ -1,0 +1,6 @@
+[build]
+  command = "next build"
+  publish = ".next"
+
+# Indexovanie preview vs. produkcia sa riadi dynamicky cez middleware.ts
+# (X-Robots-Tag: noindex, nofollow iba na preview/branch nasadeniach, nie globálne).

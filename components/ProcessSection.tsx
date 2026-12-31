@@ -1,5 +1,7 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { SmartImage } from '@/components/SmartImage';
+import { ScrollReveal } from '@/components/ScrollReveal';
 import {
   PhoneIcon,
   FileTextIcon,
@@ -7,136 +9,217 @@ import {
   ShieldIcon,
   CheckIcon,
 } from '@/components/icons';
+import { getServiceMetaByHref, SERVICE_COLOR_STYLES } from '@/lib/serviceColors';
 
 interface ProcessStep {
   step: number;
   title: string;
   description: string;
-  timeframe: string;
   image: string;
+  imageAlt: string;
   subpage: string;
   icon: React.ComponentType<{ className?: string }>;
 }
 
+const STEPS: ProcessStep[] = [
+  {
+    step: 1,
+    title: 'Konzultácia & obhliadka',
+    description: 'Posúdenie strechy, orientácie a stavu elektroinštalácie priamo na mieste.',
+    image: '/realizacie/realizacia-pozemna-1.jpg',
+    imageAlt: 'Pozemná fotovoltická konštrukcia v teréne z realizácie Marvol',
+    subpage: '/sluzby/konzultacie-poradenstvo',
+    icon: PhoneIcon,
+  },
+  {
+    step: 2,
+    title: 'Technický návrh & PVSOL',
+    description: 'Prepočet výroby a návratnosti s možnosťou 3D simulácie oslnenia strechy.',
+    image: '/realizacie/pred-hala.jpg',
+    imageAlt: 'Letecký záber plochej strechy haly ako podklad pre návrh fotovoltiky',
+    subpage: '/sluzby/navrh-projektu',
+    icon: FileTextIcon,
+  },
+  {
+    step: 3,
+    title: 'Montáž a inštalácia',
+    description: 'Osadenie nosných konštrukcií, panelov, hybridného striedača a batérie.',
+    image: '/realizacie/detail-konstrukcia.jpg',
+    imageAlt: 'Detail hliníkovej nosnej konštrukcie pre uchytenie fotovoltických panelov',
+    subpage: '/sluzby/instalacia-montaz',
+    icon: WrenchIcon,
+  },
+  {
+    step: 4,
+    title: 'Zapojenie & DC ochrana',
+    description: 'Zapojenie DC/AC rozvádzačov, prepäťovej ochrany a bezpečnostných prvkov STN.',
+    image: '/realizacie/detail-zapojenie.jpg',
+    imageAlt: 'Detail zapojenia DC rozvádzača s prepäťovou a istiacou ochranou',
+    subpage: '/sluzby/protipoziarna-ochrana-bezpecne-napatie',
+    icon: ShieldIcon,
+  },
+  {
+    step: 5,
+    title: 'Odovzdanie & revízia',
+    description: 'Odovzdanie podpísaním preberacieho protokolu, inštalácia aplikácie zariadenia a zaškolenie zákazníka, následne revízia.',
+    image: '/realizacie/detail-rozvadzac.jpg',
+    imageAlt: 'Detail zapojeného elektrického rozvádzača pripraveného na revíziu OPOS',
+    subpage: '/sluzby/revizie-dotacie',
+    icon: CheckIcon,
+  },
+];
+
 export const ProcessSection: React.FC = () => {
-  const steps: ProcessStep[] = [
-    {
-      step: 1,
-      title: 'Bezplatná konzultácia & obhliadka',
-      description: 'Náš technik navštívi vašu nehnuteľnosť, posúdi stav strechy, elektroinštalácie a navrhne optimálne technické riešenie.',
-      timeframe: 'Do 48 hodín',
-      image: '/images/sluzby/poradenstvo.jpg',
-      subpage: '/sluzby/konzultacie-poradenstvo',
-      icon: PhoneIcon,
-    },
-    {
-      step: 2,
-      title: '3D Návrh & Energetický audit',
-      description: 'Pripravíme presnú 3D simuláciu osvitu a tienenia v PVSOL, garantovaný výkon a podrobný harmonogram návratnosti.',
-      timeframe: 'Do 3 dní',
-      image: '/images/sluzby/navrh-projektu.jpg',
-      subpage: '/sluzby/navrh-projektu',
-      icon: FileTextIcon,
-    },
-    {
-      step: 3,
-      title: 'Certifikovaná montáž na kľúč',
-      description: 'Kvalifikovaní montéri osadia panely, striedač aj batériu s dôrazom na 100% hydroizoláciu a estetiku strechy.',
-      timeframe: '1 až 2 dni',
-      image: '/images/sluzby/montaz-instalacia.jpg',
-      subpage: '/sluzby/instalacia-montaz',
-      icon: WrenchIcon,
-    },
-    {
-      step: 4,
-      title: 'Protipožiarna ochrana & Bezpečnosť',
-      description: 'Inštalujeme DC hasičské odpínače Rapid Shutdown a prepäťové ochrany podľa STN pre maximálnu ochranu majetku.',
-      timeframe: 'Štandard montáže',
-      image: '/images/sluzby/protipoziarna-ochrana.jpg',
-      subpage: '/sluzby/protipoziarna-ochrana-bezpecne-napatie',
-      icon: ShieldIcon,
-    },
-    {
-      step: 5,
-      title: 'Odborná revízia & Dotácia SIEA',
-      description: 'Revízny technik § 24 vyhotoví revíznu správu OPOS, zaevidujeme systém u prevádzkovateľa siete a vybavíme štátnu dotáciu.',
-      timeframe: 'Hotovo na kľúč',
-      image: '/images/sluzby/revizie-dotacie.jpg',
-      subpage: '/sluzby/revizie-dotacie',
-      icon: CheckIcon,
-    },
-  ];
+  const sectionRef = useRef<HTMLElement>(null);
+  const [activeStep, setActiveStep] = useState<number>(5);
+
+  // Advance visual progress smoothly as section enters and scrolls through viewport
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setActiveStep(5);
+      return;
+    }
+
+    let rafId = 0;
+    const updateProgress = () => {
+      rafId = 0;
+      const el = sectionRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const isMobile = window.innerWidth < 768;
+      // Start advancing only once the section is visibly inside the viewport
+      const startLine = isMobile ? vh * 0.55 : vh * 0.65;
+      const span = isMobile ? Math.max(rect.height * 0.82, vh) : Math.max(rect.height * 0.78, vh * 0.6);
+      const ratio = (startLine - rect.top) / span;
+      const clamped = Math.min(Math.max(ratio, 0), 1);
+      const stepIdx = Math.max(1, Math.min(5, Math.ceil(clamped * 5)));
+      setActiveStep(stepIdx);
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateProgress);
+      }
+    };
+
+    updateProgress();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  const progressPct = ((activeStep - 1) / (STEPS.length - 1)) * 100;
 
   return (
-    <section className="py-24 bg-slate-900 text-white relative">
+    <section
+      ref={sectionRef}
+      id="postup"
+      aria-labelledby="postup-heading"
+      className="py-14 sm:py-18 bg-slate-950 text-white relative"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-20 space-y-4">
-          <span className="text-sm font-semibold text-amber-400 px-3 py-1 rounded-full bg-amber-400/10">
-            Jednoduchý a prehľadný postup
-          </span>
-          <h2 className="text-3xl sm:text-5xl font-black text-white">
-            Ako prebieha realizácia fotovoltiky?
+        {/* Centered Header (no eyebrow pill; alternates with left-aligned References & WhyUs) */}
+        <ScrollReveal className="text-center max-w-2xl mx-auto mb-10 sm:mb-12 space-y-3">
+          <h2 id="postup-heading" className="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+            Ako prebieha realizácia fotovoltiky
           </h2>
-          <p className="text-slate-400 text-base sm:text-lg">
-            S Marvol s.r.o. nemáte žiadne starosti. Celý proces od návrhu po dotácie vyriešime za vás.
+          <p className="text-slate-300 text-base leading-relaxed">
+            Päť nadväzujúcich krokov od obhliadky strechy a projektu až po odovzdanie diela, revíziu a pripojenie do siete.
           </p>
+        </ScrollReveal>
+
+        {/* Visual Progress Track (Desktop) */}
+        <div className="hidden lg:block mb-8 px-10" aria-hidden="true">
+          <div className="relative h-1 bg-slate-800 rounded-full">
+            <div
+              className="absolute inset-y-0 left-0 bg-amber-400 rounded-full transition-[width] duration-300 ease-out motion-reduce:transition-none"
+              style={{ width: `${progressPct}%` }}
+            />
+            <div className="relative flex justify-between -top-2">
+              {STEPS.map((s) => {
+                const reached = s.step <= activeStep;
+                return (
+                  <button
+                    key={s.step}
+                    type="button"
+                    tabIndex={-1}
+                    onClick={() => setActiveStep(s.step)}
+                    className={`w-5 h-5 rounded-full text-[11px] font-black flex items-center justify-center transition-colors cursor-pointer ${
+                      reached
+                        ? 'bg-amber-400 text-slate-950'
+                        : 'bg-slate-800 text-slate-400'
+                    }`}
+                  >
+                    {s.step}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
 
         {/* Steps Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
-          {steps.map((step) => {
+        <ol className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-5">
+          {STEPS.map((step) => {
             const StepIcon = step.icon;
+            const reached = step.step <= activeStep;
+            const { color } = getServiceMetaByHref(step.subpage);
+            const styles = SERVICE_COLOR_STYLES[color];
             return (
-              <div
+              <li
                 key={step.step}
-                className="bg-slate-950/80 p-5 rounded-2xl flex flex-col justify-between space-y-5 relative group hover:bg-slate-950 transition-colors"
+                onMouseEnter={() => setActiveStep(step.step)}
+                className={`rounded-2xl border ${styles.cardBorder} p-4 sm:p-5 flex flex-col justify-between space-y-4 transition-colors group ${
+                  reached ? 'bg-slate-900' : 'bg-slate-900/60'
+                }`}
               >
-                <div className="space-y-4">
-                  {/* Authentic 16:9 Photography */}
-                  <div className="relative aspect-video rounded-xl overflow-hidden bg-slate-900">
-                    <img
+                <div className="space-y-3.5">
+                  <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-slate-950">
+                    <SmartImage
                       src={step.image}
-                      alt={step.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      loading="lazy"
+                      alt={step.imageAlt}
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 33vw, 20vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <div className="absolute top-2.5 left-2.5 w-6 h-6 rounded-full bg-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center">
-                      {step.step}
-                    </div>
-                    <div className="absolute top-2.5 right-2.5 text-[11px] font-medium px-2 py-0.5 rounded bg-slate-950/85 text-amber-300">
-                      {step.timeframe}
-                    </div>
                   </div>
 
-                  <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-lg bg-amber-400/10 text-amber-400 flex items-center justify-center shrink-0">
-                      <StepIcon className="w-4 h-4 text-amber-400" />
+                  <div className="flex items-center gap-2.5">
+                    <div
+                      className={`w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 transition-colors ${
+                        reached ? styles.iconBox : 'bg-slate-800 border-slate-700 text-slate-400'
+                      }`}
+                    >
+                      <StepIcon className="w-4 h-4" />
                     </div>
-                    <h3 className="text-base font-bold text-white group-hover:text-amber-400 transition-colors">
+                    <h3 className={`text-base font-bold text-white ${styles.groupHoverText} transition-colors leading-snug`}>
                       {step.title}
                     </h3>
                   </div>
 
-                  <p className="text-xs text-slate-400 leading-relaxed">
+                  <p className="text-sm text-slate-300 leading-relaxed">
                     {step.description}
                   </p>
                 </div>
 
-                <div className="pt-2">
+                <div className="pt-1">
                   <Link
                     href={step.subpage}
-                    className="text-xs font-semibold text-amber-400 hover:text-amber-300 inline-flex items-center gap-1 min-h-[44px]"
+                    className="text-sm font-semibold text-amber-400 hover:text-amber-300 inline-flex items-center gap-1 min-h-[44px] transition-colors"
                   >
-                    Podrobnosti kroku →
+                    <span>Podrobnosti kroku</span>
+                    <span aria-hidden="true">→</span>
                   </Link>
                 </div>
-              </div>
+              </li>
             );
           })}
-        </div>
-
+        </ol>
       </div>
     </section>
   );

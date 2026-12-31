@@ -2,7 +2,9 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { Layout } from '@/components/Layout';
 import { LeadForm } from '@/components/LeadForm';
-import { COMPANY_DETAILS } from '@/constants/company';
+import { SmartImage } from '@/components/SmartImage';
+import { RelatedServicesSection } from '@/components/RelatedServicesSection';
+import { COMPANY_DETAILS, SITE_URL } from '@/constants/company';
 import { SunIcon, BoltIcon, ShieldIcon, FileTextIcon, CheckIcon, PhoneIcon, MailIcon, BuildingOfficeIcon } from '@/components/icons';
 
 export default function ProtipoziarnaOchranaBezpecneNapatie() {
@@ -10,7 +12,6 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
 
   const breadcrumbs = [
     { name: 'Domov', href: '/' },
-    { name: 'Služby', href: '/#sluzby' },
     { name: 'Protipožiarna ochrana & Bezpečné napätie', href: '/sluzby/protipoziarna-ochrana-bezpecne-napatie' },
   ];
 
@@ -19,7 +20,7 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
       id: 'rapid-shutdown',
       title: 'Rapid Shutdown – Zníženie DC napätia na bezpečnú úroveň',
       badge: 'Bezpečné malé napätie SELV',
-      badgeColor: 'border-amber-500/30 text-amber-400 bg-amber-500/10',
+      badgeColor: 'border-sky-400/30 text-sky-300 bg-sky-400/10',
       description:
         'Okamžitá redukcia nebezpečného jednosmerného napätia na streche. Do 30 sekúnd klesne napätie každého panelu na úroveň bezpečnú pre zásah hasičov i servis.',
       features: [
@@ -34,7 +35,7 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
       id: 'afci-afdd',
       title: 'AFCI & AFDD – Inteligentná AI detekcia elektrického oblúka',
       badge: 'STN EN 63027',
-      badgeColor: 'border-sky-500/30 text-sky-400 bg-sky-500/10',
+      badgeColor: 'border-sky-400/30 text-sky-300 bg-sky-400/10',
       description:
         'Digitálna ochrana pred vznikom požiaru. Pokročilé algoritmy v reálnom čase analyzujú spektrum prúdu a bleskovo prerušia obvod pri náznaku iskrenia.',
       features: [
@@ -49,7 +50,7 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
       id: 'hasicsky-vypinac-total-stop',
       title: 'Hasičský bezpečnostný vypínač & Total Stop',
       badge: 'STN 92 0203 / Súlad HaZZ',
-      badgeColor: 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10',
+      badgeColor: 'border-sky-400/30 text-sky-300 bg-sky-400/10',
       description:
         'Certifikovaný motorický odpojovač inštalovaný na vstupe DC káblov do budovy. Poskytuje okamžité odpojenie fotovoltiky v prípade požiaru alebo mimoriadnej udalosti.',
       features: [
@@ -64,7 +65,7 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
       id: 'protipoziarne-prestupy',
       title: 'Certifikované protipožiarne prestupy EI 60 až EI 120',
       badge: 'Hilti Firestop / LSOH',
-      badgeColor: 'border-sky-500/30 text-sky-400 bg-sky-500/10',
+      badgeColor: 'border-sky-400/30 text-sky-300 bg-sky-400/10',
       description:
         'Odborné utesnenie káblových trás cez obvodové plášte, steny a stropy pomocou atestovaných požiarnych manžiet a intumescentných tmelov Hilti.',
       features: [
@@ -136,43 +137,26 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
           '@type': 'ListItem',
           position: 1,
           name: 'Domov',
-          item: 'https://marvol.sk',
+          item: SITE_URL,
         },
         {
           '@type': 'ListItem',
           position: 2,
-          name: 'Služby',
-          item: 'https://marvol.sk/#sluzby',
-        },
-        {
-          '@type': 'ListItem',
-          position: 3,
           name: 'Protipožiarna ochrana & Bezpečné napätie',
-          item: 'https://marvol.sk/sluzby/protipoziarna-ochrana-bezpecne-napatie',
+          item: `${SITE_URL}/sluzby/protipoziarna-ochrana-bezpecne-napatie`,
         },
       ],
     },
     {
       '@context': 'https://schema.org',
       '@type': 'Service',
-      '@id': 'https://marvol.sk/sluzby/protipoziarna-ochrana-bezpecne-napatie#service',
+      '@id': `${SITE_URL}/sluzby/protipoziarna-ochrana-bezpecne-napatie#service`,
       name: 'Protipožiarna ochrana fotovoltiky & Bezpečné napätie',
       serviceType: 'Požiarna bezpečnosť fotovoltiky, Rapid Shutdown a AFDD',
       description:
-        'Maximálna požiarna bezpečnosť fotovoltiky: Rapid Shutdown, zníženie DC napätia pod 120V, AFDD detekcia elektrického oblúka a súlad s STN 92 0203. Chráňte svoj majetok.',
+        'Požiarna bezpečnosť fotovoltiky: Rapid Shutdown, zníženie DC napätia pod 120 V, AFDD detekcia elektrického oblúka a súlad s STN 92 0203.',
       provider: {
-        '@id': 'https://marvol.sk/#organization',
-        '@type': 'LocalBusiness',
-        name: COMPANY_DETAILS.legalName,
-        telephone: COMPANY_DETAILS.contact.phoneClean,
-        email: COMPANY_DETAILS.contact.email,
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: COMPANY_DETAILS.seat.street,
-          addressLocality: COMPANY_DETAILS.seat.city,
-          postalCode: COMPANY_DETAILS.seat.zip,
-          addressCountry: COMPANY_DETAILS.seat.countryCode,
-        },
+        '@id': `${SITE_URL}/#organization`,
       },
       areaServed: {
         '@type': 'Country',
@@ -202,15 +186,15 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
       isSubpage={true}
     >
       {/* Breadcrumb Navigation */}
-      <nav aria-label="Breadcrumb" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2">
-        <ol className="flex items-center space-x-2 text-xs text-slate-400">
+      <nav aria-label="Breadcrumb" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-1">
+        <ol className="flex items-center space-x-2 text-xs text-slate-300">
           {breadcrumbs.map((item, index) => (
             <li key={item.href} className="flex items-center space-x-2">
-              {index > 0 && <span className="text-slate-600">/</span>}
+              {index > 0 && <span aria-hidden="true" className="text-slate-400">/</span>}
               {index === breadcrumbs.length - 1 ? (
-                <span className="text-amber-400 font-semibold">{item.name}</span>
+                <span aria-current="page" className="text-slate-200 font-semibold">{item.name}</span>
               ) : (
-                <Link href={item.href} className="hover:text-white transition-colors">
+                <Link href={item.href} className="inline-flex items-center min-h-[44px] py-1 hover:text-white transition-colors">
                   {item.name}
                 </Link>
               )}
@@ -227,14 +211,14 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
             
             <div className="lg:col-span-7 space-y-6">
               {/* Badge Pill */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs sm:text-sm font-bold tracking-wide">
-                <span className="w-2 h-2 rounded-full bg-rose-400 animate-pulse" />
-                <ShieldIcon className="w-4 h-4 text-rose-400 shrink-0" /><span>Požiarna bezpečnosť STN 92 0203 a STN EN 62109</span>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-400/10 border border-sky-400/30 text-sky-300 text-xs sm:text-sm font-bold tracking-wide">
+                <ShieldIcon className="w-4 h-4 text-sky-400 shrink-0" />
+                <span>Požiarna bezpečnosť STN 92 0203 a STN EN 62109</span>
               </div>
 
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1]">
                 Protipožiarna ochrana fotovoltiky <br className="hidden sm:block" />
-                <span className="text-rose-400">a technológia bezpečného napätia</span>
+                a technológia bezpečného napätia
               </h1>
 
               <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
@@ -244,90 +228,92 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
               {/* 4 Key Metrics */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
-                  <div className="text-rose-400 font-black text-xl sm:text-2xl">&lt; 120 V</div>
+                  <div className="text-white font-black text-xl sm:text-2xl">&lt; 120 V</div>
                   <div className="text-slate-400 text-xs mt-0.5">Bezpečné napätie SELV</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
-                  <div className="text-amber-400 font-black text-xl sm:text-2xl">&lt; 2,5 ms</div>
+                  <div className="text-white font-black text-xl sm:text-2xl">&lt; 2,5 ms</div>
                   <div className="text-slate-400 text-xs mt-0.5">Čas odpojenia oblúka AFDD</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
-                  <div className="text-sky-400 font-black text-xl sm:text-2xl">EI 60–120</div>
+                  <div className="text-white font-black text-xl sm:text-2xl">EI 60–120</div>
                   <div className="text-slate-400 text-xs mt-0.5">Odolnosť prestupov Hilti</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
-                  <div className="text-emerald-400 font-black text-xl sm:text-2xl">100%</div>
-                  <div className="text-slate-400 text-xs mt-0.5">Súlad s predpismi HaZZ</div>
+                  <div className="text-white font-black text-xl sm:text-2xl">100 %</div>
+                  <div className="text-slate-300 text-xs mt-0.5">Súlad s predpismi HaZZ</div>
                 </div>
               </div>
 
               {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row gap-4 pt-4">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3.5 pt-4">
                 <a
                   href="#dopyt"
-                  className="inline-flex items-center justify-center min-h-[44px] min-h-[48px] px-7 py-3.5 rounded-xl font-black text-slate-950 bg-rose-400 hover:bg-rose-300 text-center transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center min-h-[48px] px-6 py-3.5 rounded-xl font-black text-slate-950 bg-amber-400 hover:bg-amber-300 text-center transition-colors cursor-pointer whitespace-nowrap"
                 >
                   Konzultovať požiarnu bezpečnosť
                 </a>
                 <a
                   href={`tel:${COMPANY_DETAILS.contact.phoneClean}`}
-                  className="inline-flex items-center justify-center min-h-[44px] min-h-[48px] px-7 py-3.5 rounded-xl font-bold text-white bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-center transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[48px] px-6 py-3.5 rounded-xl font-bold text-white bg-slate-900 hover:bg-slate-800 border border-slate-700/80 text-center transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  Technická podpora: {COMPANY_DETAILS.contact.phone}
+                  <span>Technická podpora:</span>
+                  <span className="whitespace-nowrap">{COMPANY_DETAILS.contact.phone}</span>
                 </a>
               </div>
             </div>
 
             {/* Hero Feature Card with Illustrative Photo */}
             <div className="lg:col-span-5">
-              <div className="relative group rounded-3xl overflow-hidden border border-slate-700/60  bg-slate-900/90 backdrop-blur-xl">
+              <div className="relative group rounded-3xl overflow-hidden border border-sky-400/25 bg-slate-900/90 backdrop-blur-xl">
                 <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/3] overflow-hidden">
-                  <img
-                    src="/images/sluzby/protipoziarna-ochrana.jpg"
-                    alt="Protipožiarny DC odpínač a Rapid Shutdown systému Marvol"
-                    className="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
-                    loading="eager"
+                  <SmartImage
+                    src="/realizacie/detail-zapojenie.jpg"
+                    alt="Detail zapojenia DC rozvádzača s prepäťovou a istiacou ochranou fotovoltiky"
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    priority={true}
+                    className="object-cover object-center transform group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-slate-950/40" />
+                  <div className="absolute inset-0 bg-slate-950/40 z-10 pointer-events-none" />
                   
                   {/* Status Badges */}
-                  <div className="absolute top-4 left-4 px-3 py-1.5 rounded-full bg-slate-950/85 backdrop-blur-md border border-rose-500/40 text-rose-400 font-semibold text-xs flex items-center gap-1.5 ">
-                    <span className="w-2 h-2 rounded-full bg-rose-400 animate-pulse" />
-                    <span>Rapid Shutdown bezpečnosť</span>
+                  <div className="absolute top-4 left-4 z-10 px-3 py-1.5 rounded-full bg-slate-950/90 border border-sky-400/40 text-sky-300 font-semibold text-xs flex items-center gap-1.5">
+                    <ShieldIcon className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+                    <span>DC ochrany a rozvádzače</span>
                   </div>
                   
-                  <div className="absolute top-4 right-4 px-3 py-1 bg-rose-500 text-white font-black text-xs font-semibold rounded-full ">
+                  <div className="absolute top-4 right-4 z-10 px-3 py-1 bg-slate-950/90 border border-sky-400/40 text-sky-300 font-bold text-xs rounded-full">
                     STN 92 0203
                   </div>
 
                   {/* Bottom Image Overlay Details */}
-                  <div className="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-slate-950/85 backdrop-blur-md border border-slate-800">
+                  <div className="absolute bottom-4 left-4 right-4 z-10 p-4 rounded-2xl bg-slate-950/85 backdrop-blur-md border border-slate-800">
                     <div className="flex items-center justify-between text-xs text-slate-300">
-                      <span className="font-bold text-white text-sm">DC Rapid Shutdown &amp; AFDD ochrana</span>
-                      <span className="text-rose-400 font-bold">Bezpečné &lt; 120 V</span>
+                      <span className="font-bold text-white text-sm">DC rozvádzače, istenie a protipožiarna ochrana</span>
+                      <span className="text-sky-300 font-bold">Bezpečné &lt; 120 V</span>
                     </div>
-                    <p className="text-xs text-slate-400 mt-1">
-                      Núdzový hasičský odpínač pre bezpečný zásah vodou a detekcia iskrenia pred vznikom požiaru.
+                    <p className="text-xs text-slate-300 mt-1">
+                      Ukážka zapojenia DC rozvádzačov s prepäťovou ochranou; na požiadanie dopĺňame aj Rapid Shutdown a hasičský vypínač.
                     </p>
                   </div>
                 </div>
 
                 {/* Quick Quality Matrix */}
-                <div className="p-4 sm:p-5 grid grid-cols-2 gap-3 bg-slate-900/90  text-xs">
+                <div className="p-4 sm:p-5 grid grid-cols-2 gap-3 bg-slate-900/90 text-xs">
                   <div className="flex items-center gap-2 text-slate-300">
-                    <CheckIcon className="w-4 h-4 text-rose-400 shrink-0 inline" />
+                    <CheckIcon className="w-4 h-4 text-sky-400 shrink-0 inline" />
                     <span>Tlačidlo Total Stop pre hasičov</span>
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
-                    <CheckIcon className="w-4 h-4 text-rose-400 shrink-0 inline" />
+                    <CheckIcon className="w-4 h-4 text-sky-400 shrink-0 inline" />
                     <span>AFDD digitálna detekcia oblúka</span>
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
-                    <CheckIcon className="w-4 h-4 text-rose-400 shrink-0 inline" />
+                    <CheckIcon className="w-4 h-4 text-sky-400 shrink-0 inline" />
                     <span>Protipožiarne prestupy EI90</span>
                   </div>
                   <div className="flex items-center gap-2 text-slate-300">
-                    <CheckIcon className="w-4 h-4 text-rose-400 shrink-0 inline" />
+                    <CheckIcon className="w-4 h-4 text-sky-400 shrink-0 inline" />
                     <span>Bezhalogénová LSOH kabeláž</span>
                   </div>
                 </div>
@@ -339,12 +325,13 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
       </section>
 
       {/* 4 Parameter Cards Section */}
-      <section id="parametre" className="py-20 bg-slate-950 ">
+      <section id="parametre" className="py-20 bg-slate-950 scroll-mt-32 sm:scroll-mt-36">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-            <span className="text-rose-400 text-xs font-semibold px-3 py-1 rounded-full bg-rose-400/10 border border-rose-400/20">
-              Bezpečnostné technológie
+            <span className="text-sky-300 text-xs font-semibold px-3 py-1 rounded-full bg-sky-400/10 border border-sky-400/30 inline-flex items-center gap-1.5">
+              <ShieldIcon className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+              <span>Bezpečnostné technológie</span>
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white">
               Systémy požiarnej ochrany fotovoltiky
@@ -358,12 +345,13 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
             {parameterCards.map((card) => (
               <div
                 key={card.id}
-                className="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col justify-between hover:border-slate-700 transition-colors"
+                className="bg-slate-900/60 border border-sky-400/20 hover:border-sky-400/50 rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-colors"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className={`text-[11px] font-bold font-semibold px-2.5 py-1 rounded-full border ${card.badgeColor}`}>
-                      {card.badge}
+                    <span className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border inline-flex items-center gap-1.5 ${card.badgeColor}`}>
+                      <ShieldIcon className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+                      <span>{card.badge}</span>
                     </span>
                   </div>
 
@@ -375,13 +363,13 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
                     {card.description}
                   </p>
 
-                  <div className="space-y-2.5 mb-8  pt-4">
-                    <div className="text-[11px] font-bold font-semibold text-slate-400 mb-1">
+                  <div className="space-y-2.5 mb-8 pt-4">
+                    <div className="text-[11px] font-semibold text-slate-400 mb-1">
                       Technické parametre & funkcie:
                     </div>
                     {card.features.map((feat, idx) => (
                       <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-300">
-                        <CheckIcon className="w-4 h-4 text-rose-400 shrink-0" />
+                        <CheckIcon className="w-4 h-4 text-sky-400 shrink-0" />
                         <span>{feat}</span>
                       </div>
                     ))}
@@ -391,7 +379,7 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
                 <div>
                   <a
                     href="#dopyt"
-                    className="w-full min-h-[44px] min-h-[48px] py-3.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-center inline-flex items-center justify-center text-sm transition-colors border border-slate-700 cursor-pointer"
+                    className="w-full min-h-[48px] py-3.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-center inline-flex items-center justify-center text-sm transition-colors cursor-pointer"
                   >
                     Dopytovať požiarnu ochranu
                   </a>
@@ -407,8 +395,9 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
       <section className="py-20 bg-slate-900 ">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-            <span className="text-rose-400 text-xs font-semibold px-3 py-1 rounded-full bg-rose-400/10 border border-rose-400/20">
-              Bezpečnostný audit
+            <span className="text-sky-300 text-xs font-semibold px-3 py-1 rounded-full bg-sky-400/10 border border-sky-400/30 inline-flex items-center gap-1.5">
+              <ShieldIcon className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+              <span>Bezpečnostný audit</span>
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-white">
               Ako prebieha zabezpečenie fotovoltiky
@@ -420,19 +409,19 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {workflowSteps.map((step) => (
-              <div key={step.step} className="bg-slate-950/60 border border-slate-800 rounded-2xl p-6 relative">
-                <div className="text-4xl font-black text-rose-400/30 mb-2">{step.step}</div>
-                <h4 className="text-lg font-bold text-white mb-2">{step.title}</h4>
-                <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
+              <div key={step.step} className="bg-slate-950/60 border border-sky-400/20 hover:border-sky-400/45 transition-colors rounded-2xl p-6 relative">
+                <div className="text-4xl font-black text-white mb-2">{step.step}</div>
+                <h3 className="text-lg font-bold text-white mb-2">{step.title}</h3>
+                <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
                   {step.description}
                 </p>
               </div>
             ))}
           </div>
 
-          <div className="mt-12 bg-rose-500/10 border border-rose-500/30 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="mt-12 bg-sky-400/10 border border-sky-400/30 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="space-y-1">
-              <div className="text-rose-400 font-bold text-base sm:text-lg">
+              <div className="text-sky-300 font-bold text-base sm:text-lg">
                 Dodatočná montáž bezpečného napätia na existujúcu fotovoltiku
               </div>
               <div className="text-slate-300 text-xs sm:text-sm">
@@ -441,7 +430,7 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
             </div>
             <a
               href="#dopyt"
-              className="inline-flex items-center justify-center min-h-[44px] min-h-[48px] px-6 py-3.5 bg-rose-500 hover:bg-rose-400 text-slate-950 font-black text-sm rounded-xl transition-colors shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center min-h-[48px] px-6 py-3.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm rounded-xl transition-colors shrink-0 cursor-pointer"
             >
               Objednať požiarny audit
             </a>
@@ -454,8 +443,9 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center mb-16 space-y-4">
-            <span className="text-rose-400 text-xs font-semibold px-3 py-1 rounded-full bg-rose-400/10 border border-rose-400/20">
-              Často kladené otázky
+            <span className="text-sky-300 text-xs font-semibold px-3 py-1 rounded-full bg-sky-400/10 border border-sky-400/30 inline-flex items-center gap-1.5">
+              <ShieldIcon className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+              <span>Často kladené otázky</span>
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-white">
               Všetko o požiarnej bezpečnosti solárnych systémov
@@ -471,27 +461,34 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
               return (
                 <div
                   key={idx}
-                  className="bg-slate-900/60 border border-slate-800 rounded-2xl overflow-hidden transition-colors"
+                  className="bg-slate-900/60 border border-slate-800 hover:border-sky-400/40 rounded-2xl overflow-hidden transition-colors"
                 >
                   <button
+                    type="button"
+                    id={`poziar-faq-btn-${idx}`}
+                    aria-controls={`poziar-faq-panel-${idx}`}
                     onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                    className="w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-white hover:text-rose-400 transition-colors focus:outline-none cursor-pointer"
+                    className="w-full min-h-[48px] p-5 text-left flex items-center justify-between gap-4 font-bold text-base sm:text-lg text-white hover:text-sky-300 transition-colors cursor-pointer"
                     aria-expanded={isOpen}
                   >
                     <span>{faq.q}</span>
                     <span
-                      className={`text-xl text-rose-400 transition-transform duration-200 shrink-0 ${
+                      className={`text-xl text-sky-400 transition-transform duration-200 shrink-0 ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                     >
                       ▾
                     </span>
                   </button>
-                  {isOpen && (
-                    <div className="px-5 pb-5 text-slate-300 text-sm leading-relaxed pt-3">
-                      {faq.a}
-                    </div>
-                  )}
+                  <div
+                    id={`poziar-faq-panel-${idx}`}
+                    role="region"
+                    aria-labelledby={`poziar-faq-btn-${idx}`}
+                    hidden={!isOpen}
+                    className={`${isOpen ? 'block' : 'hidden'} px-5 pb-5 text-slate-300 text-sm leading-relaxed pt-3`}
+                  >
+                    {faq.a}
+                  </div>
                 </div>
               );
             })}
@@ -500,13 +497,14 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
       </section>
 
       {/* Lead Form Consultation Section */}
-      <section id="dopyt" className="py-20 bg-slate-900">
+      <section id="dopyt" className="py-20 bg-slate-900 scroll-mt-32 sm:scroll-mt-36">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
             <div className="lg:col-span-6 space-y-6">
-              <span className="text-rose-400 text-xs font-semibold px-3 py-1 rounded-full bg-rose-400/10 border border-rose-400/20">
-                Bezpečnostná konzultácia
+              <span className="text-sky-300 text-xs font-semibold px-3 py-1 rounded-full bg-sky-400/10 border border-sky-400/30 inline-flex items-center gap-1.5">
+                <ShieldIcon className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+                <span>Bezpečnostná konzultácia</span>
               </span>
 
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
@@ -514,37 +512,37 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
               </h2>
 
               <p className="text-slate-300 text-base leading-relaxed">
-                Chcete mať 100% istotu, že vaša fotovoltika spĺňa všetky bezpečnostné normy STN a neohrozuje vašu nehnuteľnosť? Napíšte nám a naši revízni technici posúdia váš systém.
+                Chcete mať 100 % istotu, že vaša fotovoltika spĺňa všetky bezpečnostné normy STN a neohrozuje vašu nehnuteľnosť? Napíšte nám a naši revízni technici posúdia váš systém.
               </p>
 
               <div className="space-y-4 pt-2">
                 <div className="flex items-center gap-3 text-slate-300 text-sm">
-                  <div className="w-8 h-8 rounded-full bg-rose-400/10 border border-rose-400/30 flex items-center justify-center text-rose-400 font-bold shrink-0">
-                    <PhoneIcon className="w-4 h-4 text-amber-400" />
+                  <div className="w-8 h-8 rounded-full bg-sky-400/10 border border-sky-400/30 flex items-center justify-center text-sky-400 font-bold shrink-0">
+                    <PhoneIcon className="w-4 h-4 text-sky-400" />
                   </div>
                   <div>
                     <div className="text-xs text-slate-400">Priamy kontakt na špecialistu požiarnej ochrany</div>
-                    <a href={`tel:${COMPANY_DETAILS.contact.phoneClean}`} className="inline-flex items-center min-h-[44px] min-h-[48px] py-2 text-white font-bold hover:text-rose-400 transition-colors">
+                    <a href={`tel:${COMPANY_DETAILS.contact.phoneClean}`} className="inline-flex items-center min-h-[48px] py-2 text-white font-bold hover:text-sky-300 transition-colors whitespace-nowrap">
                       {COMPANY_DETAILS.contact.phone}
                     </a>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3 text-slate-300 text-sm">
-                  <div className="w-8 h-8 rounded-full bg-rose-400/10 border border-rose-400/30 flex items-center justify-center text-rose-400 font-bold shrink-0">
-                    <MailIcon className="w-4 h-4 text-amber-400" />
+                  <div className="w-8 h-8 rounded-full bg-sky-400/10 border border-sky-400/30 flex items-center justify-center text-sky-400 font-bold shrink-0">
+                    <MailIcon className="w-4 h-4 text-sky-400" />
                   </div>
                   <div>
                     <div className="text-xs text-slate-400">E-mail pre zasielanie technickej dokumentácie</div>
-                    <a href={`mailto:${COMPANY_DETAILS.contact.email}`} className="inline-flex items-center min-h-[44px] min-h-[48px] py-2 text-white font-bold hover:text-rose-400 transition-colors">
+                    <a href={`mailto:${COMPANY_DETAILS.contact.email}`} className="inline-flex items-center min-h-[44px] min-h-[48px] py-2 text-white font-bold hover:text-sky-300 transition-colors">
                       {COMPANY_DETAILS.contact.email}
                     </a>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3 text-slate-300 text-sm">
-                  <div className="w-8 h-8 rounded-full bg-rose-400/10 border border-rose-400/30 flex items-center justify-center text-rose-400 font-bold shrink-0">
-                    <BuildingOfficeIcon className="w-4 h-4 text-amber-400" />
+                  <div className="w-8 h-8 rounded-full bg-sky-400/10 border border-sky-400/30 flex items-center justify-center text-sky-400 font-bold shrink-0">
+                    <BuildingOfficeIcon className="w-4 h-4 text-sky-400" />
                   </div>
                   <div>
                     <div className="text-xs text-slate-400">Sídlo spoločnosti</div>
@@ -554,7 +552,7 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
               </div>
 
               <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-400 space-y-1">
-                <div className="font-semibold text-slate-300">Bezpečnostný certifikát Marvol s.r.o.:</div>
+                <div className="font-semibold text-slate-300">Bezpečnostný certifikát Marvol s. r. o.:</div>
                 <div>Všetky nami inštalované bezpečnostné prvky a protipožiarne prestupy sú certifikované a schválené pre bezpečný zásah Hasičského a záchranného zboru SR.</div>
               </div>
             </div>
@@ -564,7 +562,7 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
                 initialService="elektro"
                 source="page_sluzby_protipoziarna_ochrana"
                 title="Konzultácia požiarnej bezpečnosti a revízia"
-                subtitle="Chcete mať 100% istotu, že vaša fotovoltika spĺňa všetky bezpečnostné normy STN a neohrozuje vašu nehnuteľnosť? Napíšte nám."
+                subtitle="Chcete mať 100 % istotu, že vaša fotovoltika spĺňa všetky bezpečnostné normy STN a neohrozuje vašu nehnuteľnosť? Napíšte nám."
                 showLocationField={true}
               />
             </div>
@@ -572,6 +570,29 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
           </div>
         </div>
       </section>
+
+      <RelatedServicesSection
+        items={[
+          {
+            href: '/sluzby/instalacia-montaz',
+            badge: 'Montáž na základe oprávnenia',
+            title: 'Montáž a inštalácia fotovoltiky',
+            description: 'Certifikované zapojenie DC a AC rozvádzačov, prepäťových ochrán a káblových trás podľa STN.',
+          },
+          {
+            href: '/elektroinstalacie-revizie',
+            badge: 'STN EN 62305',
+            title: 'Elektroinštalácie, bleskozvody a revízie',
+            description: 'Montáž bleskozvodov, uzemňovacích sústav, výroba rozvádzačov a odborné prehliadky OPOS.',
+          },
+          {
+            href: '/sluzby/revizie-dotacie',
+            badge: 'Termovízia & OPOS',
+            title: 'Revízie fotovoltiky & Dotácie SIEA',
+            description: 'Východiskové a periodické revízie s kontrolou oteplenia spojov a dotačnou dokumentáciou.',
+          },
+        ]}
+      />
     </Layout>
   );
 }
