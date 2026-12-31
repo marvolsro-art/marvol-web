@@ -12,7 +12,6 @@ import { SERVICE_COLOR_STYLES } from '@/lib/serviceColors';
 
 interface ReferenceProject {
   type: 'domacnost' | 'hala' | 'pozemna';
-  category: 'Rodinný dom' | 'Priemyselná hala' | 'Pozemná konštrukcia';
   image: string;
   alt: string;
 }
@@ -23,37 +22,31 @@ export const ReferencesSection: React.FC = () => {
   const projects: ReferenceProject[] = [
     {
       type: 'domacnost',
-      category: 'Rodinný dom',
       image: '/realizacie/realizacia-dom-kopce.jpg',
       alt: 'Fotovoltické panely nainštalované na šikmej streche rodinného domu',
     },
     {
       type: 'hala',
-      category: 'Priemyselná hala',
       image: '/realizacie/realizacia-hala-dron-2.jpg',
       alt: 'Letecký pohľad na fotovoltickú elektráreň na streche priemyselnej haly',
     },
     {
       type: 'domacnost',
-      category: 'Rodinný dom',
       image: '/realizacie/realizacia-30-panelov.jpg',
       alt: 'Strešná fotovoltická inštalácia s radmi panelov na rodinnom dome',
     },
     {
       type: 'hala',
-      category: 'Priemyselná hala',
       image: '/realizacie/realizacia-hala-dron-1.jpg',
       alt: 'Rozsiahla fotovoltická inštalácia na plochej streche priemyselnej haly z dronu',
     },
     {
       type: 'domacnost',
-      category: 'Rodinný dom',
       image: '/realizacie/realizacia-dom-zapad-slnka.jpg',
       alt: 'Fotovoltika na streche rodinného domu pri západe slnka',
     },
     {
       type: 'pozemna',
-      category: 'Pozemná konštrukcia',
       image: '/realizacie/realizacia-pozemna-2.jpg',
       alt: 'Fotovoltické panely osadené na samostatnej pozemnej nosnej konštrukcii',
     },
@@ -146,17 +139,11 @@ export const ReferencesSection: React.FC = () => {
           {filteredProjects.map((project) => {
             const isIndustrial = project.type === 'hala';
             const styles = isIndustrial ? SERVICE_COLOR_STYLES.orange : SERVICE_COLOR_STYLES.amber;
-            const CategoryIcon =
-              project.type === 'hala'
-                ? BuildingOfficeIcon
-                : project.type === 'domacnost'
-                ? HomeIcon
-                : SunIcon;
             return (
               <Link
                 key={project.image}
                 href="/realizacie"
-                className={`bg-slate-950 border ${styles.cardBorder} rounded-2xl p-3.5 flex flex-col space-y-3 hover:bg-slate-950/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 transition-colors group`}
+                className={`bg-slate-950 border ${styles.cardBorder} rounded-2xl p-3 hover:bg-slate-950/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 transition-colors group block`}
               >
                 <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-slate-900">
                   <SmartImage
@@ -165,16 +152,6 @@ export const ReferencesSection: React.FC = () => {
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                </div>
-
-                <div className="flex items-center justify-between gap-2 px-1">
-                  <h3 className={`text-base font-bold text-white ${styles.groupHoverText} transition-colors inline-flex items-center gap-2`}>
-                    <CategoryIcon className={`w-4 h-4 ${styles.icon} shrink-0`} />
-                    <span>{project.category}</span>
-                  </h3>
-                  <span className="text-xs font-semibold text-amber-400">
-                    Zobraziť →
-                  </span>
                 </div>
               </Link>
             );

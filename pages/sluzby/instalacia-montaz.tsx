@@ -36,14 +36,14 @@ export default function InstalaciaMontaz() {
     },
     {
       id: 'elektromontaz-normy',
-      title: 'Certifikované elektroinštalačné práce (§ 22 / § 23)',
+      title: 'Elektroinštalačné práce na základe oprávnenia',
       badge: 'Vyhláška 508/2009 Z. z.',
       badgeColor: 'border-sky-400/30 text-sky-300 bg-sky-400/10',
       cardBorder: 'border-sky-400/20 hover:border-sky-400/50',
       iconColor: 'text-sky-400',
       icon: BoltIcon,
       description:
-        'Odborné zapojenie DC a AC elektrických rozvodov certifikovanými elektrotechnikmi. Dbáme na najvyššiu kvalitu spojov, bezpečnosť a protipožiarny štandard.',
+        'Odborné zapojenie DC a AC elektrických rozvodov vykonávame na základe oprávnenia a máme na to určeného človeka (§ 24). Dbáme na kvalitu spojov, bezpečnosť a protipožiarny štandard.',
       features: [
         'Vedenie DC solárnych káblov v certifikovaných chráničkách s vysokou UV stabilitou (Kopoflex / FXP)',
         'Precízne krimpovanie originálnych MC4 konektorov certifikovaným kalibrovaným náradím Stäubli',
@@ -73,19 +73,19 @@ export default function InstalaciaMontaz() {
     {
       id: 'ozivenie-diagnostika',
       title: 'Oživenie, diagnostika a odovzdanie',
-      badge: 'Protokol o spustení',
+      badge: 'Preberací protokol',
       badgeColor: 'border-amber-400/30 text-amber-300 bg-amber-400/10',
       cardBorder: 'border-amber-400/20 hover:border-amber-400/50',
       iconColor: 'text-amber-400',
       icon: WrenchIcon,
       description:
-        'Komplexné meranie elektrických parametrov každého stringu, testovanie ochrán, spárovanie mobilnej aplikácie a detailné zaškolenie majiteľa.',
+        'Dielo odovzdávame podpísaním preberacieho protokolu, zákazník je zaškolený, nainštalujeme aplikáciu zariadenia a následne prebehne revízia.',
       features: [
         'Meranie napätí naprázdno (Voc) a skratových prúdov (Isc) každého solárneho stringu',
         'Meranie izolačného stavu vodičov pred pripojením k striedaču kalibrovaným prístrojom',
         'Nastavenie parametrov siete podľa požiadaviek distribučnej spoločnosti (SSD, ZSD, VSD)',
-        'Spárovanie mobilnej aplikácie a zaškolenie majiteľa do bezpečnej a hospodárnej prevádzky',
-        'Odovzdanie kompletnej dokumentácie, protokolu o spustení a aktivácia záručných lehôt',
+        'Inštalácia aplikácie zariadenia a zaškolenie zákazníka do bezpečnej prevádzky',
+        'Odovzdanie diela podpísaním preberacieho protokolu a následná revízia',
       ],
     },
   ];
@@ -111,9 +111,9 @@ export default function InstalaciaMontaz() {
     },
     {
       step: '4',
-      title: 'Oživenie & zaškolenie obsluhy',
+      title: 'Odovzdanie diela & revízia',
       description:
-        'Vykonáme revízne merania, oživíme systém, otestujeme núdzový režim EPS a zaškolíme vás do obsluhy mobilnej aplikácie na sledovanie výroby.',
+        'Dielo odovzdáme podpísaním preberacieho protokolu, nainštalujeme aplikáciu zariadenia, zaškolíme vás a následne prebehne revízia.',
     },
   ];
 
@@ -131,8 +131,8 @@ export default function InstalaciaMontaz() {
       a: 'Ideálnym miestom je technická miestnosť, garáž, kotolňa alebo suchá vetraná pivnica. Tieto priestory poskytujú stabilnú teplotu (odporúčané rozmedzie 10 až 25 °C), ktorá maximalizuje životnosť LiFePO4 batériových článkov a zabraňuje ich predčasnej degradácii.',
     },
     {
-      q: 'Aké kvalifikácie majú vaši montéri?',
-      a: 'Všetci členovia nášho elektro tímu majú platné elektrotechnické osvedčenia podľa vyhlášky MPSVR SR č. 508/2009 Z. z. (§ 21, § 22 samostatný elektrotechnik a § 23 elektrotechnik na riadenie činnosti). Zároveň disponujú certifikátmi pre práce vo výškach a výrobnými školeniami pre striedače a batérie.',
+      q: 'Na základe akého oprávnenia vykonávate inštalácie a ako prebieha odovzdanie?',
+      a: 'Inštalácie vykonávame na základe oprávnenia a máme na to určeného človeka (§ 24). Dielo odovzdávame podpísaním preberacieho protokolu, nainštalujeme aplikáciu zariadenia, zaškolíme zákazníka a následne prebehne revízia.',
     },
     {
       q: 'Čo sa stane, ak počas montáže začne pršať?',
@@ -166,7 +166,7 @@ export default function InstalaciaMontaz() {
       name: 'Montáž a inštalácia fotovoltiky',
       serviceType: 'Inštalácia fotovoltických panelov, meničov a batérií',
       description:
-        'Odborná montáž fotovoltiky, hybridných striedačov a batérií certifikovanými elektrikármi (§ 22, § 23). Hliníkové konštrukcie, čisté elektropráce a záruka.',
+        'Odborná montáž fotovoltiky, hybridných striedačov a batérií na základe oprávnenia. Hliníkové konštrukcie, čisté elektropráce a záruka.',
       provider: {
         '@id': `${SITE_URL}/#organization`,
       },
@@ -192,7 +192,7 @@ export default function InstalaciaMontaz() {
   return (
     <Layout
       title="Montáž a inštalácia fotovoltiky na kľúč | Marvol s. r. o."
-      description="Odborná montáž fotovoltiky, hybridných striedačov a batérií certifikovanými elektrikármi (§ 22, § 23). Hliníkové konštrukcie, čisté elektropráce a záruka."
+      description="Odborná montáž fotovoltiky, hybridných striedačov a batérií na základe oprávnenia. Hliníkové konštrukcie, čisté elektropráce a záruka."
       canonicalPath="/sluzby/instalacia-montaz"
       schema={jsonLdSchema}
       isSubpage={true}
@@ -225,7 +225,7 @@ export default function InstalaciaMontaz() {
               {/* Badge Pill */}
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs sm:text-sm font-bold tracking-wide">
                 <WrenchIcon className="w-4 h-4 text-amber-400 shrink-0" />
-                <span>Certifikovaní elektrikári § 22 a § 23</span>
+                <span>Inštalácie na základe oprávnenia (§ 24)</span>
               </div>
 
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1]">
@@ -568,7 +568,7 @@ export default function InstalaciaMontaz() {
 
               <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-400 space-y-1">
                 <div className="font-semibold text-slate-300">Bezpečnostný záväzok Marvol:</div>
-                <div>Montáže realizujeme výlučne vlastnými certifikovanými pracovníkmi s osvedčením podľa vyhlášky 508/2009 Z. z. a poistením zodpovednosti za škodu.</div>
+                <div>Inštalácie vykonávame na základe oprávnenia a máme na to určeného človeka (§ 24).</div>
               </div>
             </div>
 

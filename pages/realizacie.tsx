@@ -12,7 +12,6 @@ type FilterCategory = 'vsetko' | 'domy' | 'haly' | 'pozemne';
 interface RealizationItem {
   id: string;
   category: Exclude<FilterCategory, 'vsetko'>;
-  typeLabel: 'Rodinný dom' | 'Priemyselná hala' | 'Pozemná konštrukcia';
   image: string;
   alt: string;
 }
@@ -21,56 +20,48 @@ const REALIZATIONS: RealizationItem[] = [
   {
     id: 'dom-30-panelov',
     category: 'domy',
-    typeLabel: 'Rodinný dom',
     image: '/realizacie/realizacia-30-panelov.jpg',
     alt: 'Fotovoltické panely v radovom usporiadaní na šikmej streche rodinného domu',
   },
   {
     id: 'dom-kopce',
     category: 'domy',
-    typeLabel: 'Rodinný dom',
     image: '/realizacie/realizacia-dom-kopce.jpg',
     alt: 'Rodinný dom s fotovoltickými panelmi na tmavej streche v podhorskom prostredí',
   },
   {
     id: 'dom-moderny',
     category: 'domy',
-    typeLabel: 'Rodinný dom',
     image: '/realizacie/realizacia-moderny-dom.jpg',
     alt: 'Fotovoltická inštalácia na streche moderného rodinného domu',
   },
   {
     id: 'dom-zapad',
     category: 'domy',
-    typeLabel: 'Rodinný dom',
     image: '/realizacie/realizacia-dom-zapad-slnka.jpg',
     alt: 'Strešná fotovoltika na rodinnom dome zachytená pri západe slnka',
   },
   {
     id: 'hala-dron-1',
     category: 'haly',
-    typeLabel: 'Priemyselná hala',
     image: '/realizacie/realizacia-hala-dron-1.jpg',
     alt: 'Letecký záber rozsiahlej fotovoltickej elektrárne na plochej streche priemyselnej haly',
   },
   {
     id: 'hala-dron-2',
     category: 'haly',
-    typeLabel: 'Priemyselná hala',
     image: '/realizacie/realizacia-hala-dron-2.jpg',
     alt: 'Pohľad z dronu na fotovoltické panely osadené na streche priemyselnej haly',
   },
   {
     id: 'pozemna-1',
     category: 'pozemne',
-    typeLabel: 'Pozemná konštrukcia',
     image: '/realizacie/realizacia-pozemna-1.jpg',
     alt: 'Fotovoltické panely osadené na samostatnej pozemnej nosnej konštrukcii v teréne',
   },
   {
     id: 'pozemna-2',
     category: 'pozemne',
-    typeLabel: 'Pozemná konštrukcia',
     image: '/realizacie/realizacia-pozemna-2.jpg',
     alt: 'Rad fotovoltických panelov na pozemnej konštrukcii orientovaný na južnú stranu',
   },
@@ -170,7 +161,7 @@ export default function RealizaciePage() {
             </h1>
 
             <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
-              Fotografie skutočných fotovoltických inštalácií na rodinných domoch, priemyselných halách a pozemných konštrukciách. Z dôvodu ochrany súkromia zákazníkov uvádzame len typ realizácie bez konkrétnych údajov o lokalite a klientoch.
+              Fotografie skutočných fotovoltických inštalácií na rodinných domoch, priemyselných halách a pozemných konštrukciách.
             </p>
           </div>
         </div>
@@ -259,16 +250,10 @@ export default function RealizaciePage() {
             {filteredItems.map((item) => {
               const isIndustrial = item.category === 'haly';
               const styles = isIndustrial ? SERVICE_COLOR_STYLES.orange : SERVICE_COLOR_STYLES.amber;
-              const ItemIcon =
-                item.category === 'haly'
-                  ? BuildingOfficeIcon
-                  : item.category === 'domy'
-                  ? HomeIcon
-                  : SunIcon;
               return (
                 <article
                   key={item.id}
-                  className={`bg-slate-950/90 border ${styles.cardBorder} rounded-2xl p-4 flex flex-col space-y-3 transition-colors group`}
+                  className={`bg-slate-950/90 border ${styles.cardBorder} rounded-2xl p-3 transition-colors group`}
                 >
                   <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-slate-900">
                     <SmartImage
@@ -277,12 +262,6 @@ export default function RealizaciePage() {
                       sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                  </div>
-                  <div className="px-1 pt-0.5">
-                    <h3 className={`text-base sm:text-lg font-bold text-white ${styles.groupHoverText} transition-colors inline-flex items-center gap-2`}>
-                      <ItemIcon className={`w-4 h-4 ${styles.icon} shrink-0`} />
-                      <span>{item.typeLabel}</span>
-                    </h3>
                   </div>
                 </article>
               );

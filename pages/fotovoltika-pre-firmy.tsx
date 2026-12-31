@@ -16,17 +16,14 @@ export default function FotovoltikaPreFirmy() {
 
   const caseStudies = [
     {
-      category: 'Priemyselná hala',
       image: '/realizacie/realizacia-hala-dron-1.jpg',
       alt: 'Letecký záber fotovoltických panelov na plochej streche priemyselnej haly',
     },
     {
-      category: 'Priemyselná hala',
       image: '/realizacie/firma-panorama-strechy.jpg',
       alt: 'Panoramatický pohľad na strešnú fotovoltickú elektráreň firemného areálu',
     },
     {
-      category: 'Firemný objekt',
       image: '/realizacie/firma-biela-budova.jpg',
       alt: 'Fotovoltické panely osadené na streche bielej firemnej budovy',
     },
@@ -344,7 +341,7 @@ export default function FotovoltikaPreFirmy() {
             {caseStudies.map((study, idx) => (
               <div
                 key={idx}
-                className="bg-slate-950/80 border border-orange-400/20 rounded-2xl p-4 flex flex-col space-y-3 hover:border-orange-400/50 transition-colors group"
+                className="bg-slate-950/80 border border-orange-400/20 rounded-2xl p-3 hover:border-orange-400/50 transition-colors group"
               >
                 <div className="relative aspect-video rounded-xl overflow-hidden bg-slate-900">
                   <SmartImage
@@ -353,13 +350,6 @@ export default function FotovoltikaPreFirmy() {
                     sizes="(max-width: 768px) 100vw, 33vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <BuildingOffice className="w-4 h-4 text-orange-400 shrink-0" />
-                  <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-orange-300 transition-colors">
-                    {study.category}
-                  </h3>
                 </div>
               </div>
             ))}

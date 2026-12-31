@@ -65,7 +65,7 @@ export default function ElektroinstalacieRevizie() {
       title: 'Odborné prehliadky a skúšky (OPOS)',
       badge: 'Vyhláška 508/2009 Z. z.',
       badgeColor: 'border-sky-400/30 text-sky-300 bg-sky-400/10',
-      description: 'Oficiálne úradné revízne správy od certifikovaných revíznych technikov (§ 24) pre stavebné úrady, distribúciu (SSD/ZSD/VSD), poisťovne a inšpektorát práce.',
+      description: 'Inštalácie vykonávame na základe oprávnenia a na odborné prehliadky a skúšky (§ 24) máme určeného človeka. Vystavujeme revízne správy pre stavebné úrady, distribúciu (SSD/ZSD/VSD), poisťovne a inšpektorát práce.',
       features: [
         'Východiskové revízie potrebné ku kolaudácii rodinných domov a hál',
         'Periodické pravidelné revízie elektrických zariadení a bleskozvodov',
@@ -80,7 +80,7 @@ export default function ElektroinstalacieRevizie() {
   const faqs = [
     {
       q: 'Čo je to revízna správa (OPOS) a prečo je zo zákona povinná?',
-      a: 'Revízna správa (Odborná prehliadka a odborná skúška - OPOS) je oficiálny technický a právny dokument vypracovaný certifikovaným revíznym technikom podľa vyhlášky MPSVR SR č. 508/2009 Z. z. Dokladuje, že elektrická inštalácia alebo bleskozvod je bezpečný pre život a majetok a spĺňa všetky normy STN. Je zákonnou podmienkou ku kolaudácii každej stavby, pripojenia do distribučnej siete aj pre plnenie poistnej udalosti v poisťovni.',
+      a: 'Revízna správa (Odborná prehliadka a odborná skúška - OPOS) je oficiálny technický a právny dokument vypracovaný určenou osobou s oprávnením podľa vyhlášky MPSVR SR č. 508/2009 Z. z. (§ 24). Dokladuje, že elektrická inštalácia alebo bleskozvod je bezpečný pre život a majetok a spĺňa všetky normy STN. Je zákonnou podmienkou ku kolaudácii každej stavby, pripojenia do distribučnej siete aj pre plnenie poistnej udalosti v poisťovni.',
     },
     {
       q: 'Aké revízne správy potrebujem ku kolaudácii novostavby rodinného domu?',
@@ -205,7 +205,7 @@ export default function ElektroinstalacieRevizie() {
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 ">
                   <div className="text-white font-black text-xl sm:text-2xl">§ 24</div>
-                  <div className="text-slate-400 text-xs mt-0.5">Revízny technik el. zar.</div>
+                  <div className="text-slate-400 text-xs mt-0.5">Oprávnenie a určený človek</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 ">
                   <div className="text-white font-black text-xl sm:text-2xl">CE & Atest</div>
@@ -476,7 +476,7 @@ export default function ElektroinstalacieRevizie() {
               </span>
 
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
-                Objednajte si certifikovaného revízneho technika alebo elektromontáž
+                Objednajte si odbornú revíziu alebo elektromontáž
               </h2>
 
               <p className="text-slate-300 text-base leading-relaxed">
@@ -513,8 +513,8 @@ export default function ElektroinstalacieRevizie() {
                     <Clipboard className="w-4 h-4 text-sky-400" />
                   </div>
                   <div>
-                    <div className="text-xs text-slate-400">Odborná spôsobilosť</div>
-                    <span className="text-white font-medium">Osvedčenie § 24 podľa vyhlášky č. 508/2009 Z. z.</span>
+                    <div className="text-xs text-slate-400">Odborná spôsobilosť (§ 24)</div>
+                    <span className="text-white font-medium">Inštalácie vykonávame na základe oprávnenia a máme na to určeného človeka</span>
                   </div>
                 </div>
 

@@ -23,9 +23,9 @@ export default function RevizieDotacie() {
       badge: 'Vyhláška MPSVR č. 508/2009 Z. z.',
       badgeColor: 'border-sky-400/30 text-sky-300 bg-sky-400/10',
       description:
-        'Oficiálna revízna správa s guľatou pečiatkou revízneho technika podľa § 24. Zákonný doklad nevyhnutný pre pripojenie do distribučnej siete a výmenu elektromera.',
+        'Inštalácie vykonávame na základe oprávnenia a na odborné prehliadky a skúšky (§ 24) máme určeného človeka. Revízna správa je doklad potrebný pre pripojenie do distribučnej siete a výmenu elektromera.',
       features: [
-        'Oficiálna revízna správa vypracovaná certifikovaným revíznym technikom s pečiatkou § 24',
+        'Revízna správa vypracovaná určenou odborne spôsobilou osobou (§ 24)',
         'Zákonná podmienka pre uzavretie zmluvy s distribučnou spoločnosťou a výmenu elektromera',
         'Meranie izolačných odporov DC káblov a stringov pri skúšobnom napätí 1 000 V DC',
         'Overenie impedancie poruchovej slučky (Zs) a dotykového napätia na striedači',
@@ -82,15 +82,15 @@ export default function RevizieDotacie() {
   const workflowSteps = [
     {
       step: '1',
-      title: 'Fyzická obhliadka & merania revíznym technikom',
+      title: 'Fyzická obhliadka & revízne merania',
       description:
-        'Revízny technik dorazí na miesto a špičkovým kalibrovaným prístrojom Metrel/Megger premeria impedanciu slučiek, izolačný stav a vybavenie chráničov.',
+        'Určený odborník premeria kalibrovaným prístrojom impedanciu slučiek, izolačný stav a vybavenie chráničov.',
     },
     {
       step: '2',
       title: 'Spracovanie revíznej správy OPOS',
       description:
-        'Vyhodnotíme namerané hodnoty, zapíšeme parametre do úradného tlačiva a správu autorizujeme podpisom a pečiatkou revízneho technika podľa § 24.',
+        'Vyhodnotíme namerané hodnoty, zapíšeme parametre a vystavíme revíznu správu na základe oprávnenia (§ 24).',
     },
     {
       step: '3',
@@ -151,7 +151,7 @@ export default function RevizieDotacie() {
       name: 'Úradné revízie fotovoltiky (OPOS) & Dotácie SIEA',
       serviceType: 'Revízie elektrických zariadení OPOS a dotačný servis',
       description:
-        'Odborné prehliadky a skúšky (OPOS) revíznym technikom (§ 24) a pomoc s vybavením štátnych dotácií SIEA Zelená domácnostiam (do 1 000 €, so zvýhodnením do 1 150 €) a Zelená podnikom.',
+        'Odborné prehliadky a skúšky (OPOS) na základe oprávnenia (§ 24) a pomoc s vybavením štátnych dotácií SIEA Zelená domácnostiam (do 1 000 €, so zvýhodnením do 1 150 €) a Zelená podnikom.',
       provider: {
         '@id': `${SITE_URL}/#organization`,
       },
@@ -210,7 +210,7 @@ export default function RevizieDotacie() {
               {/* Badge Pill */}
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-400/10 border border-sky-400/30 text-sky-300 text-xs sm:text-sm font-bold tracking-wide">
                 <FileTextIcon className="w-4 h-4 text-sky-400 shrink-0" />
-                <span>Revízny technik § 24 a dotácie SIEA do {COMPANY_DETAILS.subsidies.maxHomeSubsidy}</span>
+                <span>Oprávnenie § 24 a dotácie SIEA do {COMPANY_DETAILS.subsidies.maxHomeSubsidy}</span>
               </div>
 
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.1]">
@@ -226,7 +226,7 @@ export default function RevizieDotacie() {
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
                   <div className="text-white font-black text-xl sm:text-2xl">§ 24</div>
-                  <div className="text-slate-400 text-xs mt-0.5">Revízny technik el. zar.</div>
+                  <div className="text-slate-400 text-xs mt-0.5">Oprávnenie a určený človek</div>
                 </div>
                 <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-3.5 backdrop-blur-sm">
                   <div className="text-white font-black text-xl sm:text-2xl">3 – 5 dní</div>
@@ -280,7 +280,7 @@ export default function RevizieDotacie() {
                   </div>
                   
                   <div className="absolute top-4 right-4 z-10 px-3 py-1 bg-slate-950/90 border border-sky-400/40 text-sky-300 font-bold text-xs rounded-full">
-                    § 24 MPSVR SR
+                    § 24 OPOS
                   </div>
 
                   {/* Bottom Image Overlay Details */}
@@ -518,7 +518,7 @@ export default function RevizieDotacie() {
                     <PhoneIcon className="w-4 h-4 text-sky-400" />
                   </div>
                   <div>
-                    <div className="text-xs text-slate-400">Priamy kontakt na revízneho technika § 24</div>
+                    <div className="text-xs text-slate-400">Kontakt pre revízie (§ 24)</div>
                     <a href={`tel:${COMPANY_DETAILS.contact.phoneClean}`} className="inline-flex items-center min-h-[48px] py-2 text-white font-bold hover:text-sky-300 transition-colors whitespace-nowrap">
                       {COMPANY_DETAILS.contact.phone}
                     </a>

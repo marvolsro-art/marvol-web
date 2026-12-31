@@ -575,7 +575,7 @@ export default function ProtipoziarnaOchranaBezpecneNapatie() {
         items={[
           {
             href: '/sluzby/instalacia-montaz',
-            badge: 'Montáž § 22 / § 23',
+            badge: 'Montáž na základe oprávnenia',
             title: 'Montáž a inštalácia fotovoltiky',
             description: 'Certifikované zapojenie DC a AC rozvádzačov, prepäťových ochrán a káblových trás podľa STN.',
           },

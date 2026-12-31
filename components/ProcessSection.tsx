@@ -60,8 +60,8 @@ const STEPS: ProcessStep[] = [
   },
   {
     step: 5,
-    title: 'Revízia OPOS & SIEA',
-    description: 'Revízna správa § 24, pripojenie do distribučnej siete a pomoc s vybavením dotácie.',
+    title: 'Odovzdanie & revízia',
+    description: 'Odovzdanie podpísaním preberacieho protokolu, inštalácia aplikácie zariadenia a zaškolenie zákazníka, následne revízia.',
     image: '/realizacie/detail-rozvadzac.jpg',
     imageAlt: 'Detail zapojeného elektrického rozvádzača pripraveného na revíziu OPOS',
     subpage: '/sluzby/revizie-dotacie',
@@ -130,7 +130,7 @@ export const ProcessSection: React.FC = () => {
             Ako prebieha realizácia fotovoltiky
           </h2>
           <p className="text-slate-300 text-base leading-relaxed">
-            Päť nadväzujúcich krokov od obhliadky strechy a projektu až po revíziu OPOS a pripojenie do siete.
+            Päť nadväzujúcich krokov od obhliadky strechy a projektu až po odovzdanie diela, revíziu a pripojenie do siete.
           </p>
         </ScrollReveal>
 

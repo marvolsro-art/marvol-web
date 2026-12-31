@@ -31,7 +31,11 @@ export const HOMEPAGE_FAQS: HomepageFaqItem[] = [
   },
   {
     q: 'Vybaví Marvol s. r. o. zapojenie u distribučnej spoločnosti (SSD, ZSD, VSD)?',
-    a: 'Áno. Zabezpečíme žiadosť o pripojenie, projektovú dokumentáciu, revíznu správu § 24 aj finálne odovzdanie distribútorovi.',
+    a: 'Áno. Inštalácie vykonávame na základe oprávnenia a máme na to určeného človeka (§ 24). Zabezpečíme žiadosť o pripojenie, projektovú dokumentáciu, revíziu aj podklady pre distribútora.',
+  },
+  {
+    q: 'Ako prebieha odovzdanie hotového diela?',
+    a: 'Dielo odovzdávame podpísaním preberacieho protokolu. Zákazníka zaškolíme, nainštalujeme aplikáciu zariadenia a následne prebehne revízia.',
   },
 ];
 

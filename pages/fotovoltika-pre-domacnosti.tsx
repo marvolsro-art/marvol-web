@@ -371,9 +371,9 @@ export default function FotovoltikaPreDomacnosti() {
 
             <div className="bg-slate-900/60 border border-amber-400/20 hover:border-amber-400/45 transition-colors rounded-2xl p-6 relative">
               <div className="text-3xl font-black text-white mb-2">4</div>
-              <h3 className="text-lg font-bold text-white mb-2">Revízia a spustenie</h3>
+              <h3 className="text-lg font-bold text-white mb-2">Odovzdanie a revízia</h3>
               <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
-                Vydáme úradnú revíznu správu (OPOS), odovzdáme systém distribučnej spoločnosti na osadenie 4-kvadrantného elektromera a zaškolíme vás do mobilnej aplikácie.
+                Dielo odovzdáme podpísaním preberacieho protokolu, nainštalujeme aplikáciu zariadenia a zaškolíme vás. Následne prebehne revízia a odovzdanie podkladov distribučnej spoločnosti.
               </p>
             </div>
           </div>

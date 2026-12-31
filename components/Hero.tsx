@@ -66,7 +66,7 @@ export const Hero: React.FC = () => {
             </li>
             <li className="inline-flex items-center gap-1.5">
               <WrenchIcon className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>Vlastní montážnici (§ 24)</span>
+              <span>Inštalácie na základe oprávnenia (§ 24)</span>
             </li>
           </ul>
         </div>
